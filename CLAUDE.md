@@ -35,10 +35,10 @@ Cada afirmación tiene una de estas tres fuentes:
 3. **Dato cultural/lingüístico verificable** — etimología con cadena documentada,
    registro histórico con fecha
 
-Prabhupāda es la fuente enciclopédica principal para el marco interpretativo
-de la civilización védica — sus explicaciones son precisas y referencian textos
-primarios. Se usa como mapa del territorio; los datos son verificables
-independientemente. **No se le cita por nombre en el sitio.**
+Prabhupāda es una fuente de trabajo para el marco interpretativo — sus
+comentarios referencian textos primarios y cubren el territorio con amplitud.
+Los datos se verifican independientemente en cada caso.
+**No se le cita por nombre en el sitio.**
 
 ## Referentes
 
