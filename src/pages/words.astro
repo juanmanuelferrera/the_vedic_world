@@ -1,0 +1,475 @@
+---
+import Base from '../layouts/Base.astro';
+
+const WORDS = [
+  {
+    english: 'Sugar',
+    sanskrit: 'śarkarā',
+    sanskrit_note: '"gravel, grit" — the texture of crushed crystals',
+    chain: [
+      { lang: 'Sanskrit',  date: 'c. 500 BCE',    word: 'śarkarā' },
+      { lang: 'Persian',   date: '6th century',    word: 'shakar'  },
+      { lang: 'Arabic',    date: '8th century',    word: 'sukkar'  },
+      { lang: 'Italian',   date: '12th century',   word: 'zucchero'},
+      { lang: 'English',   date: '15th century',   word: 'sugar'   },
+    ],
+    story: 'Sugar cane was domesticated in India. Arab merchants carried the processed crystals westward across the trade routes, and the Sanskrit word for the texture of those crystals — the gritty, ground quality of them — traveled with every shipment. By the time it reached the courts of medieval Europe, six centuries of telephone had smoothed it into something unrecognizable from its origin. The substance is Indian. The word is Indian. The world simply forgot.',
+  },
+  {
+    english: 'Zero',
+    sanskrit: 'śūnya',
+    sanskrit_note: '"emptiness, void" — a philosophical concept before it was a number',
+    chain: [
+      { lang: 'Sanskrit',  date: '628 CE',         word: 'śūnya'   },
+      { lang: 'Arabic',    date: '9th century',     word: 'ṣifr'   },
+      { lang: 'Latin',     date: '12th century',    word: 'zephirum'},
+      { lang: 'Italian',   date: '13th century',    word: 'zefiro' },
+      { lang: 'English',   date: '17th century',    word: 'zero'   },
+    ],
+    story: 'In 628 CE, the mathematician Brahmagupta wrote the first systematic rules for arithmetic using zero as a number — not a placeholder, but an actual quantity with its own properties. The concept was so foreign to Greek and Roman thought that Latin had no word for it. Arab scholars transliterated the Sanskrit into ṣifr, meaning "empty." European mathematicians borrowed it as zephirum. Without this word — without this concept — calculus, computing, and modern physics are impossible. Every digital system that has ever run on a screen depends on a Sanskrit philosophical term for the void.',
+  },
+  {
+    english: 'Chess',
+    sanskrit: 'chaturanga',
+    sanskrit_note: '"four limbs" — the four divisions of an ancient Indian army',
+    chain: [
+      { lang: 'Sanskrit',  date: 'c. 6th century', word: 'chaturanga' },
+      { lang: 'Persian',   date: '6th century',    word: 'chatrang'   },
+      { lang: 'Arabic',    date: '7th century',    word: 'shatranj'   },
+      { lang: 'Spanish',   date: '10th century',   word: 'ajedrez'    },
+      { lang: 'English',   date: '13th century',   word: 'chess'      },
+    ],
+    story: 'The four pieces in chaturanga were the four divisions of an Indian army: infantry, cavalry, elephants, and chariots. When the Sassanid Persians received the game as a diplomatic gift from the Gupta court, they kept the structure but renamed the pieces for their own military. The Arabs who conquered Persia inherited the game again, translated it again, and spread it across the Islamic world. The elephant became a bishop in medieval Europe — no one remembered why the bishop moved diagonally, only that it did. The game arrived in Spain as ajedrez, a word so distorted from shatranj that it took scholars centuries to trace it back to Sanskrit.',
+  },
+  {
+    english: 'Orange',
+    sanskrit: 'nāraṅga',
+    sanskrit_note: 'the fruit — and the color came with it',
+    chain: [
+      { lang: 'Sanskrit',  date: 'c. 500 BCE',     word: 'nāraṅga'  },
+      { lang: 'Persian',   date: '5th century',    word: 'nārang'   },
+      { lang: 'Arabic',    date: '8th century',    word: 'nāranj'   },
+      { lang: 'Spanish',   date: '12th century',   word: 'naranja'  },
+      { lang: 'French',    date: '14th century',   word: 'orange'   },
+      { lang: 'English',   date: '15th century',   word: 'orange'   },
+    ],
+    story: 'Before orange arrived in medieval Europe, the color had no name in English. Blue, red, yellow, green — but not orange. People described it as "yellow-red" or "saffron-colored." The fruit and the word arrived together from the Arabic trade routes, and the color was named after the fruit. For 500 years before that, the fruit had moved from India through Persia through the Arab world, keeping its Sanskrit name at every step. The n at the beginning — nāraṅga — survived until it hit French and fell off: une narange became une orange as the article swallowed the consonant. English borrowed the French mistake.',
+  },
+  {
+    english: 'Yoga',
+    sanskrit: 'yoga',
+    sanskrit_note: '"to yoke, to unite" — the joining of individual consciousness with the universal',
+    chain: [
+      { lang: 'Sanskrit',  date: 'c. 1500 BCE',    word: 'yoga'           },
+      { lang: 'English',   date: '1820',           word: 'Yog (Yoga)'     },
+      { lang: 'English',   date: '1893',           word: 'yoga (spoken)'  },
+      { lang: 'English',   date: '2024',           word: 'yoga (600M people)' },
+    ],
+    story: 'Yoga appears in the Ṛg-veda with the same root as the English word "yoke" — both come from the Proto-Indo-European *yewg, to join. The concept predates the word by millennia; the Upaniṣads described its philosophy in the 7th century BCE. The word entered English in print in 1820, used by the poet Southey to describe something strange and distant. Vivekananda spoke it at the World Parliament of Religions in Chicago in 1893, and the audience understood nothing. Today, an estimated 600 million people practice it worldwide. The fastest the word has ever traveled was in the last thirty years.',
+  },
+  {
+    english: 'Avatar',
+    sanskrit: 'avatāra',
+    sanskrit_note: '"descent" — the descent of a deity into the material world',
+    chain: [
+      { lang: 'Sanskrit',  date: 'c. 400 BCE',  word: 'avatāra'            },
+      { lang: 'English',   date: '1784',        word: 'avatar (religious)'  },
+      { lang: 'English',   date: '1985',        word: 'avatar (computing)'  },
+      { lang: 'English',   date: '2009',        word: 'avatar (film, $2.9B)'},
+    ],
+    story: 'Avatāra means "that which descends" — specifically, the descent of Viṣṇu into the material world to restore cosmic order. The British colonists who first wrote the word in English in 1784 used it in its precise theological sense. Two centuries later, a programmer named Richard Garriott used it to name the player\'s character in his video game Ultima IV — choosing it because his character was a "embodied presence" in a virtual world. The word spread through computing, and in 2009 James Cameron named his film after it. No one at the box office thought about Viṣṇu. The concept traveled intact: a form taken in a world that is not fully real.',
+  },
+  {
+    english: 'Jungle',
+    sanskrit: 'jangala',
+    sanskrit_note: '"arid, sparse, desert-like" — the opposite of what it means now',
+    chain: [
+      { lang: 'Sanskrit',  date: 'c. 500 BCE',  word: 'jangala'   },
+      { lang: 'Hindi',     date: '16th century', word: 'jangal'   },
+      { lang: 'English',   date: '1776',         word: 'jungle'   },
+    ],
+    story: 'In Sanskrit, jangala described dry, arid, uninhabited land — sparse scrubland where nothing grew easily. The word entered Hindi as jangal to mean wild uncultivated territory of any kind. When British colonists encountered it in the 18th century, they applied it specifically to the dense tropical forests they were pushing into — and the meaning inverted completely. Jungle now means exactly what jangala did not mean. The word survived 2,500 years and arrived in English with its geography reversed. Kipling\'s Jungle Book is set in a word that originally meant the absence of trees.',
+  },
+  {
+    english: 'Thug',
+    sanskrit: 'sthaga',
+    sanskrit_note: '"swindler, cheat" — from the root meaning to conceal',
+    chain: [
+      { lang: 'Sanskrit',  date: 'c. 300 CE',    word: 'sthaga'   },
+      { lang: 'Hindi',     date: '15th century',  word: 'ṭhag'    },
+      { lang: 'English',   date: '1810',          word: 'thug'     },
+    ],
+    story: 'The Ṭhāgs were a network of organized criminals in India who robbed and killed travelers using ritual strangulation, moving invisibly through the population. The British colonial government mounted a campaign to suppress them in the 1830s under William Sleeman, who compiled extensive records of the cult. His books made the Ṭhāgs famous in Victorian England, and the word entered English directly from Hindi. By the end of the 19th century it meant any violent criminal. By the end of the 20th century it meant almost nothing — an all-purpose term of mild disapproval or, in some communities, a badge of pride. The 2,000-year journey from Sanskrit swindler to Instagram caption happened faster in the last fifty years than in the first two millennia.',
+  },
+  {
+    english: 'Shampoo',
+    sanskrit: 'cāmpa',
+    sanskrit_note: 'from the verb "to press, knead, massage"',
+    chain: [
+      { lang: 'Sanskrit',  date: 'c. 500 BCE',    word: 'capayati'  },
+      { lang: 'Hindi',     date: '17th century',  word: 'cāmpo'    },
+      { lang: 'English',   date: '1762',          word: 'champo'   },
+      { lang: 'English',   date: '1860',          word: 'shampoo'  },
+    ],
+    story: 'The first recorded use of "shampoo" in English is from 1762, when a Bengali entrepreneur named Sake Dean Mahomed opened a shampooing bath in Brighton — an Indian-style head massage using oils and herbs. The Prince Regent George IV became a regular client, and the practice spread through British society as a medical treatment. At this stage, shampoo meant massaging the scalp, not washing hair with liquid soap. That formulation came a century later, when Western manufacturers adapted the Indian technique for a bottled product. The massage became optional. The word stayed.',
+  },
+  {
+    english: 'Zen',
+    sanskrit: 'dhyāna',
+    sanskrit_note: '"deep meditative absorption" — the 7th limb of Patañjali\'s yoga',
+    chain: [
+      { lang: 'Sanskrit', date: 'c. 400 BCE',    word: 'dhyāna' },
+      { lang: 'Pali',     date: '3rd century BCE', word: 'jhāna'  },
+      { lang: 'Chinese',  date: '1st century CE', word: 'Chán 禅' },
+      { lang: 'Japanese', date: '12th century',   word: 'Zen'     },
+      { lang: 'English',  date: '1727',           word: 'Zen'     },
+    ],
+    story: 'Most Sanskrit words traveled west along trade routes. This one went east, carried by Buddhist monks crossing the Himalayas into China. Dhyāna is a precise technical term from Patañjali\'s yoga system — a specific state of meditative absorption, the stage before complete stillness. Chinese monks could not pronounce the Sanskrit consonant cluster, so dhyāna became Chán, and Chán became the name of an entire school of Buddhism built around the practice of that one state. Japanese Buddhism inherited it as Zen. By the time it reached English in 1727, it had traveled 10,000 kilometers east, passed through three languages, named a religion, and arrived in a California meditation center with no memory of a Sanskrit grammar text written 2,400 years ago.',
+  },
+  {
+    english: 'Karma',
+    sanskrit: 'karma',
+    sanskrit_note: '"action" — and the inescapable consequence of action',
+    chain: [
+      { lang: 'Sanskrit',  date: 'c. 1500 BCE',    word: 'karma'          },
+      { lang: 'English',   date: '1827',           word: 'Karma (precise)' },
+      { lang: 'English',   date: '1960s',          word: 'karma (vague)'   },
+      { lang: 'English',   date: '2024',           word: 'karma (casual)'  },
+    ],
+    story: 'In Sanskrit philosophy, karma is a precise technical term: the mechanism by which actions generate consequences across lifetimes, operating with the impersonality of physical law. It entered English in 1827 through scholarly writing on Buddhism and Hinduism, used carefully and correctly. By the 1960s, it had softened into a general sense of cosmic justice. By the 2000s, it meant roughly "what goes around comes around" — a folk proverb dressed in Sanskrit. The word lost its precision as it gained its audience. Taylor Swift released a song called Karma in 2022. It has 1.4 billion streams. None of the listeners are thinking about the Upaniṣads, and the Upaniṣads are thinking about all of them.',
+  },
+];
+---
+<Base title="You Already Know It" description="The Sanskrit words already in your language — sugar, zero, chess, orange, yoga, avatar, jungle, thug, shampoo, karma.">
+
+  <div class="words-layout">
+
+    <!-- Hero -->
+    <section class="words-hero">
+      <div class="hero-inner">
+        <h1 class="hero-title">You Already Know It</h1>
+        <p class="hero-sub">Ten words you use every day. All of them Sanskrit.</p>
+        <span class="hero-scroll">↓ scroll</span>
+      </div>
+    </section>
+
+    <!-- Word scenes -->
+    {WORDS.map((word, i) => (
+      <section class="word-scene" data-index={i}>
+        <div class="scene-inner">
+
+          <!-- English word — the hook -->
+          <div class="scene-english reveal-1">
+            <span class="label-lang">English</span>
+            <span class="word-en">{word.english}</span>
+          </div>
+
+          <!-- Sanskrit origin — the reveal -->
+          <div class="scene-origin reveal-2">
+            <span class="label-lang">Sanskrit origin</span>
+            <span class="word-sa">{word.sanskrit}</span>
+            <span class="word-note">{word.sanskrit_note}</span>
+          </div>
+
+          <!-- Transmission chain -->
+          <div class="scene-chain reveal-3">
+            {word.chain.map((node, j) => (
+              <div class="chain-node">
+                <span class="node-lang">{node.lang}</span>
+                <span class="node-date">{node.date}</span>
+                <span class="node-word">{node.word}</span>
+                {j < word.chain.length - 1 && <span class="node-arrow" aria-hidden="true">→</span>}
+              </div>
+            ))}
+          </div>
+
+          <!-- Story -->
+          <p class="scene-story reveal-4">{word.story}</p>
+
+        </div>
+      </section>
+    ))}
+
+    <!-- Coda -->
+    <section class="words-coda">
+      <div class="coda-inner">
+        <p class="coda-count">10 words. 5,000 years. One civilization.</p>
+        <p class="coda-body">
+          Sugar, zero, chess, orange, yoga, avatar, jungle, thug, shampoo, karma —
+          and hundreds more in every European language. The civilization that produced them
+          never disappeared. It just stopped being credited.
+        </p>
+        <a href="/map" class="coda-link">See where it happened →</a>
+      </div>
+    </section>
+
+  </div>
+
+</Base>
+
+<style>
+/* ── Layout ──────────────────────────────────────────────────────────── */
+.words-layout {
+  min-height: 100vh;
+}
+
+/* ── Hero ────────────────────────────────────────────────────────────── */
+.words-hero {
+  height: calc(100dvh - var(--header-h));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.hero-sub {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 2.5vw, 1.3125rem);
+  color: var(--body);
+  margin: 0;
+  max-width: 36ch;
+}
+
+.hero-scroll {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-top: 2rem;
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50%       { transform: translateY(6px); opacity: 1; }
+}
+
+/* ── Word scenes ─────────────────────────────────────────────────────── */
+.word-scene {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 6rem 0;
+}
+
+.word-scene:nth-child(even) {
+  background: var(--sunken);
+}
+
+.scene-inner {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 0 var(--pad);
+  width: 100%;
+}
+
+/* ── Reveal animation ────────────────────────────────────────────────── */
+.reveal-1, .reveal-2, .reveal-3, .reveal-4 {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.word-scene.is-visible .reveal-1 { opacity: 1; transform: none; transition-delay:   0ms; }
+.word-scene.is-visible .reveal-2 { opacity: 1; transform: none; transition-delay: 200ms; }
+.word-scene.is-visible .reveal-3 { opacity: 1; transform: none; transition-delay: 450ms; }
+.word-scene.is-visible .reveal-4 { opacity: 1; transform: none; transition-delay: 700ms; }
+
+/* ── English word ────────────────────────────────────────────────────── */
+.scene-english {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 2rem;
+}
+
+.label-lang {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.word-en {
+  font-family: var(--font-serif);
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* ── Sanskrit origin ─────────────────────────────────────────────────── */
+.scene-origin {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 2.5rem;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--accent);
+}
+
+.word-sa {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 400;
+  color: var(--accent);
+  line-height: 1.2;
+}
+
+.word-note {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--body);
+  font-style: italic;
+}
+
+/* ── Transmission chain ──────────────────────────────────────────────── */
+.scene-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0;
+  margin-bottom: 2.5rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.chain-node {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.node-lang {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.node-date {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  color: var(--muted);
+}
+
+.node-word {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  color: var(--ink);
+  margin: 0 0.25rem;
+}
+
+.node-arrow {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin: 0 0.5rem;
+  flex-shrink: 0;
+}
+
+/* ── Story ───────────────────────────────────────────────────────────── */
+.scene-story {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  line-height: 1.75;
+  color: var(--body);
+  max-width: 64ch;
+  margin: 0;
+}
+
+/* ── Coda ────────────────────────────────────────────────────────────── */
+.words-coda {
+  min-height: 60dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6rem var(--pad);
+}
+
+.coda-inner {
+  max-width: 44rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.coda-count {
+  font-family: var(--font-serif);
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 400;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.coda-body {
+  font-family: var(--font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--body);
+  margin: 0;
+}
+
+.coda-link {
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  margin-top: 1rem;
+  border-bottom: 1px solid transparent;
+  transition: border-color 160ms;
+}
+.coda-link:hover { border-bottom-color: var(--accent); }
+
+/* ── Mobile ──────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .scene-chain { flex-direction: column; gap: 0.75rem; }
+  .node-arrow { display: none; }
+  .chain-node { border-left: 2px solid var(--line); padding-left: 0.75rem; }
+}
+</style>
+
+<script>
+// Intersection Observer — trigger reveal animations
+const scenes = document.querySelectorAll('.word-scene');
+
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+      }
+    });
+  },
+  { threshold: 0.15 }
+);
+
+scenes.forEach(scene => observer.observe(scene));
+</script>
