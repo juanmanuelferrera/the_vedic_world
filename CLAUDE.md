@@ -2,28 +2,79 @@
 
 ## Proyecto
 
-Web sobre civilización védica. Tono: cultural, histórico, riguroso, entretenido.
-**Nunca** predicador, sectario ni devocional. Prabhupāda e ISKCON aparecen como
-agentes históricos de transmisión cultural, no como autoridad religiosa.
+Web cultural profesional sobre la civilización védica como **sistema holístico de conocimiento**.
+Subtítulo: *5,000 Years to Now*
+URL: vedicworld.vedabase.cc
 
-Subtitle: *5,000 Years to Now*
+## Frame editorial
 
-## Reglas editoriales
+La civilización védica no separa ciencia de conciencia, medicina de psicología,
+astronomía de cosmología. Ese es el punto central — y lo que la hace interesante
+para un público occidental sin conocimiento previo.
 
-- Las citas de textos védicos: siempre verbatim con fuente exacta (vedabase.cc).
-- El tono es el de un documentary de BBC o National Geographic, no el de una web
-  de templo ni una enciclopedia académica.
-- Cada sección debe poder leerse por alguien sin ningún conocimiento previo.
-- Los hechos históricos verificables (arqueología, lingüística, datos de impacto
-  cultural) son la columna vertebral — no la fe.
+El sitio cubre la tradición védica en su amplitud: cosmología, matemáticas,
+medicina, gramática, música, arquitectura, filosofía moral, los épicos, la
+transmisión a Occidente. No es un sitio sobre bhakti ni sobre ISKCON.
 
-## Stack (por decidir)
+## Tono mandatorio
 
-Candidatos: HTML/CSS/JS plano + Cloudflare Pages, o Astro.
-Ver PROGRESS.md → Decisiones pendientes.
+BBC / National Geographic. Nunca sectario, nunca devocional, nunca predicador.
+Nunca "deberías creer X". El tono es el del periodista que reporta lo que esta
+civilización dice de sí misma y lo que la arqueología y la lingüística confirman.
+
+Prabhupāda e ISKCON aparecen como agentes históricos de transmisión cultural —
+igual que Vivekananda, Schopenhauer o los Transcendentalistas americanos.
+No como autoridad religiosa.
+
+## Fuentes y verificabilidad
+
+Cada afirmación tiene una de estas tres fuentes:
+
+1. **Dato arqueológico verificable** — excavación, institución, fecha, hallazgo específico
+2. **Texto primario citado verbatim** — con referencia exacta (libro, canto, verso)
+3. **Dato cultural/lingüístico verificable** — etimología con cadena documentada,
+   registro histórico con fecha
+
+Prabhupāda es la fuente enciclopédica principal para el marco interpretativo
+de la civilización védica — sus explicaciones son precisas y referencian textos
+primarios. Se usa como mapa del territorio; los datos son verificables
+independientemente. **No se le cita por nombre en el sitio.**
+
+## Referentes
+
+- The Pudding — data journalism visual, una pregunta por artículo
+- Atlas Obscura — tono cultural riguroso, no académico
+- ORBIS Stanford — mapa interactivo como gancho
+
+## Secciones (4)
+
+1. **The Map** ✅ EN VIVO — D3+TopoJSON, 17 puntos, 3 capas, panel editorial
+2. **The Story** — el arco completo: origen, cosmología, yugas, transmisión
+3. **The Living Memory** — la tradición oral como tecnología; el sonido sin escritura
+4. **You Already Know It** — karma, yoga, cero, ajedrez, azúcar — sánscrito en tu lengua
+
+Nota: "Sonic Archaeology" → renombrado a "The Living Memory" (más claro para
+audiencia sin contexto previo). El nav actual en Base.astro dice "Sonic Archaeology"
+— actualizar cuando se construya esa sección.
+
+## Principio de selección del material
+
+La pregunta para cada pieza de contenido:
+> *¿Esto muestra la civilización védica como sistema de conocimiento, o solo como
+> práctica religiosa?*
+
+Si la respuesta es "solo práctica religiosa" → buscar el ángulo epistemológico,
+histórico o cultural. Si no existe ese ángulo → no incluir.
+
+## Stack técnico
+
+- Astro + Cloudflare Pages (proyecto `vedicworld`)
+- D3 + topojson-client + world-atlas (mapa, sin dependencias externas)
+- MapLibre GL + PMTiles instalados (Protomaps, pendiente API key o R2)
+- CI/CD: GitHub Actions → wrangler pages deploy, rama main
 
 ## Rutas clave
 
-- Plan editorial: plan/editorial.md
-- Arquitectura técnica: plan/arquitectura.md
-- Contenido mínimo MVP: plan/contenido-minimo.md
+- Plan de investigación vedabase: en memoria del proyecto (Claude memory)
+- Datos de puntos del mapa: `src/pages/map.astro` (frontmatter POINTS array)
+- Layout y nav: `src/layouts/Base.astro`
