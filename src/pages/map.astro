@@ -215,42 +215,44 @@ const POINTS = [
 ---
 <Base title="The Map" description="An interactive map of Vedic civilization — from the epic cities of ancient India to the global transmission of Vedic culture.">
 
-<div class="map-layout">
+  <Fragment slot="head">
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV/XN2GqunU=" crossorigin=""></script>
+  </Fragment>
 
-  <!-- Layer controls -->
-  <div class="map-controls" id="map-controls" aria-label="Map layers">
-    <span class="controls-label">layers</span>
-    <button class="layer-btn active" data-layer="mahabharata" aria-pressed="true">
-      <span class="layer-dot" style="background:#c8923a"></span>Mahābhārata
-    </button>
-    <button class="layer-btn active" data-layer="ramayana" aria-pressed="true">
-      <span class="layer-dot" style="background:#7a9e7e"></span>Rāmāyaṇa
-    </button>
-    <button class="layer-btn active" data-layer="transmission" aria-pressed="true">
-      <span class="layer-dot" style="background:#8fa8c8"></span>Transmission West
-    </button>
+  <div class="map-layout">
+
+    <!-- Layer controls -->
+    <div class="map-controls" id="map-controls" aria-label="Map layers">
+      <span class="controls-label">layers</span>
+      <button class="layer-btn active" data-layer="mahabharata" aria-pressed="true">
+        <span class="layer-dot" style="background:#c8923a"></span>Mahābhārata
+      </button>
+      <button class="layer-btn active" data-layer="ramayana" aria-pressed="true">
+        <span class="layer-dot" style="background:#7a9e7e"></span>Rāmāyaṇa
+      </button>
+      <button class="layer-btn active" data-layer="transmission" aria-pressed="true">
+        <span class="layer-dot" style="background:#8fa8c8"></span>Transmission West
+      </button>
+    </div>
+
+    <!-- Map canvas -->
+    <div id="map" role="application" aria-label="Interactive map of Vedic sites"></div>
+
+    <!-- Side panel -->
+    <aside class="map-panel" id="map-panel" aria-hidden="true">
+      <button class="panel-close" id="panel-close" aria-label="Close panel">✕</button>
+      <div class="panel-body" id="panel-body"></div>
+    </aside>
+
   </div>
 
-  <!-- Map canvas -->
-  <div id="map" role="application" aria-label="Interactive map of Vedic sites"></div>
-
-  <!-- Side panel -->
-  <aside class="map-panel" id="map-panel" aria-hidden="true">
-    <button class="panel-close" id="panel-close" aria-label="Close panel">✕</button>
-    <div class="panel-body" id="panel-body"></div>
-  </aside>
-
-</div>
-
 </Base>
-
-<!-- Leaflet CSS -->
-<link
-  rel="stylesheet"
-  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-  crossorigin=""
-/>
 
 <style>
 /* ── Layout ──────────────────────────────────────────────────────────── */
@@ -472,7 +474,6 @@ const POINTS = [
 }
 </style>
 
-<script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV/XN2GqunU=" crossorigin=""></script>
 <script define:vars={{ POINTS }}>
 (function () {
   const map = L.map('map', { center: [22, 60], zoom: 4, zoomControl: true });
