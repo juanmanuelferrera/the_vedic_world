@@ -6,43 +6,29 @@ const sections = [
     href: '/map',
     label: 'The Map',
     title: 'The Real Geography of the Epics',
-    desc: 'Kurukshetra. Ayodhyā. Dwārakā. The cities of the Mahābhārata and Rāmāyaṇa are real places with real archaeological records.',
-    tag: 'Interactive',
+    desc: 'Kurukshetra. Ayodhyā. Dwārakā. The cities of the Mahābhārata and Rāmāyaṇa are real places with real archaeological records. Explore them.',
+    tag: 'Interactive globe',
   },
   {
     href: '/story',
     label: 'The Story',
-    title: 'Five Thousand Years, Eleven Episodes',
-    desc: 'From the Vedas as living memory to 500 million books crossing an ocean. The longest cultural transmission in history.',
-    tag: 'Audio · Text',
+    title: 'Five Thousand Years, One Line',
+    desc: 'From the Vedas as living memory to yoga studios on every corner of the Western world. The longest continuous cultural transmission in recorded history.',
+    tag: 'Text · Timeline',
   },
   {
     href: '/sonic',
-    label: 'Sonic Archaeology',
+    label: 'The Living Memory',
     title: 'The Sound That Never Went Silent',
-    desc: 'Every ancient civilization went mute. This one did not. The same melodies sung in Kerala today are phonetically identical to those of 3,000 years ago.',
+    desc: 'Every ancient civilization went mute. Egyptian priests, Greek philosophers, Roman senators — their voices are gone. This one is still singing.',
     tag: 'Audio',
     featured: true,
-  },
-  {
-    href: '/epics',
-    label: 'The Epics',
-    title: 'Homer Is Great. This Came First.',
-    desc: 'The Mahābhārata is ten times longer than the Iliad and Odyssey combined. It contains a war, a philosophy, and a question about duty that remains unanswered.',
-    tag: 'Literature',
-  },
-  {
-    href: '/transmission',
-    label: 'The Transmission',
-    title: 'How 5,000 Years Crossed an Ocean',
-    desc: 'Schopenhauer. Emerson. Vivekananda at Chicago. The Beatles in Rishikesh. One man, 500 million books. The story of how the Vedic world reached the West.',
-    tag: 'History',
   },
   {
     href: '/words',
     label: 'You Already Know It',
     title: 'You Speak Sanskrit Every Day',
-    desc: 'Karma. Yoga. Avatar. Guru. Jungle. Shampoo. Punch. These are Sanskrit words that traveled across continents and centuries into your mouth.',
+    desc: 'Sugar. Zero. Chess. Orange. Yoga. Karma. Eleven words you use every week — all Sanskrit. The civilization that produced them never received credit for them.',
     tag: 'Interactive',
   },
 ];
@@ -59,9 +45,15 @@ const sections = [
         <p class="serif hero-subtitle">5,000 Years to Now</p>
         <hr class="rule" />
         <p class="hero-lead">
-          You use its words every day. Its music fills concert halls in Berlin
-          and Buenos Aires. Its philosophy shaped Schopenhauer, Emerson, and
-          the Beatles. This is the story of a civilization that never stopped.
+          At university you studied civilization: Athens, Rome, the Pharaohs,
+          Mesopotamia. Those are the foundations, you were told, of science,
+          philosophy, mathematics, and law.
+        </p>
+        <p class="hero-lead">
+          There was one missing from the syllabus. It is older than all of them.
+          It is the source of the number zero, of chess, of algebra's notation,
+          of the words sugar, orange, yoga, and karma. Its texts are the longest
+          continuously transmitted in human history. It never stopped.
         </p>
         <div class="hero-cta">
           <a href="/map" class="btn btn-primary">Explore the Map</a>
@@ -75,7 +67,7 @@ const sections = [
   <!-- ── Section index ─────────────────────────────────────────────────── -->
   <section class="sections-index">
     <div class="shell">
-      <p class="section-label sections-heading">Six Ways In</p>
+      <p class="section-label sections-heading">Four Ways In</p>
       <div class="sections-grid">
         {sections.map((s, i) => (
           <a
@@ -172,7 +164,7 @@ const sections = [
 
 .sections-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   border: 1px solid var(--line);
 }
 
@@ -185,8 +177,8 @@ const sections = [
   transition: background 200ms ease;
 }
 
-.section-card:nth-child(3n) { border-right: 0; }
-.section-card:nth-child(n+4) { border-bottom: 0; }
+.section-card:nth-child(2n) { border-right: 0; }
+.section-card:nth-child(n+3) { border-bottom: 0; }
 
 .section-card:hover { background: var(--surface); }
 
@@ -275,14 +267,6 @@ const sections = [
 }
 
 /* ── Responsive ────────────────────────────────────────────────────────── */
-
-@media (max-width: 56rem) {
-  .sections-grid { grid-template-columns: repeat(2, 1fr); }
-  .section-card:nth-child(3n) { border-right: 1px solid var(--line); }
-  .section-card:nth-child(2n) { border-right: 0; }
-  .section-card:nth-child(n+5) { border-bottom: 0; }
-  .section-card:nth-child(5) { border-bottom: 1px solid var(--line); }
-}
 
 @media (max-width: 36rem) {
   .sections-grid { grid-template-columns: 1fr; }
