@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: Mapa en vivo (D3, tierra visible), /words en vivo (11 palabras + bridge dual a /sonic y /etymology), nav 4 secciones, homepage con gancho universitario.
-Siguiente: Sesión nueva — construir /etymology con Monier-Williams + datos de veda.harekrsna.cz.
+Estado: 3 de 4 capítulos en vivo (/words, /map, /sonic). Flujo narrativo completo hasta /story. Progress tracker activo (localStorage, dots en nav, banner resume en homepage).
+Siguiente: Sesión nueva — construir /story (el arco completo) O revisar /sonic en el navegador y ajustar.
 
 ---
 
@@ -23,9 +23,9 @@ Cada capítulo cierra con una pregunta que el siguiente responde. Nunca más de 
 
 | Cap | Sección | URL | Estado | Cliffhanger de salida |
 |---|---|---|---|---|
-| 1 | **You Already Know It** | /words | ✅ VIVO | "Cada palabra perdió algo en tránsito. ¿Cómo preservaron el original?" |
-| 2 | **The Living Memory** | /sonic | ✳️ PENDIENTE | "¿Qué estaban transmitiendo con tanta precisión?" |
-| 3 | **The Map** | /map | ✅ VIVO | "Estos lugares son reales. También lo es el conocimiento que vino de ellos." |
+| 1 | **You Already Know It** | /words | ✅ VIVO | "Estas palabras cruzaron el mundo. Aquí está de dónde vienen." → /map |
+| 2 | **The Map** | /map | ✅ VIVO | "Estos lugares transmitieron algo. Sin escribir ni una palabra." → /sonic |
+| 3 | **The Living Memory** | /sonic | ✅ VIVO | "¿Qué estaban transmitiendo con tanta precisión?" → /story |
 | 4 | **The Story** | /story | ✳️ PENDIENTE | El arco completo — cosmología, yugas, medicina, transmisión |
 
 ---
