@@ -1,19 +1,27 @@
 # The Vedic World
 ### *5,000 Years to Now*
 
-A professional editorial web project about Vedic civilization — from the oldest continuously transmitted oral texts in human history to the words karma, yoga, avatar and sugar in everyday use today.
+An editorial web project documenting Vedic civilization — the oldest continuously active knowledge system on Earth, and one of the least studied.
 
 **Live:** [vedicworld.vedabase.cc](https://vedicworld.vedabase.cc) · In development
 
 ---
 
-## What This Is
+## The Gap
 
-The Vedic tradition is the oldest continuously active knowledge system on Earth. Its cosmology calculated time in billions of years before Western science did. Its mathematicians invented the zero. Its medical tradition — Āyurveda — predates Hippocrates. Its oral transmission preserved more text, with more precision, than any written culture.
+Western education teaches civilizations in roughly this order: Greece, Rome, Egypt, Mesopotamia. These are presented as the foundations of science, philosophy, mathematics, law, and culture.
 
-This project presents that story — rigorously, editorially, without preaching — for anyone who is curious and has no prior knowledge of the tradition.
+Vedic civilization is not in that list. It is studied, when studied at all, through the narrow lens of religion — as mythology or devotion, not as a knowledge system.
 
-Tone: BBC Civilisations. National Geographic. Not a temple website.
+That is a significant omission. This civilization:
+
+- Calculated the age of the universe in billions of years before Western science had the concept
+- Developed the number zero and the decimal system — without which modern mathematics, computing, and physics are impossible
+- Produced the world's oldest continuously transmitted texts, preserved orally with a precision that required no writing
+- Generated a medical tradition predating Hippocrates, a grammatical system still considered one of the most sophisticated ever constructed, and an astronomical framework that tracked planetary cycles with documented accuracy
+- Left its mark on every European language — in words as common as sugar, orange, chess, yoga, karma, and zero
+
+This project documents that story with primary sources, archaeological data, and verifiable historical evidence.
 
 ---
 
@@ -22,9 +30,9 @@ Tone: BBC Civilisations. National Geographic. Not a temple website.
 | Section | Status | Description |
 |---|---|---|
 | **The Map** | ✅ Live | Interactive D3 globe — 17 locations across 3 layers: Mahābhārata sites, Rāmāyaṇa sites, and Transmission West (Calcutta 1786 → New York 1966). Click any point for archaeological and historical detail. |
-| **The Story** | Planned | The arc: what this civilization knew, how it organized time, why it matters now. Cosmology, yugas, the epics, the transmission. |
-| **The Living Memory** | Planned | The only ancient civilization whose sound never went silent. 5,000 years of oral transmission without losing a syllable — and why that required no writing. |
-| **You Already Know It** | Planned | Karma, yoga, avatar, guru, sugar, chess, zero, orange — the Sanskrit words already in your language and culture. |
+| **The Story** | Planned | The arc: what this civilization knew, how it organized time, why it matters. Cosmology, yugas, the epics, the long transmission. |
+| **The Living Memory** | Planned | The only ancient civilization whose sound never went silent. Thousands of years of oral transmission without losing a syllable — and why that required no writing. |
+| **You Already Know It** | ✅ Live | Sugar, zero, chess, orange, yoga, avatar, jungle, shampoo, zen, karma — the Sanskrit words already in your language. |
 
 ---
 
@@ -35,9 +43,11 @@ Tone: BBC Civilisations. National Geographic. Not a temple website.
 2. Primary text cited verbatim (book, canto, verse — exact reference)
 3. Verifiable cultural or linguistic data (etymology with documented chain, historical record with date)
 
-**The scope:** Vedic civilization as a holistic knowledge system — cosmology, mathematics, medicine, grammar, music, architecture, moral philosophy, the epics, the transmission to the modern West. Not a site about any single religious tradition.
+**Tone:** BBC Civilisations · National Geographic · Atlas Obscura. Rigorous and specific — built for a reader with no prior knowledge of the tradition and no patience for vagueness.
 
-**The model:** Schopenhauer reading the Upaniṣads, Thoreau reading the Gītā at Walden Pond, William Jones announcing the common ancestor of Sanskrit and Latin — the encounter between this civilization and the modern Western mind, documented with primary sources.
+**The scope:** Vedic civilization as a holistic knowledge system — cosmology, mathematics, medicine, grammar, music, architecture, moral philosophy, the epics, the transmission to the modern West.
+
+**The model:** Schopenhauer reading the Upaniṣads, Thoreau reading the Gītā at Walden Pond, William Jones announcing the shared root of Sanskrit and Latin — the encounter between this civilization and the modern Western mind, documented with primary sources.
 
 ---
 
