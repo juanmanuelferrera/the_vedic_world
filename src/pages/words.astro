@@ -210,7 +210,10 @@ const WORDS = [
         <p class="bridge-turn">
           How that was possible is the next question.
         </p>
-        <a href="/sonic" class="bridge-cta">The Living Memory →</a>
+        <div class="bridge-actions">
+          <a href="/sonic" class="bridge-cta-primary">Continue: The Living Memory →</a>
+          <a href="/etymology" class="bridge-cta-secondary">More words and roots ↓</a>
+        </div>
       </div>
     </section>
 
@@ -513,9 +516,14 @@ const WORDS = [
   margin: 0;
 }
 
-.bridge-cta {
-  display: inline-block;
+.bridge-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
   margin-top: 1.5rem;
+}
+
+.bridge-cta-primary {
   font-family: var(--font-sans);
   font-size: 1rem;
   color: var(--accent);
@@ -523,8 +531,21 @@ const WORDS = [
   letter-spacing: 0.03em;
   border-bottom: 1px solid transparent;
   transition: border-color 160ms;
+  align-self: flex-start;
 }
-.bridge-cta:hover { border-bottom-color: var(--accent); }
+.bridge-cta-primary:hover { border-bottom-color: var(--accent); }
+
+.bridge-cta-secondary {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid transparent;
+  transition: border-color 160ms, color 160ms;
+  align-self: flex-start;
+}
+.bridge-cta-secondary:hover { border-bottom-color: var(--muted); color: var(--body); }
 
 /* ── Mobile ──────────────────────────────────────────────────────────── */
 @media (max-width: 600px) {
