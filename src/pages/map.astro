@@ -1,0 +1,560 @@
+---
+import Base from '../layouts/Base.astro';
+
+const POINTS = [
+  // ── MAHĀBHĀRATA ──────────────────────────────────────────────────────────────
+  {
+    id: 'hastinapura',
+    layer: 'mahabharata',
+    color: '#c8923a',
+    lat: 29.1538, lng: 78.0217,
+    name: 'Hastināpura',
+    location: 'Near Meerut, Uttar Pradesh',
+    period: 'c. 1500–900 BCE',
+    summary: 'The capital of the Kuru dynasty — seat of the blind king Dhṛtarāṣṭra and origin of the inheritance dispute that leads to the war.',
+    detail: 'Excavated by B.B. Lal and the Archaeological Survey of India in the 1950s. Finds include Painted Grey Ware pottery — the characteristic cultural marker of the period described in the epics — along with iron objects, copper artifacts, and terracotta figurines. The site confirms habitation from at least 1200 BCE through the medieval period, with multiple cultural layers corresponding to successive occupations described in the texts.',
+    tag: 'Mahābhārata',
+  },
+  {
+    id: 'kurukshetra',
+    layer: 'mahabharata',
+    color: '#c8923a',
+    lat: 29.9695, lng: 76.8783,
+    name: 'Kurukṣetra',
+    location: 'Haryana, India',
+    period: 'Epic battlefield',
+    summary: 'The field where the eighteen-day Mahābhārata war was fought. The Bhagavad-gītā — the most translated text in the Sanskrit tradition — was spoken here.',
+    detail: 'Kurukṣetra remains a living sacred site with Brahmasarovar, one of the largest sacred tanks in India, still central to pilgrimage. The name appears in Vedic texts predating the Mahābhārata, indicating the significance of this area centuries before the epic narrative was composed. The Bhagavad-gītā begins with a chariot positioned between two armies on this field — the setting is not incidental but the philosophical premise itself: a question about duty, action, and meaning posed at the moment of maximum crisis.',
+    tag: 'Mahābhārata · Bhagavad-gītā',
+  },
+  {
+    id: 'dwaraka',
+    layer: 'mahabharata',
+    color: '#c8923a',
+    lat: 22.2394, lng: 68.9678,
+    name: 'Dwārakā',
+    location: 'Gujarat, India',
+    period: 'c. 1500 BCE',
+    summary: "Krishna's legendary capital, described in the Mahābhārata as submerged by the sea after his departure. Underwater archaeology has found ancient structures beneath the Gulf of Khambhat.",
+    detail: 'Marine archaeologist S.R. Rao and the National Institute of Oceanography conducted underwater excavations from 1983 to 1990, discovering stone anchors, walls, and artifacts at depths of 5–12 metres near the modern coastal town of Dwarka. The finds include triangular stone anchors characteristic of the late Bronze Age, ceramic sherds, and carved stone pieces. The dating of these finds — and their connection to the textual Dwārakā — remains a subject of academic debate, but the underwater presence of ancient built structures is not disputed.',
+    tag: 'Mahābhārata · Archaeology',
+  },
+  {
+    id: 'indraprastha',
+    layer: 'mahabharata',
+    color: '#c8923a',
+    lat: 28.6093, lng: 77.2425,
+    name: 'Indraprastha',
+    location: 'Old Fort (Purana Qila), Delhi',
+    period: 'c. 1400–1000 BCE',
+    summary: 'The capital built by the Pāṇḍavas on land gifted to them — the founding of the city that would become Delhi, one of the longest continuously inhabited places on Earth.',
+    detail: 'Excavations beneath the Purana Qila (Old Fort) in Delhi have yielded Painted Grey Ware pottery at the lowest stratigraphic levels, the same ceramic type found at Hastināpura. The continuity of occupation at this site through every subsequent historical period makes Delhi one of the world oldest continuously inhabited cities. The epic describes the palace of Indraprastha as so perfectly constructed that water appeared to be floors and floors appeared to be water — an architectural illusion that caused the visiting Duryodhana to stumble, planting the seed of humiliation that would eventually lead to war.',
+    tag: 'Mahābhārata · Delhi',
+  },
+  {
+    id: 'mathura',
+    layer: 'mahabharata',
+    color: '#c8923a',
+    lat: 27.4924, lng: 77.6737,
+    name: 'Mathurā',
+    location: 'Uttar Pradesh, India',
+    period: 'Active from c. 500 BCE',
+    summary: "Krishna's birthplace and the center of one of the richest schools of ancient Indian art. The Mathurā school of sculpture produced some of the finest images of the ancient world.",
+    detail: 'Mathurā operated as a major artistic center under the Kushana empire (1st–3rd century CE), producing a distinctive school of red sandstone sculpture that influenced Buddhist, Jain, and Hindu iconography across Asia. Many pieces from this period are now in international collections including the British Museum and the Metropolitan Museum of Art. The city appears in both the Mahābhārata and the Bhāgavata Purāṇa as the site of significant events in the narrative of Krishna — a tradition that has remained unbroken for over two thousand years.',
+    tag: 'Mahābhārata · Art History',
+  },
+
+  // ── RĀMĀYAṆA ─────────────────────────────────────────────────────────────────
+  {
+    id: 'ayodhya',
+    layer: 'ramayana',
+    color: '#7a9e7e',
+    lat: 26.7996, lng: 82.1985,
+    name: 'Ayodhyā',
+    location: 'Uttar Pradesh, India',
+    period: 'Epic capital of Ikṣvāku dynasty',
+    summary: "The capital of Rāma's kingdom and the city of his exile and return. One of the seven sacred cities of the Hindu tradition, inhabited continuously for over 2,500 years.",
+    detail: "ASI excavations from 2002 to 2003 at the disputed site uncovered structural remains dating to the early medieval period and below, including pillar bases and architectural fragments consistent with a monumental structure predating the Mughal-era mosque. The Rāmāyaṇa's opening books describe Ayodhyā in terms that read as a description of an actual city: twelve gates, well-paved roads, royal stables, marketplaces. The specificity of the description, repeated across different recensions of the text, points to a cultural memory of a real place.",
+    tag: 'Rāmāyaṇa',
+  },
+  {
+    id: 'lanka',
+    layer: 'ramayana',
+    color: '#7a9e7e',
+    lat: 7.8731, lng: 80.7718,
+    name: 'Laṅkā',
+    location: 'Sri Lanka (identification debated)',
+    period: "Rāvaṇa's kingdom",
+    summary: "The island kingdom of Rāvaṇa, described as a city of unparalleled wealth and architecture. The Rāmāyaṇa's geographical description has been read as consistent with Sri Lanka since at least the 1st century CE.",
+    detail: "The Rāmāyaṇa describes Laṅkā as situated across a narrow sea passage south of mainland India — consistent with Sri Lanka's position separated from India by the Palk Strait. The Sri Lankan literary tradition, including the Mahāvaṃsa, connects Rāvaṇa with pre-Buddhist Lanka. Rāvaṇa is one of Sanskrit literature's most complex figures: a terrifying abductor, but also a master of the Vedas, a devoted practitioner, and a king capable of governing a prosperous realm. His defeat is not framed as simple good versus evil, but as dharmic order reasserting itself against unchecked power.",
+    tag: 'Rāmāyaṇa · Identification debated',
+  },
+  {
+    id: 'kishkindha',
+    layer: 'ramayana',
+    color: '#7a9e7e',
+    lat: 15.3350, lng: 76.4600,
+    name: 'Kiṣkindhā',
+    location: 'Hampi, Karnataka',
+    period: 'Kingdom of the Vānaras',
+    summary: "The mountain kingdom where Rāma forged the alliance with Sugrīva — the alliance that made the rescue of Sītā possible.",
+    detail: "Hampi, now a UNESCO World Heritage Site, sits among the boulder-strewn landscape of the Tungabhadra river basin — a terrain that matches the Rāmāyaṇa's description of Kiṣkindhā strikingly well. Local tradition maintains specific sites: Anjanadri Hill as Hanumān's birthplace, Rishyamukha Hill as the place of the first meeting between Rāma and Sugrīva. The Vijayanagara Empire, which made Hampi its capital from the 14th to 16th centuries, explicitly identified the region with Kiṣkindhā and incorporated this identity into its founding mythology.",
+    tag: 'Rāmāyaṇa · UNESCO',
+  },
+  {
+    id: 'chitrakoot',
+    layer: 'ramayana',
+    color: '#7a9e7e',
+    lat: 25.1898, lng: 80.8584,
+    name: 'Chitrakoot',
+    location: 'Madhya Pradesh / Uttar Pradesh',
+    period: 'Site of exile',
+    summary: "The forest retreat where Rāma, Sītā, and Lakṣmaṇa spent the first part of their exile, and where Bharata's plea created one of the great moral confrontations of the epic.",
+    detail: "Chitrakoot is described in the Vālmīki Rāmāyaṇa as a place of extraordinary natural beauty — the Mandākinī river, forested hillsides, the abundance of wildlife. It is here that the most emotionally intense scenes of the exile occur, including the encounter between Rāma and his brother Bharata. Bharata's plea asks Rāma to abandon the forest and rule; Rāma's refusal upholds a promise made to their dying father. The exchange is a philosophical dialogue about duty, grief, and the limits of personal desire in the face of obligation — with no easy answer.",
+    tag: 'Rāmāyaṇa · Pilgrimage',
+  },
+  {
+    id: 'panchavati',
+    layer: 'ramayana',
+    color: '#7a9e7e',
+    lat: 19.9975, lng: 73.7898,
+    name: 'Pañcavaṭī',
+    location: 'Nashik, Maharashtra',
+    period: 'Site of abduction',
+    summary: "The forest ashram where Rāma, Sītā, and Lakṣmaṇa lived during the southern part of their exile — and from where Rāvaṇa abducted Sītā.",
+    detail: "The abduction scene at Pañcavaṭī is the epic's pivot point. Rāvaṇa uses a supernatural golden deer as distraction, then exploits Sītā's compassion. The boundary that Lakṣmaṇa draws before leaving to help Rāma — the Lakṣmaṇa-rekhā — became proverbial in Indian languages for a line that cannot be crossed without consequence. Local sites near Nashik maintain identification with specific episodes of the narrative, sustained by an unbroken pilgrimage tradition.",
+    tag: 'Rāmāyaṇa',
+  },
+
+  // ── TRANSMISSION WEST ─────────────────────────────────────────────────────────
+  {
+    id: 'calcutta-jones',
+    layer: 'transmission',
+    color: '#8fa8c8',
+    lat: 22.5726, lng: 88.3639,
+    name: 'Calcutta, 1786',
+    location: 'Kolkata, West Bengal',
+    period: '1786',
+    summary: 'Sir William Jones announces that Sanskrit, Greek, Latin, Gothic, and Celtic share a common ancestor. The birth of comparative linguistics — and the discovery that the ancient world was larger than Europe had imagined.',
+    detail: "On February 2, 1786, Jones delivered his Third Anniversary Discourse to the Asiatick Society of Bengal. The key passage: \"The Sanscrit language, whatever be its antiquity, is of a wonderful structure; more perfect than the Greek, more copious than the Latin, and more exquisitely refined than either... no philologer could examine them all three without believing them to have sprung from some common source.\" This single observation launched the field of historical linguistics. Within a generation, European scholars were reconstructing Proto-Indo-European — the shared ancestor of languages from Iceland to Bengal, now spoken by over three billion people.",
+    tag: 'Transmission · Linguistics',
+  },
+  {
+    id: 'frankfurt-schopenhauer',
+    layer: 'transmission',
+    color: '#8fa8c8',
+    lat: 50.1109, lng: 8.6821,
+    name: 'Frankfurt, c. 1814',
+    location: 'Frankfurt am Main, Germany',
+    period: 'c. 1814–1819',
+    summary: 'Arthur Schopenhauer reads the Upaniṣads and calls them "the most rewarding and elevating reading possible." The Upaniṣads enter Western philosophy.',
+    detail: "Schopenhauer encountered the Upaniṣads through a Latin translation of a Persian translation — a doubly indirect route that nonetheless transmitted the core ideas recognizably. He kept a copy on his desk until his death. His World as Will and Representation (1818) draws explicit parallels between his concept of the blind, universal Will and the Upaniṣadic Brahman. He wrote: \"In the whole world there is no study so beneficial and so elevating as that of the Upanishads. It has been the solace of my life — it will be the solace of my death.\" Nietzsche, Wittgenstein, and Jung were among the philosophers shaped by his encounter with Indian thought.",
+    tag: 'Transmission · Philosophy',
+  },
+  {
+    id: 'concord-emerson',
+    layer: 'transmission',
+    color: '#8fa8c8',
+    lat: 42.4604, lng: -71.3489,
+    name: 'Concord, Massachusetts',
+    location: 'Massachusetts, USA',
+    period: '1840s–1860s',
+    summary: 'Emerson and Thoreau read the Bhagavad-gītā at Walden Pond. The Vedic concept of the universal Self becomes central to American Transcendentalism.',
+    detail: "Thoreau writes in Walden (1854): \"In the morning I bathe my intellect in the stupendous and cosmogonal philosophy of the Bhagavad-Geeta, since whose composition years of the gods have elapsed, and in comparison with which our modern world and its literature seem puny and trivial.\" Emerson's poem Brahma (1857) is a direct poetic adaptation of Bhagavad-gītā verses 2.19–20. The American Transcendentalist movement — the first major philosophical school native to the United States — was substantially shaped by its encounter with Vedic ideas through German Romantic intermediaries and direct textual access.",
+    tag: 'Transmission · Literature',
+  },
+  {
+    id: 'chicago-vivekananda',
+    layer: 'transmission',
+    color: '#8fa8c8',
+    lat: 41.8781, lng: -87.6298,
+    name: 'Chicago, 1893',
+    location: 'Chicago, Illinois, USA',
+    period: 'September 11, 1893',
+    summary: 'Swami Vivekananda addresses the World Parliament of Religions. His opening — "Sisters and brothers of America" — receives a two-minute standing ovation before he has said anything else.',
+    detail: "Vivekananda's address at the Art Institute of Chicago introduced Vedānta to a mass Western audience for the first time, framing it not as a competing religion but as the universal philosophy underlying all religions. The New York Herald wrote: \"Vivekananda is undoubtedly the greatest figure in the Parliament of Religions. After hearing him we feel how foolish it is to send missionaries to this learned nation.\" His subsequent lecture tours across America and Europe drew unprecedented crowds. The Parliament appearance is the moment Vedic philosophy entered Western popular consciousness as a living contemporary force.",
+    tag: 'Transmission · 1893',
+  },
+  {
+    id: 'rishikesh-beatles',
+    layer: 'transmission',
+    color: '#8fa8c8',
+    lat: 30.0869, lng: 78.2676,
+    name: 'Rishikesh, 1968',
+    location: 'Uttarakhand, India',
+    period: 'February–April 1968',
+    summary: "The Beatles arrive at Maharishi Mahesh Yogi's ashram. The most famous band on Earth studying meditation makes it aspirational for millions. Over thirty songs are written during six weeks.",
+    detail: "The Beatles' stay in Rishikesh, extensively photographed and covered worldwide, was the moment meditation shifted from counterculture curiosity to mainstream aspiration. Many of the songs written during the retreat appear on the White Album. George Harrison's sustained engagement with Vedic philosophy — predating Rishikesh, deepened by it, and continuing until his death — shaped his music and his relationship with Ravi Shankar, whose sitar had already introduced Indian classical music to Western rock audiences. The 1968 Rishikesh visit compressed a decade of cultural bridge-building into a single globally visible event.",
+    tag: 'Transmission · Music · 1968',
+  },
+  {
+    id: 'nyc-prabhupada',
+    layer: 'transmission',
+    color: '#8fa8c8',
+    lat: 40.7267, lng: -73.9797,
+    name: 'Tompkins Square Park, 1966',
+    location: 'New York City, USA',
+    period: 'October 9, 1966',
+    summary: "A.C. Bhaktivedanta Swami Prabhupāda leads the first public kirtan in the West beneath an elm tree in Manhattan. Allen Ginsberg is in the crowd.",
+    detail: "Prabhupāda had arrived in New York from India the previous year with minimal funds and a trunk of his Śrīmad-Bhāgavatam translations. The October 9 kirtan lasted two hours and attracted a crowd of curious New Yorkers and counterculture figures. Between 1965 and his death in 1977, his movement distributed over 500 million copies of Vedic texts in multiple languages — the largest scale distribution of classical literature in history. Words like karma, dharma, guru, and mantra, now used casually in English, entered Western daily vocabulary substantially through this transmission. The kirtan tradition he planted now produces recordings with hundreds of millions of Spotify streams.",
+    tag: 'Transmission · 1966',
+  },
+  {
+    id: 'la-yogananda',
+    layer: 'transmission',
+    color: '#8fa8c8',
+    lat: 34.0522, lng: -118.2437,
+    name: 'Los Angeles, 1920',
+    location: 'Los Angeles, California, USA',
+    period: '1920 onwards',
+    summary: "Paramahansa Yogānanda founds the Self-Realization Fellowship. His Autobiography of a Yogi (1946) becomes one of the most widely read spiritual texts of the 20th century — the book Steve Jobs re-read at the end of his life.",
+    detail: "Yogānanda arrived in America in 1920 and established his headquarters in Los Angeles in 1925. His Autobiography of a Yogi, first published in 1946, introduced millions of Western readers to yogic philosophy and practice through memoir rather than theology — a narrative strategy that proved far more accessible than doctrinal exposition. Steve Jobs read the book as a teenager, re-read it at the end of his life, and arranged for every attendee of his memorial service to receive a copy. The book remains continuously in print in multiple languages. Yogānanda established the template for how Vedic philosophy would be transmitted to Western audiences: experiential, personal, philosophical rather than religious in the institutional sense.",
+    tag: 'Transmission · California',
+  },
+];
+---
+<Base title="The Map" description="An interactive map of Vedic civilization — from the epic cities of ancient India to the global transmission of Vedic culture.">
+
+<div class="map-layout">
+
+  <!-- Layer controls -->
+  <div class="map-controls" id="map-controls" aria-label="Map layers">
+    <span class="controls-label">layers</span>
+    <button class="layer-btn active" data-layer="mahabharata" aria-pressed="true">
+      <span class="layer-dot" style="background:#c8923a"></span>Mahābhārata
+    </button>
+    <button class="layer-btn active" data-layer="ramayana" aria-pressed="true">
+      <span class="layer-dot" style="background:#7a9e7e"></span>Rāmāyaṇa
+    </button>
+    <button class="layer-btn active" data-layer="transmission" aria-pressed="true">
+      <span class="layer-dot" style="background:#8fa8c8"></span>Transmission West
+    </button>
+  </div>
+
+  <!-- Map canvas -->
+  <div id="map" role="application" aria-label="Interactive map of Vedic sites"></div>
+
+  <!-- Side panel -->
+  <aside class="map-panel" id="map-panel" aria-hidden="true">
+    <button class="panel-close" id="panel-close" aria-label="Close panel">✕</button>
+    <div class="panel-body" id="panel-body"></div>
+  </aside>
+
+</div>
+
+</Base>
+
+<!-- Leaflet CSS -->
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+  integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+  crossorigin=""
+/>
+
+<style>
+/* ── Layout ──────────────────────────────────────────────────────────── */
+.map-layout {
+  position: relative;
+  height: calc(100dvh - var(--header-h));
+  overflow: hidden;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+  background: var(--canvas);
+}
+
+/* ── Layer controls ──────────────────────────────────────────────────── */
+.map-controls {
+  position: absolute;
+  top: 1.25rem;
+  left: 1.25rem;
+  z-index: 800;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  padding: 0.5rem 0.875rem;
+  flex-wrap: wrap;
+}
+
+.controls-label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 0.25rem;
+}
+
+.layer-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: none;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--body);
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 2px;
+  transition: color 160ms, background 160ms;
+}
+.layer-btn:hover { background: var(--sunken); color: var(--ink); }
+.layer-btn.active { color: var(--ink); }
+.layer-btn:not(.active) { opacity: 0.4; }
+
+.layer-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Side panel ──────────────────────────────────────────────────────── */
+.map-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(400px, 100%);
+  background: var(--surface);
+  border-left: 1px solid var(--line-strong);
+  z-index: 700;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 280ms var(--ease-out-expo);
+  display: flex;
+  flex-direction: column;
+}
+.map-panel[aria-hidden="false"] {
+  transform: translateX(0);
+}
+
+.panel-close {
+  position: sticky;
+  top: 0;
+  align-self: flex-end;
+  background: var(--sunken);
+  border: none;
+  border-left: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.panel-close:hover { color: var(--ink); }
+
+.panel-body {
+  padding: 1.5rem 1.75rem 2.5rem;
+  flex: 1;
+}
+
+.panel-category {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.75rem;
+}
+
+.panel-title {
+  font-family: var(--font-serif);
+  font-size: var(--text-title);
+  color: var(--ink);
+  margin: 0 0 0.25rem;
+  line-height: 1.25;
+}
+
+.panel-subtitle {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--body);
+  margin: 0 0 1.25rem;
+}
+
+.panel-rule {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 0 0 1.25rem;
+}
+
+.panel-summary {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  margin: 0 0 1rem;
+  font-weight: 450;
+}
+
+.panel-detail {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--body);
+  margin: 0;
+}
+
+/* ── Leaflet overrides ───────────────────────────────────────────────── */
+.leaflet-container { background: #0d0c0a; font-family: var(--font-sans); }
+
+.leaflet-control-zoom {
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 2px !important;
+}
+.leaflet-control-zoom a {
+  background: var(--surface) !important;
+  color: var(--body) !important;
+  border-color: var(--line) !important;
+  width: 2rem !important;
+  height: 2rem !important;
+  line-height: 2rem !important;
+}
+.leaflet-control-zoom a:hover { background: var(--sunken) !important; color: var(--ink) !important; }
+
+.leaflet-popup-content-wrapper {
+  background: var(--surface) !important;
+  border: 1px solid var(--line-strong) !important;
+  border-radius: 2px !important;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.6) !important;
+  padding: 0 !important;
+}
+.leaflet-popup-content {
+  margin: 0.65rem 0.9rem !important;
+  font-family: var(--font-sans) !important;
+  font-size: 0.875rem !important;
+  color: var(--body) !important;
+  line-height: 1.4 !important;
+}
+.leaflet-popup-tip { background: var(--surface) !important; }
+.leaflet-popup-close-button { color: var(--muted) !important; }
+
+/* custom marker dot */
+.vw-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid rgba(255,255,255,0.12);
+  cursor: pointer;
+  transition: transform 160ms, box-shadow 160ms;
+}
+.vw-dot:hover, .vw-dot.is-active {
+  transform: scale(1.7);
+  box-shadow: 0 0 0 3px rgba(200,146,58,0.3);
+}
+
+/* ── Mobile ──────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .map-panel {
+    width: 100%;
+    height: 55%;
+    top: auto;
+    bottom: 0;
+    right: 0;
+    border-left: none;
+    border-top: 1px solid var(--line-strong);
+    transform: translateY(100%);
+  }
+  .map-panel[aria-hidden="false"] { transform: translateY(0); }
+  .map-controls { top: auto; bottom: calc(55% + 0.75rem); }
+}
+</style>
+
+<script define:vars={{ POINTS }}>
+import('https://unpkg.com/leaflet@1.9.4/dist/leaflet-src.esm.js').then(({ default: L }) => {
+
+  const map = L.map('map', { center: [22, 60], zoom: 4, zoomControl: true });
+
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors © <a href="https://carto.com/attributions">CARTO</a>',
+    subdomains: 'abcd',
+    maxZoom: 19,
+  }).addTo(map);
+
+  map.attributionControl.setPosition('bottomleft');
+  map.zoomControl.setPosition('bottomright');
+
+  const panel     = document.getElementById('map-panel');
+  const panelBody = document.getElementById('panel-body');
+  const closeBtn  = document.getElementById('panel-close');
+  const markerMap = {};
+  let   activeDot = null;
+
+  function openPanel(point) {
+    panelBody.innerHTML =
+      `<p class="panel-category">${point.tag}</p>` +
+      `<h2 class="panel-title">${point.name}</h2>` +
+      `<p class="panel-subtitle">${point.location}&nbsp;·&nbsp;${point.period}</p>` +
+      `<hr class="panel-rule">` +
+      `<p class="panel-summary">${point.summary}</p>` +
+      `<p class="panel-detail">${point.detail}</p>`;
+    panel.setAttribute('aria-hidden', 'false');
+  }
+
+  function closePanel() {
+    panel.setAttribute('aria-hidden', 'true');
+    if (activeDot) { activeDot.classList.remove('is-active'); activeDot = null; }
+  }
+
+  closeBtn.addEventListener('click', closePanel);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
+
+  POINTS.forEach(point => {
+    const dotEl = Object.assign(document.createElement('div'), {
+      className: 'vw-dot',
+      title: point.name,
+    });
+    dotEl.style.background = point.color;
+
+    const icon = L.divIcon({
+      html: dotEl.outerHTML,
+      className: '',
+      iconSize: [12, 12],
+      iconAnchor: [6, 6],
+    });
+
+    const marker = L.marker([point.lat, point.lng], { icon }).addTo(map);
+    markerMap[point.id] = { marker, layer: point.layer };
+
+    marker.on('click', () => {
+      if (activeDot) activeDot.classList.remove('is-active');
+      const el = marker.getElement()?.querySelector('.vw-dot');
+      if (el) { el.classList.add('is-active'); activeDot = el; }
+      openPanel(point);
+      if (window.innerWidth < 600) map.panTo([point.lat, point.lng]);
+    });
+  });
+
+  // Layer toggle
+  const activeLayers = new Set(['mahabharata', 'ramayana', 'transmission']);
+
+  document.querySelectorAll('.layer-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const layer = btn.dataset.layer;
+      const on = activeLayers.has(layer);
+      on ? activeLayers.delete(layer) : activeLayers.add(layer);
+      btn.classList.toggle('active', !on);
+      btn.setAttribute('aria-pressed', String(!on));
+      Object.values(markerMap).forEach(({ marker, layer: l }) => {
+        const el = marker.getElement();
+        if (el) el.style.display = activeLayers.has(l) ? '' : 'none';
+      });
+    });
+  });
+
+}).catch(() => {
+  document.getElementById('map').textContent = 'Map failed to load. Check your connection.';
+});
+</script>
