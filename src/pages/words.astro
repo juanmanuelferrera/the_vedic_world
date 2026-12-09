@@ -138,6 +138,19 @@ const WORDS = [
     ],
     story: 'Taylor Swift\'s Karma has 1.4 billion streams. None of the listeners are thinking about the Upaniṣads. The Upaniṣads are thinking about all of them.',
   },
+  {
+    english: 'OM',
+    sanskrit: 'AUM',
+    sanskrit_note: 'three phonemes + silence — a complete map of consciousness',
+    chain: [
+      { lang: 'Sanskrit',      date: 'c. 1500 BCE',  word: 'AUM'         },
+      { lang: 'Latin script',  date: '19th century', word: 'OM'          },
+      { lang: 'Western yoga',  date: '1960s',        word: 'ॐ (symbol)'  },
+      { lang: 'Global culture',date: '2000s',        word: 'logo · tattoo'},
+    ],
+    story: 'The tattoo is the fourth stage of a process that started with a complete diagram of consciousness. Each stage kept the form. Each stage lost the content.',
+    isBridge: true,
+  },
 ];
 ---
 <Base title="You Already Know It" description="The Sanskrit words already in your language — sugar, zero, chess, orange, yoga, avatar, jungle, thug, shampoo, karma.">
@@ -155,7 +168,7 @@ const WORDS = [
 
     <!-- Word scenes -->
     {WORDS.map((word, i) => (
-      <section class="word-scene" data-index={i}>
+      <section class="word-scene" data-index={i} data-bridge={word.isBridge ? '' : undefined}>
         <div class="scene-inner">
 
           <!-- English word — the hook -->
@@ -190,16 +203,27 @@ const WORDS = [
       </section>
     ))}
 
-    <!-- Coda -->
-    <section class="words-coda">
-      <div class="coda-inner">
-        <p class="coda-count">10 words. 5,000 years. One civilization.</p>
-        <p class="coda-body">
-          Sugar, zero, chess, orange, yoga, avatar, jungle, thug, shampoo, karma —
-          and hundreds more in every European language. The civilization that produced them
-          never disappeared. It just stopped being credited.
+    <!-- Bridge → The Living Memory -->
+    <section class="words-bridge">
+      <div class="bridge-inner">
+        <hr class="bridge-rule" />
+        <p class="bridge-thread">
+          Every one of these words lost something in transit.
+          Sugar lost its geography. Zero lost its philosophy. OM lost its physics.
         </p>
-        <a href="/map" class="coda-link">See where it happened →</a>
+        <p class="bridge-question">
+          What they all lost is the same thing — the civilization that produced them.
+        </p>
+        <p class="bridge-turn">
+          That civilization did something no other has done: it preserved itself
+          for 5,000 years without writing a single word down. Not in stone.
+          Not on paper. In sound — in the human voice, trained across
+          a hundred generations to carry knowledge without losing a syllable.
+        </p>
+        <p class="bridge-turn">
+          How that was possible is the next question.
+        </p>
+        <a href="/sonic" class="bridge-cta">The Living Memory →</a>
       </div>
     </section>
 
@@ -447,6 +471,73 @@ const WORDS = [
   transition: border-color 160ms;
 }
 .coda-link:hover { border-bottom-color: var(--accent); }
+
+/* ── AUM bridge entry — visual distinction ───────────────────────────── */
+.word-scene[data-bridge] {
+  border-top: 2px solid var(--accent);
+}
+.word-scene[data-bridge] .word-en {
+  font-size: clamp(4rem, 14vw, 10rem);
+  color: var(--accent);
+}
+
+/* ── Bridge section ──────────────────────────────────────────────────── */
+.words-bridge {
+  padding: 6rem var(--pad) 8rem;
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+.bridge-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 52ch;
+}
+
+.bridge-rule {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin-bottom: 1rem;
+}
+
+.bridge-thread {
+  font-family: var(--font-sans);
+  font-size: clamp(0.9375rem, 2vw, 1.0625rem);
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.bridge-question {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.bridge-turn {
+  font-family: var(--font-sans);
+  font-size: clamp(0.9375rem, 2vw, 1.0625rem);
+  color: var(--body);
+  line-height: 1.75;
+  margin: 0;
+}
+
+.bridge-cta {
+  display: inline-block;
+  margin-top: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid transparent;
+  transition: border-color 160ms;
+}
+.bridge-cta:hover { border-bottom-color: var(--accent); }
 
 /* ── Mobile ──────────────────────────────────────────────────────────── */
 @media (max-width: 600px) {
