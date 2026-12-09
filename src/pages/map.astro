@@ -215,16 +215,6 @@ const POINTS = [
 ---
 <Base title="The Map" description="An interactive map of Vedic civilization — from the epic cities of ancient India to the global transmission of Vedic culture.">
 
-  <Fragment slot="head">
-    <link
-      rel="stylesheet"
-      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
-      crossorigin=""
-    />
-    <script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV/XN2GqunU=" crossorigin=""></script>
-  </Fragment>
-
   <div class="map-layout">
 
     <!-- Layer controls -->
@@ -240,6 +230,9 @@ const POINTS = [
         <span class="layer-dot" style="background:#8fa8c8"></span>Transmission West
       </button>
     </div>
+
+    <!-- Map data (read by init script) -->
+    <script id="map-data" type="application/json" set:html={JSON.stringify(POINTS)}></script>
 
     <!-- Map canvas -->
     <div id="map" role="application" aria-label="Interactive map of Vedic sites"></div>
@@ -474,7 +467,12 @@ const POINTS = [
 }
 </style>
 
-<script define:vars={{ POINTS }}>
+<script>
+import L from 'leaflet';
+import 'leaflet/dist/leaflet.css';
+
+const POINTS = JSON.parse(document.getElementById('map-data').textContent);
+
 (function () {
   const map = L.map('map', { center: [22, 60], zoom: 4, zoomControl: true });
 
