@@ -3,33 +3,37 @@ import Base from '../layouts/Base.astro';
 
 const sections = [
   {
+    href: '/words',
+    label: 'Chapter I',
+    chapter: 'You Already Know It',
+    title: 'You Speak Sanskrit Every Day',
+    desc: 'Sugar. Zero. Chess. Orange. Yoga. Karma. Eleven words you use every week — all Sanskrit. The civilization that produced them never received credit for them.',
+    tag: 'Start here',
+    featured: true,
+  },
+  {
     href: '/map',
-    label: 'The Map',
+    label: 'Chapter II',
+    chapter: 'The Map',
     title: 'The Real Geography of the Epics',
     desc: 'Kurukshetra. Ayodhyā. Dwārakā. The cities of the Mahābhārata and Rāmāyaṇa are real places with real archaeological records. Explore them.',
     tag: 'Interactive globe',
   },
   {
-    href: '/story',
-    label: 'The Story',
-    title: 'Five Thousand Years, One Line',
-    desc: 'From the Vedas as living memory to yoga studios on every corner of the Western world. The longest continuous cultural transmission in recorded history.',
-    tag: 'Text · Timeline',
-  },
-  {
     href: '/sonic',
-    label: 'The Living Memory',
+    label: 'Chapter III',
+    chapter: 'The Living Memory',
     title: 'The Sound That Never Went Silent',
-    desc: 'Every ancient civilization went mute. Egyptian priests, Greek philosophers, Roman senators — their voices are gone. This one is still singing.',
-    tag: 'Audio',
-    featured: true,
+    desc: '1,028 hymns. 10,600 verses. Every syllable preserved exactly — the same accent, the same rhythm — for 3,500 years. Without writing a single character down.',
+    tag: 'Oral tradition · Sound',
   },
   {
-    href: '/words',
-    label: 'You Already Know It',
-    title: 'You Speak Sanskrit Every Day',
-    desc: 'Sugar. Zero. Chess. Orange. Yoga. Karma. Eleven words you use every week — all Sanskrit. The civilization that produced them never received credit for them.',
-    tag: 'Interactive',
+    href: '/story',
+    label: 'Chapter IV',
+    chapter: 'The Story',
+    title: 'What They Actually Knew',
+    desc: 'The mathematics behind your phone. The first formal grammar of any language. Surgery in 600 BCE. And why none of it stopped.',
+    tag: 'Science · History',
   },
 ];
 ---
@@ -70,19 +74,21 @@ const sections = [
   <!-- ── Section index ─────────────────────────────────────────────────── -->
   <section class="sections-index">
     <div class="shell">
-      <p class="section-label sections-heading">Four Ways In</p>
+      <p class="section-label sections-heading">The Guided Sequence</p>
       <div class="sections-grid">
         {sections.map((s, i) => (
           <a
             href={s.href}
             class={`section-card group${s.featured ? ' section-card--featured' : ''}`}
             style={`--rise-order: ${i}`}
+            data-track={s.href}
           >
             <div class="section-card-inner">
               <div class="section-card-top">
                 <span class="ep-number">{s.label}</span>
-                {s.featured && <span class="section-card-badge">Unique</span>}
+                {s.featured && <span class="section-card-badge">Start here</span>}
               </div>
+              <p class="section-chapter serif">{s.chapter}</p>
               <h2 class="serif section-card-title card-title">{s.title}</h2>
               <p class="section-card-desc">{s.desc}</p>
               <span class="section-card-tag">{s.tag}</span>
@@ -253,13 +259,22 @@ if (read.length > 0) {
   border-radius: 2px;
 }
 
+.section-chapter {
+  font-size: 1.0625rem;
+  font-weight: 400;
+  color: var(--ink);
+  font-style: italic;
+  margin: 0;
+  line-height: 1.2;
+}
+
 .section-card-title {
   font-size: var(--text-title);
   font-weight: 400;
   line-height: 1.2;
   letter-spacing: -0.012em;
-  color: var(--ink);
-  margin-top: 0.25rem;
+  color: var(--muted);
+  margin-top: 0.1rem;
 }
 
 .section-card-desc {
