@@ -231,10 +231,10 @@ const POINTS = [
       </button>
     </div>
 
-    <!-- Map data (read by init script) -->
+    <!-- Map data (read by D3 script) -->
     <script id="map-data" type="application/json" set:html={JSON.stringify(POINTS)}></script>
 
-    <!-- Map canvas -->
+    <!-- Map canvas (SVG appended here by D3) -->
     <div id="map" role="application" aria-label="Interactive map of Vedic sites"></div>
 
     <!-- Side panel -->
@@ -253,12 +253,30 @@ const POINTS = [
   position: relative;
   height: calc(100dvh - var(--header-h));
   overflow: hidden;
+  background: #080c12;
 }
 
 #map {
   width: 100%;
   height: 100%;
-  background: var(--canvas);
+}
+
+#map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+#map svg:active { cursor: grabbing; }
+
+/* ── D3 map elements ─────────────────────────────────────────────────── */
+.ocean   { fill: #080c12; }
+.graticule { fill: none; stroke: #0e1520; stroke-width: 0.5; }
+.land    { fill: #111820; }
+.borders { fill: none; stroke: #1a2535; stroke-width: 0.6; }
+
+.vw-dot {
+  transition: r 100ms ease;
 }
 
 /* ── Layer controls ──────────────────────────────────────────────────── */
@@ -308,6 +326,21 @@ const POINTS = [
   height: 8px;
   border-radius: 50%;
   flex-shrink: 0;
+}
+
+/* ── Zoom hint ───────────────────────────────────────────────────────── */
+.zoom-hint {
+  position: absolute;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  z-index: 800;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  opacity: 0.6;
+  pointer-events: none;
+  user-select: none;
 }
 
 /* ── Side panel ──────────────────────────────────────────────────────── */
@@ -402,59 +435,6 @@ const POINTS = [
   margin: 0;
 }
 
-/* ── Leaflet overrides ───────────────────────────────────────────────── */
-.leaflet-container { background: #0d0c0a; font-family: var(--font-sans); }
-
-/* Dark map: invert OSM tiles */
-.leaflet-tile-pane {
-  filter: invert(100%) hue-rotate(180deg) brightness(90%) contrast(85%) saturate(60%);
-}
-
-.leaflet-control-zoom {
-  border: 1px solid var(--line-strong) !important;
-  border-radius: 2px !important;
-}
-.leaflet-control-zoom a {
-  background: var(--surface) !important;
-  color: var(--body) !important;
-  border-color: var(--line) !important;
-  width: 2rem !important;
-  height: 2rem !important;
-  line-height: 2rem !important;
-}
-.leaflet-control-zoom a:hover { background: var(--sunken) !important; color: var(--ink) !important; }
-
-.leaflet-popup-content-wrapper {
-  background: var(--surface) !important;
-  border: 1px solid var(--line-strong) !important;
-  border-radius: 2px !important;
-  box-shadow: 0 4px 24px rgba(0,0,0,0.6) !important;
-  padding: 0 !important;
-}
-.leaflet-popup-content {
-  margin: 0.65rem 0.9rem !important;
-  font-family: var(--font-sans) !important;
-  font-size: 0.875rem !important;
-  color: var(--body) !important;
-  line-height: 1.4 !important;
-}
-.leaflet-popup-tip { background: var(--surface) !important; }
-.leaflet-popup-close-button { color: var(--muted) !important; }
-
-/* custom marker dot */
-.vw-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  border: 2px solid rgba(255,255,255,0.12);
-  cursor: pointer;
-  transition: transform 160ms, box-shadow 160ms;
-}
-.vw-dot:hover, .vw-dot.is-active {
-  transform: scale(1.7);
-  box-shadow: 0 0 0 3px rgba(200,146,58,0.3);
-}
-
 /* ── Mobile ──────────────────────────────────────────────────────────── */
 @media (max-width: 600px) {
   .map-panel {
@@ -469,31 +449,130 @@ const POINTS = [
   }
   .map-panel[aria-hidden="false"] { transform: translateY(0); }
   .map-controls { top: auto; bottom: calc(55% + 0.75rem); }
+  .zoom-hint { display: none; }
 }
 </style>
 
 <script>
-import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
+import * as d3 from 'd3';
+import * as topojson from 'topojson-client';
+import worldData from 'world-atlas/countries-110m.json';
 
 const POINTS = JSON.parse(document.getElementById('map-data').textContent);
 
 (function () {
-  const map = L.map('map', { center: [22, 60], zoom: 4, zoomControl: true });
+  const container = document.getElementById('map');
+  const W = container.clientWidth;
+  const H = container.clientHeight;
 
-  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-    maxZoom: 19,
-  }).addTo(map);
+  // Natural Earth projection — editorial, non-mercator
+  const projection = d3.geoNaturalEarth1()
+    .scale(W / 6.4)
+    .translate([W / 2, H / 2]);
 
-  map.attributionControl.setPosition('bottomleft');
-  map.zoomControl.setPosition('bottomright');
+  const pathGen = d3.geoPath().projection(projection);
 
+  const svg = d3.select('#map')
+    .append('svg')
+    .attr('width', W)
+    .attr('height', H);
+
+  // Main group — receives zoom transform
+  const g = svg.append('g');
+
+  // Ocean sphere
+  g.append('path')
+    .datum({ type: 'Sphere' })
+    .attr('class', 'ocean')
+    .attr('d', pathGen);
+
+  // Graticule (15° grid)
+  g.append('path')
+    .datum(d3.geoGraticule().step([20, 20])())
+    .attr('class', 'graticule')
+    .attr('d', pathGen);
+
+  // Land (single merged polygon — fast to render)
+  g.append('path')
+    .datum(topojson.feature(worldData, worldData.objects.land))
+    .attr('class', 'land')
+    .attr('d', pathGen);
+
+  // Country borders (mesh between adjacent countries)
+  g.append('path')
+    .datum(topojson.mesh(worldData, worldData.objects.countries, (a, b) => a !== b))
+    .attr('class', 'borders')
+    .attr('d', pathGen);
+
+  // ── Points ──────────────────────────────────────────────────────────
+  const pointsGroup = g.append('g').attr('class', 'points-layer');
+  const activeLayers = new Set(['mahabharata', 'ramayana', 'transmission']);
+  let currentK = 1;
+  let activeId = null;
+
+  function dotR(id) { return (id === activeId ? 8 : 5) / currentK; }
+  function dotStroke() { return 1.5 / currentK; }
+
+  function renderPoints() {
+    const visible = POINTS.filter(p => activeLayers.has(p.layer));
+
+    const circles = pointsGroup.selectAll('circle.vw-dot')
+      .data(visible, d => d.id);
+
+    circles.enter()
+      .append('circle')
+      .attr('class', 'vw-dot')
+      .attr('cx', d => { const c = projection([d.lng, d.lat]); return c ? c[0] : -999; })
+      .attr('cy', d => { const c = projection([d.lng, d.lat]); return c ? c[1] : -999; })
+      .attr('r', d => dotR(d.id))
+      .attr('fill', d => d.color)
+      .attr('stroke', 'rgba(0,0,0,0.6)')
+      .attr('stroke-width', dotStroke())
+      .style('cursor', 'pointer')
+      .on('click', function (event, d) {
+        event.stopPropagation();
+        activeId = d.id;
+        pointsGroup.selectAll('circle.vw-dot')
+          .attr('r', pt => dotR(pt.id))
+          .attr('stroke-width', dotStroke());
+        openPanel(d);
+      })
+      .on('mouseover', function (event, d) {
+        if (d.id !== activeId) d3.select(this).attr('r', 7 / currentK);
+      })
+      .on('mouseout', function (event, d) {
+        if (d.id !== activeId) d3.select(this).attr('r', 5 / currentK);
+      });
+
+    circles.exit().remove();
+  }
+
+  renderPoints();
+
+  // ── Zoom ─────────────────────────────────────────────────────────────
+  const zoomBehavior = d3.zoom()
+    .scaleExtent([0.7, 12])
+    .on('zoom', (event) => {
+      g.attr('transform', event.transform);
+      currentK = event.transform.k;
+      pointsGroup.selectAll('circle.vw-dot')
+        .attr('r', d => dotR(d.id))
+        .attr('stroke-width', dotStroke());
+    });
+
+  svg.call(zoomBehavior);
+
+  // Click on background → close panel
+  svg.on('click', function (event) {
+    if (event.target === this || event.target.closest('.ocean, .land, .graticule, .borders')) {
+      closePanel();
+    }
+  });
+
+  // ── Panel ────────────────────────────────────────────────────────────
   const panel     = document.getElementById('map-panel');
   const panelBody = document.getElementById('panel-body');
   const closeBtn  = document.getElementById('panel-close');
-  const markerMap = {};
-  let   activeDot = null;
 
   function openPanel(point) {
     panelBody.innerHTML =
@@ -508,52 +587,24 @@ const POINTS = JSON.parse(document.getElementById('map-data').textContent);
 
   function closePanel() {
     panel.setAttribute('aria-hidden', 'true');
-    if (activeDot) { activeDot.classList.remove('is-active'); activeDot = null; }
+    activeId = null;
+    pointsGroup.selectAll('circle.vw-dot')
+      .attr('r', 5 / currentK)
+      .attr('stroke-width', dotStroke());
   }
 
   closeBtn.addEventListener('click', closePanel);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closePanel(); });
 
-  POINTS.forEach(point => {
-    const dotEl = Object.assign(document.createElement('div'), {
-      className: 'vw-dot',
-      title: point.name,
-    });
-    dotEl.style.background = point.color;
-
-    const icon = L.divIcon({
-      html: dotEl.outerHTML,
-      className: '',
-      iconSize: [12, 12],
-      iconAnchor: [6, 6],
-    });
-
-    const marker = L.marker([point.lat, point.lng], { icon }).addTo(map);
-    markerMap[point.id] = { marker, layer: point.layer };
-
-    marker.on('click', () => {
-      if (activeDot) activeDot.classList.remove('is-active');
-      const el = marker.getElement()?.querySelector('.vw-dot');
-      if (el) { el.classList.add('is-active'); activeDot = el; }
-      openPanel(point);
-      if (window.innerWidth < 600) map.panTo([point.lat, point.lng]);
-    });
-  });
-
-  // Layer toggle
-  const activeLayers = new Set(['mahabharata', 'ramayana', 'transmission']);
-
+  // ── Layer toggle ──────────────────────────────────────────────────────
   document.querySelectorAll('.layer-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const layer = btn.dataset.layer;
-      const on = activeLayers.has(layer);
-      on ? activeLayers.delete(layer) : activeLayers.add(layer);
-      btn.classList.toggle('active', !on);
-      btn.setAttribute('aria-pressed', String(!on));
-      Object.values(markerMap).forEach(({ marker, layer: l }) => {
-        const el = marker.getElement();
-        if (el) el.style.display = activeLayers.has(l) ? '' : 'none';
-      });
+      const wasOn = activeLayers.has(layer);
+      wasOn ? activeLayers.delete(layer) : activeLayers.add(layer);
+      btn.classList.toggle('active', !wasOn);
+      btn.setAttribute('aria-pressed', String(!wasOn));
+      renderPoints();
     });
   });
 })();
