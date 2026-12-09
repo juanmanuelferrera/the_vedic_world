@@ -4,6 +4,18 @@ interface Props {
   description?: string;
 }
 const { title, description = 'The oldest living civilization. 5,000 years to now.' } = Astro.props;
+
+const nav = [
+  { href: '/map',          label: 'The Map' },
+  { href: '/story',        label: 'The Story' },
+  { href: '/sonic',        label: 'Sonic Archaeology' },
+  { href: '/epics',        label: 'The Epics' },
+  { href: '/transmission', label: 'The Transmission' },
+  { href: '/words',        label: 'You Already Know It' },
+];
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
 ---
 <!DOCTYPE html>
 <html lang="en">
@@ -11,31 +23,83 @@ const { title, description = 'The oldest living civilization. 5,000 years to now
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content={description} />
-  <title>{title} — The Vedic World</title>
+  <title>{title === 'Home' ? 'The Vedic World — 5,000 Years to Now' : `${title} — The Vedic World`}</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/styles/global.css" />
 </head>
 <body>
-  <header class="site-header">
-    <a href="/" class="site-logo">
-      <span class="logo-main">The Vedic World</span>
-      <span class="logo-sub">5,000 Years to Now</span>
-    </a>
-    <nav>
-      <a href="/map">Map</a>
-      <a href="/story">Story</a>
-      <a href="/sonic">Sonic Archaeology</a>
-      <a href="/epics">Epics</a>
-      <a href="/words">You Already Know It</a>
-    </nav>
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <header class="site-header" data-site-header>
+    <div class="shell">
+      <a href="/" class="site-logo" aria-label="The Vedic World — Home">
+        <span class="logo-main serif">The Vedic World</span>
+        <span class="logo-sub">5,000 Years to Now</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        {nav.map(({ href, label }) => (
+          <a
+            href={href}
+            class="nav-link"
+            aria-current={isCurrent(href) ? 'page' : undefined}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+    </div>
   </header>
-  <main>
+
+  <main id="main">
     <slot />
   </main>
+
   <footer class="site-footer">
-    <p>The Vedic World · <a href="https://vedabase.cc">vedabase.cc</a></p>
+    <div class="shell">
+      <span>The Vedic World · <a href="https://vedabase.cc">vedabase.cc</a></span>
+      <span>Primary sources: <a href="https://vedabase.cc">Vedabase</a></span>
+    </div>
   </footer>
+
 </body>
 </html>
+
+<style>
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--canvas);
+  padding: 0.5rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 2px;
+  transform: translateY(-200%);
+  transition: transform 160ms var(--ease-out-expo);
+}
+
+.skip-link:focus-visible { transform: none; }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  let lastY = window.scrollY;
+
+  const sync = () => {
+    if (!header) return;
+    const y = Math.max(0, window.scrollY);
+    const pastHeader = y > header.offsetHeight;
+    if (pastHeader && y > lastY + 2) header.setAttribute('data-hidden', '');
+    else if (y < lastY - 2 || !pastHeader) header.removeAttribute('data-hidden');
+    lastY = y;
+    header.toggleAttribute('data-scrolled', y > 8);
+  };
+
+  sync();
+  window.addEventListener('scroll', sync, { passive: true });
+  header?.addEventListener('focusin', () => header.removeAttribute('data-hidden'));
+</script>

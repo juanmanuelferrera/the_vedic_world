@@ -1,153 +1,293 @@
 ---
 import Base from '../layouts/Base.astro';
----
-<Base title="The Vedic World">
 
-  <!-- Hero -->
+const sections = [
+  {
+    href: '/map',
+    label: 'The Map',
+    title: 'The Real Geography of the Epics',
+    desc: 'Kurukshetra. Ayodhyā. Dwārakā. The cities of the Mahābhārata and Rāmāyaṇa are real places with real archaeological records.',
+    tag: 'Interactive',
+  },
+  {
+    href: '/story',
+    label: 'The Story',
+    title: 'Five Thousand Years, Eleven Episodes',
+    desc: 'From the Vedas as living memory to 500 million books crossing an ocean. The longest cultural transmission in history.',
+    tag: 'Audio · Text',
+  },
+  {
+    href: '/sonic',
+    label: 'Sonic Archaeology',
+    title: 'The Sound That Never Went Silent',
+    desc: 'Every ancient civilization went mute. This one did not. The same melodies sung in Kerala today are phonetically identical to those of 3,000 years ago.',
+    tag: 'Audio',
+    featured: true,
+  },
+  {
+    href: '/epics',
+    label: 'The Epics',
+    title: 'Homer Is Great. This Came First.',
+    desc: 'The Mahābhārata is ten times longer than the Iliad and Odyssey combined. It contains a war, a philosophy, and a question about duty that remains unanswered.',
+    tag: 'Literature',
+  },
+  {
+    href: '/transmission',
+    label: 'The Transmission',
+    title: 'How 5,000 Years Crossed an Ocean',
+    desc: 'Schopenhauer. Emerson. Vivekananda at Chicago. The Beatles in Rishikesh. One man, 500 million books. The story of how the Vedic world reached the West.',
+    tag: 'History',
+  },
+  {
+    href: '/words',
+    label: 'You Already Know It',
+    title: 'You Speak Sanskrit Every Day',
+    desc: 'Karma. Yoga. Avatar. Guru. Jungle. Shampoo. Punch. These are Sanskrit words that traveled across continents and centuries into your mouth.',
+    tag: 'Interactive',
+  },
+];
+---
+<Base title="Home">
+
+  <!-- ── Hero ──────────────────────────────────────────────────────────── -->
   <section class="hero">
-    <div class="hero-inner container">
-      <p class="hero-eyebrow">The oldest living civilization</p>
-      <h1 class="hero-title">The Vedic World</h1>
-      <p class="hero-subtitle">5,000 Years to Now</p>
-      <p class="hero-lead">
-        You use its words every day. Its music fills concert halls in Berlin and São Paulo.
-        Its philosophy shaped Schopenhauer, Emerson, and the Beatles.
-        This is the story of a civilization that never stopped.
-      </p>
-      <div class="hero-cta">
-        <a href="/map" class="btn-primary">Explore the Map</a>
-        <a href="/story" class="btn-secondary">Start the Story</a>
+    <div class="shell">
+      <hr class="rule hero-rule-top" />
+      <div class="hero-inner">
+        <p class="section-label hero-eyebrow">The oldest living civilization</p>
+        <h1 class="serif hero-title">The Vedic World</h1>
+        <p class="serif hero-subtitle">5,000 Years to Now</p>
+        <hr class="rule" />
+        <p class="hero-lead">
+          You use its words every day. Its music fills concert halls in Berlin
+          and Buenos Aires. Its philosophy shaped Schopenhauer, Emerson, and
+          the Beatles. This is the story of a civilization that never stopped.
+        </p>
+        <div class="hero-cta">
+          <a href="/map" class="btn btn-primary">Explore the Map</a>
+          <a href="/story" class="btn btn-quiet">Start the Story</a>
+        </div>
+      </div>
+      <hr class="rule" />
+    </div>
+  </section>
+
+  <!-- ── Section index ─────────────────────────────────────────────────── -->
+  <section class="sections-index">
+    <div class="shell">
+      <p class="section-label sections-heading">Six Ways In</p>
+      <div class="sections-grid">
+        {sections.map((s, i) => (
+          <a
+            href={s.href}
+            class={`section-card group${s.featured ? ' section-card--featured' : ''}`}
+            style={`--rise-order: ${i}`}
+          >
+            <div class="section-card-inner">
+              <div class="section-card-top">
+                <span class="ep-number">{s.label}</span>
+                {s.featured && <span class="section-card-badge">Unique</span>}
+              </div>
+              <h2 class="serif section-card-title card-title">{s.title}</h2>
+              <p class="section-card-desc">{s.desc}</p>
+              <span class="section-card-tag">{s.tag}</span>
+            </div>
+          </a>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- Six sections grid -->
-  <section class="sections container">
-    <a href="/map" class="section-card">
-      <span class="section-icon">🗺</span>
-      <h2>The Map</h2>
-      <p>The real geography of the epics. Kurukshetra. Ayodhyā. Dwārakā. Cities that still exist.</p>
-    </a>
-    <a href="/story" class="section-card">
-      <span class="section-icon">📖</span>
-      <h2>The Story</h2>
-      <p>From the Vedas to Vivekananda to 500 million books. The longest cultural transmission in history.</p>
-    </a>
-    <a href="/sonic" class="section-card featured">
-      <span class="section-icon">🎵</span>
-      <h2>Sonic Archaeology</h2>
-      <p>The only ancient civilization whose sound never went silent. Listen to 3,000 years.</p>
-    </a>
-    <a href="/epics" class="section-card">
-      <span class="section-icon">⚔️</span>
-      <h2>The Epics</h2>
-      <p>Homer is great. The Mahābhārata came first and is ten times longer.</p>
-    </a>
-    <a href="/transmission" class="section-card">
-      <span class="section-icon">🌍</span>
-      <h2>The Transmission</h2>
-      <p>How 5,000 years of knowledge crossed an ocean — and changed the West.</p>
-    </a>
-    <a href="/words" class="section-card">
-      <span class="section-icon">💬</span>
-      <h2>You Already Know It</h2>
-      <p>Karma. Yoga. Avatar. Guru. Jungle. Shampoo. You speak Sanskrit every day.</p>
-    </a>
+  <!-- ── Pull quote ─────────────────────────────────────────────────────── -->
+  <section class="pull-quote-section">
+    <div class="shell">
+      <hr class="rule" />
+      <blockquote class="pull-quote serif">
+        <p>
+          "In the whole world there is no study so beneficial and so elevating
+          as that of the Upanishads. It has been the solace of my life — it
+          will be the solace of my death."
+        </p>
+        <footer class="pull-quote-source">
+          Arthur Schopenhauer · <em>Parerga and Paralipomena</em>, 1851
+        </footer>
+      </blockquote>
+      <hr class="rule" />
+    </div>
   </section>
 
 </Base>
 
 <style>
-/* Hero */
-.hero {
-  min-height: 90vh;
-  display: flex;
-  align-items: center;
-  background:
-    radial-gradient(ellipse at 60% 40%, rgba(200,146,58,0.08) 0%, transparent 60%),
-    radial-gradient(ellipse at 20% 80%, rgba(90,138,106,0.06) 0%, transparent 50%);
-  border-bottom: 1px solid var(--color-border);
-}
-.hero-inner { max-width: 680px; padding: 4rem 2rem; }
-.hero-eyebrow {
-  font-size: 0.75rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--color-accent);
-  margin-bottom: 1rem;
-}
-.hero-title {
-  font-family: var(--font-serif);
-  font-size: clamp(3rem, 7vw, 5.5rem);
-  line-height: 1.05;
-  color: var(--color-text);
-  margin-bottom: 0.4rem;
-}
-.hero-subtitle {
-  font-family: var(--font-serif);
-  font-size: clamp(1.1rem, 2.5vw, 1.6rem);
-  color: var(--color-muted);
-  font-style: italic;
-  margin-bottom: 2rem;
-}
-.hero-lead {
-  font-size: 1.1rem;
-  color: var(--color-muted);
-  line-height: 1.7;
-  max-width: 560px;
-  margin-bottom: 2.5rem;
-}
-.hero-cta { display: flex; gap: 1rem; flex-wrap: wrap; }
-.btn-primary {
-  padding: 0.75rem 1.75rem;
-  background: var(--color-accent);
-  color: #0d0c0a;
-  font-weight: 600;
-  font-size: 0.9rem;
-  border-radius: 3px;
-  transition: opacity 0.2s;
-}
-.btn-primary:hover { opacity: 0.85; text-decoration: none; }
-.btn-secondary {
-  padding: 0.75rem 1.75rem;
-  border: 1px solid var(--color-border);
-  color: var(--color-text);
-  font-size: 0.9rem;
-  border-radius: 3px;
-  transition: border-color 0.2s;
-}
-.btn-secondary:hover { border-color: var(--color-muted); text-decoration: none; }
 
-/* Sections grid */
-.sections {
+/* ── Hero ──────────────────────────────────────────────────────────────── */
+
+.hero { padding-top: 4rem; padding-bottom: 4rem; }
+.hero-rule-top { margin-bottom: 2.5rem; }
+
+.hero-inner {
+  display: grid;
+  gap: 1.5rem;
+  max-width: 56rem;
+  padding-block: 2.5rem;
+}
+
+.hero-eyebrow { margin-bottom: -0.5rem; }
+
+.hero-title {
+  font-size: var(--text-display);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.hero-subtitle {
+  font-size: var(--text-section);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--muted);
+  margin-top: -0.75rem;
+}
+
+.hero-lead {
+  font-size: var(--text-lead);
+  color: var(--body);
+  line-height: 1.65;
+  max-width: 46rem;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 0.5rem;
+}
+
+/* ── Section index ─────────────────────────────────────────────────────── */
+
+.sections-index { padding-block: 4rem; }
+
+.sections-heading { margin-bottom: 2rem; }
+
+.sections-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1px;
-  background: var(--color-border);
-  margin: 4rem auto;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--line);
 }
+
 .section-card {
-  background: var(--color-surface);
-  padding: 2.5rem 2rem;
+  display: block;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+  transition: background 200ms ease;
+}
+
+.section-card:nth-child(3n) { border-right: 0; }
+.section-card:nth-child(n+4) { border-bottom: 0; }
+
+.section-card:hover { background: var(--surface); }
+
+.section-card--featured {
+  border-top: 2px solid var(--accent);
+  margin-top: -1px;
+}
+
+.section-card-inner {
+  padding: 2rem 1.75rem;
   display: flex;
   flex-direction: column;
   gap: 0.75rem;
-  transition: background 0.2s;
-  text-decoration: none;
-  color: inherit;
+  height: 100%;
 }
-.section-card:hover { background: #1e1a16; text-decoration: none; }
-.section-card.featured { border-top: 2px solid var(--color-accent); }
-.section-icon { font-size: 1.5rem; }
-.section-card h2 {
-  font-family: var(--font-serif);
-  font-size: 1.3rem;
-  color: var(--color-text);
-}
-.section-card p { font-size: 0.9rem; color: var(--color-muted); line-height: 1.6; }
 
-@media (max-width: 768px) {
-  .sections { grid-template-columns: 1fr; }
+.section-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-card-badge {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  padding: 0.15rem 0.5rem;
+  border-radius: 2px;
+}
+
+.section-card-title {
+  font-size: var(--text-title);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  margin-top: 0.25rem;
+}
+
+.section-card-desc {
+  font-size: 0.875rem;
+  color: var(--muted);
+  line-height: 1.6;
+  flex: 1;
+}
+
+.section-card-tag {
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 0.5rem;
+  align-self: flex-start;
+  border-top: 1px solid var(--line);
+  padding-top: 0.75rem;
+  width: 100%;
+}
+
+/* ── Pull quote ────────────────────────────────────────────────────────── */
+
+.pull-quote-section { padding-block: 4rem; }
+
+.pull-quote {
+  padding-block: 3.5rem;
+  max-width: 46rem;
+}
+
+.pull-quote p {
+  font-size: clamp(1.5rem, 1.2rem + 1.2vw, 2.1rem);
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.pull-quote-source {
+  margin-top: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: var(--muted);
+  letter-spacing: 0.03em;
+  font-style: normal;
+}
+
+/* ── Responsive ────────────────────────────────────────────────────────── */
+
+@media (max-width: 56rem) {
+  .sections-grid { grid-template-columns: repeat(2, 1fr); }
+  .section-card:nth-child(3n) { border-right: 1px solid var(--line); }
+  .section-card:nth-child(2n) { border-right: 0; }
+  .section-card:nth-child(n+5) { border-bottom: 0; }
+  .section-card:nth-child(5) { border-bottom: 1px solid var(--line); }
+}
+
+@media (max-width: 36rem) {
+  .sections-grid { grid-template-columns: 1fr; }
+  .section-card { border-right: 0 !important; }
+  .section-card:last-child { border-bottom: 0; }
+  .section-card:not(:last-child) { border-bottom: 1px solid var(--line) !important; }
 }
 </style>
