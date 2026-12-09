@@ -1,103 +1,63 @@
 # The Vedic World
 ### *5,000 Years to Now*
 
-A professional editorial web project about Vedic civilization — from the oldest oral texts in human history to the global cultural presence of karma, yoga, kirtan, and avatar in everyday life today.
+A professional editorial web project about Vedic civilization — from the oldest continuously transmitted oral texts in human history to the words karma, yoga, avatar and sugar in everyday use today.
 
-**Live:** `vedicworld.vedabase.cc` (Cloudflare Pages, in development)
+**Live:** [vedicworld.vedabase.cc](https://vedicworld.vedabase.cc) · In development
 
 ---
 
 ## What This Is
 
-The Vedic tradition is the oldest continuously active civilization on Earth. Its concepts permeate modern culture, its music is performed on five continents, and its philosophical questions were rediscovered by Schopenhauer, Emerson, and the Beatles without most people knowing where they came from.
+The Vedic tradition is the oldest continuously active knowledge system on Earth. Its cosmology calculated time in billions of years before Western science did. Its mathematicians invented the zero. Its medical tradition — Āyurveda — predates Hippocrates. Its oral transmission preserved more text, with more precision, than any written culture.
 
-This project presents that story — rigorously, editorially, without preaching — through six interconnected sections:
+This project presents that story — rigorously, editorially, without preaching — for anyone who is curious and has no prior knowledge of the tradition.
 
-| Section | Format | Description |
-|---|---|---|
-| **The Map** | Interactive | Real geography of the Mahābhārata and Rāmāyaṇa, with archaeological notes |
-| **The Story** | Audio + text | 11 episodes from the Vedas to 500 million books crossing an ocean |
-| **Sonic Archaeology** | Audio-first | The only ancient civilization whose sound never went silent |
-| **The Epics** | Text | Mahābhārata and Rāmāyaṇa as world literature |
-| **The Transmission** | Text + timeline | How Vedic ideas reached the West, from Schopenhauer to Spotify |
-| **You Already Know It** | Interactive | Sanskrit words in everyday English |
+Tone: BBC Civilisations. National Geographic. Not a temple website.
 
 ---
 
-## Design Philosophy
+## Sections
 
-- **Editorial, not academic.** BBC Civilisations and National Geographic, not Wikipedia.
-- **Zero decorative effects.** Typography, spacing, and photography carry the design. No gradients, no glassmorphism, no vibecoded aesthetics.
-- **Dark-first.** Warm black canvas (`#0d0c0a`), saffron accent (`#c8923a`) used sparingly.
-- **Typography:** EB Garamond (serif) + Inter (sans). Fluid scale via `clamp()`.
-- **Audio:** ElevenLabs AI voice for narrative episodes. Real recordings for Sonic Archaeology.
+| Section | Status | Description |
+|---|---|---|
+| **The Map** | ✅ Live | Interactive D3 globe — 17 locations across 3 layers: Mahābhārata sites, Rāmāyaṇa sites, and Transmission West (Calcutta 1786 → New York 1966). Click any point for archaeological and historical detail. |
+| **The Story** | Planned | The arc: what this civilization knew, how it organized time, why it matters now. Cosmology, yugas, the epics, the transmission. |
+| **The Living Memory** | Planned | The only ancient civilization whose sound never went silent. 5,000 years of oral transmission without losing a syllable — and why that required no writing. |
+| **You Already Know It** | Planned | Karma, yoga, avatar, guru, sugar, chess, zero, orange — the Sanskrit words already in your language and culture. |
 
-Reference projects studied: ORBIS (Stanford), *The History of Rome* podcast (Mike Duncan), Perseus Digital Library (Tufts), Atlas Obscura, The Pudding, Quiet Pages (structural patterns, MIT).
+---
+
+## Editorial Principles
+
+**Three valid sources — everything else is cut:**
+1. Verifiable archaeological data (excavation, institution, date, specific find)
+2. Primary text cited verbatim (book, canto, verse — exact reference)
+3. Verifiable cultural or linguistic data (etymology with documented chain, historical record with date)
+
+**The scope:** Vedic civilization as a holistic knowledge system — cosmology, mathematics, medicine, grammar, music, architecture, moral philosophy, the epics, the transmission to the modern West. Not a site about any single religious tradition.
+
+**The model:** Schopenhauer reading the Upaniṣads, Thoreau reading the Gītā at Walden Pond, William Jones announcing the common ancestor of Sanskrit and Latin — the encounter between this civilization and the modern Western mind, documented with primary sources.
+
+---
+
+## Design
+
+- **Dark canvas:** `#0d0c0a` warm black · saffron accent `#c8923a` used sparingly
+- **Typography:** EB Garamond (serif) + Inter (sans) · fluid scale via `clamp()`
+- **Zero decorative effects:** no gradients, no glassmorphism, no vibecoded aesthetics
+- **Map:** D3 + TopoJSON + Natural Earth data (public domain) — no external tile service, no API key
+
+Reference projects: ORBIS (Stanford) · Atlas Obscura · The Pudding · Perseus Digital Library
 
 ---
 
 ## Stack
 
 - **Framework:** [Astro](https://astro.build) (static output)
-- **Deploy:** Cloudflare Pages → `vedicworld.vedabase.cc`
-- **Fonts:** EB Garamond + Inter (Google Fonts)
-- **Map:** Leaflet.js (planned)
-- **Audio:** ElevenLabs + native `<audio>` element
-
----
-
-## Structure
-
-```
-src/
-├── pages/
-│   ├── index.astro         Home
-│   ├── map.astro
-│   ├── story/
-│   │   └── [slug].astro    Dynamic episode pages
-│   ├── sonic.astro
-│   ├── epics.astro
-│   ├── transmission.astro
-│   └── words.astro
-├── layouts/
-│   └── Base.astro
-├── components/
-│   ├── AudioPlayer.astro   (planned)
-│   ├── MapPanel.astro      (planned)
-│   └── EpisodeCard.astro   (planned)
-└── content/
-    ├── episodes/           Markdown, one per episode
-    ├── map-points/         Markdown, one per location
-    └── words/              Markdown, one per Sanskrit word
-
-public/
-├── styles/global.css
-└── audio/                  MP3s from ElevenLabs
-plan/
-├── master-reference.md     Full design and content decisions
-├── editorial.md            All 11 episodes outlined
-└── arquitectura.md         (planned)
-```
-
----
-
-## Content
-
-All 11 episodes are outlined in `plan/editorial.md`. Primary sources come from [vedabase.cc](https://vedabase.cc).
-
-### Episode list
-
-1. Before Writing — the Vedas as living memory
-2. The Questions That Never Aged — the Upaniṣads
-3. The War That Contains Everything — Mahābhārata
-4. The Dialogue on the Battlefield — Bhagavad-gītā
-5. The Hero's Journey — Rāmāyaṇa
-6. First Contact — Schopenhauer reads the Upaniṣads
-7. Chicago, 1893 — Vivekananda
-8. The Yogi Who Came West — Yogānanda
-9. The Beatles in India — 1968
-10. One Man, 500 Million Books — Prabhupāda
-11. The Words That Stayed — karma, yoga, avatar today
+- **Deploy:** Cloudflare Pages via GitHub Actions CI/CD
+- **Map:** D3 + topojson-client + world-atlas
+- **Planned:** MapLibre GL + Protomaps for detail views
 
 ---
 
@@ -109,7 +69,7 @@ npm run dev      # localhost:4321
 npm run build    # static output → dist/
 ```
 
-Deploy: `wrangler pages deploy dist --project-name vedicworld` (ask before running).
+Deploys automatically on push to `main` via GitHub Actions → Cloudflare Pages.
 
 ---
 
