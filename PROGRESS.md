@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: Mapa en vivo (D3, tierra visible), /words en vivo (11 palabras, aperitivo), nav reducida a 4 secciones, homepage con gancho universitario.
-Siguiente: Revisar con Opus el estado completo antes de construir "The Living Memory".
+Estado: Mapa en vivo (D3, tierra visible), /words en vivo (11 palabras + bridge dual a /sonic y /etymology), nav 4 secciones, homepage con gancho universitario.
+Siguiente: Sesión nueva — construir /etymology con Monier-Williams + datos de veda.harekrsna.cz.
 
 ---
 
@@ -78,11 +78,24 @@ Propuesto en sesión 2026-12-09. Tres componentes:
 - Formato: CSV/JSON con raíz, significado, palabras derivadas en sánscrito, cognados europeos
 - Servir como asset estático en /data/roots.json
 
-**3. Visualización interactiva de etimologías**
-- Formato similar a /words pero organizado por raíz
-- Cada raíz muestra su árbol: palabras sánscritas + equivalentes en 5-6 lenguas modernas
-- Fuente de verificación: veda.harekrsna.cz (CC-BY-SA 3.0) como referencia editorial
-  ⚠️ No usar su estilo ni marco editorial — solo extraer datos verificables
+**3. Visualización interactiva de etimologías** ← PRÓXIMA SESIÓN
+- Formato aperitivo: 20-30 raíces seleccionadas, igual que /words (una raíz por scroll)
+- Cada raíz: significado + árbol de derivados en sánscrito + cognados en 4-5 lenguas
+- Descarga del dataset completo (CSV/JSON) para el lector curioso
+- Fuentes de datos:
+  - **Monier-Williams** Sanskrit-English Dictionary (XML, dominio público, 186.000 entradas) ← fuente principal
+  - **veda.harekrsna.cz** (CC-BY-SA 3.0) — 9 entradas ya extraídas en scratchpad:
+    `etymology_harekrsna.json` — gnosis=jñāna, veda=√vid, karma, dharma, avatar, prana, passion/vasana, gotra, ṛc
+  ⚠️ No usar estilo ni marco editorial del sitio — solo los datos verificables
+- Entradas prioritarias (más impactantes para audiencia occidental):
+  - gnosis (Greek) = jñāna (Sanskrit) ← la más sorprendente
+  - veda = √vid = video, vision, wise, wit
+  - √man → manas, mantra + mind, mental, memory, mens (Latin), menos (Greek)
+  - √stha → sthāna + stand, state, stable, status (Latin), histēmi (Greek)
+  - √dā → dāna + donate, data, dose (Latin), didōmi (Greek)
+  - prana vs Latin anima → animation
+  - dharma = √dhri (no equivalent in Western languages)
+  - √yuj → yoga + yoke, junction, join
 
 ---
 
