@@ -1,61 +1,117 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: Mapa en vivo (D3+TopoJSON), CI/CD funcionando. Contenido editorial en investigación.
-Siguiente: Investigación vedabase por secciones (ver plan en memoria del proyecto).
+Estado: Mapa en vivo (D3, tierra visible), /words en vivo (11 palabras, aperitivo), nav reducida a 4 secciones, homepage con gancho universitario.
+Siguiente: Revisar con Opus el estado completo antes de construir "The Living Memory".
 
-## Concepto
+---
 
-Web profesional sobre la civilización védica — desde los Vedas hasta la presencia
-global hoy — sin tono religioso ni sectario. Cultura, historia, transmisión.
+## Concepto editorial
 
-Modelos de referencia:
-- ORBIS (Stanford) — mapa interactivo como gancho viral
-- The Pudding — datos editoriales visuales, D3, sin vibecoding
-- Atlas Obscura — tono cultural, sin evangelismo
+Web profesional sobre la civilización védica como **sistema holístico de conocimiento**.
+Tono BBC/NatGeo. Nunca sectario, nunca devocional. Para un público universitario occidental sin conocimiento previo.
 
-Diferenciador único: la tradición védica es la única civilización antigua cuyo
-sonido sobrevivió intacto. Sección «Sonic Archaeology».
+**El gancho**: en la universidad te enseñaron Grecia, Roma, Egipto, Mesopotamia. Esta faltó en el programa. Es más antigua que todas ellas. Y nunca paró.
 
-Voz narrativa: ElevenLabs (no graba el usuario).
-Idioma principal: inglés.
-Subtitle: *5,000 Years to Now*
+Modelos de referencia: The Pudding · Atlas Obscura · ORBIS Stanford · Perseus Digital Library
 
-## Secciones (nav actual + propuesta)
+---
 
-1. **The Map** ✅ EN VIVO — D3+TopoJSON, 17 puntos, 3 capas, panel editorial
-2. **The Story** — narrativa episódica, origen hasta hoy
-3. **Sonic Archaeology** — tradición oral, escritura como regresión, mantras como tecnología
-4. **The Epics** — Mahābhārata y Rāmāyaṇa como historia real
-5. **The Long View** *(propuesta)* — sistema de yugas, dónde estamos en el ciclo
-6. **The Transmission** — cómo llegó a Occidente
-7. **You Already Know It** — karma, yoga, avatar, guru en la cultura global
+## Estructura narrativa (lineal, 4 capítulos)
+
+Cada capítulo cierra con una pregunta que el siguiente responde. Nunca más de 150 palabras de prosa seguida. Ritmo variable: golpe → contexto → dato específico → puerta entreabierta.
+
+| Cap | Sección | URL | Estado | Cliffhanger de salida |
+|---|---|---|---|---|
+| 1 | **You Already Know It** | /words | ✅ VIVO | "Cada palabra perdió algo en tránsito. ¿Cómo preservaron el original?" |
+| 2 | **The Living Memory** | /sonic | ✳️ PENDIENTE | "¿Qué estaban transmitiendo con tanta precisión?" |
+| 3 | **The Map** | /map | ✅ VIVO | "Estos lugares son reales. También lo es el conocimiento que vino de ellos." |
+| 4 | **The Story** | /story | ✳️ PENDIENTE | El arco completo — cosmología, yugas, medicina, transmisión |
+
+---
+
+## Estado de páginas
+
+### /words — You Already Know It ✅
+- 11 palabras: Sugar, Zero, Chess, Orange, Yoga, Avatar, Jungle, Thug, Shampoo, Zen, Karma
+- Formato scrollytelling: cadena de transmisión con fechas + historia en 1-2 frases (aperitivo)
+- Bridge narrativo al final → The Living Memory
+- AUM **NO incluido** — no es una palabra cotidiana, pertenece a The Living Memory
+
+### /map — The Map ✅
+- D3 + TopoJSON + world-atlas (sin dependencias externas, sin API key)
+- 17 puntos: 5 Mahābhārata, 5 Rāmāyaṇa, 7 Transmisión Oeste
+- Bug corregido: CSS Astro scoping → colores D3 ahora inline
+- Panel editorial por punto con summary + detail
+
+### /sonic — The Living Memory ✳️ PENDIENTE
+Contenido planificado:
+- El mantra como protocolo de toda la vida (medicina, arquitectura, agricultura, nacimiento, muerte)
+- AUM: el símbolo ॐ es un diagrama de estados de conciencia, no es decorativo ni occidental
+- La escritura como regresión, no como progreso (memoria entrenada más precisa que el manuscrito)
+- SB 1.4.17–25: Vyāsa escribe los Vedas porque la memoria humana se acorta en Kali-yuga
+- La gramática sánscrita como ventana cultural:
+  - Puruṣa: "yo" va en último lugar (uttama puruṣa, "el último/más elevado") — el ego no es el centro
+  - √gam (ir) + ā- prefix = āgam (llegar) — el movimiento es siempre hacia una llegada
+  - Hyas/śvas: la misma palabra para ayer y mañana — el tiempo es cíclico, no lineal
+  - Gavishti (guerra) = "deseo de más vacas" — lo que las guerras eran realmente
+
+### /story — The Story ✳️ PENDIENTE
+Arco completo: cosmología védica, sistema de yugas, el conocimiento que tenían, cómo y por qué llegó hasta hoy.
+
+---
+
+## Proyecto pendiente: Raíces sánscritas (/roots)
+
+Propuesto en sesión 2026-12-09. Tres componentes:
+
+**1. Cómo funciona el sistema de raíces (dhātu)**
+- ~2.000 raíces verbales en el dhātupāṭha de Pāṇini
+- Sistema generativo: una raíz + prefijos/sufijos = cientos de palabras
+- Sanskrit no toma prestado — crea desde dentro (reflejauna civilización que se considera completa)
+- Ejemplo: √vid → veda, vidyā, avidyā + video, vision, wise, wit (en Occidente)
+- Ejemplo: √man → manas, mantra + mind, mental, memory, mens (latín), menos (griego)
+- Ejemplo: √yuj → yoga, yuj + yoke, junction, join
+
+**2. Lista descargable de raíces**
+- Fuente: Monier-Williams Sanskrit-English Dictionary (dominio público, disponible en XML)
+- Formato: CSV/JSON con raíz, significado, palabras derivadas en sánscrito, cognados europeos
+- Servir como asset estático en /data/roots.json
+
+**3. Visualización interactiva de etimologías**
+- Formato similar a /words pero organizado por raíz
+- Cada raíz muestra su árbol: palabras sánscritas + equivalentes en 5-6 lenguas modernas
+- Fuente de verificación: veda.harekrsna.cz (CC-BY-SA 3.0) como referencia editorial
+  ⚠️ No usar su estilo ni marco editorial — solo extraer datos verificables
+
+---
+
+## Principios editoriales fijos
+
+- **Tono**: BBC Civilisations / NatGeo / Atlas Obscura
+- **PIE prohibido**: Proto-Indo-European es hipótesis sin textos atestiguados. Sanskrit es el idioma más antiguo documentado. Nunca "raíz PIE".
+- **Prabhupāda**: fuente de trabajo (cubre el territorio con amplitud, referencia textos primarios). No citado por nombre en el sitio. No superlativo.
+- **Verificación**: dato arqueológico | texto primario verbatim | etimología con cadena documentada
+- **Nunca más de 150 palabras de prosa seguida** sin corte visual
+
+---
 
 ## Técnico
 
-- Stack: Astro + Cloudflare Pages (proyecto `vedicworld`)
-- Dominio: vedicworld.vedabase.cc
-- CI/CD: GitHub Actions → Cloudflare Pages (npm install → build → wrangler)
+- Stack: Astro (static) + Cloudflare Pages (proyecto `vedicworld`)
+- CI/CD: GitHub Actions → wrangler pages deploy, rama main
 - Mapa: D3 + topojson-client + world-atlas (Natural Earth 110m, public domain)
-- Protomaps/MapLibre: paquetes instalados, pendiente API key o R2
-- Repo: github.com/juanmanuelferrera/the_vedic_world, rama main
+- MapLibre GL + PMTiles instalados, pendiente (necesita API key o R2 con archivo .pmtiles)
+- Repo: github.com/juanmanuelferrera/the_vedic_world (público), rama main
 
-## Investigación editorial
-
-Plan completo en memoria del proyecto (Claude memory):
-`project_vedicworld_research.md` — referencias vedabase confirmadas + búsquedas pendientes por sección.
-
-Sesiones de investigación a hacer (una por sección):
-- [ ] The Long View: SB 12.2.1–16 síntomas Kali-yuga, SB 3.11 duración yugas
-- [ ] Sonic Archaeology: SB 1.4.17–25 (Vyāsa escribe por memoria acortada en Kali)
-- [ ] The Story: Bhārata-varṣa, origen civilización védica, teoría aria invertida
-- [ ] The Epics: datos arqueológicos (confirmados: Hastināpura, Dwārakā, Indraprastha)
-- [ ] You Already Know It: palabras sánscritas en inglés/español, raíces PIE
+---
 
 ## Log
 
-- 2026-12-09: Repo creado. Nombre y subtitle confirmados.
-- 2026-12-09: CI/CD configurado (GitHub Actions → Cloudflare Pages).
-- 2026-12-09: Mapa Leaflet → D3+TopoJSON. Zero dependencias externas.
-  17 puntos: 5 Mahābhārata, 5 Rāmāyaṇa, 7 Transmisión. Panel editorial por punto.
-- 2026-12-09: Plan editorial completo en memoria. Protomaps pendiente.
+- 2026-12-09: Repo público. CI/CD. Mapa Leaflet → D3+TopoJSON. 17 puntos.
+- 2026-12-09: /words en vivo. 11 palabras scrollytelling. Bridge narrativo a /sonic.
+- 2026-12-09: Bug mapa corregido (Astro CSS scoping → D3 inline styles).
+- 2026-12-09: Nav reducida a 4. Homepage con gancho universitario.
+- 2026-12-09: PIE eliminado de todo el sitio (hipótesis no probada).
+- 2026-12-09: AUM removido de /words — pertenece a /sonic (The Living Memory).
+- 2026-12-09: Proyecto /roots planificado — Monier-Williams como fuente de datos.
