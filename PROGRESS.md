@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: 3 de 4 capítulos en vivo (/words, /map, /sonic). Flujo narrativo completo hasta /story. Progress tracker activo (localStorage, dots en nav, banner resume en homepage).
-Siguiente: Sesión nueva — construir /story (el arco completo) O revisar /sonic en el navegador y ajustar.
+Estado: Los 4 capítulos EN VIVO (/words, /map, /sonic, /story). Flujo narrativo completo. Progress tracker activo (localStorage). Homepage con "The Guided Sequence" capítulos I–IV.
+Siguiente: Revisar los 4 capítulos en el navegador (vericworld.vedabase.cc) y ajustar. Luego: /etymology con Monier-Williams.
 
 ---
 
@@ -26,7 +26,7 @@ Cada capítulo cierra con una pregunta que el siguiente responde. Nunca más de 
 | 1 | **You Already Know It** | /words | ✅ VIVO | "Estas palabras cruzaron el mundo. Aquí está de dónde vienen." → /map |
 | 2 | **The Map** | /map | ✅ VIVO | "Estos lugares transmitieron algo. Sin escribir ni una palabra." → /sonic |
 | 3 | **The Living Memory** | /sonic | ✅ VIVO | "¿Qué estaban transmitiendo con tanta precisión?" → /story |
-| 4 | **The Story** | /story | ✳️ PENDIENTE | El arco completo — cosmología, yugas, medicina, transmisión |
+| 4 | **The Story** | /story | ✅ VIVO | "La civilización nunca paró. Sigue aquí." → bridge a /map y /words |
 
 ---
 
