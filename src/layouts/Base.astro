@@ -6,12 +6,10 @@ interface Props {
 const { title, description = 'The oldest living civilization. 5,000 years to now.' } = Astro.props;
 
 const nav = [
-  { href: '/map',          label: 'The Map' },
-  { href: '/story',        label: 'The Story' },
-  { href: '/sonic',        label: 'Sonic Archaeology' },
-  { href: '/epics',        label: 'The Epics' },
-  { href: '/transmission', label: 'The Transmission' },
-  { href: '/words',        label: 'You Already Know It' },
+  { href: '/map',   label: 'The Map' },
+  { href: '/story', label: 'The Story' },
+  { href: '/sonic', label: 'The Living Memory' },
+  { href: '/words', label: 'You Already Know It' },
 ];
 
 const path = Astro.url.pathname;
