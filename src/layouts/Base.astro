@@ -1,0 +1,41 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'The oldest living civilization. 5,000 years to now.' } = Astro.props;
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content={description} />
+  <title>{title} — The Vedic World</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles/global.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a href="/" class="site-logo">
+      <span class="logo-main">The Vedic World</span>
+      <span class="logo-sub">5,000 Years to Now</span>
+    </a>
+    <nav>
+      <a href="/map">Map</a>
+      <a href="/story">Story</a>
+      <a href="/sonic">Sonic Archaeology</a>
+      <a href="/epics">Epics</a>
+      <a href="/words">You Already Know It</a>
+    </nav>
+  </header>
+  <main>
+    <slot />
+  </main>
+  <footer class="site-footer">
+    <p>The Vedic World · <a href="https://vedabase.cc">vedabase.cc</a></p>
+  </footer>
+</body>
+</html>

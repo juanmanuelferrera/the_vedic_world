@@ -1,0 +1,18 @@
+{
+  "name": "the-vedic-world",
+  "version": "1.0.0",
+  "description": "The Vedic World — 5,000 Years to Now",
+  "main": "index.js",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "astro": "^7.4.14"
+  }
+}

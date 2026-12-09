@@ -32,8 +32,8 @@ Subtitle: *5,000 Years to Now*
 
 ## Decisiones pendientes
 
-- [ ] Dominio: thevedicworld.com o world.vedabase.cc
-- [ ] Stack: HTML/CSS/JS plano + Cloudflare Pages, o Astro
+- [x] Dominio: vedicworld.vedabase.cc (Cloudflare Pages)
+- [ ] Stack: HTML/CSS/JS plano, o Astro (como astro_vedabase)
 - [ ] Contenido mínimo para lanzar (MVP)
 - [ ] Voz ElevenLabs: estilo, idioma, género
 
