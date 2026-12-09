@@ -472,9 +472,9 @@ const POINTS = [
 }
 </style>
 
+<script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV/XN2GqunU=" crossorigin=""></script>
 <script define:vars={{ POINTS }}>
-import('https://unpkg.com/leaflet@1.9.4/dist/leaflet-src.esm.js').then(({ default: L }) => {
-
+(function () {
   const map = L.map('map', { center: [22, 60], zoom: 4, zoomControl: true });
 
   L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
@@ -553,8 +553,5 @@ import('https://unpkg.com/leaflet@1.9.4/dist/leaflet-src.esm.js').then(({ defaul
       });
     });
   });
-
-}).catch(() => {
-  document.getElementById('map').textContent = 'Map failed to load. Check your connection.';
-});
+})();
 </script>
