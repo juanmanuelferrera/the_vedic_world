@@ -483,25 +483,29 @@ const POINTS = JSON.parse(document.getElementById('map-data').textContent);
   // Ocean sphere
   g.append('path')
     .datum({ type: 'Sphere' })
-    .attr('class', 'ocean')
+    .attr('fill', '#07090f')
     .attr('d', pathGen);
 
-  // Graticule (15° grid)
+  // Graticule (20° grid)
   g.append('path')
     .datum(d3.geoGraticule().step([20, 20])())
-    .attr('class', 'graticule')
+    .attr('fill', 'none')
+    .attr('stroke', '#111c2a')
+    .attr('stroke-width', 0.5)
     .attr('d', pathGen);
 
-  // Land (single merged polygon — fast to render)
+  // Land — inline fill so Astro CSS scoping doesn't block it
   g.append('path')
     .datum(topojson.feature(worldData, worldData.objects.land))
-    .attr('class', 'land')
+    .attr('fill', '#2c4257')
     .attr('d', pathGen);
 
-  // Country borders (mesh between adjacent countries)
+  // Country borders
   g.append('path')
     .datum(topojson.mesh(worldData, worldData.objects.countries, (a, b) => a !== b))
-    .attr('class', 'borders')
+    .attr('fill', 'none')
+    .attr('stroke', '#3d5a73')
+    .attr('stroke-width', 0.7)
     .attr('d', pathGen);
 
   // ── Points ──────────────────────────────────────────────────────────
