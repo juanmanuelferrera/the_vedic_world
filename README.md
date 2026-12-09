@@ -25,14 +25,18 @@ This project documents that story with primary sources, archaeological data, and
 
 ---
 
-## Sections
+## Structure: A Guided Experience
 
-| Section | Status | Description |
-|---|---|---|
-| **The Map** | ✅ Live | Interactive D3 globe — 17 locations across 3 layers: Mahābhārata sites, Rāmāyaṇa sites, and Transmission West (Calcutta 1786 → New York 1966). Click any point for archaeological and historical detail. |
-| **The Story** | Planned | The arc: what this civilization knew, how it organized time, why it matters. Cosmology, yugas, the epics, the long transmission. |
-| **The Living Memory** | Planned | The only ancient civilization whose sound never went silent. Thousands of years of oral transmission without losing a syllable — and why that required no writing. |
-| **You Already Know It** | ✅ Live | Sugar, zero, chess, orange, yoga, avatar, jungle, shampoo, zen, karma — the Sanskrit words already in your language. |
+The site is designed as a **linear narrative** — four chapters that carry the reader through the story without exhaustion. Each chapter ends with a question the next chapter answers.
+
+| Chapter | Section | Status | Hook out |
+|---|---|---|---|
+| 1 | **You Already Know It** | ✅ Live | "Every word lost something in transit. How did they preserve the original?" |
+| 2 | **The Living Memory** | In development | "What were they carrying with such precision?" |
+| 3 | **The Map** | ✅ Live | "These places are real. So is the knowledge that came from them." |
+| 4 | **The Story** | In development | The full arc — cosmology, yugas, medicine, mathematics, transmission |
+
+Editorial principle: **never more than 150 words of continuous prose without a visual break**. The site respects the reader's attention at every unit. No section exhausts. Every section leaves a door open.
 
 ---
 
@@ -47,7 +51,7 @@ This project documents that story with primary sources, archaeological data, and
 
 **The scope:** Vedic civilization as a holistic knowledge system — cosmology, mathematics, medicine, grammar, music, architecture, moral philosophy, the epics, the transmission to the modern West.
 
-**The model:** Schopenhauer reading the Upaniṣads, Thoreau reading the Gītā at Walden Pond, William Jones announcing the shared root of Sanskrit and Latin — the encounter between this civilization and the modern Western mind, documented with primary sources.
+**Prohibited concepts:** Proto-Indo-European (an unproven hypothesis with no attested texts — Sanskrit is the oldest documented member of its language family, not a descendant of a hypothetical ancestor).
 
 ---
 
@@ -57,6 +61,7 @@ This project documents that story with primary sources, archaeological data, and
 - **Typography:** EB Garamond (serif) + Inter (sans) · fluid scale via `clamp()`
 - **Zero decorative effects:** no gradients, no glassmorphism, no vibecoded aesthetics
 - **Map:** D3 + TopoJSON + Natural Earth data (public domain) — no external tile service, no API key
+- **Scrollytelling:** Intersection Observer, no external library
 
 Reference projects: ORBIS (Stanford) · Atlas Obscura · The Pudding · Perseus Digital Library
 
