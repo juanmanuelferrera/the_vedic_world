@@ -138,19 +138,6 @@ const WORDS = [
     ],
     story: 'Taylor Swift\'s Karma has 1.4 billion streams. None of the listeners are thinking about the Upaniṣads. The Upaniṣads are thinking about all of them.',
   },
-  {
-    english: 'OM',
-    sanskrit: 'AUM',
-    sanskrit_note: 'three phonemes + silence — a complete map of consciousness',
-    chain: [
-      { lang: 'Sanskrit',      date: 'c. 1500 BCE',  word: 'AUM'         },
-      { lang: 'Latin script',  date: '19th century', word: 'OM'          },
-      { lang: 'Western yoga',  date: '1960s',        word: 'ॐ (symbol)'  },
-      { lang: 'Global culture',date: '2000s',        word: 'logo · tattoo'},
-    ],
-    story: 'Three sounds and a silence — a complete map of everything the human voice can produce. The logo version has two letters.',
-    isBridge: true,
-  },
 ];
 ---
 <Base title="You Already Know It" description="The Sanskrit words already in your language — sugar, zero, chess, orange, yoga, avatar, jungle, thug, shampoo, karma.">
@@ -168,7 +155,7 @@ const WORDS = [
 
     <!-- Word scenes -->
     {WORDS.map((word, i) => (
-      <section class="word-scene" data-index={i} data-bridge={word.isBridge ? '' : undefined}>
+      <section class="word-scene" data-index={i}>
         <div class="scene-inner">
 
           <!-- English word — the hook -->
