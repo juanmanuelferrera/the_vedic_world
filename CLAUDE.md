@@ -57,6 +57,15 @@ Nota: "Sonic Archaeology" → renombrado a "The Living Memory" (más claro para
 audiencia sin contexto previo). El nav actual en Base.astro dice "Sonic Archaeology"
 — actualizar cuando se construya esa sección.
 
+## Términos y conceptos prohibidos
+
+- **Proto-Indo-European (PIE)**: hipótesis sin un solo texto atestiguado. Nunca usar.
+  Sanskrit es el idioma más antiguo documentado de la familia lingüística que va de
+  Islandia a Bengala. Cuando dos palabras comparten raíz (yoga/yoke, deva/deus/dios),
+  el origen es Sanskrit — no un ancestro hipotético.
+- Nunca citar a Prabhupāda por nombre en el contenido del sitio.
+- Nunca usar tono devocional, predicador o sectario.
+
 ## Principio de selección del material
 
 La pregunta para cada pieza de contenido:
