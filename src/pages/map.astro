@@ -245,7 +245,76 @@ const POINTS = [
 
   </div>
 
+  <!-- Bridge to next chapter -->
+  <section class="map-bridge">
+    <div class="map-bridge-inner">
+      <p class="bridge-label">Chapter II of IV</p>
+      <p class="bridge-statement">
+        Every one of these places existed. The cities were built. The routes were traveled.
+        The knowledge changed hands across continents.
+      </p>
+      <p class="bridge-question">
+        It was transmitted for three thousand years without writing a word of it down.
+        In sound. How that was possible — and what it changed — is the next question.
+      </p>
+      <a href="/sonic" class="bridge-cta">Continue: The Living Memory →</a>
+    </div>
+  </section>
+
 </Base>
+
+<style is:inline>
+.map-bridge {
+  background: var(--canvas);
+  border-top: 1px solid var(--line);
+  padding: 6rem 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+.map-bridge-inner {
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.bridge-label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0;
+}
+.map-bridge .bridge-statement {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.5vw, 1.625rem);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0;
+}
+.map-bridge .bridge-question {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--body);
+  margin: 0;
+}
+.map-bridge .bridge-cta {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--canvas);
+  background: var(--accent);
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  transition: opacity 150ms ease;
+  align-self: flex-start;
+  margin-top: 0.5rem;
+}
+.map-bridge .bridge-cta:hover { opacity: 0.85; }
+</style>
 
 <style>
 /* ── Layout ──────────────────────────────────────────────────────────── */

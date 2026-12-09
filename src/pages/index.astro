@@ -56,8 +56,11 @@ const sections = [
           continuously transmitted in human history. It never stopped.
         </p>
         <div class="hero-cta">
-          <a href="/map" class="btn btn-primary">Explore the Map</a>
-          <a href="/story" class="btn btn-quiet">Start the Story</a>
+          <a href="/words" class="btn btn-primary" id="hero-start">Start from the beginning</a>
+        </div>
+        <div id="resume-banner" aria-live="polite">
+          <span class="resume-label">You left off at: <strong id="resume-chapter"></strong></span>
+          <a href="#" class="resume-link" id="resume-link">Continue reading →</a>
         </div>
       </div>
       <hr class="rule" />
@@ -109,6 +112,44 @@ const sections = [
   </section>
 
 </Base>
+
+<script>
+// ── Resume from last visited chapter ────────────────────────────────
+const CHAPTERS: Array<{ href: string; label: string }> = [
+  { href: '/words', label: 'You Already Know It' },
+  { href: '/map',   label: 'The Map' },
+  { href: '/sonic', label: 'The Living Memory' },
+  { href: '/story', label: 'The Story' },
+];
+
+function getRead(): string[] {
+  try { return JSON.parse(localStorage.getItem('vw_read') || '[]'); }
+  catch { return []; }
+}
+
+const read = getRead();
+
+if (read.length > 0) {
+  // Find the furthest chapter visited
+  const lastIdx = CHAPTERS.reduce((max, ch, i) => read.includes(ch.href) ? i : max, -1);
+  if (lastIdx >= 0) {
+    const last = CHAPTERS[lastIdx];
+    // Suggest next chapter if there is one, else the last one
+    const next = CHAPTERS[lastIdx + 1] ?? last;
+    const banner = document.getElementById('resume-banner');
+    const label  = document.getElementById('resume-chapter');
+    const link   = document.getElementById('resume-link') as HTMLAnchorElement | null;
+    if (banner && label && link) {
+      label.textContent = lastIdx + 1 < CHAPTERS.length ? next.label : last.label;
+      link.href = next.href;
+      link.textContent = lastIdx + 1 < CHAPTERS.length
+        ? `Continue: ${next.label} →`
+        : `Re-read: ${last.label} →`;
+      banner.classList.add('show');
+    }
+  }
+}
+</script>
 
 <style>
 
@@ -274,4 +315,34 @@ const sections = [
   .section-card:last-child { border-bottom: 0; }
   .section-card:not(:last-child) { border-bottom: 1px solid var(--line) !important; }
 }
+
+/* ── Resume banner ─────────────────────────────────────────────────────── */
+#resume-banner {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  padding: 1rem 1.5rem;
+  margin-top: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+#resume-banner.show { display: flex; }
+.resume-label {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--body);
+}
+.resume-label strong { color: var(--ink); }
+.resume-link {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.resume-link:hover { text-decoration: underline; }
 </style>
