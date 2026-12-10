@@ -66,7 +66,7 @@ const total = places.length + disciplines.length + people.length;
             <span class="card-type">{d.data.type}</span>
             <strong class="card-name serif">{d.data.name}</strong>
             <span class="card-tagline">{d.data.tagline}</span>
-            {d.data.world_first && <span class="card-badge">First in history</span>}
+            {d.data.world_first && <span class="card-badge">★ World first</span>}
           </a>
         ))}
       </div>
@@ -205,10 +205,13 @@ const total = places.length + disciplines.length + people.length;
   gap: 0.3rem;
   padding: 1.1rem 1.25rem;
   background: var(--surface);
+  border-left: 3px solid transparent;
   text-decoration: none;
-  transition: background 150ms ease;
+  transition: background 150ms ease, border-color 150ms ease;
 }
 .topic-card:hover { background: var(--sunken); }
+.topic-card:hover .card-name { color: var(--accent); }
+.topic-card[data-worldfirst] { border-left-color: var(--accent); }
 .topic-card[hidden] { display: none !important; }
 
 .card-type {
@@ -230,12 +233,17 @@ const total = places.length + disciplines.length + people.length;
   margin-top: 0.1rem;
 }
 .card-badge {
-  margin-top: 0.4rem;
-  font-size: 0.7rem;
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.2rem 0.5rem;
+  font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 3px;
+  align-self: flex-start;
 }
 .no-results {
   color: var(--muted);
