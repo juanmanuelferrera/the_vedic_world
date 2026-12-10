@@ -24,6 +24,7 @@ const places = defineCollection({
     connections:      z.array(z.string()).default([]),  // place ids
     vedabase_refs:    z.array(z.string()).default([]),  // e.g. "SB 7.14.30"
     tagline:          z.string(),
+    tagline_es:       z.string().optional(),
     draft:            z.boolean().default(false),
   }),
 });
@@ -51,6 +52,7 @@ const disciplines = defineCollection({
     connections:      z.array(z.string()).default([]),  // discipline ids
     vedabase_refs:    z.array(z.string()).default([]),
     tagline:          z.string(),
+    tagline_es:       z.string().optional(),
     draft:            z.boolean().default(false),
   }),
 });
@@ -69,6 +71,7 @@ const people = defineCollection({
     works:            z.array(z.string()).default([]),
     vedabase_refs:    z.array(z.string()).default([]),
     tagline:          z.string(),
+    tagline_es:       z.string().optional(),
     draft:            z.boolean().default(false),
   }),
 });

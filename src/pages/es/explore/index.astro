@@ -1,0 +1,189 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import { t } from '../../../lib/i18n';
+
+const lang = 'es' as const;
+
+const places      = (await getCollection('places')).filter(e => !e.data.draft);
+const disciplines = (await getCollection('disciplines')).filter(e => !e.data.draft);
+const people      = (await getCollection('people')).filter(e => !e.data.draft);
+
+const sortByName = (a: any, b: any) => a.data.name.localeCompare(b.data.name);
+places.sort(sortByName);
+disciplines.sort(sortByName);
+people.sort(sortByName);
+
+const total = places.length + disciplines.length + people.length;
+---
+
+<Base title={t(lang, 'explore.title')} lang={lang}>
+  <div class="shell explore-shell">
+
+    <header class="explore-head">
+      <h1 class="serif explore-title">{t(lang, 'explore.title')}</h1>
+      <p class="explore-sub">La civilización védica — {total} {t(lang, 'explore.stats.topics')}</p>
+    </header>
+
+    <div class="explore-search">
+      <input type="search" id="topic-search" placeholder={t(lang, 'explore.search')} autocomplete="off" aria-label={t(lang, 'explore.search')} />
+    </div>
+
+    <p class="explore-stats" id="explore-stats">{total} {t(lang, 'explore.stats.topics')} · {places.length} {t(lang, 'explore.stats.places')} · {disciplines.length} {t(lang, 'explore.stats.disciplines')} · {people.length} {t(lang, 'explore.stats.people')}</p>
+
+    <section class="topic-section" data-section="disciplines">
+      <h2 class="section-heading">{t(lang, 'section.disciplines')}</h2>
+      <div class="topic-grid">
+        {disciplines.map(d => (
+          <a href={`/es/discipline/${d.data.id}`} class="topic-card" data-name={d.data.name.toLowerCase()} data-tagline={(d.data.tagline_es ?? d.data.tagline).toLowerCase()}>
+            <span class="card-type">{d.data.type}</span>
+            <strong class="card-name serif">{d.data.name}</strong>
+            <span class="card-tagline">{d.data.tagline_es ?? d.data.tagline}</span>
+            {d.data.world_first && <span class="card-badge">{t(lang, 'badge.first_history')}</span>}
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="topic-section" data-section="places">
+      <h2 class="section-heading">{t(lang, 'section.places')}</h2>
+      <div class="topic-grid">
+        {places.map(p => (
+          <a href={`/es/place/${p.data.id}`} class="topic-card" data-name={p.data.name.toLowerCase()} data-tagline={(p.data.tagline_es ?? p.data.tagline).toLowerCase()}>
+            <span class="card-type">{p.data.type.replace(/-/g, ' ')}</span>
+            <strong class="card-name serif">{p.data.name}</strong>
+            <span class="card-tagline">{p.data.tagline_es ?? p.data.tagline}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="topic-section" data-section="people">
+      <h2 class="section-heading">{t(lang, 'section.people')}</h2>
+      <div class="topic-grid">
+        {people.map(p => (
+          <a href={`/es/person/${p.data.id}`} class="topic-card" data-name={p.data.name.toLowerCase()} data-tagline={(p.data.tagline_es ?? p.data.tagline).toLowerCase()}>
+            <span class="card-type">{p.data.dates}</span>
+            <strong class="card-name serif">{p.data.name}</strong>
+            <span class="card-tagline">{p.data.tagline_es ?? p.data.tagline}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+  </div>
+</Base>
+
+<style>
+.explore-shell { padding-block: 2.5rem 5rem; }
+
+.explore-head { margin-bottom: 2rem; }
+.explore-title { font-size: var(--text-headline); line-height: 1.1; color: var(--ink); margin-bottom: 0.4rem; }
+.explore-sub { color: var(--muted); font-size: var(--text-lead); }
+
+.explore-search { margin-bottom: 0.75rem; }
+.explore-search input {
+  width: 100%;
+  max-width: 36rem;
+  padding: 0.65rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  color: var(--ink);
+  font-size: 1rem;
+  font-family: var(--font-sans);
+}
+.explore-search input::placeholder { color: var(--muted); }
+.explore-search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-color: transparent; }
+
+.explore-stats { color: var(--muted); font-size: 0.85rem; margin-bottom: 3rem; }
+
+.topic-section { margin-bottom: 4rem; }
+.topic-section[hidden] { display: none; }
+
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: var(--text-section);
+  color: var(--ink);
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.topic-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.topic-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--surface);
+  text-decoration: none;
+  transition: background 150ms ease;
+}
+.topic-card:hover { background: var(--sunken); }
+.topic-card[hidden] { display: none !important; }
+
+.card-type {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.card-name {
+  font-size: 1.15rem;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.card-tagline {
+  font-size: 0.85rem;
+  color: var(--body);
+  line-height: 1.4;
+  margin-top: 0.1rem;
+}
+.card-badge {
+  margin-top: 0.4rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+</style>
+
+<script>
+const input = document.getElementById('topic-search') as HTMLInputElement;
+const cards = document.querySelectorAll<HTMLElement>('.topic-card');
+const statsEl = document.getElementById('explore-stats');
+const totalAll = cards.length;
+
+input?.addEventListener('input', () => {
+  const q = input.value.toLowerCase().trim();
+  let visible = 0;
+  cards.forEach(card => {
+    const match = !q
+      || (card.dataset.name ?? '').includes(q)
+      || (card.dataset.tagline ?? '').includes(q);
+    card.hidden = !match;
+    if (match) visible++;
+  });
+  document.querySelectorAll<HTMLElement>('.topic-section').forEach(section => {
+    const count = section.querySelectorAll('.topic-card:not([hidden])').length;
+    section.hidden = count === 0;
+  });
+  if (statsEl) {
+    statsEl.textContent = q
+      ? `${visible} de ${totalAll} temas coinciden con "${q}"`
+      : `${totalAll} temas`;
+  }
+});
+</script>

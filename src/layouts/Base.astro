@@ -1,20 +1,28 @@
 ---
+import { t, type Lang } from '../lib/i18n';
+
 interface Props {
   title: string;
   description?: string;
+  lang?: Lang;
 }
-const { title, description = 'The oldest living civilization. 5,000 years to now.' } = Astro.props;
+const { title, description = 'The oldest living civilization. 5,000 years to now.', lang = 'en' } = Astro.props;
 
 const nav = [
-  { href: '/explore', label: 'Explore' },
-  { href: '/map',     label: 'The Map' },
+  { href: lang === 'es' ? '/es/explore' : '/explore', label: t(lang, 'nav.explore') },
+  { href: '/map', label: t(lang, 'nav.map') },
 ];
 
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+
+const switchUrl = lang === 'en'
+  ? `/es${path}`
+  : (path.replace(/^\/es/, '') || '/');
+const switchLabel = t(lang, 'lang.switch');
 ---
 <!DOCTYPE html>
-<html lang="en">
+<html lang={lang}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -46,6 +54,7 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
             <span class="nav-dot" aria-hidden="true"></span>
           </a>
         ))}
+        <a href={switchUrl} class="lang-switch" aria-label={`Switch to ${switchLabel}`}>{switchLabel}</a>
       </nav>
     </div>
   </header>
@@ -105,6 +114,20 @@ const isCurrent = (href: string) => path === href || (href !== '/' && path.start
   background: var(--accent);
   opacity: 1;
 }
+
+.lang-switch {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  transition: color 150ms, border-color 150ms;
+  margin-left: 0.5rem;
+}
+.lang-switch:hover { color: var(--accent); border-color: var(--accent); }
 </style>
 
 <script>
