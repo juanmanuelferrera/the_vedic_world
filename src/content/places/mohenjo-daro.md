@@ -12,6 +12,8 @@ disciplines:
   - ecology
 people: []
 tagline: "Built before the pyramids. Abandoned before Rome was founded. Still not fully explained."
+image: /images/topics/mohenjo-daro.jpg
+image_caption: "Mohenjo-daro, Sindh. Excavated 1922. © Wikimedia Commons"
 draft: false
 ---
 

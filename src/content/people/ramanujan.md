@@ -12,6 +12,8 @@ works:
   - "Collected Papers of Srinivasa Ramanujan (1927)"
   - "Lost Notebook (1976, rediscovered)"
 tagline: "He had no formal training. G.H. Hardy called him the most extraordinary mathematician in history."
+image: /images/topics/ramanujan.jpg
+image_caption: "Srinivasa Ramanujan, c. 1913. © Wikimedia Commons"
 draft: false
 ---
 

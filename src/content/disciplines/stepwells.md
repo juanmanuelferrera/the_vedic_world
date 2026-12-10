@@ -10,6 +10,8 @@ world_first: "The most architecturally elaborate water management system in the 
 connections: [vastu-city-planning, ecology, krsi-sastra]
 vedabase_refs: []
 tagline: "They built staircases down to the water table. No other civilization thought to do this."
+image: /images/topics/stepwells.jpg
+image_caption: "Rāṇī kī Vāv, Patan, Gujarat. c. 1063 CE. UNESCO World Heritage Site. © Wikimedia Commons"
 draft: false
 ---
 

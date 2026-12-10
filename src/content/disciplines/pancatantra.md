@@ -10,6 +10,8 @@ world_first: "Most translated book in history after the Bible — 50+ languages 
 connections: [grammar, oral-tradition, political-philosophy]
 vedabase_refs: []
 tagline: "Aesop didn't write those fables. He inherited them."
+image: /images/topics/pancatantra.jpg
+image_caption: "Pañcatantra manuscript page. © Wikimedia Commons"
 draft: false
 ---
 

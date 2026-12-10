@@ -10,6 +10,8 @@ world_first: "Infinite series expansions and calculus — 300 years before Newto
 connections: [mathematics, astronomy, sulbasutras, chandas]
 vedabase_refs: []
 tagline: "Newton discovered calculus in 1666. Mādhava solved the same problems in 1380."
+image: /images/topics/kerala-school.jpg
+image_caption: "Kerala school lineage chart. © Wikimedia Commons"
 draft: false
 ---
 
