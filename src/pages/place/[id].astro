@@ -314,7 +314,7 @@ const connected = (place.connected || [])
       <input type="range" class="mb-volume" id="mb-volume" min="0" max="1" step="0.05" value="0.4" aria-label="Volume">
     </div>
     <audio id="aarti-audio" loop preload="none"
-      src="https://upload.wikimedia.org/wikipedia/commons/8/84/Samuel_Corwin_-_02_-_Shiva_Worship_Ceremony_Varanasi.ogg">
+      src="https://upload.wikimedia.org/wikipedia/commons/0/02/Samuel_Corwin_-_04_-_Sunrise_Ceremony_at_Panchganga_Ghat_Varanasi.ogg">
     </audio>
   )}
 
@@ -481,6 +481,7 @@ const connected = (place.connected || [])
   padding: 7rem clamp(2rem, 5vw, 5rem);
   position: relative;
   overflow: hidden;
+  scroll-margin-top: var(--header-h, 60px);
 }
 
 .ch-inner {
@@ -955,9 +956,9 @@ if (movieBar) {
       raf = requestAnimationFrame(tick);
     }
 
-    function goTo(i: number) {
+    function goTo(i: number, instant = false) {
       idx = Math.max(0, Math.min(chs.length - 1, i));
-      chs[idx].scrollIntoView({ behavior: 'smooth' });
+      chs[idx].scrollIntoView({ behavior: instant ? 'instant' : 'smooth', block: 'start' });
       chElapsed = 0;
       if (playing) startTick();
       updateLabel();
@@ -1017,12 +1018,11 @@ if (movieBar) {
       });
     }
 
-    // Show bar + start player
+    // Show bar + scroll to chapter 0 + start player
     setTimeout(() => {
       movieBar.style.opacity = '1';
-      updateLabel();
-      startTick();
-    }, 1500);
+      goTo(0, false);   // scroll to chapter 0 smoothly on load
+    }, 800);
   }
 }
 </script>
