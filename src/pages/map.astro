@@ -810,8 +810,9 @@ const POINTS = JSON.parse(document.getElementById('map-data').textContent);
         if (d.id !== activeId) d3.select(this).attr('r', 7 / currentK);
         const tt = document.getElementById('map-tooltip');
         if (!tt) return;
+        const tagRest = d.tag.includes(' · ') ? d.tag.split(' · ').slice(1).join(' · ') : d.tag;
         tt.innerHTML =
-          `<div class="tt-tag">${d.tag}</div>` +
+          (tagRest ? `<div class="tt-tag">${tagRest}</div>` : '') +
           `<div class="tt-name">${d.name}</div>` +
           `<div class="tt-summary">${d.summary}</div>`;
         const layout = document.querySelector<HTMLElement>('.map-layout');
