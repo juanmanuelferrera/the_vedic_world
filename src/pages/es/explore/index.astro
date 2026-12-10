@@ -29,13 +29,43 @@ const total = places.length + disciplines.length + people.length;
       <input type="search" id="topic-search" placeholder={t(lang, 'explore.search')} autocomplete="off" aria-label={t(lang, 'explore.search')} />
     </div>
 
+    <div class="filters" id="filters">
+      <div class="filter-row" role="group" aria-label="Colección">
+        <button class="filter-chip active" data-filter="collection" data-value="all">
+          {t(lang, 'filter.all')} <span class="chip-count"></span>
+        </button>
+        <button class="filter-chip" data-filter="collection" data-value="disciplines">
+          {t(lang, 'section.disciplines')} <span class="chip-count"></span>
+        </button>
+        <button class="filter-chip" data-filter="collection" data-value="places">
+          {t(lang, 'section.places')} <span class="chip-count"></span>
+        </button>
+        <button class="filter-chip" data-filter="collection" data-value="people">
+          {t(lang, 'section.people')} <span class="chip-count"></span>
+        </button>
+      </div>
+      <div class="filter-row" id="type-filters" role="group" aria-label="Tipo">
+        <button class="filter-chip filter-special" data-filter="worldfirst" data-value="true">
+          {t(lang, 'filter.world_firsts')} <span class="chip-count"></span>
+        </button>
+      </div>
+    </div>
+
     <p class="explore-stats" id="explore-stats">{total} {t(lang, 'explore.stats.topics')} · {places.length} {t(lang, 'explore.stats.places')} · {disciplines.length} {t(lang, 'explore.stats.disciplines')} · {people.length} {t(lang, 'explore.stats.people')}</p>
 
     <section class="topic-section" data-section="disciplines">
       <h2 class="section-heading">{t(lang, 'section.disciplines')}</h2>
       <div class="topic-grid">
         {disciplines.map(d => (
-          <a href={`/es/discipline/${d.data.id}`} class="topic-card" data-name={d.data.name.toLowerCase()} data-tagline={(d.data.tagline_es ?? d.data.tagline).toLowerCase()}>
+          <a
+            href={`/es/discipline/${d.data.id}`}
+            class="topic-card"
+            data-name={d.data.name.toLowerCase()}
+            data-tagline={(d.data.tagline_es ?? d.data.tagline).toLowerCase()}
+            data-collection="disciplines"
+            data-type={d.data.type}
+            data-worldfirst={d.data.world_first ? 'true' : undefined}
+          >
             <span class="card-type">{d.data.type}</span>
             <strong class="card-name serif">{d.data.name}</strong>
             <span class="card-tagline">{d.data.tagline_es ?? d.data.tagline}</span>
@@ -49,7 +79,14 @@ const total = places.length + disciplines.length + people.length;
       <h2 class="section-heading">{t(lang, 'section.places')}</h2>
       <div class="topic-grid">
         {places.map(p => (
-          <a href={`/es/place/${p.data.id}`} class="topic-card" data-name={p.data.name.toLowerCase()} data-tagline={(p.data.tagline_es ?? p.data.tagline).toLowerCase()}>
+          <a
+            href={`/es/place/${p.data.id}`}
+            class="topic-card"
+            data-name={p.data.name.toLowerCase()}
+            data-tagline={(p.data.tagline_es ?? p.data.tagline).toLowerCase()}
+            data-collection="places"
+            data-type={p.data.type}
+          >
             <span class="card-type">{p.data.type.replace(/-/g, ' ')}</span>
             <strong class="card-name serif">{p.data.name}</strong>
             <span class="card-tagline">{p.data.tagline_es ?? p.data.tagline}</span>
@@ -62,7 +99,14 @@ const total = places.length + disciplines.length + people.length;
       <h2 class="section-heading">{t(lang, 'section.people')}</h2>
       <div class="topic-grid">
         {people.map(p => (
-          <a href={`/es/person/${p.data.id}`} class="topic-card" data-name={p.data.name.toLowerCase()} data-tagline={(p.data.tagline_es ?? p.data.tagline).toLowerCase()}>
+          <a
+            href={`/es/person/${p.data.id}`}
+            class="topic-card"
+            data-name={p.data.name.toLowerCase()}
+            data-tagline={(p.data.tagline_es ?? p.data.tagline).toLowerCase()}
+            data-collection="people"
+            data-type="person"
+          >
             <span class="card-type">{p.data.dates}</span>
             <strong class="card-name serif">{p.data.name}</strong>
             <span class="card-tagline">{p.data.tagline_es ?? p.data.tagline}</span>
@@ -95,6 +139,43 @@ const total = places.length + disciplines.length + people.length;
 }
 .explore-search input::placeholder { color: var(--muted); }
 .explore-search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-color: transparent; }
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+.filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.filter-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.75rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  color: var(--body);
+  font-size: 0.8rem;
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: background 120ms, border-color 120ms, color 120ms;
+  white-space: nowrap;
+}
+.filter-chip:hover { border-color: var(--accent); color: var(--ink); }
+.filter-chip.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0d0c0a;
+  font-weight: 600;
+}
+.filter-chip.filter-special { border-color: var(--accent); color: var(--accent); }
+.filter-chip.filter-special.active { background: var(--accent); color: #0d0c0a; }
+.chip-count { font-size: 0.72rem; opacity: 0.75; }
 
 .explore-stats { color: var(--muted); font-size: 0.85rem; margin-bottom: 3rem; }
 
@@ -158,32 +239,146 @@ const total = places.length + disciplines.length + people.length;
   text-transform: uppercase;
   color: var(--accent);
 }
+.no-results {
+  color: var(--muted);
+  text-align: center;
+  padding: 3rem 0;
+  font-size: 1rem;
+}
 </style>
 
 <script>
-const input = document.getElementById('topic-search') as HTMLInputElement;
-const cards = document.querySelectorAll<HTMLElement>('.topic-card');
+const noResultsText = 'No se encontraron temas.';
+
+const state = {
+  search: '',
+  collection: 'all',
+  types: new Set<string>(),
+  worldFirst: false,
+};
+
+const cards = Array.from(document.querySelectorAll<HTMLElement>('.topic-card'));
+const sections = document.querySelectorAll<HTMLElement>('.topic-section');
+const searchInput = document.getElementById('topic-search') as HTMLInputElement;
 const statsEl = document.getElementById('explore-stats');
 const totalAll = cards.length;
 
-input?.addEventListener('input', () => {
-  const q = input.value.toLowerCase().trim();
+function matches(card: HTMLElement): boolean {
+  const name = card.dataset.name ?? '';
+  const tagline = card.dataset.tagline ?? '';
+  const collection = card.dataset.collection ?? '';
+  const type = card.dataset.type ?? '';
+  const isWorldFirst = card.dataset.worldfirst === 'true';
+
+  if (state.search && !name.includes(state.search) && !tagline.includes(state.search)) return false;
+  if (state.collection !== 'all' && collection !== state.collection) return false;
+  if (state.types.size > 0 && !state.types.has(type)) return false;
+  if (state.worldFirst && !isWorldFirst) return false;
+  return true;
+}
+
+function render() {
   let visible = 0;
   cards.forEach(card => {
-    const match = !q
-      || (card.dataset.name ?? '').includes(q)
-      || (card.dataset.tagline ?? '').includes(q);
-    card.hidden = !match;
-    if (match) visible++;
+    const show = matches(card);
+    card.hidden = !show;
+    if (show) visible++;
   });
-  document.querySelectorAll<HTMLElement>('.topic-section').forEach(section => {
-    const count = section.querySelectorAll('.topic-card:not([hidden])').length;
-    section.hidden = count === 0;
+
+  sections.forEach(section => {
+    section.hidden = section.querySelectorAll('.topic-card:not([hidden])').length === 0;
   });
-  if (statsEl) {
-    statsEl.textContent = q
-      ? `${visible} de ${totalAll} temas coinciden con "${q}"`
-      : `${totalAll} temas`;
+
+  let noResults = document.getElementById('no-results') as HTMLElement | null;
+  if (!noResults) {
+    noResults = document.createElement('p');
+    noResults.id = 'no-results';
+    noResults.className = 'no-results';
+    noResults.textContent = noResultsText;
+    document.querySelector('.explore-shell')?.appendChild(noResults);
   }
+  noResults.hidden = visible > 0;
+
+  if (statsEl) {
+    statsEl.textContent = state.search
+      ? `${visible} de ${totalAll} temas coinciden con "${state.search}"`
+      : `${visible} temas`;
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-filter="collection"]').forEach(chip => {
+    const val = chip.dataset.value!;
+    const count = val === 'all'
+      ? cards.filter(c => !c.hidden).length
+      : cards.filter(c => !c.hidden && c.dataset.collection === val).length;
+    const countEl = chip.querySelector('.chip-count');
+    if (countEl) countEl.textContent = count > 0 ? String(count) : '';
+  });
+}
+
+function buildTypeFilters() {
+  const typeCounts = new Map<string, number>();
+  cards.forEach(card => {
+    const t = card.dataset.type;
+    if (t && card.dataset.collection !== 'people') {
+      typeCounts.set(t, (typeCounts.get(t) ?? 0) + 1);
+    }
+  });
+
+  const container = document.getElementById('type-filters')!;
+  const worldFirstBtn = container.querySelector<HTMLElement>('[data-filter="worldfirst"]')!;
+
+  const wfCount = cards.filter(c => c.dataset.worldfirst === 'true').length;
+  const wfCountEl = worldFirstBtn.querySelector('.chip-count');
+  if (wfCountEl) wfCountEl.textContent = String(wfCount);
+
+  const sorted = [...typeCounts.entries()].sort((a, b) => b[1] - a[1]);
+  sorted.forEach(([type, count]) => {
+    const btn = document.createElement('button');
+    btn.className = 'filter-chip';
+    btn.dataset.filter = 'type';
+    btn.dataset.value = type;
+    const label = type.replace(/-/g, ' ');
+    btn.innerHTML = `${label.charAt(0).toUpperCase() + label.slice(1)} <span class="chip-count">${count}</span>`;
+    container.insertBefore(btn, worldFirstBtn);
+  });
+}
+
+searchInput?.addEventListener('input', () => {
+  state.search = searchInput.value.toLowerCase().trim();
+  render();
 });
+
+document.getElementById('filters')?.addEventListener('click', e => {
+  const chip = (e.target as Element).closest<HTMLElement>('.filter-chip');
+  if (!chip) return;
+  const filter = chip.dataset.filter!;
+  const value = chip.dataset.value!;
+
+  if (filter === 'collection') {
+    state.collection = value;
+    state.types.clear();
+    state.worldFirst = false;
+    document.querySelectorAll<HTMLElement>('[data-filter="type"]').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll<HTMLElement>('[data-filter="worldfirst"]').forEach(c => c.classList.remove('active'));
+    document.querySelectorAll<HTMLElement>('[data-filter="collection"]').forEach(c => {
+      c.classList.toggle('active', c.dataset.value === value);
+    });
+  } else if (filter === 'type') {
+    if (state.types.has(value)) {
+      state.types.delete(value);
+      chip.classList.remove('active');
+    } else {
+      state.types.add(value);
+      chip.classList.add('active');
+    }
+  } else if (filter === 'worldfirst') {
+    state.worldFirst = !state.worldFirst;
+    chip.classList.toggle('active', state.worldFirst);
+  }
+
+  render();
+});
+
+buildTypeFilters();
+render();
 </script>

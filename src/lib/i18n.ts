@@ -25,6 +25,11 @@ export const ui = {
     'article.section.people': 'person',
     'badge.first_history': 'First in history',
     'lang.switch': 'ES',
+    'filter.all': 'All',
+    'filter.world_firsts': '★ World Firsts',
+    'filter.no_results': 'No topics found.',
+    'filter.match': 'match',
+    'filter.of': 'of',
   },
   es: {
     'nav.explore': 'Explorar',
@@ -50,6 +55,11 @@ export const ui = {
     'article.section.people': 'persona',
     'badge.first_history': 'Primero en la historia',
     'lang.switch': 'EN',
+    'filter.all': 'Todos',
+    'filter.world_firsts': '★ Primeros en la historia',
+    'filter.no_results': 'No se encontraron temas.',
+    'filter.match': 'coinciden',
+    'filter.of': 'de',
   },
 } as const;
 
