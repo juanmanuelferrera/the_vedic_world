@@ -16,6 +16,7 @@ const VARANASI_THEMES = [
     label: 'The River',
     hook: '3,000 years of fire',
     color: '#e06b2a',
+    doorImage: 'https://upload.wikimedia.org/wikipedia/commons/9/9a/Ganga_Aarti_Varanasi.jpg',
     chapters: [
       {
         type: 'image',
@@ -43,6 +44,7 @@ const VARANASI_THEMES = [
     label: 'The Debate',
     hook: 'The philosopher who changed his mind',
     color: '#8ab5c8',
+    doorImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Ghats_of_Varanasi_During_Night_67.jpg/1280px-Ghats_of_Varanasi_During_Night_67.jpg',
     chapters: [
       {
         type: 'quote',
@@ -71,6 +73,7 @@ const VARANASI_THEMES = [
     label: 'The Medicine',
     hook: '1,120 diseases — 6th century BCE',
     color: '#7ea8c4',
+    doorImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Varanasi_2010_ghats3.jpg/1280px-Varanasi_2010_ghats3.jpg',
     chapters: [
       {
         type: 'image',
@@ -90,6 +93,7 @@ const VARANASI_THEMES = [
     label: 'The Music',
     hook: 'Sound calibrated to time of day',
     color: '#c47c3a',
+    doorBg: '#0d0800',
     chapters: [
       {
         type: 'typo',
@@ -109,6 +113,7 @@ const VARANASI_THEMES = [
     label: 'The Schools',
     hook: 'The same texts. The same river.',
     color: '#d4a853',
+    doorImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/13th-century_Cikitsa-sara-sangraha%2C_Vangasena%2C_medical_text%2C_Sanskrit%2C_palm_leaf_manuscript.jpg/1280px-13th-century_Cikitsa-sara-sangraha%2C_Vangasena%2C_medical_text%2C_Sanskrit%2C_palm_leaf_manuscript.jpg',
     chapters: [
       {
         type: 'image',
@@ -139,30 +144,31 @@ const connected = (place.connected || [])
     <>
       {/* City Overview */}
       <section class="city-overview" id="city-overview">
-        <div
-          class="city-bg"
-          style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/b/bd/Ganga_aarti_at_Varanasi.jpg')"
-        />
-        <div class="city-overlay" />
-        <div class="city-content">
-          <div class="city-meta">
-            <p class="city-tag" style={`color: ${place.color}`}>{place.tag}</p>
-            <h1 class="city-name">{place.name}</h1>
-            <p class="city-line">The city where India argued with itself for 3,000 years.</p>
-          </div>
-          <nav class="city-doors" aria-label="Choose a theme">
-            {VARANASI_THEMES.map(theme => (
-              <button
-                class="city-door"
-                data-theme={theme.id}
-                style={`--door-color: ${theme.color}`}
-              >
+        <header class="city-header">
+          <p class="city-tag" style={`color: ${place.color}`}>{place.tag}</p>
+          <h1 class="city-name">{place.name}</h1>
+          <p class="city-line">The city where India argued with itself for 3,000 years.</p>
+        </header>
+        <nav class="city-doors" aria-label="Choose a theme">
+          {VARANASI_THEMES.map(theme => (
+            <button
+              class="city-door"
+              data-theme={theme.id}
+              style={[
+                `--door-color: ${theme.color}`,
+                (theme as any).doorImage ? `background-image: url('${(theme as any).doorImage}')` : '',
+                (theme as any).doorBg    ? `background-color: ${(theme as any).doorBg}` : '',
+              ].filter(Boolean).join('; ')}
+            >
+              <div class="door-tint" />
+              <div class="door-content">
                 <span class="door-label">{theme.label}</span>
                 <span class="door-hook">{theme.hook}</span>
-              </button>
-            ))}
-          </nav>
-        </div>
+                <span class="door-enter">Enter →</span>
+              </div>
+            </button>
+          ))}
+        </nav>
       </section>
 
       {/* Back button — fixed, hidden until inside a theme */}
@@ -170,10 +176,11 @@ const connected = (place.connected || [])
 
       {/* Theme views */}
       {VARANASI_THEMES.map(theme => (
-        <div class="theme-view" id={`theme-${theme.id}`}>
-          {theme.chapters.map(ch => (
+        <div class="theme-view" id={`theme-${theme.id}`} data-total={theme.chapters.length}>
+          {theme.chapters.map((ch, ci) => (
             <section
               class:list={['ch', `ch--${ch.type}`]}
+              data-step={ci}
               style={[
                 (ch as any).image ? `background-image: url('${(ch as any).image}')` : '',
                 (ch as any).bg    ? `background-color: ${(ch as any).bg}` : '',
@@ -244,6 +251,12 @@ const connected = (place.connected || [])
               </div>
             </section>
           ))}
+          {/* Step nav */}
+          <div class="step-nav">
+            <button class="step-btn step-prev" aria-label="Previous">←</button>
+            <span class="step-count"><span class="step-current">1</span> / {theme.chapters.length}</span>
+            <button class="step-btn step-next" aria-label="Next">→</button>
+          </div>
         </div>
       ))}
     </>
@@ -322,40 +335,22 @@ html.snap-active {
 /* ── City Overview ───────────────────────────────────────────────────── */
 .city-overview {
   height: calc(100dvh - var(--header-h));
-  position: relative;
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  opacity: 1;
+  transition: opacity 350ms ease;
 }
 
-.city-bg {
-  position: absolute;
-  inset: 0;
-  background-size: cover;
-  background-position: center;
-  z-index: 0;
+.city-overview.is-exiting {
+  opacity: 0;
+  pointer-events: none;
 }
 
-.city-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0,0,0,0.92) 0%,
-    rgba(0,0,0,0.35) 55%,
-    rgba(0,0,0,0.15) 100%
-  );
-  z-index: 1;
-}
-
-.city-content {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  height: 100%;
-  padding: 4rem clamp(2rem, 5vw, 5rem) 3rem;
+.city-header {
+  padding: 2.5rem clamp(2rem, 5vw, 5rem) 2rem;
+  flex-shrink: 0;
+  background: #07090f;
 }
 
 .city-tag {
@@ -363,72 +358,142 @@ html.snap-active {
   font-size: 0.6875rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.6rem;
 }
 
 .city-name {
   font-family: var(--font-serif);
-  font-size: clamp(4rem, 12vw, 10rem);
+  font-size: clamp(2.5rem, 6vw, 5rem);
   font-weight: 400;
   color: #fff;
-  line-height: 0.92;
+  line-height: 0.95;
   letter-spacing: -0.02em;
-  margin: 0 0 1rem;
+  margin: 0 0 0.6rem;
 }
 
 .city-line {
   font-family: var(--font-sans);
-  font-size: clamp(0.875rem, 1.5vw, 1.05rem);
-  color: rgba(255,255,255,0.5);
-  margin: 0 0 2.5rem;
-  max-width: 50ch;
-  line-height: 1.55;
+  font-size: clamp(0.8rem, 1.3vw, 0.95rem);
+  color: rgba(255,255,255,0.4);
+  margin: 0;
+  max-width: 60ch;
+  line-height: 1.5;
 }
 
-/* ── City Doors ──────────────────────────────────────────────────────── */
+/* ── City Doors — expanding vertical panels ──────────────────────────── */
 .city-doors {
+  flex: 1;
   display: flex;
-  flex-wrap: wrap;
-  gap: 1px;
+  gap: 2px;
+  background: #000;
+  overflow: hidden;
 }
 
 .city-door {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  padding: 1.125rem 1.5rem;
-  background: rgba(0,0,0,0.5);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: none;
-  border-top: 2px solid var(--door-color, rgba(255,255,255,0.3));
-  cursor: pointer;
-  text-align: left;
-  min-width: 130px;
   flex: 1;
-  transition: background 180ms ease, transform 180ms ease;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  border: none;
+  cursor: pointer;
+  transition: flex 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  overflow: hidden;
+  outline: none;
 }
 
-.city-door:hover {
-  background: rgba(255,255,255,0.08);
-  transform: translateY(-2px);
+.city-door:hover,
+.city-door:focus-visible {
+  flex: 3;
+}
+
+.door-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.88) 0%,
+    rgba(0,0,0,0.3) 60%,
+    rgba(0,0,0,0.5) 100%
+  );
+  transition: background 350ms;
+}
+
+.city-door:hover .door-tint {
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.75) 0%,
+    rgba(0,0,0,0.1) 60%,
+    rgba(0,0,0,0.3) 100%
+  );
+}
+
+.door-content {
+  position: absolute;
+  bottom: 1.75rem;
+  left: 1.25rem;
+  right: 1.25rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
 }
 
 .door-label {
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
+  font-size: 0.625rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--door-color, rgba(255,255,255,0.7));
-  font-weight: 500;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .door-hook {
   font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  color: rgba(255,255,255,0.45);
-  line-height: 1.4;
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.5);
+  line-height: 1.35;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 250ms 100ms, transform 250ms 100ms;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
+
+.door-enter {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  color: var(--door-color, rgba(255,255,255,0.5));
+  letter-spacing: 0.06em;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 250ms 180ms, transform 250ms 180ms;
+}
+
+.city-door:hover .door-hook,
+.city-door:hover .door-enter {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* color accent bar at top of each door */
+.city-door::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--door-color, rgba(255,255,255,0.3));
+  z-index: 3;
+  opacity: 0.6;
+  transition: opacity 250ms;
+}
+
+.city-door:hover::before { opacity: 1; }
 
 /* ── Back button ─────────────────────────────────────────────────────── */
 .back-btn {
@@ -436,11 +501,11 @@ html.snap-active {
   top: calc(var(--header-h, 56px) + 1rem);
   left: 1.5rem;
   z-index: 200;
-  background: rgba(0,0,0,0.65);
+  background: rgba(0,0,0,0.7);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255,255,255,0.14);
-  color: rgba(255,255,255,0.65);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: rgba(255,255,255,0.6);
   font-family: var(--font-sans);
   font-size: 0.75rem;
   letter-spacing: 0.08em;
@@ -450,14 +515,52 @@ html.snap-active {
   transition: background 160ms, color 160ms;
 }
 
-.back-btn.visible {
-  display: block;
+.back-btn.visible { display: block; }
+.back-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
+
+/* ── Step navigation ─────────────────────────────────────────────────── */
+.step-nav {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  gap: 1.25rem;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 0.5rem 1.25rem;
 }
 
-.back-btn:hover {
-  background: rgba(255,255,255,0.1);
-  color: #fff;
+.theme-view.active .step-nav { display: flex; }
+
+.step-btn {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.55);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  transition: color 150ms;
+  line-height: 1;
 }
+
+.step-btn:hover { color: #fff; }
+.step-btn:disabled { opacity: 0.2; cursor: default; }
+
+.step-count {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.08em;
+  min-width: 3rem;
+  text-align: center;
+}
+
+.step-current { color: rgba(255,255,255,0.8); }
 
 /* ── Theme views ─────────────────────────────────────────────────────── */
 .theme-view {
@@ -832,22 +935,36 @@ html.snap-active {
 </style>
 
 <script>
-// ── Door navigation ────────────────────────────────────────────────────
-const overview  = document.getElementById('city-overview');
-const backBtn   = document.getElementById('back-btn');
+const overview   = document.getElementById('city-overview') as HTMLElement | null;
+const backBtn    = document.getElementById('back-btn') as HTMLButtonElement | null;
 const themeViews = document.querySelectorAll<HTMLElement>('.theme-view');
 
+let activeThemeId: string | null = null;
+
+// ── Enter / exit theme ─────────────────────────────────────────────────
 function enterTheme(themeId: string) {
   if (!overview || !backBtn) return;
-  overview.style.display  = 'none';
-  themeViews.forEach(v => v.classList.remove('active'));
-  const target = document.getElementById(`theme-${themeId}`);
-  if (target) target.classList.add('active');
-  document.documentElement.classList.add('snap-active');
-  backBtn.classList.add('visible');
-  window.scrollTo({ top: 0, behavior: 'instant' });
-  // trigger reveal on newly visible chapters
-  setTimeout(() => triggerReveal(), 50);
+
+  // fade out overview
+  overview.classList.add('is-exiting');
+
+  setTimeout(() => {
+    overview.style.display = 'none';
+    overview.classList.remove('is-exiting');
+
+    themeViews.forEach(v => v.classList.remove('active'));
+    const target = document.getElementById(`theme-${themeId}`);
+    if (!target) return;
+    target.classList.add('active');
+    activeThemeId = themeId;
+
+    document.documentElement.classList.add('snap-active');
+    backBtn.classList.add('visible');
+    window.scrollTo({ top: 0, behavior: 'instant' });
+
+    updateStepNav(target);
+    setTimeout(triggerReveal, 60);
+  }, 350);
 }
 
 function exitTheme() {
@@ -855,10 +972,69 @@ function exitTheme() {
   themeViews.forEach(v => v.classList.remove('active'));
   document.documentElement.classList.remove('snap-active');
   backBtn.classList.remove('visible');
+  activeThemeId = null;
   overview.style.display = '';
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
+// ── Step navigation ────────────────────────────────────────────────────
+function getSteps(themeEl: HTMLElement) {
+  return themeEl.querySelectorAll<HTMLElement>('.ch[data-step]');
+}
+
+function currentStep(themeEl: HTMLElement): number {
+  const steps = getSteps(themeEl);
+  let best = 0;
+  steps.forEach((s, i) => {
+    const rect = s.getBoundingClientRect();
+    if (rect.top <= window.innerHeight * 0.5) best = i;
+  });
+  return best;
+}
+
+function updateStepNav(themeEl: HTMLElement) {
+  const steps   = getSteps(themeEl);
+  const total   = steps.length;
+  const current = currentStep(themeEl);
+  const counter = themeEl.querySelector('.step-current');
+  const prevBtn = themeEl.querySelector<HTMLButtonElement>('.step-prev');
+  const nextBtn = themeEl.querySelector<HTMLButtonElement>('.step-next');
+  if (counter) counter.textContent = String(current + 1);
+  if (prevBtn) prevBtn.disabled = current === 0;
+  if (nextBtn) nextBtn.disabled = current === total - 1;
+}
+
+function goStep(themeEl: HTMLElement, dir: 1 | -1) {
+  const steps   = getSteps(themeEl);
+  const current = currentStep(themeEl);
+  const target  = steps[current + dir];
+  if (target) target.scrollIntoView({ behavior: 'smooth' });
+}
+
+// wire up step buttons on each theme
+themeViews.forEach(themeEl => {
+  themeEl.querySelector('.step-prev')?.addEventListener('click', () => goStep(themeEl, -1));
+  themeEl.querySelector('.step-next')?.addEventListener('click', () => goStep(themeEl,  1));
+});
+
+// update counter on scroll
+window.addEventListener('scroll', () => {
+  if (!activeThemeId) return;
+  const themeEl = document.getElementById(`theme-${activeThemeId}`);
+  if (themeEl) updateStepNav(themeEl);
+}, { passive: true });
+
+// ── Keyboard navigation ────────────────────────────────────────────────
+document.addEventListener('keydown', e => {
+  if (!activeThemeId) return;
+  const themeEl = document.getElementById(`theme-${activeThemeId}`);
+  if (!themeEl) return;
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goStep(themeEl, 1);
+  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   goStep(themeEl, -1);
+  if (e.key === 'Escape') exitTheme();
+});
+
+// ── Door clicks ────────────────────────────────────────────────────────
 document.querySelectorAll<HTMLButtonElement>('.city-door').forEach(btn => {
   btn.addEventListener('click', () => {
     const theme = btn.dataset.theme;
