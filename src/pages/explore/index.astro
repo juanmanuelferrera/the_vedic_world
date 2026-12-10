@@ -50,6 +50,12 @@ const total = places.length + disciplines.length + people.length;
 
     <p class="explore-stats" id="explore-stats">{total} topics · {places.length} places · {disciplines.length} disciplines · {people.length} people</p>
 
+    <div class="read-bar" id="read-bar" hidden>
+      <span class="read-label">Already read:</span>
+      <div class="read-chips" id="read-chips"></div>
+      <button class="read-reset" id="read-reset">Reset</button>
+    </div>
+
     <section class="topic-section" data-section="disciplines">
       <h2 class="section-heading">Disciplines</h2>
       <div class="topic-grid">
@@ -57,6 +63,7 @@ const total = places.length + disciplines.length + people.length;
           <a
             href={`/discipline/${d.data.id}`}
             class="topic-card"
+            data-id={`discipline-${d.data.id}`}
             data-name={d.data.name.toLowerCase()}
             data-tagline={d.data.tagline.toLowerCase()}
             data-collection="disciplines"
@@ -79,6 +86,7 @@ const total = places.length + disciplines.length + people.length;
           <a
             href={`/place/${p.data.id}`}
             class="topic-card"
+            data-id={`place-${p.data.id}`}
             data-name={p.data.name.toLowerCase()}
             data-tagline={p.data.tagline.toLowerCase()}
             data-collection="places"
@@ -99,6 +107,7 @@ const total = places.length + disciplines.length + people.length;
           <a
             href={`/person/${p.data.id}`}
             class="topic-card"
+            data-id={`person-${p.data.id}`}
             data-name={p.data.name.toLowerCase()}
             data-tagline={p.data.tagline.toLowerCase()}
             data-collection="people"
@@ -245,6 +254,52 @@ const total = places.length + disciplines.length + people.length;
   border-radius: 3px;
   align-self: flex-start;
 }
+/* ── Read bar ────────────────────────────────────────────────────────────── */
+.read-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  margin-bottom: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.8rem;
+}
+.read-label {
+  color: var(--muted);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.read-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; flex: 1; }
+.read-chip {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  background: var(--sunken);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.75rem;
+  transition: color 120ms, border-color 120ms;
+}
+.read-chip:hover { color: var(--accent); border-color: var(--accent); }
+.read-reset {
+  margin-left: auto;
+  padding: 0.2rem 0.65rem;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 120ms, border-color 120ms;
+}
+.read-reset:hover { color: var(--accent); border-color: var(--accent); }
+
 .no-results {
   color: var(--muted);
   text-align: center;
@@ -254,6 +309,18 @@ const total = places.length + disciplines.length + people.length;
 </style>
 
 <script>
+// ── Read tracking ──────────────────────────────────────────────────────────
+const READ_KEY = 'vw_read';
+function getRead(): Set<string> {
+  try { return new Set(JSON.parse(localStorage.getItem(READ_KEY) || '[]')); }
+  catch { return new Set(); }
+}
+function saveRead(s: Set<string>) {
+  try { localStorage.setItem(READ_KEY, JSON.stringify([...s])); } catch {}
+}
+
+const readSet = getRead();
+
 const state = {
   search: '',
   collection: 'all',
@@ -273,7 +340,9 @@ function matches(card: HTMLElement): boolean {
   const collection = card.dataset.collection ?? '';
   const type = card.dataset.type ?? '';
   const isWorldFirst = card.dataset.worldfirst === 'true';
+  const id = card.dataset.id ?? '';
 
+  if (readSet.has(id)) return false;  // hide read articles
   if (state.search && !name.includes(state.search) && !tagline.includes(state.search)) return false;
   if (state.collection !== 'all' && collection !== state.collection) return false;
   if (state.types.size > 0 && !state.types.has(type)) return false;
@@ -305,10 +374,36 @@ function render() {
   noResults.hidden = visible > 0;
 
   // Stats
+  const readCount = readSet.size;
   if (statsEl) {
-    statsEl.textContent = state.search
-      ? `${visible} of ${totalAll} topics match "${state.search}"`
-      : `${visible} topics`;
+    if (readCount > 0) {
+      statsEl.textContent = state.search
+        ? `${visible} match "${state.search}" · ${readCount} read`
+        : `${visible} unread · ${readCount} read`;
+    } else {
+      statsEl.textContent = state.search
+        ? `${visible} of ${totalAll} topics match "${state.search}"`
+        : `${visible} topics`;
+    }
+  }
+
+  // Read bar
+  const readBar = document.getElementById('read-bar') as HTMLElement | null;
+  const readChips = document.getElementById('read-chips');
+  if (readBar && readChips) {
+    if (readCount === 0) {
+      readBar.hidden = true;
+    } else {
+      readBar.hidden = false;
+      readChips.innerHTML = '';
+      cards.filter(c => readSet.has(c.dataset.id ?? '')).forEach(c => {
+        const a = document.createElement('a');
+        a.href = (c as HTMLAnchorElement).href;
+        a.className = 'read-chip';
+        a.textContent = c.querySelector('.card-name')?.textContent ?? '';
+        readChips.appendChild(a);
+      });
+    }
   }
 
   // Update collection chip counts
@@ -384,6 +479,12 @@ document.getElementById('filters')?.addEventListener('click', e => {
     chip.classList.toggle('active', state.worldFirst);
   }
 
+  render();
+});
+
+document.getElementById('read-reset')?.addEventListener('click', () => {
+  readSet.clear();
+  saveRead(readSet);
   render();
 });
 

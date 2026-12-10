@@ -10,6 +10,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await render(entry);
 const { data } = entry;
+const articleKey = `place-${data.id}`;
 
 const allDisciplines = await getCollection('disciplines');
 const allPeople      = await getCollection('people');
@@ -21,6 +22,12 @@ const connPlaces      = allPlaces.filter(p => data.connections.includes(p.data.i
 ---
 
 <Base title={data.name} description={data.tagline}>
+<script define:vars={{ articleKey }}>
+  try {
+    const r = JSON.parse(localStorage.getItem('vw_read') || '[]');
+    if (!r.includes(articleKey)) { r.push(articleKey); localStorage.setItem('vw_read', JSON.stringify(r)); }
+  } catch(e) {}
+</script>
   <article class="topic-article shell">
 
     <nav class="breadcrumb" aria-label="Breadcrumb">
