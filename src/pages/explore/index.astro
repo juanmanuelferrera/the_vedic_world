@@ -41,9 +41,14 @@ const total = places.length + disciplines.length + people.length;
           People <span class="chip-count"></span>
         </button>
       </div>
-      <div class="filter-row" id="type-filters" role="group" aria-label="Type">
-        <button class="filter-chip filter-special" data-filter="worldfirst" data-value="true">
-          ★ World Firsts <span class="chip-count"></span>
+      <div class="filter-row type-row">
+        <div class="type-select-wrap">
+          <select id="type-select" class="type-select" aria-label="Filter by topic type">
+            <option value="">All topics</option>
+          </select>
+        </div>
+        <button class="wf-toggle" id="wf-toggle" data-filter="worldfirst" data-value="true">
+          ★ World Firsts <span class="chip-count" id="wf-count"></span>
         </button>
       </div>
     </div>
@@ -189,49 +194,49 @@ const total = places.length + disciplines.length + people.length;
   font-weight: 600;
 }
 
-/* ── Type tags row (Philosophy, Science…) ─────────────────── */
-#type-filters {
-  gap: 0.1rem 0;
-  row-gap: 0.25rem;
-}
-#type-filters .filter-chip {
-  background: none;
-  border: none;
-  outline: none;
-  border-radius: 0;
-  padding: 0.2rem 0.65rem;
-  color: var(--muted);
-  font-size: 0.74rem;
-  font-family: var(--font-sans);
-  cursor: pointer;
-  transition: color 100ms;
-  white-space: nowrap;
-  letter-spacing: 0.01em;
-  position: relative;
-}
-#type-filters .filter-chip:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  border-radius: 2px;
-}
-#type-filters .filter-chip + .filter-chip::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 25%;
-  height: 50%;
-  width: 1px;
-  background: var(--line);
-}
-#type-filters .filter-chip:hover { color: var(--body); }
-#type-filters .filter-chip.active { color: var(--ink); font-weight: 600; }
+/* ── Type select + World Firsts row ───────────────────────── */
+.type-row { gap: 0.75rem; align-items: center; }
 
-/* ── World Firsts ─────────────────────────────────────────── */
-.filter-chip.filter-special { color: var(--accent); }
-.filter-chip.filter-special.active {
-  color: var(--accent);
-  font-weight: 700;
+.type-select-wrap { position: relative; }
+.type-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.6rem center;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  color: var(--body);
+  font-size: 0.82rem;
+  font-family: var(--font-sans);
+  padding: 0.4rem 2rem 0.4rem 0.75rem;
+  cursor: pointer;
+  transition: border-color 120ms, color 120ms;
 }
+.type-select:hover { border-color: var(--accent); color: var(--ink); }
+.type-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.type-select option { background: #1a1810; color: var(--ink); }
+.type-select.has-value { border-color: var(--accent); color: var(--ink); }
+
+.wf-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-family: var(--font-sans);
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+  transition: border-color 120ms, color 120ms, background 120ms;
+  white-space: nowrap;
+}
+.wf-toggle:hover { border-color: var(--accent); color: var(--accent); }
+.wf-toggle.active { background: var(--accent); border-color: var(--accent); color: #0d0c0a; font-weight: 600; }
+
 .chip-count {
   font-size: 0.68rem;
   opacity: 0.6;
@@ -480,27 +485,43 @@ function buildTypeFilters() {
     }
   });
 
-  const container = document.getElementById('type-filters')!;
-  const worldFirstBtn = container.querySelector<HTMLElement>('[data-filter="worldfirst"]')!;
+  // Populate select
+  const sel = document.getElementById('type-select') as HTMLSelectElement | null;
+  if (sel && sel.options.length === 1) { // only add once
+    const sorted = [...typeCounts.entries()].sort((a, b) => b[1] - a[1]);
+    sorted.forEach(([type, count]) => {
+      const opt = document.createElement('option');
+      opt.value = type;
+      const label = type.replace(/-/g, ' ');
+      opt.textContent = `${label.charAt(0).toUpperCase() + label.slice(1)} (${count})`;
+      sel.appendChild(opt);
+    });
+  }
 
+  // World Firsts count
   const wfCount = cards.filter(c => c.dataset.worldfirst === 'true').length;
-  const wfCountEl = worldFirstBtn.querySelector('.chip-count');
+  const wfCountEl = document.getElementById('wf-count');
   if (wfCountEl) wfCountEl.textContent = String(wfCount);
-
-  const sorted = [...typeCounts.entries()].sort((a, b) => b[1] - a[1]);
-  sorted.forEach(([type, count]) => {
-    const btn = document.createElement('button');
-    btn.className = 'filter-chip';
-    btn.dataset.filter = 'type';
-    btn.dataset.value = type;
-    const label = type.replace(/-/g, ' ');
-    btn.innerHTML = `${label.charAt(0).toUpperCase() + label.slice(1)} <span class="chip-count">${count}</span>`;
-    container.insertBefore(btn, worldFirstBtn);
-  });
 }
 
 searchInput?.addEventListener('input', () => {
   state.search = searchInput.value.toLowerCase().trim();
+  render();
+});
+
+// Type select
+document.getElementById('type-select')?.addEventListener('change', e => {
+  const sel = e.target as HTMLSelectElement;
+  state.types.clear();
+  if (sel.value) state.types.add(sel.value);
+  sel.classList.toggle('has-value', !!sel.value);
+  render();
+});
+
+// World Firsts toggle
+document.getElementById('wf-toggle')?.addEventListener('click', () => {
+  state.worldFirst = !state.worldFirst;
+  document.getElementById('wf-toggle')?.classList.toggle('active', state.worldFirst);
   render();
 });
 
@@ -515,22 +536,12 @@ document.getElementById('filters')?.addEventListener('click', e => {
     // Reset type filters when switching collection
     state.types.clear();
     state.worldFirst = false;
-    document.querySelectorAll<HTMLElement>('[data-filter="type"]').forEach(c => c.classList.remove('active'));
-    document.querySelectorAll<HTMLElement>('[data-filter="worldfirst"]').forEach(c => c.classList.remove('active'));
+    const sel = document.getElementById('type-select') as HTMLSelectElement | null;
+    if (sel) { sel.value = ''; sel.classList.remove('has-value'); }
+    document.getElementById('wf-toggle')?.classList.remove('active');
     document.querySelectorAll<HTMLElement>('[data-filter="collection"]').forEach(c => {
       c.classList.toggle('active', c.dataset.value === value);
     });
-  } else if (filter === 'type') {
-    if (state.types.has(value)) {
-      state.types.delete(value);
-      chip.classList.remove('active');
-    } else {
-      state.types.add(value);
-      chip.classList.add('active');
-    }
-  } else if (filter === 'worldfirst') {
-    state.worldFirst = !state.worldFirst;
-    chip.classList.toggle('active', state.worldFirst);
   }
 
   render();
