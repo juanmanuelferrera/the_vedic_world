@@ -9,276 +9,269 @@ export function getStaticPaths() {
 const { id } = Astro.params;
 const place = getPlace(id)!;
 
-// ── Vārāṇasī chapters — one visual "room" per section ────────────────────────
-// type: 'image'  = full-bleed bg image
-// type: 'typo'   = typography-driven, no photo
-// type: 'quote'  = full-bleed image + centered pull quote
-const VARANASI_CHAPTERS = [
+// ── Vārāṇasī — 5 doors, each with 1–2 focused chapters ──────────────────────
+const VARANASI_THEMES = [
   {
-    id: 'shiva',
-    navLabel: 'City of Shiva',
-    type: 'quote',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Dawn_in_the_ghats%2C_Varanasi_%284758053194%29.jpg/1280px-Dawn_in_the_ghats%2C_Varanasi_%284758053194%29.jpg',
-    credit: 'Wikimedia Commons · CC BY-SA 2.0',
-    tint: 'rgba(0,0,0,0.78)',
-    accent: '#b8956a',
-    quote: '"Milk is transformed into curd by the actions of acids, yet the effect is neither the same as nor different from its cause."',
-    attribution: '— Brahma-saṁhitā 5.45',
-    note: 'Govinda is the original. Śiva is the transformation. His city is downstream from that origin — not opposed to it. That is why scholars, musicians, and physicians have always come here: not to leave the tradition, but to enter it more deeply.',
-  },
-  {
-    id: 'intro',
-    navLabel: 'The age',
-    type: 'image',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/b/bd/Ganga_aarti_at_Varanasi.jpg',
-    credit: 'Wikimedia Commons · CC BY-SA 2.0',
-    tint: 'rgba(0,0,0,0.55)',
-    accent: '#e8d4a2',
-    stat: '3,000',
-    stat_unit: 'years',
-    stat_label: 'of unbroken habitation',
-    body: 'The oldest continuously inhabited city on Earth. Older than Rome by a thousand years. Older than Athens. Still functioning.',
-  },
-  {
-    id: 'quote',
-    navLabel: 'Mark Twain',
-    type: 'quote',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Ghats_of_Varanasi_During_Night_67.jpg/1280px-Ghats_of_Varanasi_During_Night_67.jpg',
-    credit: 'Wikimedia Commons',
-    tint: 'rgba(0,0,0,0.78)',
-    accent: '#c8b887',
-    quote: '"Benares is older than history, older than tradition, older even than legend, and looks twice as old as all of them put together."',
-    attribution: '— Mark Twain, Following the Equator, 1897',
-    note: 'He came here in 1896. He was not being poetic. He was being accurate.',
-  },
-  {
-    id: 'scholars',
-    navLabel: 'The scholars',
-    type: 'image',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/13th-century_Cikitsa-sara-sangraha%2C_Vangasena%2C_medical_text%2C_Sanskrit%2C_palm_leaf_manuscript.jpg/1280px-13th-century_Cikitsa-sara-sangraha%2C_Vangasena%2C_medical_text%2C_Sanskrit%2C_palm_leaf_manuscript.jpg',
-    credit: 'Wikimedia Commons · CC0',
-    tint: 'rgba(20,10,0,0.72)',
-    accent: '#d4a853',
-    label: 'The scholars',
-    stat: '500',
-    stat_unit: '+',
-    stat_label: 'years — some pāṭhaśālās have taught without interruption since the 1500s',
-    body: 'The traditional Sanskrit schools still operate here. The same oral transmission methods, the same texts, the same river.',
-    detail: 'Students memorize thousands of verses before they understand them. The understanding comes later. The tradition holds that the sound itself carries the meaning — before interpretation, before translation, before commentary.',
+    id: 'river',
+    label: 'The River',
+    hook: '3,000 years of fire',
+    color: '#e06b2a',
+    chapters: [
+      {
+        type: 'image',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/b/bd/Ganga_aarti_at_Varanasi.jpg',
+        tint: 'rgba(0,0,0,0.55)',
+        accent: '#e8d4a2',
+        stat: '3,000', stat_unit: 'years', stat_label: 'of unbroken habitation',
+        body: 'The oldest continuously inhabited city on Earth. Older than Rome by a thousand years. Older than Athens. Still functioning.',
+        credit: 'Wikimedia Commons · CC BY-SA 2.0',
+      },
+      {
+        type: 'quote',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/9/9a/Ganga_Aarti_Varanasi.jpg',
+        tint: 'rgba(60,15,0,0.65)',
+        accent: '#e06b2a',
+        quote: '"Benares is older than history, older than tradition, older even than legend, and looks twice as old as all of them put together."',
+        attribution: '— Mark Twain, Following the Equator, 1897',
+        note: 'He came here in 1896. He was not being poetic. He was being accurate.',
+        credit: 'Wikimedia Commons · CC BY-SA 4.0',
+      },
+    ],
   },
   {
     id: 'debate',
-    navLabel: 'The debate',
-    type: 'quote',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Ghats_of_Varanasi_During_Night_67.jpg/1280px-Ghats_of_Varanasi_During_Night_67.jpg',
-    credit: 'Wikimedia Commons',
-    tint: 'rgba(0,0,0,0.82)',
-    accent: '#8ab5c8',
-    quote: '"Such explanations of the codes of Vedanta Sutra could not be given by anyone else."',
-    attribution: '— Prakāśānanda Sarasvatī, Vārāṇasī, 15th century',
-    note: 'Prakāśānanda was described as "the spiritual master of the whole world." He led the Māyāvāda school — Śaṅkara\'s non-dualism — which had dominated Indian philosophical discourse for seven centuries. After a philosophical encounter with the Vaishnava philosopher Caitanya Mahāprabhu, he made this admission in public. Vārāṇasī\'s philosophical tradition was not monolithic. It argued with itself.',
-  },
-  {
-    id: 'music',
-    navLabel: 'The music',
-    type: 'typo',
-    bg: '#0d0800',
-    accent: '#c47c3a',
-    glow: 'rgba(180,90,20,0.12)',
-    label: 'The music',
-    bignum: '72',
-    bignum_unit: 'melas',
-    bignum_label: 'Parent scales in the Carnatic system — each generating hundreds of ragas',
-    body: 'Ravi Shankar was born here. The raga tradition — melodic frameworks calibrated to times of day, seasons, and states of consciousness — was formalized in Vārāṇasī.',
-    detail: 'A morning raga cannot be played at night. Not as a rule, but as a fact: the structure is calibrated to something outside the music. The tradition encodes the relationship between sound, time, and the listener\'s inner state. That is not mysticism. That is a theory of perception.',
+    label: 'The Debate',
+    hook: 'The philosopher who changed his mind',
+    color: '#8ab5c8',
+    chapters: [
+      {
+        type: 'quote',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Dawn_in_the_ghats%2C_Varanasi_%284758053194%29.jpg/1280px-Dawn_in_the_ghats%2C_Varanasi_%284758053194%29.jpg',
+        tint: 'rgba(0,0,0,0.78)',
+        accent: '#b8956a',
+        quote: '"Milk is transformed into curd by the actions of acids, yet the effect is neither the same as nor different from its cause."',
+        attribution: '— Brahma-saṁhitā 5.45',
+        note: 'Govinda is the original. Śiva is the transformation. His city is downstream from that origin — not opposed to it.',
+        credit: 'Wikimedia Commons · CC BY-SA 2.0',
+      },
+      {
+        type: 'quote',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Ghats_of_Varanasi_During_Night_67.jpg/1280px-Ghats_of_Varanasi_During_Night_67.jpg',
+        tint: 'rgba(0,0,0,0.82)',
+        accent: '#8ab5c8',
+        quote: '"Such explanations of the codes of Vedanta Sutra could not be given by anyone else."',
+        attribution: '— Prakāśānanda Sarasvatī, Vārāṇasī, 15th century',
+        note: 'Prakāśānanda led the Māyāvāda school — Śaṅkara\'s non-dualism — which had dominated Indian philosophical discourse for seven centuries. After a philosophical encounter with the Vaishnava philosopher Caitanya Mahāprabhu, he made this admission in public. Vārāṇasī\'s philosophical tradition was not monolithic. It argued with itself.',
+        credit: 'Wikimedia Commons',
+      },
+    ],
   },
   {
     id: 'medicine',
-    navLabel: 'The medicine',
-    type: 'image',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Varanasi_2010_ghats3.jpg/1280px-Varanasi_2010_ghats3.jpg',
-    credit: 'Wikimedia Commons',
-    tint: 'rgba(5,15,35,0.76)',
-    accent: '#7ea8c4',
-    label: 'The medicine',
-    stat: '1,120',
-    stat_unit: '',
-    stat_label: 'diseases classified by Suśruta — alongside 700 medicinal plants, in the 6th century BCE',
-    body: 'The Suśruta Saṃhitā, one of the founding texts of surgery, was composed in Vārāṇasī.',
-    detail: 'Suśruta described plastic surgery, cataract operations, and limb reconstruction in the 6th century BCE. His text remained a primary medical reference in India for over a thousand years. Europe would not develop comparable surgical techniques for another two millennia.',
+    label: 'The Medicine',
+    hook: '1,120 diseases — 6th century BCE',
+    color: '#7ea8c4',
+    chapters: [
+      {
+        type: 'image',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Varanasi_2010_ghats3.jpg/1280px-Varanasi_2010_ghats3.jpg',
+        tint: 'rgba(5,15,35,0.76)',
+        accent: '#7ea8c4',
+        label: 'The Medicine',
+        stat: '1,120', stat_unit: '', stat_label: 'diseases classified by Suśruta — alongside 700 medicinal plants, in the 6th century BCE',
+        body: 'The Suśruta Saṃhitā, one of the founding texts of surgery, was composed in Vārāṇasī.',
+        detail: 'Suśruta described plastic surgery, cataract operations, and limb reconstruction in the 6th century BCE. His text remained a primary medical reference in India for over a thousand years. Europe would not develop comparable surgical techniques for another two millennia.',
+        credit: 'Wikimedia Commons',
+      },
+    ],
   },
   {
-    id: 'food',
-    navLabel: 'The food',
-    type: 'typo',
-    bg: '#0d0900',
-    accent: '#c88830',
-    glow: 'rgba(200,140,40,0.1)',
-    label: 'The food',
-    bignum: 'annam',
-    bignum_label: 'Sanskrit: food — that which nourishes. Not fuel. Relationship.',
-    body: 'Banarasi cuisine cannot be separated from the river or from āyurvedic principles. Food here is not nutrition management. It is a relationship with season, constitution, and time of day.',
-    detail: 'The breakfast kachori-sabzi. The lassi served in clay cups broken after use, returning to the earth. The thandai with seasonal spices calibrated to the heat. The paan that closes every meal. Each preparation has an origin in the medical literature.',
+    id: 'music',
+    label: 'The Music',
+    hook: 'Sound calibrated to time of day',
+    color: '#c47c3a',
+    chapters: [
+      {
+        type: 'typo',
+        bg: '#0d0800',
+        accent: '#c47c3a',
+        glow: 'rgba(180,90,20,0.12)',
+        label: 'The Music',
+        bignum: '72', bignum_unit: 'melas',
+        bignum_label: 'Parent scales in the Carnatic system — each generating hundreds of ragas',
+        body: 'Ravi Shankar was born here. The raga tradition — melodic frameworks calibrated to times of day, seasons, and states of consciousness — was formalized in Vārāṇasī.',
+        detail: 'A morning raga cannot be played at night. Not as a rule, but as a fact: the structure is calibrated to something outside the music. The tradition encodes the relationship between sound, time, and the listener\'s inner state. That is not mysticism. That is a theory of perception.',
+      },
+    ],
   },
   {
-    id: 'river',
-    navLabel: 'The river',
-    type: 'image',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/9/9a/Ganga_Aarti_Varanasi.jpg',
-    credit: 'Wikimedia Commons · CC BY-SA 4.0',
-    tint: 'rgba(60,15,0,0.52)',
-    accent: '#e06b2a',
-    label: 'The river',
-    body: 'Every evening, fire lamps are offered to the Gaṅgā. It has happened every day without interruption for centuries.',
-    detail: 'The Bhāgavata Purāṇa records it precisely: Śiva sustained the Ganges on his head because the water "emanated from the toes of Lord Viṣṇu" (SB 9.9.9). The river flows from the highest point in the cosmological hierarchy to this city. The āratī — fire offered to the Gaṅgā — takes place every evening at Dashashwamedh Ghat. The city\'s argument is not about what it was. It is about now.',
+    id: 'schools',
+    label: 'The Schools',
+    hook: 'The same texts. The same river.',
+    color: '#d4a853',
+    chapters: [
+      {
+        type: 'image',
+        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/13th-century_Cikitsa-sara-sangraha%2C_Vangasena%2C_medical_text%2C_Sanskrit%2C_palm_leaf_manuscript.jpg/1280px-13th-century_Cikitsa-sara-sangraha%2C_Vangasena%2C_medical_text%2C_Sanskrit%2C_palm_leaf_manuscript.jpg',
+        tint: 'rgba(20,10,0,0.72)',
+        accent: '#d4a853',
+        label: 'The Schools',
+        stat: '500', stat_unit: '+', stat_label: 'years — some pāṭhaśālās have taught without interruption since the 1500s',
+        body: 'The traditional Sanskrit schools still operate here. The same oral transmission methods, the same texts, the same river.',
+        detail: 'Students memorize thousands of verses before they understand them. The understanding comes later. The tradition holds that the sound itself carries the meaning — before interpretation, before translation, before commentary.',
+        credit: 'Wikimedia Commons · CC0',
+      },
+    ],
   },
 ];
 
-// ── Connected place names ──────────────────────────────────────────────────
 const connected = (place.connected || [])
   .map(id => getPlace(id))
   .filter(Boolean) as typeof PLACES[0][];
 ---
 
-<Base
-  title={place.name}
-  description={place.summary}
->
+<Base title={place.name} description={place.summary}>
 
 <div class="place-wrap">
 
-  <!-- ── HERO ──────────────────────────────────────────────────────────────── -->
-  <section
-    class="place-hero"
-    style={place.id === 'varanasi'
-      ? `background-image: url('https://upload.wikimedia.org/wikipedia/commons/b/bd/Ganga_aarti_at_Varanasi.jpg')`
-      : (place.hero_image ? `background-image: url('${place.hero_image}')` : '')}
-  >
-    <div class="hero-overlay">
-      <div class="hero-inner">
-        <p class="hero-layer" style={`color: ${place.color}`}>{place.tag}</p>
-        <h1 class="hero-name">{place.name}</h1>
-        <p class="hero-location">{place.location}</p>
-        <p class="hero-period">{place.period}</p>
-      </div>
-    </div>
-    <div class="hero-scroll-hint">↓ scroll</div>
-  </section>
-
-  <!-- ── VĀRĀṆASĪ — FULL EXPERIENCE ─────────────────────────────────────── -->
+  <!-- ── VĀRĀṆASĪ ────────────────────────────────────────────────────────── -->
   {place.id === 'varanasi' && (
-    <div class="experience">
+    <>
+      {/* City Overview */}
+      <section class="city-overview" id="city-overview">
+        <div
+          class="city-bg"
+          style="background-image: url('https://upload.wikimedia.org/wikipedia/commons/b/bd/Ganga_aarti_at_Varanasi.jpg')"
+        />
+        <div class="city-overlay" />
+        <div class="city-content">
+          <div class="city-meta">
+            <p class="city-tag" style={`color: ${place.color}`}>{place.tag}</p>
+            <h1 class="city-name">{place.name}</h1>
+            <p class="city-line">The city where India argued with itself for 3,000 years.</p>
+          </div>
+          <nav class="city-doors" aria-label="Choose a theme">
+            {VARANASI_THEMES.map(theme => (
+              <button
+                class="city-door"
+                data-theme={theme.id}
+                style={`--door-color: ${theme.color}`}
+              >
+                <span class="door-label">{theme.label}</span>
+                <span class="door-hook">{theme.hook}</span>
+              </button>
+            ))}
+          </nav>
+        </div>
+      </section>
 
-      {/* Chapter nav dots */}
-      <nav class="ch-nav" aria-label="Chapter navigation">
-        {VARANASI_CHAPTERS.map((ch, i) => (
-          <button
-            class="ch-dot"
-            data-target={`ch-${ch.id}`}
-            aria-label={ch.navLabel || ch.label || ch.id}
-            data-label={ch.navLabel || ch.label || ch.id}
-            style={`--dot-color: ${ch.accent}`}
-          />
-        ))}
-      </nav>
+      {/* Back button — fixed, hidden until inside a theme */}
+      <button class="back-btn" id="back-btn">← Vārāṇasī</button>
 
-      {VARANASI_CHAPTERS.map((ch, i) => (
-        <section
-          id={`ch-${ch.id}`}
-          class:list={[
-            'ch',
-            `ch--${ch.type}`,
-          ]}
-          style={[
-            ch.image ? `background-image: url('${ch.image}')` : '',
-            ch.bg    ? `background-color: ${ch.bg}` : '',
-            `--accent: ${ch.accent}`,
-            ch.glow  ? `--glow: ${ch.glow}` : '',
-            ch.tint  ? `--tint: ${ch.tint}` : '',
-          ].filter(Boolean).join('; ')}
-          data-ch={i}
-        >
+      {/* Theme views */}
+      {VARANASI_THEMES.map(theme => (
+        <div class="theme-view" id={`theme-${theme.id}`}>
+          {theme.chapters.map(ch => (
+            <section
+              class:list={['ch', `ch--${ch.type}`]}
+              style={[
+                (ch as any).image ? `background-image: url('${(ch as any).image}')` : '',
+                (ch as any).bg    ? `background-color: ${(ch as any).bg}` : '',
+                `--accent: ${ch.accent}`,
+                (ch as any).glow  ? `--glow: ${(ch as any).glow}` : '',
+                (ch as any).tint  ? `--tint: ${(ch as any).tint}` : '',
+              ].filter(Boolean).join('; ')}
+            >
+              {(ch.type === 'image' || ch.type === 'quote') && <div class="ch-tint" />}
+              {ch.type === 'typo' && <div class="ch-glow" />}
 
-          {/* tint overlay for image chapters */}
-          {(ch.type === 'image' || ch.type === 'quote') && (
-            <div class="ch-tint" />
-          )}
+              <div class="ch-inner reveal">
 
-          {/* glow for typo chapters */}
-          {ch.type === 'typo' && (
-            <div class="ch-glow" />
-          )}
+                {/* image — no label */}
+                {ch.type === 'image' && !(ch as any).label && (
+                  <>
+                    {(ch as any).stat && (
+                      <div class="stat-hero">
+                        <span class="stat-hero-num">{(ch as any).stat}</span>
+                        {(ch as any).stat_unit && <span class="stat-hero-unit">{(ch as any).stat_unit}</span>}
+                        <p class="stat-hero-label">{(ch as any).stat_label}</p>
+                      </div>
+                    )}
+                    <p class="ch-body">{(ch as any).body}</p>
+                  </>
+                )}
 
-          <div class="ch-inner reveal">
+                {/* image — with label */}
+                {ch.type === 'image' && (ch as any).label && (
+                  <>
+                    <p class="ch-label">{(ch as any).label}</p>
+                    {(ch as any).stat && (
+                      <div class="stat-hero stat-hero--sm">
+                        <span class="stat-hero-num">{(ch as any).stat}</span>
+                        {(ch as any).stat_unit && <span class="stat-hero-unit">{(ch as any).stat_unit}</span>}
+                        <p class="stat-hero-label">{(ch as any).stat_label}</p>
+                      </div>
+                    )}
+                    <p class="ch-body">{(ch as any).body}</p>
+                    {(ch as any).detail && <p class="ch-detail">{(ch as any).detail}</p>}
+                  </>
+                )}
 
-            {/* INTRO: image without label */}
-            {ch.type === 'image' && !ch.label && ch.stat && (
-              <div class="stat-hero">
-                <span class="stat-hero-num">{ch.stat}</span>
-                <span class="stat-hero-unit">{ch.stat_unit}</span>
-                <p class="stat-hero-label">{ch.stat_label}</p>
-              </div>
-            )}
-            {ch.type === 'image' && !ch.label && (
-              <p class="ch-body">{ch.body}</p>
-            )}
-
-            {/* QUOTE chapter */}
-            {ch.type === 'quote' && (
-              <div class="ch-quote-block">
-                <p class="ch-pull-quote">{ch.quote}</p>
-                <p class="ch-pull-attr">{ch.attribution}</p>
-                {ch.note && <p class="ch-pull-note">{ch.note}</p>}
-              </div>
-            )}
-
-            {/* IMAGE with label */}
-            {ch.type === 'image' && ch.label && (
-              <>
-                <p class="ch-label">{ch.label}</p>
-                {ch.stat && (
-                  <div class="stat-hero stat-hero--sm">
-                    <span class="stat-hero-num">{ch.stat}</span>
-                    <span class="stat-hero-unit">{ch.stat_unit}</span>
-                    <p class="stat-hero-label">{ch.stat_label}</p>
+                {/* quote */}
+                {ch.type === 'quote' && (
+                  <div class="ch-quote-block">
+                    <p class="ch-pull-quote">{(ch as any).quote}</p>
+                    <p class="ch-pull-attr">{(ch as any).attribution}</p>
+                    {(ch as any).note && <p class="ch-pull-note">{(ch as any).note}</p>}
                   </div>
                 )}
-                <p class="ch-body">{ch.body}</p>
-                {ch.detail && <p class="ch-detail">{ch.detail}</p>}
-              </>
-            )}
 
-            {/* TYPOGRAPHY section */}
-            {ch.type === 'typo' && (
-              <>
-                <p class="ch-label">{ch.label}</p>
-                <div class="typo-num-wrap">
-                  <span class="typo-bignum">{ch.bignum}</span>
-                  {ch.bignum_unit && <span class="typo-unit">{ch.bignum_unit}</span>}
-                </div>
-                {ch.bignum_label && <p class="typo-num-label">{ch.bignum_label}</p>}
-                <p class="ch-body">{ch.body}</p>
-                {ch.detail && <p class="ch-detail">{ch.detail}</p>}
-              </>
-            )}
+                {/* typo */}
+                {ch.type === 'typo' && (
+                  <>
+                    <p class="ch-label">{(ch as any).label}</p>
+                    <div class="typo-num-wrap">
+                      <span class="typo-bignum">{(ch as any).bignum}</span>
+                      {(ch as any).bignum_unit && <span class="typo-unit">{(ch as any).bignum_unit}</span>}
+                    </div>
+                    {(ch as any).bignum_label && <p class="typo-num-label">{(ch as any).bignum_label}</p>}
+                    <p class="ch-body">{(ch as any).body}</p>
+                    {(ch as any).detail && <p class="ch-detail">{(ch as any).detail}</p>}
+                  </>
+                )}
 
-            {ch.credit && <p class="ch-credit">{ch.credit}</p>}
-
-          </div>
-        </section>
+                {(ch as any).credit && <p class="ch-credit">{(ch as any).credit}</p>}
+              </div>
+            </section>
+          ))}
+        </div>
       ))}
-
-    </div>
+    </>
   )}
 
-  <!-- ── ALL OTHER PLACES — standard layout ─────────────────────────────── -->
+  <!-- ── ALL OTHER PLACES ────────────────────────────────────────────────── -->
   {place.id !== 'varanasi' && (
-    <section class="ch ch--default">
-      <div class="ch-inner reveal">
-        <p class="ch-body" style="font-size: clamp(1.125rem, 2.5vw, 1.5rem); max-width: 56ch;">{place.summary}</p>
-        <p class="ch-detail">{place.detail}</p>
-      </div>
-    </section>
+    <>
+      <section
+        class="place-hero"
+        style={place.hero_image ? `background-image: url('${place.hero_image}')` : ''}
+      >
+        <div class="hero-overlay">
+          <div class="hero-inner">
+            <p class="hero-layer" style={`color: ${place.color}`}>{place.tag}</p>
+            <h1 class="hero-name">{place.name}</h1>
+            <p class="hero-location">{place.location}</p>
+            <p class="hero-period">{place.period}</p>
+          </div>
+        </div>
+      </section>
+      <section class="ch ch--default">
+        <div class="ch-inner reveal">
+          <p class="ch-body" style="font-size: clamp(1.125rem, 2.5vw, 1.5rem); max-width: 56ch;">{place.summary}</p>
+          {place.detail && <p class="ch-detail">{place.detail}</p>}
+        </div>
+      </section>
+    </>
   )}
 
   <!-- ── CONNECTIONS ────────────────────────────────────────────────────── -->
@@ -312,8 +305,7 @@ const connected = (place.connected || [])
 </Base>
 
 <style is:global>
-/* Scroll-snap only on place pages that have the full experience */
-html:has(.experience) {
+html.snap-active {
   scroll-snap-type: y mandatory;
   scroll-padding-top: var(--header-h, 0px);
 }
@@ -327,7 +319,156 @@ html:has(.experience) {
   min-height: 100vh;
 }
 
-/* ── Hero ────────────────────────────────────────────────────────────── */
+/* ── City Overview ───────────────────────────────────────────────────── */
+.city-overview {
+  height: calc(100dvh - var(--header-h));
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.city-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+.city-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.92) 0%,
+    rgba(0,0,0,0.35) 55%,
+    rgba(0,0,0,0.15) 100%
+  );
+  z-index: 1;
+}
+
+.city-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  padding: 4rem clamp(2rem, 5vw, 5rem) 3rem;
+}
+
+.city-tag {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0 0 0.75rem;
+}
+
+.city-name {
+  font-family: var(--font-serif);
+  font-size: clamp(4rem, 12vw, 10rem);
+  font-weight: 400;
+  color: #fff;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+}
+
+.city-line {
+  font-family: var(--font-sans);
+  font-size: clamp(0.875rem, 1.5vw, 1.05rem);
+  color: rgba(255,255,255,0.5);
+  margin: 0 0 2.5rem;
+  max-width: 50ch;
+  line-height: 1.55;
+}
+
+/* ── City Doors ──────────────────────────────────────────────────────── */
+.city-doors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1px;
+}
+
+.city-door {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.125rem 1.5rem;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: none;
+  border-top: 2px solid var(--door-color, rgba(255,255,255,0.3));
+  cursor: pointer;
+  text-align: left;
+  min-width: 130px;
+  flex: 1;
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.city-door:hover {
+  background: rgba(255,255,255,0.08);
+  transform: translateY(-2px);
+}
+
+.door-label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--door-color, rgba(255,255,255,0.7));
+  font-weight: 500;
+}
+
+.door-hook {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: rgba(255,255,255,0.45);
+  line-height: 1.4;
+}
+
+/* ── Back button ─────────────────────────────────────────────────────── */
+.back-btn {
+  position: fixed;
+  top: calc(var(--header-h, 56px) + 1rem);
+  left: 1.5rem;
+  z-index: 200;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255,255,255,0.14);
+  color: rgba(255,255,255,0.65);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  display: none;
+  transition: background 160ms, color 160ms;
+}
+
+.back-btn.visible {
+  display: block;
+}
+
+.back-btn:hover {
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+}
+
+/* ── Theme views ─────────────────────────────────────────────────────── */
+.theme-view {
+  display: none;
+}
+
+.theme-view.active {
+  display: block;
+}
+
+/* ── Hero (non-Vārāṇasī) ─────────────────────────────────────────────── */
 .place-hero {
   height: calc(100dvh - var(--header-h));
   position: relative;
@@ -337,19 +478,12 @@ html:has(.experience) {
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 
 .hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0,0,0,0.90) 0%,
-    rgba(0,0,0,0.3) 50%,
-    rgba(0,0,0,0.1) 100%
-  );
+  background: linear-gradient(to top, rgba(0,0,0,0.90) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.1) 100%);
   display: flex;
   align-items: flex-end;
   padding: 4rem clamp(2rem, 5vw, 5rem);
@@ -388,80 +522,6 @@ html:has(.experience) {
   color: rgba(255,255,255,0.4);
   margin: 0;
   font-style: italic;
-}
-
-.hero-scroll-hint {
-  position: absolute;
-  bottom: 1.5rem;
-  right: 2rem;
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  letter-spacing: 0.1em;
-  color: rgba(255,255,255,0.4);
-  animation: bob 2.4s ease-in-out infinite;
-}
-
-@keyframes bob {
-  0%, 100% { transform: translateY(0); opacity: 0.4; }
-  50%       { transform: translateY(6px); opacity: 0.7; }
-}
-
-/* ── Experience wrapper ──────────────────────────────────────────────── */
-.experience { position: relative; }
-
-/* ── Chapter nav dots ────────────────────────────────────────────────── */
-.ch-nav {
-  position: fixed;
-  right: 1.5rem;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-
-.ch-dot {
-  position: relative;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(255,255,255,0.3);
-  background: transparent;
-  cursor: pointer;
-  padding: 0;
-  transition: all 200ms ease;
-}
-
-.ch-dot.is-active {
-  background: var(--dot-color, #fff);
-  border-color: var(--dot-color, #fff);
-  transform: scale(1.4);
-}
-
-/* Label tooltip on hover */
-.ch-dot::before {
-  content: attr(data-label);
-  position: absolute;
-  right: 1.4rem;
-  top: 50%;
-  transform: translateY(-50%) translateX(4px);
-  font-family: var(--font-sans);
-  font-size: 0.6rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: rgba(255,255,255,0.7);
-  white-space: nowrap;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 200ms, transform 200ms;
-  background: rgba(0,0,0,0.6);
-  padding: 0.3rem 0.5rem;
-}
-.ch-dot:hover::before,
-.ch-dot.is-active::before {
-  opacity: 1;
-  transform: translateY(-50%) translateX(0);
 }
 
 /* ── Chapter base ────────────────────────────────────────────────────── */
@@ -538,9 +598,7 @@ html:has(.experience) {
 }
 
 /* ── Typography chapters ─────────────────────────────────────────────── */
-.ch--typo {
-  background-color: var(--ch-bg, #0d0800);
-}
+.ch--typo { background-color: var(--ch-bg, #0d0800); }
 
 .ch-glow {
   position: absolute;
@@ -555,7 +613,6 @@ html:has(.experience) {
   align-items: baseline;
   gap: 0.4em;
   margin: 0.5rem 0 0.75rem;
-  line-height: 0.9;
 }
 
 .typo-bignum {
@@ -583,16 +640,12 @@ html:has(.experience) {
 }
 
 /* ── Default (non-Varanasi) ──────────────────────────────────────────── */
-.ch--default {
-  background: #07090f;
-}
+.ch--default { background: #07090f; }
 
 /* ── Stat hero ───────────────────────────────────────────────────────── */
 .stat-hero { margin-bottom: 2rem; }
 
-.stat-hero--sm .stat-hero-num {
-  font-size: clamp(4rem, 14vw, 10rem);
-}
+.stat-hero--sm .stat-hero-num { font-size: clamp(4rem, 14vw, 10rem); }
 
 .stat-hero-num {
   display: block;
@@ -680,6 +733,7 @@ html:has(.experience) {
   transform: translateY(28px);
   transition: opacity 800ms ease, transform 800ms ease;
 }
+
 .reveal.is-visible {
   opacity: 1;
   transform: none;
@@ -734,7 +788,6 @@ html:has(.experience) {
   font-family: var(--font-sans);
   font-size: 0.8125rem;
   color: rgba(255,255,255,0.4);
-  line-height: 1.4;
 }
 
 /* ── Back bar ────────────────────────────────────────────────────────── */
@@ -768,18 +821,54 @@ html:has(.experience) {
 
 /* ── Mobile ──────────────────────────────────────────────────────────── */
 @media (max-width: 600px) {
-  .hero-name { font-size: clamp(3.5rem, 16vw, 6rem); }
-  .ch-body { font-size: clamp(1.25rem, 5.5vw, 1.75rem); }
+  .city-name  { font-size: clamp(3.5rem, 16vw, 6rem); }
+  .city-door  { min-width: 120px; padding: 1rem 1rem; }
+  .hero-name  { font-size: clamp(3.5rem, 16vw, 6rem); }
+  .ch-body    { font-size: clamp(1.25rem, 5.5vw, 1.75rem); }
   .typo-bignum { font-size: clamp(4rem, 24vw, 8rem); }
   .stat-hero-num { font-size: clamp(5rem, 24vw, 8rem); }
   .connections-grid { grid-template-columns: 1fr 1fr; }
-  .ch-nav { display: none; }
 }
 </style>
 
 <script>
+// ── Door navigation ────────────────────────────────────────────────────
+const overview  = document.getElementById('city-overview');
+const backBtn   = document.getElementById('back-btn');
+const themeViews = document.querySelectorAll<HTMLElement>('.theme-view');
+
+function enterTheme(themeId: string) {
+  if (!overview || !backBtn) return;
+  overview.style.display  = 'none';
+  themeViews.forEach(v => v.classList.remove('active'));
+  const target = document.getElementById(`theme-${themeId}`);
+  if (target) target.classList.add('active');
+  document.documentElement.classList.add('snap-active');
+  backBtn.classList.add('visible');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+  // trigger reveal on newly visible chapters
+  setTimeout(() => triggerReveal(), 50);
+}
+
+function exitTheme() {
+  if (!overview || !backBtn) return;
+  themeViews.forEach(v => v.classList.remove('active'));
+  document.documentElement.classList.remove('snap-active');
+  backBtn.classList.remove('visible');
+  overview.style.display = '';
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+
+document.querySelectorAll<HTMLButtonElement>('.city-door').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const theme = btn.dataset.theme;
+    if (theme) enterTheme(theme);
+  });
+});
+
+backBtn?.addEventListener('click', exitTheme);
+
 // ── Reveal on scroll ───────────────────────────────────────────────────
-const reveals = document.querySelectorAll('.reveal');
 const revealObs = new IntersectionObserver(
   entries => entries.forEach(e => {
     if (e.isIntersecting) {
@@ -789,29 +878,10 @@ const revealObs = new IntersectionObserver(
   }),
   { threshold: 0.1 }
 );
-reveals.forEach(el => revealObs.observe(el));
 
-// ── Chapter nav dots ────────────────────────────────────────────────────
-const dots = document.querySelectorAll<HTMLButtonElement>('.ch-dot');
-const chapters = document.querySelectorAll<HTMLElement>('.ch[data-ch]');
-
-if (dots.length && chapters.length) {
-  dots.forEach(dot => {
-    dot.addEventListener('click', () => {
-      const target = document.getElementById(dot.dataset.target!);
-      target?.scrollIntoView({ behavior: 'smooth' });
-    });
-  });
-
-  const dotObs = new IntersectionObserver(
-    entries => entries.forEach(e => {
-      if (e.isIntersecting) {
-        const idx = e.target.getAttribute('data-ch');
-        dots.forEach((d, i) => d.classList.toggle('is-active', String(i) === idx));
-      }
-    }),
-    { threshold: 0.5 }
-  );
-  chapters.forEach(ch => dotObs.observe(ch));
+function triggerReveal() {
+  document.querySelectorAll('.reveal:not(.is-visible)').forEach(el => revealObs.observe(el));
 }
+
+triggerReveal();
 </script>
