@@ -13,6 +13,7 @@ works:
   - "India: Bond or Free? (1926)"
 vedabase_refs: []
 tagline: "She founded the university that produced Nehru — and translated the Bhagavad-gītā at a time when that was a political act."
+image: /images/topics/annie-besant.jpg
 draft: false
 ---
 

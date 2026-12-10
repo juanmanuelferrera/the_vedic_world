@@ -10,6 +10,7 @@ world_first: "Cotton cultivation and spinning — documented at Mohenjo-daro 5,0
 connections: ["mohenjo-daro", "wootz-steel"]
 vedabase_refs: []
 tagline: "Cotton is Indian. The shirt you are wearing has a 5,000-year-old origin story."
+image: /images/topics/cotton-textile.jpg
 draft: false
 ---
 

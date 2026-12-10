@@ -9,6 +9,7 @@ region: india
 disciplines: ["raga-system"]
 people: []
 tagline: "The tallest temple tower in the world when it was built — and it was built without mortar."
+image: /images/topics/thanjavur.jpg
 draft: false
 ---
 

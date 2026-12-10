@@ -19,6 +19,7 @@ vedabase_refs:
   - "SB 1.12.19"
   - "SB 9.10.32"
 tagline: "The city built to demonstrate what a city is for — governance as an argument."
+image: /images/topics/ayodhya.jpg
 draft: false
 ---
 

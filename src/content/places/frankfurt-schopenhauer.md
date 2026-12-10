@@ -10,6 +10,7 @@ people: []
 connections: [calcutta-jones, oxford-muller, concord-emerson]
 vedabase_refs: []
 tagline: "The most-read philosopher of 19th-century Germany named his dogs 'Atman' and rewrote Western philosophy with Upaniṣadic concepts."
+image: /images/topics/frankfurt-schopenhauer.jpg
 draft: false
 ---
 

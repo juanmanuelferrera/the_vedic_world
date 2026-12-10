@@ -15,6 +15,7 @@ works:
   - "Chips from a German Workshop (4 vols, 1867–1875)"
 vedabase_refs: []
 tagline: "50 volumes. 25 years on the Ṛg-veda alone. The man who brought the Vedic library to the Western world."
+image: /images/topics/max-muller.jpg
 draft: false
 ---
 

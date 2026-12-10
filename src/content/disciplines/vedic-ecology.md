@@ -9,6 +9,7 @@ key_figures: ["Aśoka"]
 connections: ["vedic-botany", "vedic-botany", "arthashastra-text"]
 vedabase_refs: []
 tagline: "The oldest environmental ethics in the world is not Western. It is Sanskrit."
+image: /images/topics/vedic-ecology.jpg
 draft: false
 ---
 

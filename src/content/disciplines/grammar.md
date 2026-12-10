@@ -10,6 +10,7 @@ world_first: "First formal grammar in world history (Pāṇini's Aṣṭādhyāy
 connections: [oral-tradition, mathematics, consciousness]
 vedabase_refs: ["CC Ādi 16.32", "SB 3.12.47"]
 tagline: "Pāṇini described a generative grammar 2,400 years before Chomsky — designed to run in the human mind."
+image: /images/topics/grammar.jpg
 draft: false
 ---
 

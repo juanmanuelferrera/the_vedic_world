@@ -10,6 +10,7 @@ world_first: "Systematic proportional architecture using the human body as base 
 connections: [cosmology, mathematics, vastu-city-planning]
 vedabase_refs: ["SB 4.24.53", "SB 3.15.45"]
 tagline: "The Hindu temple is not a building — it is a diagram of the cosmos, engineered in stone."
+image: /images/topics/architecture.jpg
 draft: false
 ---
 

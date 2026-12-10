@@ -8,6 +8,7 @@ places: []
 disciplines: ["vedic-botany"]
 works: ["Response in the Living and Non-Living (1902)", "Plant Response as a Means of Physiological Investigation (1906)", "Life Movements in Plants (1918–1923)"]
 tagline: "He proved that plants feel. And he invented radio before Marconi — but history forgot."
+image: /images/topics/jagadish-bose.jpg
 draft: false
 ---
 

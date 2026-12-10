@@ -10,6 +10,7 @@ world_first: "First complete surgical manual in world history (Suśruta Saṃhit
 connections: [mathematics, astronomy, ecology]
 vedabase_refs: ["SB 9.17.4", "SB 1.3.17", "SB 6.8.18", "SB 9.3.11"]
 tagline: "1,120 diseases classified before 500 BCE — surgery Europe wouldn't match for 2,600 years."
+image: /images/topics/ayurveda.jpg
 draft: false
 ---
 

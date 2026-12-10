@@ -10,6 +10,7 @@ world_first: "First comprehensive political treatise in world history (Arthaśā
 connections: [chess, education, oral-tradition]
 vedabase_refs: ["SB 1.16.26–30", "SB 9.4.22"]
 tagline: "1,500 years before Machiavelli — and more comprehensive by any measure."
+image: /images/topics/political-philosophy.jpg
 draft: false
 ---
 

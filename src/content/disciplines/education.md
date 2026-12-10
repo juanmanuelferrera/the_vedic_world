@@ -10,6 +10,7 @@ world_first: "First residential university system in world history (Takṣaśil�
 connections: [oral-tradition, grammar, political-philosophy]
 vedabase_refs: ["BG 4.34", "SB 11.3.21"]
 tagline: "Takṣaśilā had 700 BCE. Oxford had 1096 CE. The residential college model is 1,800 years older than Oxford."
+image: /images/topics/education.jpg
 draft: false
 ---
 

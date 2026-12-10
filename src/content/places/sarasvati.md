@@ -11,6 +11,7 @@ people: []
 connections: [kurukshetra, hastinapura, naimisharanya]
 vedabase_refs: ["SB 9.4.22", "SB 9.14.33"]
 tagline: "Scholars called it mythology. Satellite imagery found 1,000 cities on its banks."
+image: /images/topics/sarasvati.jpg
 draft: false
 ---
 

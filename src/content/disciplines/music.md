@@ -10,6 +10,7 @@ world_first: "Oldest documented system of musical notation (Sāma Veda, before 1
 connections: [oral-tradition, grammar, cosmology]
 vedabase_refs: ["SB 6.5.22", "SB 1.6.32", "BG 10.35", "SB 3.12.47"]
 tagline: "Do-Re-Mi came from India. The seven notes of every music school in the world trace to the Sāma Veda."
+image: /images/topics/music.jpg
 draft: false
 ---
 

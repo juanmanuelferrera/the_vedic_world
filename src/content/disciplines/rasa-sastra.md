@@ -10,6 +10,7 @@ world_first: "First industrial zinc production by distillation (Zawar, Rajasthan
 connections: [ayurveda, metallurgy, mathematics]
 vedabase_refs: []
 tagline: "Mercury as medicine — the alchemical tradition that produced the world's first industrial zinc smelting."
+image: /images/topics/rasa-sastra.jpg
 draft: false
 ---
 

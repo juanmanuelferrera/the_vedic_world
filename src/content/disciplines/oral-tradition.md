@@ -10,6 +10,7 @@ world_first: "Largest body of text maintained with zero phonemic variation for 3
 connections: [grammar, music, consciousness]
 vedabase_refs: ["BG 4.2"]
 tagline: "The Ṛg Veda was transmitted for 3,000 years without writing — with zero phonemic variation. That is an engineering problem, and they solved it."
+image: /images/topics/oral-tradition.jpg
 draft: false
 ---
 

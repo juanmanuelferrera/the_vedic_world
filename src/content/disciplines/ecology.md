@@ -10,6 +10,7 @@ world_first: "First state-level environmental regulation (Ashoka's rock edicts, 
 connections: [ayurveda, astronomy, consciousness]
 vedabase_refs: ["SB 10.3.15–17", "BG 7.4"]
 tagline: "The Vedic system gave rivers legal personhood 3,000 years before New Zealand did it in 2017."
+image: /images/topics/ecology.jpg
 draft: false
 ---
 

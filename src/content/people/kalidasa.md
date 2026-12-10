@@ -16,6 +16,7 @@ works:
   - "Vikramorvaśīya"
 vedabase_refs: []
 tagline: "The Shakespeare of Sanskrit — his play moved Goethe to write one of the most famous lines in German literature."
+image: /images/topics/kalidasa.jpg
 draft: false
 ---
 

@@ -10,6 +10,7 @@ world_first: "First systematic causal theory of action — 500 BCE, 2,200 years 
 connections: [yoga, consciousness, oral-tradition]
 vedabase_refs: ["BG 3.9", "BG 4.17", "BG 3.5"]
 tagline: "Newton's third law: 1687. Karma: 800 BCE. Same principle — different scope."
+image: /images/topics/karma.jpg
 draft: false
 ---
 

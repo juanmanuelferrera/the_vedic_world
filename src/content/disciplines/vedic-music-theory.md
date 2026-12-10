@@ -10,6 +10,7 @@ world_first: "The oldest surviving musical tradition in the world — 3,000 year
 connections: []
 vedabase_refs: []
 tagline: "The oldest music still being sung — notation, melody, and performance intact from 1200 BCE."
+image: /images/topics/vedic-music-theory.jpg
 draft: false
 ---
 

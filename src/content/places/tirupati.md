@@ -9,6 +9,7 @@ region: india
 disciplines: []
 people: []
 tagline: "The most visited sacred site on Earth — more pilgrims per year than the Vatican, Mecca, and Jerusalem combined."
+image: /images/topics/tirupati.jpg
 draft: false
 ---
 

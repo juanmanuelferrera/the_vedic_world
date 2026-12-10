@@ -10,6 +10,7 @@ world_first: "First systematic atomic theory in world history (Kaṇāda, c. 600
 connections: [logic, mathematics, consciousness, cosmology]
 vedabase_refs: ["SB 3.11.1", "SB 3.11.5"]
 tagline: "Atomic theory — 2,400 years before Dalton, embedded in a complete philosophy of matter."
+image: /images/topics/vaisesika.jpg
 draft: false
 ---
 

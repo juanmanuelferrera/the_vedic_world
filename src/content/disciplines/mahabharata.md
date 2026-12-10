@@ -10,6 +10,7 @@ world_first: "Largest literary work in human history (100,000 verses); contains 
 connections: [political-philosophy, karma, consciousness, oral-tradition, mahabharata]
 vedabase_refs: ["BG 1.1", "SB 1.9.5", "CC Ādi 2.86"]
 tagline: "The Mahābhārata is not an epic poem. It is an encyclopedia of Vedic civilization — 100,000 verses covering law, philosophy, cosmology, medicine, and statecraft."
+image: /images/topics/mahabharata.jpg
 draft: false
 ---
 

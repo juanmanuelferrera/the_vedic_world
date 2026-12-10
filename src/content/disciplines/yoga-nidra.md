@@ -9,6 +9,7 @@ key_figures: []
 connections: []
 vedabase_refs: []
 tagline: "Conscious sleep — documented in the Upaniṣads, now used by the U.S. Army for PTSD treatment."
+image: /images/topics/yoga-nidra.jpg
 draft: false
 ---
 

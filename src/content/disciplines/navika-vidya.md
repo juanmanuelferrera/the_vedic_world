@@ -10,6 +10,7 @@ world_first: "World's oldest known artificially constructed dock (Lothal, Gujara
 connections: [mathematics, astronomy, political-philosophy, metallurgy]
 vedabase_refs: []
 tagline: "'Navigation' is a Sanskrit word — and the oldest known dock in the world is in Gujarat, built 4,400 years ago."
+image: /images/topics/navika-vidya.jpg
 draft: false
 ---
 

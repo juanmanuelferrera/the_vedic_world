@@ -10,6 +10,7 @@ world_first: "First strategy board game — ancestor of chess, xiangqi, shogi, a
 connections: [political-philosophy, mathematics]
 vedabase_refs: ["BG 1.3"]
 tagline: "Every time you say 'checkmate' you are speaking Sanskrit."
+image: /images/topics/chess.jpg
 draft: false
 ---
 

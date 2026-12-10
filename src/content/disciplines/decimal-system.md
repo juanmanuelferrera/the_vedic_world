@@ -10,6 +10,7 @@ world_first: "The positional decimal system — the number system the entire wor
 connections: ["zero", "sulbasutras", "kerala-school"]
 vedabase_refs: []
 tagline: "Every number you have ever written uses a system invented in India."
+image: /images/topics/decimal-system.jpg
 draft: false
 ---
 

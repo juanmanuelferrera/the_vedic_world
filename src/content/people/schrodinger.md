@@ -12,6 +12,7 @@ works:
   - "Mind and Matter (1958)"
 vedabase_refs: []
 tagline: "The physicist who invented quantum wave mechanics read the Upaniṣads every day."
+image: /images/topics/schrodinger.jpg
 draft: false
 ---
 

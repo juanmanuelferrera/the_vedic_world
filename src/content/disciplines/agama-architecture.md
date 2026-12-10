@@ -10,6 +10,7 @@ world_first: "The world's most comprehensive body of sacred architecture specifi
 connections: []
 vedabase_refs: []
 tagline: "Every South Indian temple is a machine. The Āgamas are the engineering manual."
+image: /images/topics/agama-architecture.jpg
 draft: false
 ---
 

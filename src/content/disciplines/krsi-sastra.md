@@ -10,6 +10,7 @@ world_first: "First cotton cultivation in world history (Indus Valley, c. 2500 B
 connections: [ayurveda, ecology, isopanisad-ecology, mathematics, varna-system, political-philosophy]
 vedabase_refs: ["SB 3.6.32", "SB 8.6.12"]
 tagline: "Cotton, rice, spices — the crops that shaped global civilization first grew here."
+image: /images/topics/krsi-sastra.jpg
 draft: false
 ---
 

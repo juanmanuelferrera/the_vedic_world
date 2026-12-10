@@ -9,6 +9,7 @@ region: india
 disciplines: ["vedic-astronomy"]
 people: []
 tagline: "A temple built as a stone calendar. The measurements encode the solar year."
+image: /images/topics/konark.jpg
 draft: false
 ---
 

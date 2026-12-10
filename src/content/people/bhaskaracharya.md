@@ -8,6 +8,7 @@ places: ["ujjain"]
 disciplines: ["decimal-system", "infinity-mathematics", "kerala-school"]
 works: ["Līlāvatī (1150 CE)", "Bījagaṇita (1150 CE)", "Siddhāntaśiromaṇi (1150 CE)"]
 tagline: "He described differential calculus in 1150 CE. Leibniz published in 1684."
+image: /images/topics/bhaskaracharya.jpg
 draft: false
 ---
 

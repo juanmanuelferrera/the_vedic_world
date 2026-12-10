@@ -9,6 +9,7 @@ region: india
 disciplines: []
 people: []
 tagline: "Stone cut from a living mountain — the largest open-air rock sculpture complex in the world."
+image: /images/topics/mahabalipuram.jpg
 draft: false
 ---
 

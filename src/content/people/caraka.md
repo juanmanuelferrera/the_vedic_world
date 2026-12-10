@@ -9,6 +9,7 @@ disciplines: [ayurveda, education]
 works: ["Caraka Saṃhitā (8 sections, 120 chapters)"]
 vedabase_refs: ["SB 9.3.11", "SB 2.7.21"]
 tagline: "The Caraka Saṃhitā reached Europe via Avicenna's Canon of Medicine — the standard European medical textbook until the 17th century."
+image: /images/topics/caraka.jpg
 draft: false
 ---
 

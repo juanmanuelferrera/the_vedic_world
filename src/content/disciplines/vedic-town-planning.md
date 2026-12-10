@@ -10,6 +10,7 @@ world_first: "Documented grid-plan cities 2,000 years before Hippodamus — and 
 connections: []
 vedabase_refs: []
 tagline: "The grid city was not a Roman invention. Mohenjo-daro had it 2,000 years earlier."
+image: /images/topics/vedic-town-planning.jpg
 draft: false
 ---
 

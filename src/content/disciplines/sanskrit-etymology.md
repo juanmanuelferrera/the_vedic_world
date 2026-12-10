@@ -10,6 +10,7 @@ world_first: "First fully analyzed and codified language grammar (Pāṇini's A�
 connections: [grammar, oral-tradition, education, logic]
 vedabase_refs: ["CC Ādi 7.133", "SB 3.12.47"]
 tagline: "Yoga, karma, avatar, guru, jungle, sugar, pepper, cash — all Sanskrit. The language is already in your vocabulary."
+image: /images/topics/sanskrit-etymology.jpg
 draft: false
 ---
 

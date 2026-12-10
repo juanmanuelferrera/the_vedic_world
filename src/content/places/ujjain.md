@@ -22,6 +22,7 @@ connections:
 vedabase_refs:
   - "KB 44"
 tagline: "India's Greenwich — the city that defined zero longitude for 2,000 years of Vedic astronomy."
+image: /images/topics/ujjain.jpg
 draft: false
 ---
 

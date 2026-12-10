@@ -10,6 +10,7 @@ world_first: "The first documented music theory that maps sound to emotional sta
 connections: ["natyashastra", "vedic-ecology"]
 vedabase_refs: []
 tagline: "Indian music is not played by ear. It is a science of consciousness."
+image: /images/topics/raga-system.jpg
 draft: false
 ---
 

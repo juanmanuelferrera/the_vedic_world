@@ -10,6 +10,7 @@ world_first: "The first formal grammar of any language — 3,959 rules, zero red
 connections: []
 vedabase_refs: []
 tagline: "A 2,400-year-old grammar that computer scientists are still reverse-engineering."
+image: /images/topics/paninian-linguistics.jpg
 draft: false
 ---
 

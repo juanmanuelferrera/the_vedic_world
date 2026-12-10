@@ -10,6 +10,7 @@ world_first: "Plastic surgery, cataract surgery, and 125 documented surgical ins
 connections: ["ayurveda", "kalaripayattu"]
 vedabase_refs: []
 tagline: "Rhinoplasty was invented in India. The technique used today is still called the 'Indian method'."
+image: /images/topics/sushruta-surgery.jpg
 draft: false
 ---
 

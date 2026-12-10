@@ -10,6 +10,7 @@ world_first: "The oldest documented martial art — probable ancestor of East As
 connections: ["ayurveda", "sushruta-surgery"]
 vedabase_refs: []
 tagline: "Every martial art has a grandfather. This is it."
+image: /images/topics/kalaripayattu.jpg
 draft: false
 ---
 
