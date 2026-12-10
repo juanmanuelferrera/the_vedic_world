@@ -37,6 +37,17 @@ The *CC Madhya* on the scope of Vyāsa's work:
 - **The Bhagavad-gītā Inside**: The world's most translated text after the Bible is 18 chapters — a 0.009% fragment of a larger work. What is the rest of the Mahābhārata, and what does it contain?
 - **The Fifth Veda**: The Vedic tradition's own framing of the Mahābhārata is that it was specifically designed to make the philosophical content of the Vedas accessible to people who cannot study the Vedas directly. It is a pedagogical instrument at a massive scale.
 
+## Vedabase — purpose and origin
+
+> "Out of compassion, the great sage thought it wise that this would enable men to achieve the ultimate goal of life. Thus he compiled the great historical narration called the Mahābhārata for women, laborers and friends of the twice-born."
+— SB 1.4.25
+
+Purport: "The less intelligent are more interested in stories than in philosophy, and therefore the philosophy of the Vedas in the form of the Bhagavad-gītā is spoken by the Lord Śrī Kṛṣṇa... The Bhagavad-gītā is the essence of all Vedic knowledge. It is the first book of spiritual values, as the Upaniṣads are."
+— SB 1.4.25 (purport)
+
+## Significance for the site
+The Mahābhārata was designed from the start as an accessible version of Vedic wisdom — Vyāsa's deliberate popularization of knowledge that was otherwise locked inside technical Sanskrit texts available only to scholars. This is not dumbing down: the Bhagavad-gītā, the most studied philosophical text in the world, is embedded inside this "popular" narrative.
+
 ## Connected cities
 
 - Kurukṣetra (the battle that is the central event of the Mahābhārata)

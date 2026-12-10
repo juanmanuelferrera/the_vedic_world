@@ -69,3 +69,14 @@ This classification predates by centuries the emergence of medical specialisatio
 - **Vārāṇasī** — Suśruta practiced and taught here; Dhanvantari's lineage is directly linked to the kings of Kāśi
 - **Takṣaśilā** — Āyurvedic training alongside other sciences at this ancient university
 - **Nālandā** — Medical texts preserved and transmitted; 10,000 students included foreign physicians
+
+## Vedabase — additional quotes
+
+> "The Lord in His incarnation of Dhanvantari very quickly cures the diseases of the ever diseased living entities simply by His fame personified, and due to Him only the demigods achieve long duration of life. Thus the Personality of Godhead becomes ever glorified. He also exacted a share from the sacrifices, and it is He only who inaugurated the medical science or the knowledge of medicine in the universe."
+— SB 2.7.21
+
+> "The Aśvinī-kumāras were expert in Āyur-veda, as was Dhanvantari. In every department of material science, there is a perfection to be achieved, and to achieve it one must consult the Vedic literature."
+— SB 9.3.11 (purport)
+
+> "This person was Dhanvantari, a plenary portion of a plenary portion of Lord Viṣṇu. He was very conversant with the science of medicine, and as one of the demigods he was permitted to take a share in sacrifices."
+— SB 8.8.34

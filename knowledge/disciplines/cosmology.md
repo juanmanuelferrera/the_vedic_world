@@ -23,6 +23,50 @@ Vedic cosmology is not mythology. It is a systematic framework for describing ti
 
 ## Vedabase quotes
 
+### Atomic time (SB 3.11.2–4)
+
+> "Atoms are the ultimate state of the manifest universe. When they stay in their own forms without forming different bodies, they are called the unlimited oneness. There are certainly different bodies in physical forms, but the atoms themselves form the complete manifestation."
+— SB 3.11.2
+
+> "Atomic time is measured according to its covering a particular atomic space. That time which covers the unmanifest aggregate of atoms is called the great time."
+— SB 3.11.4
+
+Purport: "Time and space are two correlative terms. Time is measured in terms of its covering a certain space of atoms. Standard time is calculated in terms of the movement of the sun."
+— SB 3.11.4 (purport)
+
+### Eight material elements (BG 7.4)
+
+> "Earth, water, fire, air, ether, mind, intelligence and false ego—altogether these eight comprise My separated material energies."
+— BG 7.4
+
+### Cosmic elements — 16 primary (SB 2.10.3)
+
+> "The elementary creation of sixteen items of matter—namely the five elements [fire, water, land, air and sky], sound, form, taste, smell, touch, eyes, ears, nose, tongue, skin and mind—is known as sarga, whereas subsequent resultant interaction of the modes of material nature is called visarga."
+— SB 2.10.3
+
+### Planetary system (SB 5.16.1)
+
+> "The radius of Bhū-maṇḍala extends as far as the sun spreads its light and heat and as far as the moon and all the stars can be seen."
+— SB 5.16.1
+
+Purport: "According to modern science, the sunshine reaches earth from a distance of 93,000,000 miles. If we calculate according to this modern information, 93,000,000 miles can be considered the radius of Bhū-maṇḍala... The stars, which are known as nakṣatra, are not different suns, as modern astronomers suppose. From Bhagavad-gītā (10.21) we understand that the stars are similar to the moon. Like the moon, the stars reflect the sunshine."
+— SB 5.16.1 (purport)
+
+### Yuga cycle (BG 8.17)
+
+> "By human calculation, a thousand ages taken together is the duration of Brahmā's one day. And such also is the duration of his night."
+— BG 8.17
+
+Purport: "Satya-yuga: 1,728,000 years. Tretā-yuga: 1,296,000 years. Dvāpara-yuga: 864,000 years. Kali-yuga: 432,000 years. At the present moment we have just passed through five thousand years of the Kali-yuga. Brahmā lives one hundred of such 'years' and then dies. These 'hundred years' by earth calculations total to 311 trillion and 40 million earth years."
+— BG 8.17 (purport)
+
+### Pre-creation statement (CC Ādi 1.53)
+
+> "Prior to the cosmic creation, only I exist, and no phenomena exist, either gross, subtle or primordial. After creation, only I exist in everything, and after annihilation, only I remain eternally."
+— CC Ādi 1.53
+
+---
+
 > "The duration of the two parts of Brahmā's life, as above mentioned, is calculated to be equal to one nimeṣa [less than a second] for the Supreme Personality of Godhead, who is unchanging and unlimited and is the cause of all causes of the universe."
 — SB 3.11.38
 
