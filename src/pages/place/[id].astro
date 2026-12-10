@@ -9,63 +9,97 @@ export function getStaticPaths() {
 const { id } = Astro.params;
 const place = getPlace(id)!;
 
-// ── Vārāṇasī full city experience ─────────────────────────────────────────
+// ── Vārāṇasī chapters — one visual "room" per section ────────────────────────
+// type: 'image'  = full-bleed bg image
+// type: 'typo'   = typography-driven, no photo
+// type: 'quote'  = full-bleed image + centered pull quote
 const VARANASI_CHAPTERS = [
   {
+    id: 'intro',
     type: 'image',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Dawn_in_the_ghats%2C_Varanasi_%284758053194%29.jpg/1280px-Dawn_in_the_ghats%2C_Varanasi_%284758053194%29.jpg',
-    image_credit: 'Wikimedia Commons · CC BY-SA 2.0',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/b/bd/Ganga_aarti_at_Varanasi.jpg',
+    credit: 'Wikimedia Commons · CC BY-SA 2.0',
+    tint: 'rgba(0,0,0,0.55)',
+    accent: '#e8d4a2',
     stat: '3,000',
     stat_unit: 'years',
     stat_label: 'of unbroken habitation',
     body: 'The oldest continuously inhabited city on Earth. Older than Rome by a thousand years. Older than Athens. Still functioning.',
   },
   {
+    id: 'quote',
     type: 'quote',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Ghats_of_Varanasi_During_Night_67.jpg/1280px-Ghats_of_Varanasi_During_Night_67.jpg',
+    credit: 'Wikimedia Commons',
+    tint: 'rgba(0,0,0,0.78)',
+    accent: '#c8b887',
     quote: '"Benares is older than history, older than tradition, older even than legend, and looks twice as old as all of them put together."',
     attribution: '— Mark Twain, Following the Equator, 1897',
-    body: 'He came here in 1896. He was not being poetic. He was being accurate.',
+    note: 'He came here in 1896. He was not being poetic. He was being accurate.',
   },
   {
-    type: 'dark',
-    heading: 'The scholars',
-    body: 'The pāṭhaśālās — traditional Sanskrit schools — still operate in Vārāṇasī. The same oral transmission methods, the same texts, the same river. Some of these schools have been teaching without interruption for five hundred years.',
+    id: 'scholars',
+    type: 'image',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/13th-century_Cikitsa-sara-sangraha%2C_Vangasena%2C_medical_text%2C_Sanskrit%2C_palm_leaf_manuscript.jpg/1280px-13th-century_Cikitsa-sara-sangraha%2C_Vangasena%2C_medical_text%2C_Sanskrit%2C_palm_leaf_manuscript.jpg',
+    credit: 'Wikimedia Commons · CC0',
+    tint: 'rgba(20,10,0,0.72)',
+    accent: '#d4a853',
+    label: 'The scholars',
+    stat: '500',
+    stat_unit: '+',
+    stat_label: 'years — some pāṭhaśālās have taught without interruption since the 1500s',
+    body: 'The traditional Sanskrit schools still operate here. The same oral transmission methods, the same texts, the same river.',
     detail: 'Students memorize thousands of verses before they understand them. The understanding comes later. The tradition holds that the sound itself carries the meaning — before interpretation, before translation, before commentary.',
   },
   {
-    type: 'dark',
-    heading: 'The music',
-    accent: true,
-    body: 'Ravi Shankar was born in Vārāṇasī. The raga tradition — melodic frameworks that map to times of day, seasons, and states of consciousness — was formalized here.',
-    detail: 'A morning raga cannot be played at night. Not as a rule, but as a fact: the structure of the music is calibrated to something outside the music. The tradition encodes the relationship between sound, time, and the listener\'s state. That is not mysticism. That is a theory of perception.',
-    stat: '72',
-    stat_unit: 'melas',
-    stat_label: 'Parent scales in the Carnatic system — each generating hundreds of ragas',
+    id: 'music',
+    type: 'typo',
+    bg: '#0d0800',
+    accent: '#c47c3a',
+    glow: 'rgba(180,90,20,0.12)',
+    label: 'The music',
+    bignum: '72',
+    bignum_unit: 'melas',
+    bignum_label: 'Parent scales in the Carnatic system — each generating hundreds of ragas',
+    body: 'Ravi Shankar was born here. The raga tradition — melodic frameworks calibrated to times of day, seasons, and states of consciousness — was formalized in Vārāṇasī.',
+    detail: 'A morning raga cannot be played at night. Not as a rule, but as a fact: the structure is calibrated to something outside the music. The tradition encodes the relationship between sound, time, and the listener\'s inner state. That is not mysticism. That is a theory of perception.',
   },
   {
-    type: 'dark',
-    heading: 'The medicine',
-    body: 'Āyurveda — the science of life — has been practiced in Vārāṇasī for millennia. The Suśruta Saṃhitā, one of the founding texts of surgery, was composed here.',
-    detail: 'Suśruta described plastic surgery, cataract operations, and limb reconstruction in the 6th century BCE. His text classifies 1,120 diseases, 700 medicinal plants, 64 preparations from mineral sources, and 57 preparations based on animal sources. It remained a primary medical reference in India for over a thousand years.',
-    stat: '6th c.',
-    stat_unit: 'BCE',
-    stat_label: 'Suśruta describes surgical procedures that Europe would not develop for 2,000 years',
-  },
-  {
-    type: 'dark',
-    heading: 'The food',
-    accent: true,
-    body: 'Banarasi cuisine cannot be separated from the river or from āyurvedic principles. Food here is not nutrition management. It is a relationship with season, constitution, and time of day.',
-    detail: 'The breakfast kachori-sabzi. The lassi — yogurt, not cream — served in clay cups that are broken after use, returning to the earth. The thandai with seasonal spices calibrated to the heat. The paan that closes every meal, its ingredients chosen for digestion. Each preparation has an origin in the medical literature.',
-  },
-  {
+    id: 'medicine',
     type: 'image',
-    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Dawn_in_the_ghats%2C_Varanasi_%284758053194%29.jpg/1280px-Dawn_in_the_ghats%2C_Varanasi_%284758053194%29.jpg',
-    image_credit: 'Wikimedia Commons · CC BY-SA 2.0',
-    overlay: 'heavy',
-    heading: 'The river',
-    body: 'The Gaṅgā is not a river the way the Thames is a river.',
-    detail: 'Every evening at the main ghats, the āratī — fire lamps offered to the river — takes place. It has taken place every day without interruption for centuries. The ritual is not commemorative. It is not historical. It is happening now, as it happened yesterday, as it will happen tomorrow. The city\'s claim to antiquity is not about the past. It is about the refusal to stop.',
+    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Varanasi_2010_ghats3.jpg/1280px-Varanasi_2010_ghats3.jpg',
+    credit: 'Wikimedia Commons',
+    tint: 'rgba(5,15,35,0.76)',
+    accent: '#7ea8c4',
+    label: 'The medicine',
+    stat: '1,120',
+    stat_unit: '',
+    stat_label: 'diseases classified by Suśruta — alongside 700 medicinal plants, in the 6th century BCE',
+    body: 'The Suśruta Saṃhitā, one of the founding texts of surgery, was composed in Vārāṇasī.',
+    detail: 'Suśruta described plastic surgery, cataract operations, and limb reconstruction in the 6th century BCE. His text remained a primary medical reference in India for over a thousand years. Europe would not develop comparable surgical techniques for another two millennia.',
+  },
+  {
+    id: 'food',
+    type: 'typo',
+    bg: '#0d0900',
+    accent: '#c88830',
+    glow: 'rgba(200,140,40,0.1)',
+    label: 'The food',
+    bignum: 'annam',
+    bignum_label: 'Sanskrit: food — that which nourishes. Not fuel. Relationship.',
+    body: 'Banarasi cuisine cannot be separated from the river or from āyurvedic principles. Food here is not nutrition management. It is a relationship with season, constitution, and time of day.',
+    detail: 'The breakfast kachori-sabzi. The lassi served in clay cups broken after use, returning to the earth. The thandai with seasonal spices calibrated to the heat. The paan that closes every meal. Each preparation has an origin in the medical literature.',
+  },
+  {
+    id: 'river',
+    type: 'image',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/9/9a/Ganga_Aarti_Varanasi.jpg',
+    credit: 'Wikimedia Commons · CC BY-SA 4.0',
+    tint: 'rgba(60,15,0,0.52)',
+    accent: '#e06b2a',
+    label: 'The river',
+    body: 'Every evening, fire lamps are offered to the Gaṅgā. It has happened every day without interruption for centuries.',
+    detail: 'The ritual is not commemorative. It is not historical. It is happening now, as it happened yesterday, as it will happen tomorrow. The city\'s claim to antiquity is not about the past. It is about the refusal to stop.',
   },
 ];
 
@@ -83,7 +117,12 @@ const connected = (place.connected || [])
 <div class="place-wrap">
 
   <!-- ── HERO ──────────────────────────────────────────────────────────────── -->
-  <section class="place-hero" style={place.id === 'varanasi' ? `background-image: url('https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Dawn_in_the_ghats%2C_Varanasi_%284758053194%29.jpg/1280px-Dawn_in_the_ghats%2C_Varanasi_%284758053194%29.jpg')` : ''}>
+  <section
+    class="place-hero"
+    style={place.id === 'varanasi'
+      ? `background-image: url('https://upload.wikimedia.org/wikipedia/commons/b/bd/Ganga_aarti_at_Varanasi.jpg')`
+      : (place.hero_image ? `background-image: url('${place.hero_image}')` : '')}
+  >
     <div class="hero-overlay">
       <div class="hero-inner">
         <p class="hero-layer" style={`color: ${place.color}`}>{place.tag}</p>
@@ -96,64 +135,116 @@ const connected = (place.connected || [])
   </section>
 
   <!-- ── VĀRĀṆASĪ — FULL EXPERIENCE ─────────────────────────────────────── -->
-  {place.id === 'varanasi' && VARANASI_CHAPTERS.map((ch, i) => (
-    <section
-      class:list={[
-        'chapter',
-        ch.type === 'image' ? 'chapter--image' : '',
-        ch.type === 'quote' ? 'chapter--quote' : '',
-        ch.type === 'dark'  ? 'chapter--dark'  : '',
-        ch.accent           ? 'chapter--accent' : '',
-        ch.overlay === 'heavy' ? 'chapter--heavy-overlay' : '',
-      ]}
-      style={ch.image ? `background-image: url('${ch.image}')` : ''}
-      data-chapter={i}
-    >
-      <div class="chapter-inner reveal">
+  {place.id === 'varanasi' && (
+    <div class="experience">
 
-        {ch.stat && ch.type !== 'dark' && (
-          <div class="stat-block">
-            <span class="stat-number">{ch.stat}</span>
-            {ch.stat_unit && <span class="stat-unit">{ch.stat_unit}</span>}
-            {ch.stat_label && <p class="stat-label">{ch.stat_label}</p>}
+      {/* Chapter nav dots */}
+      <nav class="ch-nav" aria-label="Chapter navigation">
+        {VARANASI_CHAPTERS.map((ch, i) => (
+          <button
+            class="ch-dot"
+            data-target={`ch-${ch.id}`}
+            aria-label={ch.label || ch.id}
+            style={`--dot-color: ${ch.accent}`}
+          />
+        ))}
+      </nav>
+
+      {VARANASI_CHAPTERS.map((ch, i) => (
+        <section
+          id={`ch-${ch.id}`}
+          class:list={[
+            'ch',
+            `ch--${ch.type}`,
+          ]}
+          style={[
+            ch.image ? `background-image: url('${ch.image}')` : '',
+            ch.bg    ? `background-color: ${ch.bg}` : '',
+            `--accent: ${ch.accent}`,
+            ch.glow  ? `--glow: ${ch.glow}` : '',
+            ch.tint  ? `--tint: ${ch.tint}` : '',
+          ].filter(Boolean).join('; ')}
+          data-ch={i}
+        >
+
+          {/* tint overlay for image chapters */}
+          {(ch.type === 'image' || ch.type === 'quote') && (
+            <div class="ch-tint" />
+          )}
+
+          {/* glow for typo chapters */}
+          {ch.type === 'typo' && (
+            <div class="ch-glow" />
+          )}
+
+          <div class="ch-inner reveal">
+
+            {/* INTRO: image without label */}
+            {ch.type === 'image' && !ch.label && ch.stat && (
+              <div class="stat-hero">
+                <span class="stat-hero-num">{ch.stat}</span>
+                <span class="stat-hero-unit">{ch.stat_unit}</span>
+                <p class="stat-hero-label">{ch.stat_label}</p>
+              </div>
+            )}
+            {ch.type === 'image' && !ch.label && (
+              <p class="ch-body">{ch.body}</p>
+            )}
+
+            {/* QUOTE chapter */}
+            {ch.type === 'quote' && (
+              <div class="ch-quote-block">
+                <p class="ch-pull-quote">{ch.quote}</p>
+                <p class="ch-pull-attr">{ch.attribution}</p>
+                {ch.note && <p class="ch-pull-note">{ch.note}</p>}
+              </div>
+            )}
+
+            {/* IMAGE with label */}
+            {ch.type === 'image' && ch.label && (
+              <>
+                <p class="ch-label">{ch.label}</p>
+                {ch.stat && (
+                  <div class="stat-hero stat-hero--sm">
+                    <span class="stat-hero-num">{ch.stat}</span>
+                    <span class="stat-hero-unit">{ch.stat_unit}</span>
+                    <p class="stat-hero-label">{ch.stat_label}</p>
+                  </div>
+                )}
+                <p class="ch-body">{ch.body}</p>
+                {ch.detail && <p class="ch-detail">{ch.detail}</p>}
+              </>
+            )}
+
+            {/* TYPOGRAPHY section */}
+            {ch.type === 'typo' && (
+              <>
+                <p class="ch-label">{ch.label}</p>
+                <div class="typo-num-wrap">
+                  <span class="typo-bignum">{ch.bignum}</span>
+                  {ch.bignum_unit && <span class="typo-unit">{ch.bignum_unit}</span>}
+                </div>
+                {ch.bignum_label && <p class="typo-num-label">{ch.bignum_label}</p>}
+                <p class="ch-body">{ch.body}</p>
+                {ch.detail && <p class="ch-detail">{ch.detail}</p>}
+              </>
+            )}
+
+            {ch.credit && <p class="ch-credit">{ch.credit}</p>}
+
           </div>
-        )}
+        </section>
+      ))}
 
-        {ch.type === 'quote' && (
-          <div class="quote-block">
-            <p class="pull-quote">{ch.quote}</p>
-            <p class="pull-attr">{ch.attribution}</p>
-          </div>
-        )}
-
-        {ch.heading && <h2 class="chapter-heading">{ch.heading}</h2>}
-
-        <p class="chapter-body">{ch.body}</p>
-
-        {ch.detail && <p class="chapter-detail">{ch.detail}</p>}
-
-        {ch.stat && ch.type === 'dark' && (
-          <div class="stat-inline">
-            <span class="stat-number-sm">{ch.stat}</span>
-            <span class="stat-unit-sm">{ch.stat_unit}</span>
-            <span class="stat-label-sm">{ch.stat_label}</span>
-          </div>
-        )}
-
-        {ch.image_credit && (
-          <p class="image-credit">{ch.image_credit}</p>
-        )}
-
-      </div>
-    </section>
-  ))}
+    </div>
+  )}
 
   <!-- ── ALL OTHER PLACES — standard layout ─────────────────────────────── -->
   {place.id !== 'varanasi' && (
-    <section class="chapter chapter--dark">
-      <div class="chapter-inner reveal">
-        <p class="chapter-body" style="font-size: clamp(1.125rem, 2.5vw, 1.5rem); max-width: 56ch;">{place.summary}</p>
-        <p class="chapter-detail">{place.detail}</p>
+    <section class="ch ch--default">
+      <div class="ch-inner reveal">
+        <p class="ch-body" style="font-size: clamp(1.125rem, 2.5vw, 1.5rem); max-width: 56ch;">{place.summary}</p>
+        <p class="ch-detail">{place.detail}</p>
       </div>
     </section>
   )}
@@ -213,7 +304,7 @@ const connected = (place.connected || [])
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(0,0,0,0.85) 0%,
+    rgba(0,0,0,0.90) 0%,
     rgba(0,0,0,0.3) 50%,
     rgba(0,0,0,0.1) 100%
   );
@@ -222,10 +313,7 @@ const connected = (place.connected || [])
   padding: 4rem var(--pad);
 }
 
-.hero-inner {
-  max-width: 56rem;
-  width: 100%;
-}
+.hero-inner { max-width: 56rem; width: 100%; }
 
 .hero-layer {
   font-family: var(--font-sans);
@@ -237,10 +325,10 @@ const connected = (place.connected || [])
 
 .hero-name {
   font-family: var(--font-serif);
-  font-size: clamp(3.5rem, 10vw, 8rem);
+  font-size: clamp(4rem, 12vw, 10rem);
   font-weight: 400;
   color: #fff;
-  line-height: 0.95;
+  line-height: 0.92;
   letter-spacing: -0.02em;
   margin: 0 0 1.25rem;
 }
@@ -255,7 +343,7 @@ const connected = (place.connected || [])
 .hero-period {
   font-family: var(--font-sans);
   font-size: clamp(0.875rem, 1.5vw, 1rem);
-  color: rgba(255,255,255,0.45);
+  color: rgba(255,255,255,0.4);
   margin: 0;
   font-style: italic;
 }
@@ -276,190 +364,254 @@ const connected = (place.connected || [])
   50%       { transform: translateY(6px); opacity: 0.7; }
 }
 
+/* ── Experience wrapper ──────────────────────────────────────────────── */
+.experience { position: relative; }
+
+/* ── Chapter nav dots ────────────────────────────────────────────────── */
+.ch-nav {
+  position: fixed;
+  right: 1.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.ch-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.3);
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+  transition: all 200ms ease;
+}
+
+.ch-dot.is-active {
+  background: var(--dot-color, #fff);
+  border-color: var(--dot-color, #fff);
+  transform: scale(1.4);
+}
+
 /* ── Chapter base ────────────────────────────────────────────────────── */
-.chapter {
+.ch {
   min-height: 100dvh;
   display: flex;
   align-items: center;
   padding: 7rem var(--pad);
-  border-top: 1px solid rgba(255,255,255,0.06);
+  position: relative;
+  overflow: hidden;
 }
 
-.chapter-inner {
+.ch-inner {
   max-width: 52rem;
   width: 100%;
   margin: 0 auto;
+  position: relative;
+  z-index: 2;
 }
 
 /* ── Image chapters ──────────────────────────────────────────────────── */
-.chapter--image {
+.ch--image {
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
-  position: relative;
 }
 
-.chapter--image::before {
-  content: '';
+.ch--image .ch-tint,
+.ch--quote .ch-tint {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(0,0,0,0.75) 0%, rgba(0,0,0,0.5) 100%);
+  background: var(--tint, rgba(0,0,0,0.6));
+  z-index: 1;
   pointer-events: none;
 }
 
-.chapter--heavy-overlay::before {
-  background: rgba(0,0,0,0.82);
+/* ── Quote chapter ───────────────────────────────────────────────────── */
+.ch--quote {
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
 }
 
-.chapter--image .chapter-inner {
-  position: relative;
-  z-index: 1;
+.ch-quote-block {
+  text-align: center;
+  max-width: 46ch;
+  margin: 0 auto;
 }
 
-/* ── Quote chapters ──────────────────────────────────────────────────── */
-.chapter--quote {
-  background: #0a0d14;
-}
-
-.pull-quote {
+.ch-pull-quote {
   font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 3.5vw, 2.5rem);
+  font-size: clamp(1.75rem, 4vw, 3rem);
   font-weight: 400;
   color: #fff;
-  line-height: 1.4;
-  margin: 0 0 1.25rem;
+  line-height: 1.35;
+  margin: 0 0 1.5rem;
   font-style: italic;
-  max-width: 44ch;
 }
 
-.pull-attr {
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  color: rgba(255,255,255,0.45);
-  letter-spacing: 0.04em;
-  margin: 0 0 2rem;
-}
-
-/* ── Dark chapters ───────────────────────────────────────────────────── */
-.chapter--dark {
-  background: #07090f;
-}
-
-.chapter--accent {
-  background: #090c10;
-}
-
-/* ── Stat block (image chapters) ─────────────────────────────────────── */
-.stat-block {
-  margin-bottom: 2.5rem;
-}
-
-.stat-number {
-  display: block;
-  font-family: var(--font-serif);
-  font-size: clamp(5rem, 16vw, 12rem);
-  font-weight: 400;
-  color: #fff;
-  line-height: 0.9;
-  letter-spacing: -0.03em;
-}
-
-.stat-unit {
-  display: inline-block;
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 4vw, 3rem);
-  color: rgba(255,255,255,0.65);
-  margin-left: 0.5rem;
-  vertical-align: bottom;
-  padding-bottom: 0.2em;
-}
-
-.stat-label {
+.ch-pull-attr {
   font-family: var(--font-sans);
   font-size: 0.875rem;
   color: rgba(255,255,255,0.5);
-  letter-spacing: 0.06em;
-  margin: 0.5rem 0 0;
+  letter-spacing: 0.04em;
+  margin: 0 0 1rem;
 }
 
-/* ── Stat inline (dark chapters) ─────────────────────────────────────── */
-.stat-inline {
-  margin-top: 2.5rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid rgba(255,255,255,0.1);
+.ch-pull-note {
+  font-family: var(--font-sans);
+  font-size: clamp(0.9rem, 1.5vw, 1rem);
+  color: rgba(255,255,255,0.4);
+  line-height: 1.65;
+  margin: 0;
+}
+
+/* ── Typography chapters ─────────────────────────────────────────────── */
+.ch--typo {
+  background-color: var(--ch-bg, #0d0800);
+}
+
+.ch-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 55%, var(--glow, rgba(180,90,20,0.1)) 0%, transparent 70%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.typo-num-wrap {
   display: flex;
   align-items: baseline;
-  gap: 0.5rem;
-  flex-wrap: wrap;
+  gap: 0.4em;
+  margin: 0.5rem 0 0.75rem;
+  line-height: 0.9;
 }
 
-.stat-number-sm {
+.typo-bignum {
   font-family: var(--font-serif);
-  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-size: clamp(5rem, 20vw, 16rem);
+  font-weight: 400;
+  color: var(--accent, #fff);
+  letter-spacing: -0.03em;
+  line-height: 0.88;
+}
+
+.typo-unit {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 5vw, 4rem);
+  color: rgba(255,255,255,0.45);
+}
+
+.typo-num-label {
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  color: rgba(255,255,255,0.35);
+  letter-spacing: 0.05em;
+  max-width: 56ch;
+  margin: 0 0 2rem;
+}
+
+/* ── Default (non-Varanasi) ──────────────────────────────────────────── */
+.ch--default {
+  background: #07090f;
+}
+
+/* ── Stat hero ───────────────────────────────────────────────────────── */
+.stat-hero { margin-bottom: 2rem; }
+
+.stat-hero--sm .stat-hero-num {
+  font-size: clamp(4rem, 14vw, 10rem);
+}
+
+.stat-hero-num {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(6rem, 22vw, 16rem);
   font-weight: 400;
   color: #fff;
-  line-height: 1;
+  line-height: 0.88;
+  letter-spacing: -0.03em;
 }
 
-.stat-unit-sm {
+.stat-hero-unit {
+  display: inline-block;
   font-family: var(--font-serif);
-  font-size: clamp(1rem, 2vw, 1.5rem);
-  color: rgba(255,255,255,0.65);
+  font-size: clamp(2rem, 5vw, 4rem);
+  color: rgba(255,255,255,0.6);
+  margin-left: 0.3em;
+  vertical-align: bottom;
+  padding-bottom: 0.1em;
 }
 
-.stat-label-sm {
+.stat-hero-label {
   font-family: var(--font-sans);
   font-size: 0.8125rem;
   color: rgba(255,255,255,0.4);
-  width: 100%;
-  margin-top: 0.25rem;
+  letter-spacing: 0.06em;
+  margin: 0.4rem 0 0;
+  max-width: 50ch;
 }
 
-/* ── Chapter text ────────────────────────────────────────────────────── */
-.chapter-heading {
+/* ── Section label ───────────────────────────────────────────────────── */
+.ch-label {
   font-family: var(--font-sans);
   font-size: 0.6875rem;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.4);
-  margin: 0 0 1.5rem;
-  font-weight: 400;
+  color: var(--accent, rgba(255,255,255,0.45));
+  margin: 0 0 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-weight: 500;
 }
 
-.chapter-body {
+.ch-label::before {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: var(--accent, rgba(255,255,255,0.4));
+  flex-shrink: 0;
+}
+
+/* ── Body text ───────────────────────────────────────────────────────── */
+.ch-body {
   font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-size: clamp(1.5rem, 3.2vw, 2.5rem);
   font-weight: 400;
   color: #fff;
-  line-height: 1.4;
-  max-width: 32ch;
+  line-height: 1.38;
+  max-width: 30ch;
   margin: 0 0 1.75rem;
 }
 
-.chapter-detail {
+.ch-detail {
   font-family: var(--font-sans);
   font-size: clamp(0.9375rem, 1.75vw, 1.0625rem);
-  line-height: 1.75;
-  color: rgba(255,255,255,0.6);
+  line-height: 1.8;
+  color: rgba(255,255,255,0.58);
   max-width: 60ch;
   margin: 0;
 }
 
-.image-credit {
+.ch-credit {
   font-family: var(--font-sans);
   font-size: 0.6875rem;
-  color: rgba(255,255,255,0.25);
-  margin: 2rem 0 0;
+  color: rgba(255,255,255,0.2);
+  margin: 2.5rem 0 0;
   letter-spacing: 0.03em;
 }
 
 /* ── Reveal animation ────────────────────────────────────────────────── */
 .reveal {
   opacity: 0;
-  transform: translateY(32px);
-  transition: opacity 700ms ease, transform 700ms ease;
+  transform: translateY(28px);
+  transition: opacity 800ms ease, transform 800ms ease;
 }
-
 .reveal.is-visible {
   opacity: 1;
   transform: none;
@@ -471,12 +623,7 @@ const connected = (place.connected || [])
   border-top: 1px solid rgba(255,255,255,0.06);
   background: #05070c;
 }
-
-.connections-inner {
-  max-width: 56rem;
-  margin: 0 auto;
-}
-
+.connections-inner { max-width: 56rem; margin: 0 auto; }
 .connections-label {
   font-family: var(--font-sans);
   font-size: 0.6875rem;
@@ -485,14 +632,12 @@ const connected = (place.connected || [])
   color: rgba(255,255,255,0.3);
   margin: 0 0 2rem;
 }
-
 .connections-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 1px;
   background: rgba(255,255,255,0.06);
 }
-
 .conn-card {
   display: flex;
   flex-direction: column;
@@ -503,9 +648,7 @@ const connected = (place.connected || [])
   text-decoration: none;
   transition: background 160ms;
 }
-
 .conn-card:hover { background: #0d1218; }
-
 .conn-tag {
   font-family: var(--font-sans);
   font-size: 0.625rem;
@@ -513,14 +656,12 @@ const connected = (place.connected || [])
   text-transform: uppercase;
   color: rgba(255,255,255,0.3);
 }
-
 .conn-name {
   font-family: var(--font-serif);
   font-size: 1.25rem;
   color: #e8e4dc;
   line-height: 1.2;
 }
-
 .conn-loc {
   font-family: var(--font-sans);
   font-size: 0.8125rem;
@@ -534,7 +675,6 @@ const connected = (place.connected || [])
   border-top: 1px solid rgba(255,255,255,0.06);
   background: #03050a;
 }
-
 .back-inner {
   max-width: 56rem;
   margin: 0 auto;
@@ -542,7 +682,6 @@ const connected = (place.connected || [])
   justify-content: space-between;
   align-items: center;
 }
-
 .back-link {
   font-family: var(--font-sans);
   font-size: 0.875rem;
@@ -552,7 +691,6 @@ const connected = (place.connected || [])
   transition: color 160ms;
 }
 .back-link:hover { color: rgba(255,255,255,0.75); }
-
 .back-coord {
   font-family: var(--font-sans);
   font-size: 0.75rem;
@@ -562,27 +700,52 @@ const connected = (place.connected || [])
 
 /* ── Mobile ──────────────────────────────────────────────────────────── */
 @media (max-width: 600px) {
-  .chapter--image { background-attachment: scroll; }
-  .hero-name { font-size: clamp(3rem, 14vw, 5rem); }
-  .chapter-body { font-size: clamp(1.25rem, 5vw, 1.75rem); }
+  .ch--image,
+  .ch--quote { background-attachment: scroll; }
+  .hero-name { font-size: clamp(3.5rem, 16vw, 6rem); }
+  .ch-body { font-size: clamp(1.25rem, 5.5vw, 1.75rem); }
+  .typo-bignum { font-size: clamp(4rem, 24vw, 8rem); }
+  .stat-hero-num { font-size: clamp(5rem, 24vw, 8rem); }
   .connections-grid { grid-template-columns: 1fr 1fr; }
+  .ch-nav { display: none; }
 }
 </style>
 
 <script>
+// ── Reveal on scroll ───────────────────────────────────────────────────
 const reveals = document.querySelectorAll('.reveal');
-
-const obs = new IntersectionObserver(
-  entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        e.target.classList.add('is-visible');
-        obs.unobserve(e.target);
-      }
-    });
-  },
+const revealObs = new IntersectionObserver(
+  entries => entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('is-visible');
+      revealObs.unobserve(e.target);
+    }
+  }),
   { threshold: 0.1 }
 );
+reveals.forEach(el => revealObs.observe(el));
 
-reveals.forEach(el => obs.observe(el));
+// ── Chapter nav dots ────────────────────────────────────────────────────
+const dots = document.querySelectorAll<HTMLButtonElement>('.ch-dot');
+const chapters = document.querySelectorAll<HTMLElement>('.ch[data-ch]');
+
+if (dots.length && chapters.length) {
+  dots.forEach(dot => {
+    dot.addEventListener('click', () => {
+      const target = document.getElementById(dot.dataset.target!);
+      target?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  const dotObs = new IntersectionObserver(
+    entries => entries.forEach(e => {
+      if (e.isIntersecting) {
+        const idx = e.target.getAttribute('data-ch');
+        dots.forEach((d, i) => d.classList.toggle('is-active', String(i) === idx));
+      }
+    }),
+    { threshold: 0.5 }
+  );
+  chapters.forEach(ch => dotObs.observe(ch));
+}
 </script>
