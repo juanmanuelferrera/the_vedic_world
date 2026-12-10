@@ -812,8 +812,8 @@ const POINTS = JSON.parse(document.getElementById('map-data').textContent);
         if (!tt) return;
         const tagRest = d.tag.includes(' · ') ? d.tag.split(' · ').slice(1).join(' · ') : d.tag;
         tt.innerHTML =
-          (tagRest ? `<div class="tt-tag">${tagRest}</div>` : '') +
           `<div class="tt-name">${d.name}</div>` +
+          (tagRest ? `<div class="tt-tag">${tagRest}</div>` : '') +
           `<div class="tt-summary">${d.summary}</div>`;
         const layout = document.querySelector<HTMLElement>('.map-layout');
         const rect = layout ? layout.getBoundingClientRect() : { left: 0, top: 0 };
