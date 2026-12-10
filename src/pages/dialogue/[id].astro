@@ -1,0 +1,201 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const dialogues = await getCollection('dialogues');
+  return dialogues.map(d => ({ params: { id: d.data.id }, props: { entry: d } }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { data } = entry;
+const articleKey = `dialogue-${data.id}`;
+---
+
+<Base title={`${data.name} — The Vedic Dialogue`} description={data.tagline}>
+<script define:vars={{ articleKey }}>
+  try {
+    const r = JSON.parse(localStorage.getItem('vw_read') || '[]');
+    if (!r.includes(articleKey)) { r.push(articleKey); localStorage.setItem('vw_read', JSON.stringify(r)); }
+  } catch(e) {}
+</script>
+
+  <article class="topic-article shell">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/explore">← Explore</a>
+      <span>Dialogues</span>
+    </nav>
+
+    <header class="topic-header">
+      <span class="topic-meta">{data.tradition} · {data.dates}</span>
+      <h1 class="topic-title serif">{data.name}</h1>
+      <p class="topic-tagline">{data.tagline}</p>
+      <div class="vedic-concept">
+        <span class="vc-label">Vedic concept</span>
+        <span class="vc-text">{data.vedic_concept}</span>
+      </div>
+    </header>
+
+    <div class="topic-body prose">
+      <Content />
+    </div>
+
+  </article>
+</Base>
+
+<style>
+.topic-article {
+  padding-block: 2.5rem 5rem;
+  max-width: calc(68rem + 2 * var(--gutter));
+}
+
+.breadcrumb {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
+}
+.breadcrumb a { color: var(--accent); }
+.breadcrumb span::before { content: '/'; margin-right: 0.75rem; color: var(--line-strong); }
+
+.topic-header { margin-bottom: 2.5rem; }
+
+.topic-meta {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+
+.topic-title {
+  font-size: var(--text-headline);
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+}
+
+.topic-tagline {
+  font-size: var(--text-lead);
+  color: var(--body);
+  max-width: 56ch;
+  margin-bottom: 1.25rem;
+}
+
+.vedic-concept {
+  display: inline-flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.5rem 0.9rem;
+  background: var(--accent-soft);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 4px 4px 0;
+  font-size: 0.88rem;
+}
+.vc-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  white-space: nowrap;
+}
+.vc-text { color: var(--body); font-style: italic; }
+
+/* ── Prose ───────────────────────────────────────────────────────────────── */
+.prose {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--body);
+  max-width: 72ch;
+}
+.prose :global(h2) {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--ink);
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.prose :global(h3) {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.03em;
+}
+.prose :global(p) { margin-bottom: 1rem; }
+.prose :global(strong) { color: var(--ink); font-weight: 600; }
+.prose :global(em) { font-style: italic; }
+.prose :global(ul), .prose :global(ol) {
+  padding-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+.prose :global(li) { margin-bottom: 0.4rem; }
+.prose :global(a) { color: var(--accent); }
+
+.prose :global(blockquote) {
+  margin: 1.75rem 0;
+  padding: 1rem 1.25rem;
+  background: var(--sunken);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 4px 4px 0;
+}
+.prose :global(blockquote p) {
+  margin-bottom: 0.5rem;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+.prose :global(blockquote p:last-child) {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-family: var(--font-sans);
+}
+
+.prose :global(details) {
+  margin: 1.75rem 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  max-width: 72ch;
+}
+.prose :global(summary) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--body);
+  list-style: none;
+  user-select: none;
+}
+.prose :global(summary::-webkit-details-marker) { display: none; }
+.prose :global(summary::after) {
+  content: '+';
+  color: var(--accent);
+  font-size: 1.1rem;
+  font-weight: 400;
+  flex-shrink: 0;
+}
+.prose :global(details[open] > summary::after) { content: '−'; }
+.prose :global(details[open] > summary) { border-bottom: 1px solid var(--line); }
+.prose :global(details > *:not(summary)) { padding: 1rem 1.25rem; }
+</style>

@@ -82,4 +82,20 @@ const people = defineCollection({
   }),
 });
 
-export const collections = { places, disciplines, people };
+// ── Dialogues ─────────────────────────────────────────────────────────────────
+const dialogues = defineCollection({
+  type: 'content',
+  schema: z.object({
+    id:               z.string(),
+    name:             z.string(),
+    dates:            z.string(),
+    tradition:        z.string(),
+    central_question: z.string(),
+    vedic_concept:    z.string(),
+    connections:      z.array(z.string()).default([]),
+    tagline:          z.string(),
+    draft:            z.boolean().default(false),
+  }),
+});
+
+export const collections = { places, disciplines, people, dialogues };

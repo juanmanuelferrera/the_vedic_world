@@ -5,13 +5,15 @@ import Base from '../../layouts/Base.astro';
 const places      = (await getCollection('places')).filter(e => !e.data.draft);
 const disciplines = (await getCollection('disciplines')).filter(e => !e.data.draft);
 const people      = (await getCollection('people')).filter(e => !e.data.draft);
+const dialogues   = (await getCollection('dialogues')).filter(e => !e.data.draft);
 
 const sortByName = (a: any, b: any) => a.data.name.localeCompare(b.data.name);
 places.sort(sortByName);
 disciplines.sort(sortByName);
 people.sort(sortByName);
+dialogues.sort(sortByName);
 
-const total = places.length + disciplines.length + people.length;
+const total = places.length + disciplines.length + people.length + dialogues.length;
 ---
 
 <Base title="Explore">
@@ -40,6 +42,9 @@ const total = places.length + disciplines.length + people.length;
         <button class="filter-chip" data-filter="collection" data-value="people">
           People <span class="chip-count"></span>
         </button>
+        <button class="filter-chip" data-filter="collection" data-value="dialogues">
+          Dialogues <span class="chip-count"></span>
+        </button>
       </div>
       <div class="filter-row type-row">
         <div class="type-select-wrap">
@@ -53,7 +58,7 @@ const total = places.length + disciplines.length + people.length;
       </div>
     </div>
 
-    <p class="explore-stats" id="explore-stats">{total} topics · {places.length} places · {disciplines.length} disciplines · {people.length} people</p>
+    <p class="explore-stats" id="explore-stats">{total} topics · {places.length} places · {disciplines.length} disciplines · {people.length} people · {dialogues.length} dialogues</p>
 
     <div class="read-bar" id="read-bar" hidden>
       <span class="read-label">Already read:</span>
@@ -121,6 +126,27 @@ const total = places.length + disciplines.length + people.length;
             <span class="card-type">{p.data.dates}</span>
             <strong class="card-name serif">{p.data.name}</strong>
             <span class="card-tagline">{p.data.tagline}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="topic-section" data-section="dialogues">
+      <h2 class="section-heading">Dialogues</h2>
+      <div class="topic-grid">
+        {dialogues.map(d => (
+          <a
+            href={`/dialogue/${d.data.id}`}
+            class="topic-card"
+            data-id={`dialogue-${d.data.id}`}
+            data-name={d.data.name.toLowerCase()}
+            data-tagline={d.data.tagline.toLowerCase()}
+            data-collection="dialogues"
+            data-type="dialogue"
+          >
+            <span class="card-type">{d.data.tradition} · {d.data.dates}</span>
+            <strong class="card-name serif">{d.data.name}</strong>
+            <span class="card-tagline">{d.data.tagline}</span>
           </a>
         ))}
       </div>
