@@ -1,1063 +1,251 @@
 ---
+import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
-import { PLACES, getPlace } from '../../data/places';
 
-export function getStaticPaths() {
-  return PLACES.map(p => ({ params: { id: p.id } }));
+export async function getStaticPaths() {
+  const places = await getCollection('places');
+  return places.map(p => ({ params: { id: p.data.id }, props: { entry: p } }));
 }
 
-const { id } = Astro.params;
-const place = getPlace(id)!;
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const { data } = entry;
 
-// ── Vārāṇasī — 5 doors, each with 1–2 focused chapters ──────────────────────
-const VARANASI_THEMES = [
-  {
-    id: 'river',
-    label: 'The River',
-    hook: '3,000 years of fire',
-    color: '#e06b2a',
-    doorImage: 'https://upload.wikimedia.org/wikipedia/commons/9/9a/Ganga_Aarti_Varanasi.jpg',
-    chapters: [
-      {
-        type: 'image',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/b/bd/Ganga_aarti_at_Varanasi.jpg',
-        tint: 'rgba(0,0,0,0.55)',
-        accent: '#e8d4a2',
-        stat: '3,000', stat_unit: 'years', stat_label: 'of unbroken habitation',
-        body: 'The oldest continuously inhabited city on Earth. Older than Rome by a thousand years. Older than Athens. Still functioning.',
-        credit: 'Wikimedia Commons · CC BY-SA 2.0',
-      },
-      {
-        type: 'quote',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/9/9a/Ganga_Aarti_Varanasi.jpg',
-        tint: 'rgba(60,15,0,0.65)',
-        accent: '#e06b2a',
-        quote: '"Benares is older than history, older than tradition, older even than legend, and looks twice as old as all of them put together."',
-        attribution: '— Mark Twain, Following the Equator, 1897',
-        note: 'He came here in 1896. He was not being poetic. He was being accurate.',
-        credit: 'Wikimedia Commons · CC BY-SA 4.0',
-      },
-    ],
-  },
-  {
-    id: 'debate',
-    label: 'The Debate',
-    hook: 'The philosopher who changed his mind',
-    color: '#8ab5c8',
-    doorImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Ghats_of_Varanasi_During_Night_67.jpg/1280px-Ghats_of_Varanasi_During_Night_67.jpg',
-    chapters: [
-      {
-        type: 'quote',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Dawn_in_the_ghats%2C_Varanasi_%284758053194%29.jpg/1280px-Dawn_in_the_ghats%2C_Varanasi_%284758053194%29.jpg',
-        tint: 'rgba(0,0,0,0.78)',
-        accent: '#b8956a',
-        quote: '"Milk is transformed into curd by the actions of acids, yet the effect is neither the same as nor different from its cause."',
-        attribution: '— Brahma-saṁhitā 5.45',
-        note: 'Govinda is the original. Śiva is the transformation. His city is downstream from that origin — not opposed to it.',
-        credit: 'Wikimedia Commons · CC BY-SA 2.0',
-      },
-      {
-        type: 'quote',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Ghats_of_Varanasi_During_Night_67.jpg/1280px-Ghats_of_Varanasi_During_Night_67.jpg',
-        tint: 'rgba(0,0,0,0.82)',
-        accent: '#8ab5c8',
-        quote: '"Such explanations of the codes of Vedanta Sutra could not be given by anyone else."',
-        attribution: '— Prakāśānanda Sarasvatī, Vārāṇasī, 15th century',
-        note: 'Prakāśānanda led the Māyāvāda school — Śaṅkara\'s non-dualism — which had dominated Indian philosophical discourse for seven centuries. After a philosophical encounter with the Vaishnava philosopher Caitanya Mahāprabhu, he made this admission in public. Vārāṇasī\'s philosophical tradition was not monolithic. It argued with itself.',
-        credit: 'Wikimedia Commons',
-      },
-    ],
-  },
-  {
-    id: 'medicine',
-    label: 'The Medicine',
-    hook: '1,120 diseases — 6th century BCE',
-    color: '#7ea8c4',
-    doorImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Varanasi_2010_ghats3.jpg/1280px-Varanasi_2010_ghats3.jpg',
-    chapters: [
-      {
-        type: 'image',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Varanasi_2010_ghats3.jpg/1280px-Varanasi_2010_ghats3.jpg',
-        tint: 'rgba(5,15,35,0.76)',
-        accent: '#7ea8c4',
-        label: 'The Medicine',
-        stat: '1,120', stat_unit: '', stat_label: 'diseases classified by Suśruta — alongside 700 medicinal plants, in the 6th century BCE',
-        body: 'The Suśruta Saṃhitā, one of the founding texts of surgery, was composed in Vārāṇasī.',
-        detail: 'Suśruta described plastic surgery, cataract operations, and limb reconstruction in the 6th century BCE. His text remained a primary medical reference in India for over a thousand years. Europe would not develop comparable surgical techniques for another two millennia.',
-        credit: 'Wikimedia Commons',
-      },
-    ],
-  },
-  {
-    id: 'music',
-    label: 'The Music',
-    hook: 'Sound calibrated to time of day',
-    color: '#c47c3a',
-    doorBg: '#0d0800',
-    chapters: [
-      {
-        type: 'typo',
-        bg: '#0d0800',
-        accent: '#c47c3a',
-        glow: 'rgba(180,90,20,0.12)',
-        label: 'The Music',
-        bignum: '72', bignum_unit: 'melas',
-        bignum_label: 'Parent scales in the Carnatic system — each generating hundreds of ragas',
-        body: 'Ravi Shankar was born here. The raga tradition — melodic frameworks calibrated to times of day, seasons, and states of consciousness — was formalized in Vārāṇasī.',
-        detail: 'A morning raga cannot be played at night. Not as a rule, but as a fact: the structure is calibrated to something outside the music. The tradition encodes the relationship between sound, time, and the listener\'s inner state. That is not mysticism. That is a theory of perception.',
-      },
-    ],
-  },
-  {
-    id: 'schools',
-    label: 'The Schools',
-    hook: 'The same texts. The same river.',
-    color: '#d4a853',
-    doorImage: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/13th-century_Cikitsa-sara-sangraha%2C_Vangasena%2C_medical_text%2C_Sanskrit%2C_palm_leaf_manuscript.jpg/1280px-13th-century_Cikitsa-sara-sangraha%2C_Vangasena%2C_medical_text%2C_Sanskrit%2C_palm_leaf_manuscript.jpg',
-    chapters: [
-      {
-        type: 'image',
-        image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/13th-century_Cikitsa-sara-sangraha%2C_Vangasena%2C_medical_text%2C_Sanskrit%2C_palm_leaf_manuscript.jpg/1280px-13th-century_Cikitsa-sara-sangraha%2C_Vangasena%2C_medical_text%2C_Sanskrit%2C_palm_leaf_manuscript.jpg',
-        tint: 'rgba(20,10,0,0.72)',
-        accent: '#d4a853',
-        label: 'The Schools',
-        stat: '500', stat_unit: '+', stat_label: 'years — some pāṭhaśālās have taught without interruption since the 1500s',
-        body: 'The traditional Sanskrit schools still operate here. The same oral transmission methods, the same texts, the same river.',
-        detail: 'Students memorize thousands of verses before they understand them. The understanding comes later. The tradition holds that the sound itself carries the meaning — before interpretation, before translation, before commentary.',
-        credit: 'Wikimedia Commons · CC0',
-      },
-    ],
-  },
-];
+const allDisciplines = await getCollection('disciplines');
+const allPeople      = await getCollection('people');
+const allPlaces      = await getCollection('places');
 
-const connected = (place.connected || [])
-  .map(id => getPlace(id))
-  .filter(Boolean) as typeof PLACES[0][];
+const connDisciplines = allDisciplines.filter(d => data.disciplines.includes(d.data.id));
+const connPeople      = allPeople.filter(p => data.people.includes(p.data.id));
+const connPlaces      = allPlaces.filter(p => data.connections.includes(p.data.id));
 ---
 
-<Base title={place.name} description={place.summary}>
+<Base title={data.name} description={data.tagline}>
+  <article class="topic-article shell">
 
-<div class="place-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/explore">← Explore</a>
+      <span>Places</span>
+    </nav>
 
-  <!-- ── VĀRĀṆASĪ ────────────────────────────────────────────────────────── -->
-  {place.id === 'varanasi' && (
-    <>
-      {/* City Overview */}
-      <section class="city-overview" id="city-overview">
-        <header class="city-header">
-          <p class="city-tag" style={`color: ${place.color}`}>{place.tag}</p>
-          <h1 class="city-name">{place.name}</h1>
-          <p class="city-line">The city where India argued with itself for 3,000 years.</p>
-        </header>
-        <nav class="city-doors" aria-label="Choose a theme">
-          {VARANASI_THEMES.map(theme => (
-            <button
-              class="city-door"
-              data-theme={theme.id}
-              style={[
-                `--door-color: ${theme.color}`,
-                (theme as any).doorImage ? `background-image: url('${(theme as any).doorImage}')` : '',
-                (theme as any).doorBg    ? `background-color: ${(theme as any).doorBg}` : '',
-              ].filter(Boolean).join('; ')}
-            >
-              <div class="door-tint" />
-              <div class="door-content">
-                <span class="door-label">{theme.label}</span>
-                <span class="door-hook">{theme.hook}</span>
-                <span class="door-enter">Enter →</span>
-              </div>
-            </button>
-          ))}
-        </nav>
-      </section>
+    <header class="topic-header">
+      <span class="topic-meta">{data.type.replace(/-/g, ' ')} · {data.era} · {data.region}</span>
+      <h1 class="topic-title serif">{data.name}</h1>
+      <p class="topic-tagline">{data.tagline}</p>
+    </header>
 
-      {/* Back button — fixed, hidden until inside a theme */}
-      <button class="back-btn" id="back-btn">← Vārāṇasī</button>
+    <div class="topic-body prose">
+      <Content />
+    </div>
 
-      {/* Theme views */}
-      {VARANASI_THEMES.map(theme => (
-        <div class="theme-view" id={`theme-${theme.id}`} data-total={theme.chapters.length}>
-          {theme.chapters.map((ch, ci) => (
-            <section
-              class:list={['ch', `ch--${ch.type}`]}
-              data-step={ci}
-              style={[
-                (ch as any).image ? `background-image: url('${(ch as any).image}')` : '',
-                (ch as any).bg    ? `background-color: ${(ch as any).bg}` : '',
-                `--accent: ${ch.accent}`,
-                (ch as any).glow  ? `--glow: ${(ch as any).glow}` : '',
-                (ch as any).tint  ? `--tint: ${(ch as any).tint}` : '',
-              ].filter(Boolean).join('; ')}
-            >
-              {(ch.type === 'image' || ch.type === 'quote') && <div class="ch-tint" />}
-              {ch.type === 'typo' && <div class="ch-glow" />}
+    {data.vedabase_refs.length > 0 && (
+      <aside class="refs-aside">
+        <span class="refs-label">Vedic sources</span>
+        <span class="refs-list">{data.vedabase_refs.join(' · ')}</span>
+      </aside>
+    )}
 
-              <div class="ch-inner reveal">
-
-                {/* image — no label */}
-                {ch.type === 'image' && !(ch as any).label && (
-                  <>
-                    {(ch as any).stat && (
-                      <div class="stat-hero">
-                        <span class="stat-hero-num">{(ch as any).stat}</span>
-                        {(ch as any).stat_unit && <span class="stat-hero-unit">{(ch as any).stat_unit}</span>}
-                        <p class="stat-hero-label">{(ch as any).stat_label}</p>
-                      </div>
-                    )}
-                    <p class="ch-body">{(ch as any).body}</p>
-                  </>
-                )}
-
-                {/* image — with label */}
-                {ch.type === 'image' && (ch as any).label && (
-                  <>
-                    <p class="ch-label">{(ch as any).label}</p>
-                    {(ch as any).stat && (
-                      <div class="stat-hero stat-hero--sm">
-                        <span class="stat-hero-num">{(ch as any).stat}</span>
-                        {(ch as any).stat_unit && <span class="stat-hero-unit">{(ch as any).stat_unit}</span>}
-                        <p class="stat-hero-label">{(ch as any).stat_label}</p>
-                      </div>
-                    )}
-                    <p class="ch-body">{(ch as any).body}</p>
-                    {(ch as any).detail && <p class="ch-detail">{(ch as any).detail}</p>}
-                  </>
-                )}
-
-                {/* quote */}
-                {ch.type === 'quote' && (
-                  <div class="ch-quote-block">
-                    <p class="ch-pull-quote">{(ch as any).quote}</p>
-                    <p class="ch-pull-attr">{(ch as any).attribution}</p>
-                    {(ch as any).note && <p class="ch-pull-note">{(ch as any).note}</p>}
-                  </div>
-                )}
-
-                {/* typo */}
-                {ch.type === 'typo' && (
-                  <>
-                    <p class="ch-label">{(ch as any).label}</p>
-                    <div class="typo-num-wrap">
-                      <span class="typo-bignum">{(ch as any).bignum}</span>
-                      {(ch as any).bignum_unit && <span class="typo-unit">{(ch as any).bignum_unit}</span>}
-                    </div>
-                    {(ch as any).bignum_label && <p class="typo-num-label">{(ch as any).bignum_label}</p>}
-                    <p class="ch-body">{(ch as any).body}</p>
-                    {(ch as any).detail && <p class="ch-detail">{(ch as any).detail}</p>}
-                  </>
-                )}
-
-                {(ch as any).credit && <p class="ch-credit">{(ch as any).credit}</p>}
-              </div>
-            </section>
-          ))}
-          {/* Step nav */}
-          <div class="step-nav">
-            <button class="step-btn step-prev" aria-label="Previous">←</button>
-            <span class="step-count"><span class="step-current">1</span> / {theme.chapters.length}</span>
-            <button class="step-btn step-next" aria-label="Next">→</button>
-          </div>
-        </div>
-      ))}
-    </>
-  )}
-
-  <!-- ── ALL OTHER PLACES ────────────────────────────────────────────────── -->
-  {place.id !== 'varanasi' && (
-    <>
-      <section
-        class="place-hero"
-        style={place.hero_image ? `background-image: url('${place.hero_image}')` : ''}
-      >
-        <div class="hero-overlay">
-          <div class="hero-inner">
-            <p class="hero-layer" style={`color: ${place.color}`}>{place.tag}</p>
-            <h1 class="hero-name">{place.name}</h1>
-            <p class="hero-location">{place.location}</p>
-            <p class="hero-period">{place.period}</p>
-          </div>
-        </div>
-      </section>
-      <section class="ch ch--default">
-        <div class="ch-inner reveal">
-          <p class="ch-body" style="font-size: clamp(1.125rem, 2.5vw, 1.5rem); max-width: 56ch;">{place.summary}</p>
-          {place.detail && <p class="ch-detail">{place.detail}</p>}
-        </div>
-      </section>
-    </>
-  )}
-
-  <!-- ── CONNECTIONS ────────────────────────────────────────────────────── -->
-  {connected.length > 0 && (
-    <section class="connections">
-      <div class="connections-inner">
-        <p class="connections-label">Connected places</p>
+    {(connDisciplines.length > 0 || connPeople.length > 0 || connPlaces.length > 0) && (
+      <aside class="connections">
+        <h2 class="connections-heading">Connected topics</h2>
         <div class="connections-grid">
-          {connected.map(c => (
-            <a href={`/place/${c.id}`} class="conn-card" style={`border-top-color: ${c.color}`}>
-              <span class="conn-tag">{c.tag}</span>
-              <span class="conn-name">{c.name}</span>
-              <span class="conn-loc">{c.location}</span>
+          {connDisciplines.map(d => (
+            <a href={`/discipline/${d.data.id}`} class="conn-card">
+              <span class="conn-type">discipline</span>
+              <strong class="serif">{d.data.name}</strong>
+              <span>{d.data.tagline}</span>
+            </a>
+          ))}
+          {connPeople.map(p => (
+            <a href={`/person/${p.data.id}`} class="conn-card">
+              <span class="conn-type">person</span>
+              <strong class="serif">{p.data.name}</strong>
+              <span>{p.data.tagline}</span>
+            </a>
+          ))}
+          {connPlaces.map(p => (
+            <a href={`/place/${p.data.id}`} class="conn-card">
+              <span class="conn-type">place</span>
+              <strong class="serif">{p.data.name}</strong>
+              <span>{p.data.tagline}</span>
             </a>
           ))}
         </div>
-      </div>
-    </section>
-  )}
+      </aside>
+    )}
 
-  <!-- ── BACK TO MAP ────────────────────────────────────────────────────── -->
-  <section class="back-bar">
-    <div class="back-inner">
-      <a href="/map" class="back-link">← Back to the map</a>
-      <span class="back-coord">{place.lat.toFixed(2)}°N, {Math.abs(place.lng).toFixed(2)}°{place.lng >= 0 ? 'E' : 'W'}</span>
-    </div>
-  </section>
-
-</div>
-
+  </article>
 </Base>
 
-<style is:global>
-html.snap-active {
-  scroll-snap-type: y mandatory;
-  scroll-padding-top: var(--header-h, 0px);
-}
-</style>
-
 <style>
-/* ── Base ────────────────────────────────────────────────────────────── */
-.place-wrap {
-  background: #07090f;
-  color: #e8e4dc;
-  min-height: 100vh;
+.topic-article {
+  padding-block: 2.5rem 5rem;
+  max-width: calc(68rem + 2 * var(--gutter));
 }
 
-/* ── City Overview ───────────────────────────────────────────────────── */
-.city-overview {
-  height: calc(100dvh - var(--header-h));
+.breadcrumb {
   display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  opacity: 1;
-  transition: opacity 350ms ease;
-}
-
-.city-overview.is-exiting {
-  opacity: 0;
-  pointer-events: none;
-}
-
-.city-header {
-  padding: 2.5rem clamp(2rem, 5vw, 5rem) 2rem;
-  flex-shrink: 0;
-  background: #07090f;
-}
-
-.city-tag {
-  font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  margin: 0 0 0.6rem;
-}
-
-.city-name {
-  font-family: var(--font-serif);
-  font-size: clamp(2.5rem, 6vw, 5rem);
-  font-weight: 400;
-  color: #fff;
-  line-height: 0.95;
-  letter-spacing: -0.02em;
-  margin: 0 0 0.6rem;
-}
-
-.city-line {
-  font-family: var(--font-sans);
-  font-size: clamp(0.8rem, 1.3vw, 0.95rem);
-  color: rgba(255,255,255,0.4);
-  margin: 0;
-  max-width: 60ch;
-  line-height: 1.5;
-}
-
-/* ── City Doors — expanding vertical panels ──────────────────────────── */
-.city-doors {
-  flex: 1;
-  display: flex;
-  gap: 2px;
-  background: #000;
-  overflow: hidden;
-}
-
-.city-door {
-  flex: 1;
-  position: relative;
-  background-size: cover;
-  background-position: center;
-  border: none;
-  cursor: pointer;
-  transition: flex 450ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  overflow: hidden;
-  outline: none;
-}
-
-.city-door:hover,
-.city-door:focus-visible {
-  flex: 3;
-}
-
-.door-tint {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to top,
-    rgba(0,0,0,0.88) 0%,
-    rgba(0,0,0,0.3) 60%,
-    rgba(0,0,0,0.5) 100%
-  );
-  transition: background 350ms;
-}
-
-.city-door:hover .door-tint {
-  background: linear-gradient(
-    to top,
-    rgba(0,0,0,0.75) 0%,
-    rgba(0,0,0,0.1) 60%,
-    rgba(0,0,0,0.3) 100%
-  );
-}
-
-.door-content {
-  position: absolute;
-  bottom: 1.75rem;
-  left: 1.25rem;
-  right: 1.25rem;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-}
-
-.door-label {
-  font-family: var(--font-sans);
-  font-size: 0.625rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--door-color, rgba(255,255,255,0.7));
-  font-weight: 600;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.door-hook {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  color: rgba(255,255,255,0.5);
-  line-height: 1.35;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 250ms 100ms, transform 250ms 100ms;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.door-enter {
-  font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  color: var(--door-color, rgba(255,255,255,0.5));
-  letter-spacing: 0.06em;
-  opacity: 0;
-  transform: translateY(6px);
-  transition: opacity 250ms 180ms, transform 250ms 180ms;
-}
-
-.city-door:hover .door-hook,
-.city-door:hover .door-enter {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* color accent bar at top of each door */
-.city-door::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: var(--door-color, rgba(255,255,255,0.3));
-  z-index: 3;
-  opacity: 0.6;
-  transition: opacity 250ms;
-}
-
-.city-door:hover::before { opacity: 1; }
-
-/* ── Back button ─────────────────────────────────────────────────────── */
-.back-btn {
-  position: fixed;
-  top: calc(var(--header-h, 56px) + 1rem);
-  left: 1.5rem;
-  z-index: 200;
-  background: rgba(0,0,0,0.7);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  border: 1px solid rgba(255,255,255,0.12);
-  color: rgba(255,255,255,0.6);
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  padding: 0.5rem 1rem;
-  cursor: pointer;
-  display: none;
-  transition: background 160ms, color 160ms;
-}
-
-.back-btn.visible { display: block; }
-.back-btn:hover { background: rgba(255,255,255,0.1); color: #fff; }
-
-/* ── Step navigation ─────────────────────────────────────────────────── */
-.step-nav {
-  position: fixed;
-  bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 200;
-  display: none;
-  align-items: center;
-  gap: 1.25rem;
-  background: rgba(0,0,0,0.65);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255,255,255,0.1);
-  padding: 0.5rem 1.25rem;
-}
-
-.theme-view.active .step-nav { display: flex; }
-
-.step-btn {
-  background: none;
-  border: none;
-  color: rgba(255,255,255,0.55);
-  font-size: 1rem;
-  cursor: pointer;
-  padding: 0.25rem 0.5rem;
-  transition: color 150ms;
-  line-height: 1;
-}
-
-.step-btn:hover { color: #fff; }
-.step-btn:disabled { opacity: 0.2; cursor: default; }
-
-.step-count {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  color: rgba(255,255,255,0.4);
-  letter-spacing: 0.08em;
-  min-width: 3rem;
-  text-align: center;
-}
-
-.step-current { color: rgba(255,255,255,0.8); }
-
-/* ── Theme views ─────────────────────────────────────────────────────── */
-.theme-view {
-  display: none;
-}
-
-.theme-view.active {
-  display: block;
-}
-
-/* ── Hero (non-Vārāṇasī) ─────────────────────────────────────────────── */
-.place-hero {
-  height: calc(100dvh - var(--header-h));
-  position: relative;
-  background-size: cover;
-  background-position: center;
-  background-color: #0d1420;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-}
-
-.hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(to top, rgba(0,0,0,0.90) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.1) 100%);
-  display: flex;
-  align-items: flex-end;
-  padding: 4rem clamp(2rem, 5vw, 5rem);
-}
-
-.hero-inner { max-width: 56rem; width: 100%; }
-
-.hero-layer {
-  font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  margin: 0 0 1rem;
-}
-
-.hero-name {
-  font-family: var(--font-serif);
-  font-size: clamp(4rem, 12vw, 10rem);
-  font-weight: 400;
-  color: #fff;
-  line-height: 0.92;
-  letter-spacing: -0.02em;
-  margin: 0 0 1.25rem;
-}
-
-.hero-location {
-  font-family: var(--font-sans);
-  font-size: clamp(0.875rem, 1.5vw, 1rem);
-  color: rgba(255,255,255,0.65);
-  margin: 0 0 0.25rem;
-}
-
-.hero-period {
-  font-family: var(--font-sans);
-  font-size: clamp(0.875rem, 1.5vw, 1rem);
-  color: rgba(255,255,255,0.4);
-  margin: 0;
-  font-style: italic;
-}
-
-/* ── Chapter base ────────────────────────────────────────────────────── */
-.ch {
-  height: 100dvh;
-  display: flex;
-  align-items: center;
-  padding: 7rem clamp(2rem, 5vw, 5rem);
-  position: relative;
-  overflow: hidden;
-  scroll-snap-align: start;
-  scroll-snap-stop: always;
-}
-
-.ch-inner {
-  max-width: 52rem;
-  width: 100%;
-  margin: 0 auto;
-  position: relative;
-  z-index: 2;
-}
-
-/* ── Image chapters ──────────────────────────────────────────────────── */
-.ch--image {
-  background-size: cover;
-  background-position: center;
-}
-
-.ch--image .ch-tint,
-.ch--quote .ch-tint {
-  position: absolute;
-  inset: 0;
-  background: var(--tint, rgba(0,0,0,0.6));
-  z-index: 1;
-  pointer-events: none;
-}
-
-/* ── Quote chapter ───────────────────────────────────────────────────── */
-.ch--quote {
-  background-size: cover;
-  background-position: center;
-}
-
-.ch-quote-block {
-  text-align: center;
-  max-width: 46ch;
-  margin: 0 auto;
-}
-
-.ch-pull-quote {
-  font-family: var(--font-serif);
-  font-size: clamp(1.75rem, 4vw, 3rem);
-  font-weight: 400;
-  color: #fff;
-  line-height: 1.35;
-  margin: 0 0 1.5rem;
-  font-style: italic;
-}
-
-.ch-pull-attr {
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  color: rgba(255,255,255,0.5);
-  letter-spacing: 0.04em;
-  margin: 0 0 1rem;
-}
-
-.ch-pull-note {
-  font-family: var(--font-sans);
-  font-size: clamp(0.9rem, 1.5vw, 1rem);
-  color: rgba(255,255,255,0.4);
-  line-height: 1.65;
-  margin: 0;
-}
-
-/* ── Typography chapters ─────────────────────────────────────────────── */
-.ch--typo { background-color: var(--ch-bg, #0d0800); }
-
-.ch-glow {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 50% 55%, var(--glow, rgba(180,90,20,0.1)) 0%, transparent 70%);
-  z-index: 0;
-  pointer-events: none;
-}
-
-.typo-num-wrap {
-  display: flex;
-  align-items: baseline;
-  gap: 0.4em;
-  margin: 0.5rem 0 0.75rem;
-}
-
-.typo-bignum {
-  font-family: var(--font-serif);
-  font-size: clamp(5rem, 20vw, 16rem);
-  font-weight: 400;
-  color: var(--accent, #fff);
-  letter-spacing: -0.03em;
-  line-height: 0.88;
-}
-
-.typo-unit {
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 5vw, 4rem);
-  color: rgba(255,255,255,0.45);
-}
-
-.typo-num-label {
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  color: rgba(255,255,255,0.35);
-  letter-spacing: 0.05em;
-  max-width: 56ch;
-  margin: 0 0 2rem;
-}
-
-/* ── Default (non-Varanasi) ──────────────────────────────────────────── */
-.ch--default { background: #07090f; }
-
-/* ── Stat hero ───────────────────────────────────────────────────────── */
-.stat-hero { margin-bottom: 2rem; }
-
-.stat-hero--sm .stat-hero-num { font-size: clamp(4rem, 14vw, 10rem); }
-
-.stat-hero-num {
-  display: block;
-  font-family: var(--font-serif);
-  font-size: clamp(6rem, 22vw, 16rem);
-  font-weight: 400;
-  color: #fff;
-  line-height: 0.88;
-  letter-spacing: -0.03em;
-}
-
-.stat-hero-unit {
-  display: inline-block;
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 5vw, 4rem);
-  color: rgba(255,255,255,0.6);
-  margin-left: 0.3em;
-  vertical-align: bottom;
-  padding-bottom: 0.1em;
-}
-
-.stat-hero-label {
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  color: rgba(255,255,255,0.4);
-  letter-spacing: 0.06em;
-  margin: 0.4rem 0 0;
-  max-width: 50ch;
-}
-
-/* ── Section label ───────────────────────────────────────────────────── */
-.ch-label {
-  font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent, rgba(255,255,255,0.45));
-  margin: 0 0 1.75rem;
-  display: flex;
-  align-items: center;
   gap: 0.75rem;
-  font-weight: 500;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 2rem;
 }
+.breadcrumb a { color: var(--accent); }
+.breadcrumb span::before { content: '/'; margin-right: 0.75rem; color: var(--line-strong); }
 
-.ch-label::before {
-  content: '';
+.topic-header { margin-bottom: 2.5rem; }
+
+.topic-meta {
   display: block;
-  width: 24px;
-  height: 1.5px;
-  background: var(--accent, rgba(255,255,255,0.4));
-  flex-shrink: 0;
-}
-
-/* ── Body text ───────────────────────────────────────────────────────── */
-.ch-body {
-  font-family: var(--font-serif);
-  font-size: clamp(1.5rem, 3.2vw, 2.5rem);
-  font-weight: 400;
-  color: #fff;
-  line-height: 1.38;
-  max-width: 30ch;
-  margin: 0 0 1.75rem;
-}
-
-.ch-detail {
-  font-family: var(--font-sans);
-  font-size: clamp(0.9375rem, 1.75vw, 1.0625rem);
-  line-height: 1.8;
-  color: rgba(255,255,255,0.58);
-  max-width: 60ch;
-  margin: 0;
-}
-
-.ch-credit {
-  font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  color: rgba(255,255,255,0.2);
-  margin: 2.5rem 0 0;
-  letter-spacing: 0.03em;
-}
-
-/* ── Reveal animation ────────────────────────────────────────────────── */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 800ms ease, transform 800ms ease;
-}
-
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-/* ── Connections ─────────────────────────────────────────────────────── */
-.connections {
-  padding: 6rem clamp(2rem, 5vw, 5rem) 7rem;
-  border-top: 1px solid rgba(255,255,255,0.06);
-  background: #05070c;
-}
-.connections-inner { max-width: 56rem; margin: 0 auto; }
-.connections-label {
-  font-family: var(--font-sans);
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.3);
-  margin: 0 0 2rem;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+.topic-title {
+  font-size: var(--text-headline);
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 0.6rem;
+}
+.topic-tagline {
+  font-size: var(--text-lead);
+  color: var(--body);
+  max-width: 56ch;
+}
+
+.prose {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: var(--body);
+  max-width: 72ch;
+}
+.prose :global(h2) {
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--ink);
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid var(--line);
+}
+.prose :global(h3) {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+.prose :global(p) { margin-bottom: 1rem; }
+.prose :global(strong) { color: var(--ink); font-weight: 600; }
+.prose :global(em) { font-style: italic; }
+.prose :global(ul), .prose :global(ol) { padding-left: 1.5rem; margin-bottom: 1rem; }
+.prose :global(li) { margin-bottom: 0.4rem; }
+.prose :global(a) { color: var(--accent); }
+.prose :global(blockquote) {
+  margin: 1.75rem 0;
+  padding: 1rem 1.25rem;
+  background: var(--sunken);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 4px 4px 0;
+}
+.prose :global(blockquote p) {
+  margin-bottom: 0.5rem;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+.prose :global(blockquote p:last-child) {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-family: var(--font-sans);
+}
+.prose :global(table) {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.9rem;
+}
+.prose :global(th) {
+  text-align: left;
+  padding: 0.5rem 0.75rem;
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+  border-bottom: 1px solid var(--line-strong);
+}
+.prose :global(td) {
+  padding: 0.5rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  color: var(--body);
+}
+.prose :global(tr:hover td) { background: var(--surface); }
+
+.refs-aside {
+  display: flex;
+  gap: 0.75rem;
+  align-items: baseline;
+  margin-top: 2rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border-radius: 6px;
+  font-size: 0.82rem;
+  max-width: 72ch;
+}
+.refs-label {
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.refs-list { color: var(--muted); }
+
+.connections {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+.connections-heading {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1rem;
 }
 .connections-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 1px;
-  background: rgba(255,255,255,0.06);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
 }
 .conn-card {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  padding: 1.5rem 1.25rem;
-  background: #07090f;
-  border-top: 2px solid transparent;
+  gap: 0.2rem;
+  padding: 0.65rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
   text-decoration: none;
-  transition: background 160ms;
+  transition: border-color 150ms;
+  max-width: 220px;
 }
-.conn-card:hover { background: #0d1218; }
-.conn-tag {
-  font-family: var(--font-sans);
-  font-size: 0.625rem;
-  letter-spacing: 0.1em;
+.conn-card:hover { border-color: var(--accent); }
+.conn-type {
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: rgba(255,255,255,0.3);
+  color: var(--muted);
 }
-.conn-name {
-  font-family: var(--font-serif);
-  font-size: 1.25rem;
-  color: #e8e4dc;
-  line-height: 1.2;
-}
-.conn-loc {
-  font-family: var(--font-sans);
-  font-size: 0.8125rem;
-  color: rgba(255,255,255,0.4);
-}
-
-/* ── Back bar ────────────────────────────────────────────────────────── */
-.back-bar {
-  padding: 1.5rem clamp(2rem, 5vw, 5rem);
-  border-top: 1px solid rgba(255,255,255,0.06);
-  background: #03050a;
-}
-.back-inner {
-  max-width: 56rem;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-.back-link {
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  color: rgba(255,255,255,0.4);
-  text-decoration: none;
-  letter-spacing: 0.03em;
-  transition: color 160ms;
-}
-.back-link:hover { color: rgba(255,255,255,0.75); }
-.back-coord {
-  font-family: var(--font-sans);
-  font-size: 0.75rem;
-  color: rgba(255,255,255,0.2);
-  letter-spacing: 0.06em;
-}
-
-/* ── Mobile ──────────────────────────────────────────────────────────── */
-@media (max-width: 600px) {
-  .city-name  { font-size: clamp(3.5rem, 16vw, 6rem); }
-  .city-door  { min-width: 120px; padding: 1rem 1rem; }
-  .hero-name  { font-size: clamp(3.5rem, 16vw, 6rem); }
-  .ch-body    { font-size: clamp(1.25rem, 5.5vw, 1.75rem); }
-  .typo-bignum { font-size: clamp(4rem, 24vw, 8rem); }
-  .stat-hero-num { font-size: clamp(5rem, 24vw, 8rem); }
-  .connections-grid { grid-template-columns: 1fr 1fr; }
-}
+.conn-card strong { font-size: 0.95rem; color: var(--ink); }
+.conn-card span:last-child { font-size: 0.78rem; color: var(--muted); line-height: 1.3; }
 </style>
-
-<script>
-const overview   = document.getElementById('city-overview') as HTMLElement | null;
-const backBtn    = document.getElementById('back-btn') as HTMLButtonElement | null;
-const themeViews = document.querySelectorAll<HTMLElement>('.theme-view');
-
-let activeThemeId: string | null = null;
-
-// ── Enter / exit theme ─────────────────────────────────────────────────
-function enterTheme(themeId: string) {
-  if (!overview || !backBtn) return;
-
-  // fade out overview
-  overview.classList.add('is-exiting');
-
-  setTimeout(() => {
-    overview.style.display = 'none';
-    overview.classList.remove('is-exiting');
-
-    themeViews.forEach(v => v.classList.remove('active'));
-    const target = document.getElementById(`theme-${themeId}`);
-    if (!target) return;
-    target.classList.add('active');
-    activeThemeId = themeId;
-
-    document.documentElement.classList.add('snap-active');
-    backBtn.classList.add('visible');
-    window.scrollTo({ top: 0, behavior: 'instant' });
-
-    updateStepNav(target);
-    setTimeout(triggerReveal, 60);
-  }, 350);
-}
-
-function exitTheme() {
-  if (!overview || !backBtn) return;
-  themeViews.forEach(v => v.classList.remove('active'));
-  document.documentElement.classList.remove('snap-active');
-  backBtn.classList.remove('visible');
-  activeThemeId = null;
-  overview.style.display = '';
-  window.scrollTo({ top: 0, behavior: 'instant' });
-}
-
-// ── Step navigation ────────────────────────────────────────────────────
-function getSteps(themeEl: HTMLElement) {
-  return themeEl.querySelectorAll<HTMLElement>('.ch[data-step]');
-}
-
-function currentStep(themeEl: HTMLElement): number {
-  const steps = getSteps(themeEl);
-  let best = 0;
-  steps.forEach((s, i) => {
-    const rect = s.getBoundingClientRect();
-    if (rect.top <= window.innerHeight * 0.5) best = i;
-  });
-  return best;
-}
-
-function updateStepNav(themeEl: HTMLElement) {
-  const steps   = getSteps(themeEl);
-  const total   = steps.length;
-  const current = currentStep(themeEl);
-  const counter = themeEl.querySelector('.step-current');
-  const prevBtn = themeEl.querySelector<HTMLButtonElement>('.step-prev');
-  const nextBtn = themeEl.querySelector<HTMLButtonElement>('.step-next');
-  if (counter) counter.textContent = String(current + 1);
-  if (prevBtn) prevBtn.disabled = current === 0;
-  if (nextBtn) nextBtn.disabled = current === total - 1;
-}
-
-function goStep(themeEl: HTMLElement, dir: 1 | -1) {
-  const steps   = getSteps(themeEl);
-  const current = currentStep(themeEl);
-  const target  = steps[current + dir];
-  if (target) target.scrollIntoView({ behavior: 'smooth' });
-}
-
-// wire up step buttons on each theme
-themeViews.forEach(themeEl => {
-  themeEl.querySelector('.step-prev')?.addEventListener('click', () => goStep(themeEl, -1));
-  themeEl.querySelector('.step-next')?.addEventListener('click', () => goStep(themeEl,  1));
-});
-
-// update counter on scroll
-window.addEventListener('scroll', () => {
-  if (!activeThemeId) return;
-  const themeEl = document.getElementById(`theme-${activeThemeId}`);
-  if (themeEl) updateStepNav(themeEl);
-}, { passive: true });
-
-// ── Keyboard navigation ────────────────────────────────────────────────
-document.addEventListener('keydown', e => {
-  if (!activeThemeId) return;
-  const themeEl = document.getElementById(`theme-${activeThemeId}`);
-  if (!themeEl) return;
-  if (e.key === 'ArrowRight' || e.key === 'ArrowDown') goStep(themeEl, 1);
-  if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   goStep(themeEl, -1);
-  if (e.key === 'Escape') exitTheme();
-});
-
-// ── Door clicks ────────────────────────────────────────────────────────
-document.querySelectorAll<HTMLButtonElement>('.city-door').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const theme = btn.dataset.theme;
-    if (theme) enterTheme(theme);
-  });
-});
-
-backBtn?.addEventListener('click', exitTheme);
-
-// ── Reveal on scroll ───────────────────────────────────────────────────
-const revealObs = new IntersectionObserver(
-  entries => entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add('is-visible');
-      revealObs.unobserve(e.target);
-    }
-  }),
-  { threshold: 0.1 }
-);
-
-function triggerReveal() {
-  document.querySelectorAll('.reveal:not(.is-visible)').forEach(el => revealObs.observe(el));
-}
-
-triggerReveal();
-</script>
