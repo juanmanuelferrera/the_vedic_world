@@ -26,7 +26,6 @@ import Base from '../layouts/Base.astro';
           <a href="#" class="resume-link" id="resume-link">Continue reading →</a>
         </div>
       </div>
-      <hr class="rule" />
     </div>
   </section>
 
@@ -100,7 +99,7 @@ if (read.length > 0) {
 
 /* ── Hero ──────────────────────────────────────────────────────────────── */
 
-.hero { padding-top: 4rem; padding-bottom: 1rem; }
+.hero { padding-top: 4rem; padding-bottom: 0; }
 .hero-rule-top { margin-bottom: 2.5rem; }
 
 .hero-inner {
@@ -144,7 +143,7 @@ if (read.length > 0) {
 
 /* ── Stats bar ─────────────────────────────────────────────────────────── */
 
-.stats-bar { padding-block: 2.5rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.stats-bar { padding-block: 2rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 0; }
 
 .stats-grid {
   display: grid;
