@@ -385,6 +385,7 @@ const POINTS = [
 
     <!-- Map canvas (SVG appended here by D3) -->
     <div id="map" role="application" aria-label="Interactive map of Vedic sites"></div>
+    <div id="map-tooltip" aria-hidden="true"></div>
 
     <!-- Side panel -->
     <aside class="map-panel" id="map-panel" aria-hidden="true">
@@ -467,6 +468,39 @@ const POINTS = [
 
 <style>
 /* ── Layout ──────────────────────────────────────────────────────────── */
+/* ── Hover tooltip ───────────────────────────────────────────────────── */
+#map-tooltip {
+  position: absolute;
+  pointer-events: none;
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 0.6rem 0.85rem;
+  max-width: 220px;
+  z-index: 20;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+}
+#map-tooltip .tt-name {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+#map-tooltip .tt-tag {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.3rem;
+}
+#map-tooltip .tt-summary {
+  font-size: 0.78rem;
+  color: var(--body);
+  line-height: 1.4;
+}
+
 .map-layout {
   position: relative;
   height: calc(100dvh - var(--header-h));
@@ -774,9 +808,32 @@ const POINTS = JSON.parse(document.getElementById('map-data').textContent);
       })
       .on('mouseover', function (event, d) {
         if (d.id !== activeId) d3.select(this).attr('r', 7 / currentK);
+        const tt = document.getElementById('map-tooltip');
+        if (!tt) return;
+        tt.innerHTML =
+          `<div class="tt-tag">${d.tag}</div>` +
+          `<div class="tt-name">${d.name}</div>` +
+          `<div class="tt-summary">${d.summary}</div>`;
+        const layout = document.querySelector<HTMLElement>('.map-layout');
+        const rect = layout ? layout.getBoundingClientRect() : { left: 0, top: 0 };
+        const x = event.clientX - rect.left + 14;
+        const y = event.clientY - rect.top - 10;
+        tt.style.left = `${x}px`;
+        tt.style.top  = `${y}px`;
+        tt.style.display = 'block';
+      })
+      .on('mousemove', function (event) {
+        const tt = document.getElementById('map-tooltip');
+        if (!tt) return;
+        const layout = document.querySelector<HTMLElement>('.map-layout');
+        const rect = layout ? layout.getBoundingClientRect() : { left: 0, top: 0 };
+        tt.style.left = `${event.clientX - rect.left + 14}px`;
+        tt.style.top  = `${event.clientY - rect.top - 10}px`;
       })
       .on('mouseout', function (event, d) {
         if (d.id !== activeId) d3.select(this).attr('r', 5 / currentK);
+        const tt = document.getElementById('map-tooltip');
+        if (tt) tt.style.display = 'none';
       });
 
     circles.exit().remove();
