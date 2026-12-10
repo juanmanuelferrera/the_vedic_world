@@ -34,6 +34,36 @@
 - **Angle 2 — The physician as avatāra**: The Vedic tradition placed medicine within cosmology — Dhanvantari as a form of God, not merely a healer. The implication: health is not separate from wisdom. This frames the integrative nature of Āyurveda (body–mind–cosmos) as a philosophical position, not a holistic marketing concept.
 - **Angle 3 — What Arabia took to Europe**: The 8th-century Arabic translations of Caraka and Suśruta form a direct line of transmission from Vārāṇasī to Avicenna to European medicine. A traceable intellectual supply chain.
 
+## Materia medica — the plant system
+
+Āyurveda's pharmacological foundation is documented across two parallel texts compiled at different centres. The **Suśruta Saṃhitā** (Vārāṇasī, c. 600 BCE) catalogues **700 medicinal plants**, 64 mineral preparations, and 57 animal-based preparations — the first systematic pharmacopoeia in world history. The **Caraka Saṃhitā** lists **341 plant substances**, 177 animal-derived drugs, and 64 mineral compounds, with detailed preparation protocols.
+
+**Selected plants with Sanskrit names and documented properties:**
+
+| Sanskrit name | Common name | Primary indication in the texts |
+|---|---|---|
+| *Aśvagandhā* ("horse-smell") | Withania somnifera | Adaptogen, fatigue, reproductive strength |
+| *Tulasī* | Holy basil (*Ocimum tenuiflorum*) | Respiratory, anti-infective, fever |
+| *Nimba* | Neem (*Azadirachta indica*) | Skin disease, anti-parasitic, blood purification |
+| *Haridrā* ("yellow") | Turmeric (*Curcuma longa*) | Inflammation, wound healing — the same compound (curcumin) now studied for anti-cancer properties |
+| *Brāhmī* | *Bacopa monnieri* | Cognitive function, memory |
+| *Triphalā* (three fruits) | Āmalakī + Bibhītakī + Harītakī | Digestive regulation, cited in both Caraka and Suśruta |
+
+**The eight branches (aṣṭāṅga āyurveda)** — a classification not found in any contemporaneous medical tradition:
+
+1. *Kāyacikitsā* — Internal medicine
+2. *Śalyatantra* — Surgery (Suśruta's speciality)
+3. *Śālākya-tantra* — ENT / ophthalmology
+4. *Kaumārabhṛtya* — Paediatrics and obstetrics
+5. *Bhūtavidyā* — Psychiatry / mental disease
+6. *Agada-tantra* — Toxicology and antidotes
+7. *Rasāyana* — Geriatrics and rejuvenation
+8. *Vājīkaraṇa* — Reproductive medicine and fertility
+
+This classification predates by centuries the emergence of medical specialisation in Greece, Rome, or Arabia.
+
+**Transmission to Greece and Arabia.** Hippocrates (c. 460–370 BCE) uses herbal compounds — including *haridrā* (turmeric) analogues — documented in the Suśruta a century earlier. The Abbasid Caliphate commissioned Arabic translations of both Caraka and Suśruta in the 8th century CE. Ibn Sīnā's *Canon of Medicine* (1025 CE), the standard European medical textbook until the 17th century, incorporates the three-doṣa typology as "temperaments" and the pulse-diagnosis methodology.
+
 ## Connected cities
 
 - **Vārāṇasī** — Suśruta practiced and taught here; Dhanvantari's lineage is directly linked to the kings of Kāśi
