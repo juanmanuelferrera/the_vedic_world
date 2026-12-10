@@ -28,6 +28,13 @@ const connPlaces      = allPlaces.filter(p => data.connections.includes(p.data.i
       <span>Places</span>
     </nav>
 
+    {data.image && (
+      <figure class="topic-hero">
+        <img src={data.image} alt={data.image_caption || data.name} loading="eager" />
+        {data.image_caption && <figcaption>{data.image_caption}</figcaption>}
+      </figure>
+    )}
+
     <header class="topic-header">
       <span class="topic-meta">{data.type.replace(/-/g, ' ')} · {data.era} · {data.region}</span>
       <h1 class="topic-title serif">{data.name}</h1>
@@ -81,6 +88,25 @@ const connPlaces      = allPlaces.filter(p => data.connections.includes(p.data.i
 .topic-article {
   padding-block: 2.5rem 5rem;
   max-width: calc(68rem + 2 * var(--gutter));
+}
+
+.topic-hero {
+  margin: 0 0 2.5rem;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.topic-hero img {
+  width: 100%;
+  max-height: 420px;
+  object-fit: cover;
+  display: block;
+}
+.topic-hero figcaption {
+  font-size: 0.75rem;
+  color: var(--muted);
+  padding: 0.5rem 0.75rem;
+  background: var(--sunken);
+  border-top: 1px solid var(--line);
 }
 
 .breadcrumb {
@@ -167,6 +193,45 @@ const connPlaces      = allPlaces.filter(p => data.connections.includes(p.data.i
   font-size: 0.85rem;
   font-family: var(--font-sans);
 }
+/* ── Accordion (<details>/<summary>) ────────────────────────────────────── */
+.prose :global(details) {
+  margin: 1.75rem 0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  max-width: 72ch;
+}
+.prose :global(summary) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--body);
+  list-style: none;
+  user-select: none;
+}
+.prose :global(summary::-webkit-details-marker) { display: none; }
+.prose :global(summary::after) {
+  content: '+';
+  color: var(--accent);
+  font-size: 1.1rem;
+  font-weight: 400;
+  flex-shrink: 0;
+}
+.prose :global(details[open] > summary::after) { content: '−'; }
+.prose :global(details[open] > summary) {
+  border-bottom: 1px solid var(--line);
+}
+.prose :global(details > *:not(summary)) {
+  padding: 1rem 1.25rem;
+}
+
 .prose :global(table) {
   width: 100%;
   border-collapse: collapse;
