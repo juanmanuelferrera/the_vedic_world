@@ -311,6 +311,14 @@ const connected = (place.connected || [])
 
 </Base>
 
+<style is:global>
+/* Scroll-snap only on place pages that have the full experience */
+html:has(.experience) {
+  scroll-snap-type: y mandatory;
+  scroll-padding-top: var(--header-h, 0px);
+}
+</style>
+
 <style>
 /* ── Base ────────────────────────────────────────────────────────────── */
 .place-wrap {
@@ -329,6 +337,8 @@ const connected = (place.connected || [])
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
 .hero-overlay {
@@ -456,12 +466,14 @@ const connected = (place.connected || [])
 
 /* ── Chapter base ────────────────────────────────────────────────────── */
 .ch {
-  min-height: 100dvh;
+  height: 100dvh;
   display: flex;
   align-items: center;
   padding: 7rem clamp(2rem, 5vw, 5rem);
   position: relative;
   overflow: hidden;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
 .ch-inner {
@@ -476,7 +488,6 @@ const connected = (place.connected || [])
 .ch--image {
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
 }
 
 .ch--image .ch-tint,
@@ -492,7 +503,6 @@ const connected = (place.connected || [])
 .ch--quote {
   background-size: cover;
   background-position: center;
-  background-attachment: fixed;
 }
 
 .ch-quote-block {
@@ -757,15 +767,7 @@ const connected = (place.connected || [])
 }
 
 /* ── Mobile ──────────────────────────────────────────────────────────── */
-/* iOS Safari fix: background-attachment:fixed is broken on iOS */
-@supports (-webkit-touch-callout: none) {
-  .ch--image,
-  .ch--quote { background-attachment: scroll; }
-}
-
 @media (max-width: 600px) {
-  .ch--image,
-  .ch--quote { background-attachment: scroll; }
   .hero-name { font-size: clamp(3.5rem, 16vw, 6rem); }
   .ch-body { font-size: clamp(1.25rem, 5.5vw, 1.75rem); }
   .typo-bignum { font-size: clamp(4rem, 24vw, 8rem); }
