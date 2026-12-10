@@ -35,7 +35,18 @@ Vedic cosmology is not mythology. It is a systematic framework for describing ti
 - Kali-yuga: 432,000 years (we are approximately 5,000 years into this one)
 - Total catur-yuga: 4,320,000 years × 1,000 = one kalpa
 
-## Vedabase quotes
+## Connections
+
+- Astronomy — the two disciplines share the foundational time calculations
+- Naimiṣāraṇya — where the Bhāgavatam (the primary cosmological text) was recited
+- Mathematics — the yuga numbers require precise arithmetic and large-number notation
+
+The Vedic number for one cosmic day is 4,320,000,000 years. The source for that figure, and why it matters, is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "The duration of the two parts of Brahmā's life, as above mentioned, is calculated to be equal to one nimeṣa [less than a second] for the Supreme Personality of Godhead, who is unchanging and unlimited and is the cause of all causes of the universe."
 — SB 3.11.38
@@ -43,14 +54,10 @@ Vedic cosmology is not mythology. It is a systematic framework for describing ti
 > "By human calculation, a thousand ages taken together is the duration of Brahmā's one day. And such also is the duration of his night."
 — BG 8.17
 
-## Angles for the site
+### Thematic context
 
 - **The numbers that matched**: the Vedic kalpa is of the same order of magnitude as modern astrophysics — the only ancient system to reach this scale
 - **Time as a cosmological coordinate**: the yuga system is not mythology; it is a systematic description of where we are in cosmic time
 - **The multiverse**: the Bhāgavatam describes innumerable Brahmās "rising and disappearing like bubbles in the Atlantic" — a cyclical multiverse 2,500 years before the concept existed in Western physics
 
-## Connections
-
-- Astronomy — the two disciplines share the foundational time calculations
-- Naimiṣāraṇya — where the Bhāgavatam (the primary cosmological text) was recited
-- Mathematics — the yuga numbers require precise arithmetic and large-number notation
+</details>

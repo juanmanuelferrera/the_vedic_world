@@ -27,10 +27,17 @@ Pāṇini is the most consequential grammarian in the history of human language.
 - **Backus-Naur Form (BNF)**: the notation used in computer science to describe programming language syntax was explicitly modeled on Pāṇini's sūtra notation
 - **Chain of influence**: Pāṇini → comparative philology (19th c.) → Ferdinand de Saussure → modern linguistics → computational grammars → language models
 
-## Vedabase quotes
+The Caitanya-caritāmṛta describes Pāṇini's grammar as compressed knowledge that no commentary can fully expand. The passage is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "Pāṇini composed the *Aṣṭādhyāyī* by putting his knowledge of grammar in brief sūtras, but no one could compile a commentary on these sūtras as elaborately as the ātmārāma verse was explained by Śrī Caitanya Mahāprabhu."
 — CC Ādi 16.31-32
 
 > "Brahmā was directly educated by the Supreme Personality of Godhead in the matter of Vedic knowledge required for creation. Thus Brahmā... is the original teacher of Vedic knowledge."
 — SB 3.12.47
+
+</details>

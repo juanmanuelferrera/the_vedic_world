@@ -27,10 +27,17 @@ Vāstu Śāstra ("science of dwelling") is the Vedic system of architecture and 
 - **Angkor Wat** (12th century CE): the entire capital city of Angkor (c. 1,000 km² at its peak) was planned on the same *vāstu-puruṣa maṇḍala* grid that underlies Hindu temple architecture. The hydraulic system (reservoirs, canals) sustained a population of 750,000–1,000,000 — the largest pre-industrial city in the world.
 - **Jaipur** (1727 CE): the city of Jaipur (Rajasthan) was planned by Vidyādhar Bhattācārya following Vāstu Śāstra principles — a grid of nine blocks based on the *nava-grahas* (nine planets). It is the clearest historical example of Vāstu city planning applied at urban scale in modern times.
 
-## Vedabase quotes
+The primary sources and deeper context for this topic are below.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "The city of Dvārakā was full of the opulences of all seasons. There were hermitages, orchards, gardens, parks, and reservoirs of water filled with lotus flowers. The highways, lanes, crossings, and market places were all thoroughly cleansed."
 — SB 1.11.12
 
 > "The city of Dvārakā was adorned with 900,000 great palaces built of first-class marble with floors bedecked with precious jewels."
 — SB 10.50.50
+
+</details>

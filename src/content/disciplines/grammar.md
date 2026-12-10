@@ -28,7 +28,12 @@ Pāṇini's *Aṣṭādhyāyī* ("The Eight-Chaptered") is simultaneously the ol
 - **Chomsky's generative grammar** (1957): Pāṇini's rule-based generative system is considered a precursor; Frits Staal demonstrated that Pāṇini's formalism is equivalent to a Turing machine.
 - **Caitanya Mahāprabhu** taught the Kalāpa grammar (a later school building on Pāṇini) to his students in 15th-century Bengal.
 
-## Vedabase quotes
+Pāṇini's grammar was declared formally equivalent to a Turing machine in 1965. The text that set all this in motion is cited here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "I understand that You teach Kalāpa-vyākaraṇa. I have heard that Your students are very expert in the word jugglery of this grammar."
 — CC Ādi 16.32
@@ -38,14 +43,16 @@ Purport: "There are many schools of grammar in the Sanskrit language, the most f
 > "Brahmā's soul was manifested as the touch alphabets, his body as the vowels, his senses as the sibilant alphabets, his strength as the intermediate alphabets and his sensual activities as the seven notes of music."
 — SB 3.12.47
 
-## Angles for the site
+### Thematic context
 
 - **"The grammar that runs in the mind"**: Pāṇini's 3,959 rules as a computational system designed for human working memory.
 - **"2,400 years before Chomsky"**: the specific parallel between Pāṇini's generative grammar and modern formal linguistics.
 - **Sound as structure**: Pāṇini did not *invent* Sanskrit grammar, he *described* what already existed in the Vedas.
 
-## Connected cities
+### Connected cities
 
 - **Takṣaśilā** — where Pāṇini studied and where the Aṣṭādhyāyī tradition was preserved
 - **Nālandā** — transmitted the Pāṇinian grammatical tradition to Southeast Asia and Tibet
 - **Vārāṇasī** — Caitanya Mahāprabhu debated the grammarians here; grammar was central to the philosophical disputes
+
+</details>

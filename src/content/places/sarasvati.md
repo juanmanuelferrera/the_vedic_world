@@ -29,7 +29,17 @@ In 1996, the Indian Space Research Organisation (ISRO) published satellite image
 - **Disappeared ~5,000 BP**: tectonic and climatic changes caused the Sutlej and Yamuna tributaries to shift course
 - Kurukṣetra is on the Sarasvatī's ancient bank
 
-## Vedabase quotes
+## Connections
+- Kurukṣetra — on the Sarasvatī's ancient bank
+- Hastināpura — Mahābhārata geography is organized around the Sarasvatī-Ganges plain
+- Naimiṣāraṇya — forest site also referenced in relation to the Sarasvatī basin
+
+ISRO's satellite maps show a palaeochannel running exactly where the Ṛg-veda places the Sarasvatī. The Vedic description and the satellite evidence are here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "In desert countries where there flowed the River Sarasvatī, Mahārāja Ambarīṣa performed great sacrifices like the aśvamedha-yajña..."
 — SB 9.4.22
@@ -37,12 +47,10 @@ In 1996, the Indian Space Research Organisation (ISRO) published satellite image
 > "Once during his travels all over the world, Purūravā saw Urvaśī, accompanied by five companions, on the bank of the Sarasvatī at Kurukṣetra."
 — SB 9.14.33
 
-## Themes / angles for the site
+### Thematic context
+
 - **The satellite found it**: ISRO's palaeochannel map alongside the Vedic descriptions — what was called mythology was cartography
 - **More settlements than the Indus**: the civilization conventionally named "Indus Valley" may more accurately be called "Sarasvatī-Sindhu" civilization
 - **The river is still underground**: BARC's isotopic work shows the ancient water still exists in deep aquifers along the channel
 
-## Connections
-- Kurukṣetra — on the Sarasvatī's ancient bank
-- Hastināpura — Mahābhārata geography is organized around the Sarasvatī-Ganges plain
-- Naimiṣāraṇya — forest site also referenced in relation to the Sarasvatī basin
+</details>

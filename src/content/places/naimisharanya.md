@@ -40,7 +40,18 @@ What happened here is documented at the very opening of the Śrīmad-Bhāgavatam
 - Vyāsadeva is said to have compiled the 4 Vedas, 6 Śāstras, and 18 Purāṇas using this forest as a base; Sāmaveda taught to Jaimini here
 - The Bhāgavatam was first recited by Śukadeva Gosvāmī to King Parīkṣit at Hastināpura (Śukratal site), then repeated in full at Naimiṣāraṇya by Sūta Gosvāmī
 
-## Vedabase quotes
+## Connections
+
+- Hastināpura: first recitation of Bhāgavatam by Śukadeva to Parīkṣit
+- Vārāṇasī: Vyāsadeva lived and taught here; Naimiṣāraṇya is where the results of that work were transmitted
+- The Living Memory (site section): oral transmission as technology — this is the case study
+
+The Śrīmad-Bhāgavatam opens at Naimiṣāraṇya with scholars deciding how to preserve knowledge for a degraded age. The opening verse is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "naimiṣe 'nimiṣa-kṣetre / ṛṣayaḥ śaunakādayaḥ / satraṁ svargāya lokāya / sahasra-samam āsata"
 >
@@ -54,14 +65,10 @@ Purport note (SB 1.1.4): "Śrīmad-Bhāgavatam, after its first recitation by Ś
 > "Knowing well that the Age of Kali has already begun, we are assembled here in this holy place to hear at great length the transcendental message of God and in this way perform sacrifice."
 — SB 1.1.21
 
-## Themes / angles for the site
+### Thematic context
 
 - **The archive problem**: 3100 BCE — the same moment a new age begins, a group of scholars assemble to decide how to preserve a civilization's entire knowledge base. What they did, and why, is the frame for the entire Purāṇic corpus.
 - **Conference as technology**: The thousand-year assembly at Naimiṣāraṇya is itself a knowledge-transmission system. No printing press, no library — just trained mnemonics and an audience that could check errors in real time. How it worked.
 - **The center of the world**: Brahmic cosmology mapped the universe from this point. The circumambulation path is said to contain all sacred sites. What does it mean to design a geography of knowledge?
 
-## Connections
-
-- Hastināpura: first recitation of Bhāgavatam by Śukadeva to Parīkṣit
-- Vārāṇasī: Vyāsadeva lived and taught here; Naimiṣāraṇya is where the results of that work were transmitted
-- The Living Memory (site section): oral transmission as technology — this is the case study
+</details>

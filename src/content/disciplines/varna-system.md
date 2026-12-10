@@ -33,7 +33,12 @@ The four varṇas:
 - Parallel to Plato's *Republic* (philosophers, guardians, producers) — but 1,000 years earlier
 - The Puruṣa Sūkta (Ṛg Veda 10.90) describes the four varṇas as arising from the cosmic person — a cosmological, not genealogical, origin
 
-## Vedabase quotes
+The original varṇa system assigned roles by demonstrated quality, not by birth. The Bhagavad-gītā is explicit. Here is the verse.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "According to the three modes of material nature and the work ascribed to them, the four divisions of human society were created by Me."
 — BG 4.13
@@ -41,8 +46,10 @@ The four varṇas:
 > "The intelligent class of men, technically called brāhmaṇas due to their being situated in the mode of goodness. Next is the administrative class, technically called the kṣatriyas due to their being situated in the mode of passion."
 — BG 4.13 (purport)
 
-## Angles for the site
+### Thematic context
 
 - **Quality over birth**: the original varṇa system assigned social roles by demonstrated quality — the world's first attempt at a merit-based social order
 - **Plato parallel**: both the *Republic* and the Gītā describe a society where intellectuals hold the highest status — but the Gītā is 1,000 years earlier
 - **The degeneration problem**: how the system moved from quality to birth — and what that tells us about how civilizations decay
+
+</details>

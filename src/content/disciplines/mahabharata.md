@@ -29,7 +29,12 @@ The *Mahābhārata* ("the great [story of the] Bhārata dynasty") is 10 times lo
 - **Vyāsadeva as compiler**: the tradition attributes the text to Vyāsadeva (Kṛṣṇa Dvaipāyana), who is also credited with dividing the Vedas into four and compiling the Purāṇas. The *Bhāgavatam* (SB 1.4) describes this as a systematic project of knowledge preservation before the beginning of Kali-yuga.
 - **Naimiṣāraṇya recitation**: the forest of Naimiṣāraṇya is where the *Bhāgavatam* (which references and expands on the *Mahābhārata*) was recited over 12 years by 88,000 sages. SB 1.1.4: "Once, in a holy place in the forest of Naimiṣāraṇya, great sages headed by the sage Śaunaka assembled to perform a great thousand-year sacrifice."
 
-## Vedabase quotes
+The Mahābhārata is seven times the size of the Iliad and the Odyssey combined. It opens with one line. Here it is.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "Dhṛtarāṣṭra said: O Sañjaya, after my sons and the sons of Pāṇḍu assembled in the place of pilgrimage at Kurukṣetra, desiring to fight, what did they do?"
 — BG 1.1
@@ -37,8 +42,10 @@ The *Mahābhārata* ("the great [story of the] Bhārata dynasty") is 10 times lo
 > "Simply by hearing this Mahābhārata, one can attain the supreme destination that is achieved by performing all Vedic rituals."
 — SB 1.9.5 (purport reference)
 
-## Angles for the site
+### Thematic context
 
 - **"The encyclopedia that tells a story"**: use the contrast with Homer — the Iliad covers 51 days, the Mahābhārata covers 18 days of war and 100,000 verses of civilization. What does that tell us about what each culture thought was worth preserving?
 - **"18 days that changed everything"**: the Bhagavad-gītā is spoken in the gap between the two armies — before a single arrow is fired. The whole war is a frame for a philosophy.
 - **The Gītā's global reach**: 700 verses, 75+ languages, cited by Thoreau, Emerson, Einstein, Oppenheimer. No other non-Western text has had comparable impact on Western intellectual life.
+
+</details>

@@ -43,7 +43,19 @@ What makes Kurukṣetra remarkable as a knowledge node is not the battle itself,
 - The *Maitrayaṇī Saṁhitā* is one of the earliest Vedic texts to mention Kurukṣetra by name, as a site of divine sacrifices (*yajñas*)
 - In Vedic geography, Kurukṣetra is listed in SB 7.14.30-33 among the most sacred *tīrthas* of India
 
-## Vedabase quotes
+## Connections
+
+- **Naimiṣāraṇya**: Where the Mahābhārata (which contains the Gītā) was recited to the sages after the war
+- **Hastināpura**: Capital of the Kuru kingdom; the Pāṇḍavas and Kauravas both ruled from there before the battle
+- **Vārāṇasī**: Both are listed in SB 7.14.30-33 as the most sacred *tīrthas*
+- **Chicago 1893 / Concord**: Western nodes where the Gītā entered European and American intellectual life
+
+The Bhagavad-gītā begins with an army arranged for battle and a warrior who refuses to fight. That opening verse is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "Dhṛtarāṣṭra said: O Sañjaya, after assembling in the place of pilgrimage at Kurukṣetra, what did my sons and the sons of Pāṇḍu do, being desirous to fight?"
 — Bhagavad-gītā 1.1
@@ -58,16 +70,11 @@ What makes Kurukṣetra remarkable as a knowledge node is not the battle itself,
 > "The sacred lakes like Puṣkara and places where saintly persons live, like Kurukṣetra, Gayā, Prayāga, Pulahāśrama, Naimiṣāraṇya... all of these are to be considered most pious and sacred."
 — Śrīmad-Bhāgavatam 7.14.30-33
 
-## Themes / angles for the site
+### Thematic context
 
 - **The battlefield as classroom**: The Bhagavad-gītā was not delivered in a university or temple — it was delivered on a battlefield, to a person in a state of complete psychological collapse. The setting is part of the message.
 - **Seven thousand years of continuity**: The archaeological record at Bhagwanpura (c. 1700 BCE) and Harsh Ka Tila traces occupation from before the Mahābhārata period through seven distinct cultural phases. The city never stopped being inhabited.
 - **A text written for all time**: SB 1.15.27 says explicitly that the Gītā was spoken not only for Arjuna but "for all time and in all lands." This is an early claim of universal, non-sectarian relevance embedded in the primary source.
 - **The first musical notation**: The terracotta inscription of the saptasvara at Kurukṣetra (9th c. CE) is the oldest physical evidence of Indian musical notation. A site more famous for philosophy also produced the first record of music theory.
 
-## Connections
-
-- **Naimiṣāraṇya**: Where the Mahābhārata (which contains the Gītā) was recited to the sages after the war
-- **Hastināpura**: Capital of the Kuru kingdom; the Pāṇḍavas and Kauravas both ruled from there before the battle
-- **Vārāṇasī**: Both are listed in SB 7.14.30-33 as the most sacred *tīrthas*
-- **Chicago 1893 / Concord**: Western nodes where the Gītā entered European and American intellectual life
+</details>

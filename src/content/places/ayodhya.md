@@ -38,7 +38,18 @@ What makes Ayodhyā uniquely valuable for the site is its function as a politica
 - Urban settlement (trade-road junction, identified as Saketa) established by 5th–6th century BCE; the name "Ayodhyā" appears in inscriptions from the Gupta period (4th century CE onward)
 - The ancient mound covers approximately one square kilometre
 
-## Vedabase quotes
+## Connections
+- Laṅkā (the conflict and return)
+- Rāmeśvaram (the bridge-building — Ayodhyā's campaign reaches the southern tip of India)
+- Hastināpura (the Mahābhārata's capital — counterpoint: ideal vs. failed governance)
+- Concept: *dharma* as governance principle
+
+The Bhāgavatam describes Ayodhyā's streets as perfumed and lit at night — a passage that doubles as a theory of what a city owes its citizens. It is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "During the reign of Lord Rāmacandra, the streets of the capital, Ayodhyā, were sprinkled with perfumed water and drops of perfumed liquor, thrown about by elephants from their trunks. When the citizens saw the Lord personally supervising the affairs of the city in such opulence, they appreciated this opulence very much."
 — SB 9.11.26
@@ -52,14 +63,11 @@ What makes Ayodhyā uniquely valuable for the site is its function as a politica
 > "The period for His living in the forest having ended, the Lord returned to Ayodhyā, accompanied by Hanumān, Sugrīva and His brother Lakṣmaṇa."
 — SB 9.10.32
 
-## Themes / angles for the site
+### Thematic context
+
 - **Rāma-rājya as political theory**: The Rāmāyaṇa as a treatise on governance — what the ideal king owes to the city, to his word, to dharma. Cross-reference: Arthaśāstra, Manusmṛti
 - **The city as proof**: How a capital's streets, elephants, and administration reflect the character of its ruler — a Vedic systems-theory of government
 - **The word of a king**: Daśaratha's promise costs him his son; Rāma's exile is voluntary. The concept of *satya* (truth) as a political institution
 - **Layers and debates**: The archaeological record — multiple occupations, the Saketa question, the contested site — as a window into how civilizations reconstruct their past
 
-## Connections
-- Laṅkā (the conflict and return)
-- Rāmeśvaram (the bridge-building — Ayodhyā's campaign reaches the southern tip of India)
-- Hastināpura (the Mahābhārata's capital — counterpoint: ideal vs. failed governance)
-- Concept: *dharma* as governance principle
+</details>

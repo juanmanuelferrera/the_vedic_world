@@ -29,21 +29,28 @@ This is not accident. The Vedic tradition engineered an error-detection system i
 - **Pratisākhyas**: school-specific phonetic textbooks defining exact rules of sandhi (sound combination) — the Vedic equivalent of a checksum specification
 - **Pitch accent** (*svara*): the Ṛg Veda is recited with three tones (udātta, anudātta, svarita) that are phonemically meaningful — a three-tone musical notation embedded in the language
 
-## Vedabase quotes
+## Connections
+
+- Naimiṣāraṇya — where the oral tradition was finally committed to writing
+- Badarikāśrama — where Vyāsa compiled and wrote down the scriptures
+- Grammar/Pāṇini — the phonetic rigor of oral transmission enabled Pāṇini's formal description of Sanskrit
+
+The Jaṭā-pāṭha recitation method recites every word-pair forward and backward — a 3,000-year-old error-correction algorithm. The original transmission mandate is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "This supreme science was thus received through the chain of disciplic succession (*paramparā-prāptam*), and the saintly kings understood it in that way. But in course of time the succession was broken, and therefore the science as it is appears to be lost."
 — BG 4.2
 
 *(Sanskrit: evaṁ paramparā-prāptam imaṁ rājarṣayo viduḥ / sa kāleneha mahatā yogo naṣṭaḥ parantapa)*
 
-## Themes / angles for the site
+### Thematic context
 
 - **The error-correction algorithm**: describe the Jaṭā-pāṭha recitation mode — where every pair of words is recited forward, backward, forward — as a data integrity system
 - **3,000 years, zero typos**: present the manuscript comparison data as a forensic finding
 - **UNESCO's quiet acknowledgment**: in 2008 the world's leading cultural heritage body recognized that this oral tradition is as valuable as any written monument
 
-## Connections
-
-- Naimiṣāraṇya — where the oral tradition was finally committed to writing
-- Badarikāśrama — where Vyāsa compiled and wrote down the scriptures
-- Grammar/Pāṇini — the phonetic rigor of oral transmission enabled Pāṇini's formal description of Sanskrit
+</details>

@@ -29,7 +29,16 @@ Varāhamihira (505–587 CE), working from Ujjain — India's astronomical prime
 
 The Bṛhat Parāśara Horā Śāstra (attributed to the sage Parāśara) systematized the *dasha* system: a 120-year cycle of planetary periods dividing a human life into major phases governed by each of the nine grahas (planets). The accuracy of dasha predictions is the most studied empirical claim in contemporary Jyotiṣa research.
 
-## In the texts
+## Connected knowledge
+
+Jyotiṣa sits at the intersection of mathematics (planetary calculations), cosmology (the great time cycles), and oral tradition (the Vedāṅgas as memorized auxiliary sciences). The same mathematical infrastructure — place-value notation, trigonometry, algorithms for computing planetary positions — underlies both predictive astrology and the astronomical calculations of Āryabhaṭa.
+
+The Bhāgavatam describes astrological knowledge as a method for understanding cause across lifetimes — not just positions of planets. The verse is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 The Śrīmad-Bhāgavatam records the value placed on astrological knowledge for understanding cause and effect across lifetimes:
 
@@ -37,6 +46,4 @@ The Śrīmad-Bhāgavatam records the value placed on astrological knowledge for 
 >
 > — Śrīmad-Bhāgavatam 10.8.5
 
-## Connected knowledge
-
-Jyotiṣa sits at the intersection of mathematics (planetary calculations), cosmology (the great time cycles), and oral tradition (the Vedāṅgas as memorized auxiliary sciences). The same mathematical infrastructure — place-value notation, trigonometry, algorithms for computing planetary positions — underlies both predictive astrology and the astronomical calculations of Āryabhaṭa.
+</details>

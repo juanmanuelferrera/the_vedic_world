@@ -42,7 +42,19 @@ Mathurā also produced one of the two great schools of classical Indian sculptur
 - Kushan Empire (1st–3rd century CE) made Mathurā a secondary capital; the city produced major Buddhist, Jain, and Brahmanical sculpture simultaneously, making it unique as a multi-religious art center
 - The **Keśava Deva temple** marks the traditionally identified birthplace site; the site has been continuously venerated and has a documented history of multiple temple constructions
 
-## Vedabase quotes
+## Connections
+
+- **Vṛndāvana** (adjacent, ~15 km north): Kṛṣṇa's childhood village, now a major pilgrimage center; associated with the *gopī* tradition and *rāga* devotional music
+- **Dvārakā**: Kṛṣṇa moved from Mathurā to Dvārakā after defeating Kaṁsa; both cities are his
+- **Kurukṣetra**: The Bhagavad-gītā was spoken by the same figure born in Mathurā — the philosophical and the biographical are connected
+- **Angkor Wat**: The Vaiṣṇava iconography that spread to Cambodia originated in traditions centered on Mathurā and Vṛndāvana
+
+The Bhāgavatam records Kṛṣṇa's birth in a prison cell — a birth narrative unlike any other in world literature. The passage is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "The Personality of Godhead, Lord Śrī Kṛṣṇa, being prayed to by Brahmā to bring welfare to the earth, was begotten by Vasudeva in the womb of his wife Devakī in the prison of the King of Bhoja."
 — Śrīmad-Bhāgavatam 3.2.25
@@ -57,16 +69,11 @@ Mathurā also produced one of the two great schools of classical Indian sculptur
 
 *In SB 7.14.31, Mathurā is listed by its alternative name:* madhu-purī — *"the city of Madhu," referring to the demon Madhu who was killed here before the city became a Yadu stronghold.*
 
-## Themes / angles for the site
+### Thematic context
 
 - **Birth in captivity**: The founding event of Mathurā's identity is a birth in a prison. This is unusual in world religious history — the founding figure of this tradition enters the world not in a palace but as a prisoner's child. The city's first story is one of constraint and liberation.
 - **The art school that traveled the world**: The Mathurā sculptural tradition influenced Buddhist art from Afghanistan to Japan. The standing Buddha — later replicated across Asia — was first standardized here, in this city on the Yamunā. It did not travel as text but as form.
 - **A city of multiple traditions**: During the Kushan period, Mathurā simultaneously produced Brahmanical (Kṛṣṇa, Śiva, Viṣṇu), Buddhist, and Jain sculpture in the same workshops. It was not a city of one religion — it was a city where visual languages coexisted.
 - **Trade as the vector of knowledge**: Mathurā's art and ideas traveled because the city sat at the intersection of the great Indian trade routes. Philosophy moved with commerce.
 
-## Connections
-
-- **Vṛndāvana** (adjacent, ~15 km north): Kṛṣṇa's childhood village, now a major pilgrimage center; associated with the *gopī* tradition and *rāga* devotional music
-- **Dvārakā**: Kṛṣṇa moved from Mathurā to Dvārakā after defeating Kaṁsa; both cities are his
-- **Kurukṣetra**: The Bhagavad-gītā was spoken by the same figure born in Mathurā — the philosophical and the biographical are connected
-- **Angkor Wat**: The Vaiṣṇava iconography that spread to Cambodia originated in traditions centered on Mathurā and Vṛndāvana
+</details>

@@ -49,10 +49,17 @@ Working in Nabadwip (Bengal), Raghunātha's *Padārthatattvanirūpaṇa* reformu
 
 Ingalls (Harvard, 1951), Matilal (Oxford, 1968), and J. N. Mohanty were the figures who brought Nāvya-nyāya into the conversation with 20th-century analytic philosophy. Matilal's conclusion, stated carefully: the comparison with Frege and Russell is structural and genuine. Nāvya-nyāya developed a formal logical language — not by influence, but independently — centuries before European logic arrived at similar territory.
 
-## In the texts
-
-The *Caitanya-caritāmṛta* (Madhya 17.96) describes a conversation at Vārāṇasī where the city is dominated by discussion of the six philosophical systems — Nyāya among them. The *Śrīmad-Bhāgavatam* (1.1.7 purport) names Gautama as one of the founding philosophical authorities. Nāvya-nyāya is the culmination of that tradition: the most technically refined expression of the Nyāya school's thousand-year project of making inference rigorous.
-
 ## Connected knowledge
 
 Nāvya-nyāya's technical metalanguage depends on the structural regularity of Sanskrit — the same regularity that Pāṇini systematized in **Grammar**. Its theory of knowledge (*pramāṇa*) overlaps and competes with **Mīmāṃsā**'s theory of verbal testimony. And its deepest questions — What is valid cognition? How does perception work? — connect directly to the **Consciousness** tradition.
+
+In 15th-century Vārāṇasī, Navya-Nyāya logic was the dominant academic discourse. The source that describes this intellectual world is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
+
+The *Caitanya-caritāmṛta* (Madhya 17.96) describes a conversation at Vārāṇasī where the city is dominated by discussion of the six philosophical systems — Nyāya among them. The *Śrīmad-Bhāgavatam* (1.1.7 purport) names Gautama as one of the founding philosophical authorities. Nāvya-nyāya is the culmination of that tradition: the most technically refined expression of the Nyāya school's thousand-year project of making inference rigorous.
+
+</details>

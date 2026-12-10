@@ -42,7 +42,19 @@ The Mahābhārata describes Dvārakā as a city built by Kṛṣṇa after he de
 - In January 2007, the **Underwater Archaeology Wing of the Archaeological Survey of India** resumed excavations with trained underwater archaeologists and Navy divers
 - S.R. Rao's 1990 book *The Lost City of Dwaraka* (Aditya Prakashan) documents the findings
 
-## Vedabase quotes
+## Connections
+
+- **Mathurā**: Kṛṣṇa moved from Mathurā to Dvārakā; both are his cities; both appear in SB 3.1.18 as pilgrimage sites
+- **Prabhāsa**: Listed immediately before Dvārakā in SB 7.14.31; in the Mahābhārata, the final events before the submergence of Dvārakā take place at Prabhāsa
+- **Takṣaśilā / Nālandā**: All three represent different types of ancient knowledge infrastructure — Dvārakā as capital city and port, the universities as academic centers
+- **Angkor Wat**: The Vaiṣṇava tradition that built Angkor traces directly to the Yadu lineage associated with Dvārakā; it is the same iconographic tradition translated to Southeast Asia
+
+Structures at 30–70 meters depth in the Gulf of Khambhat match the Bhāgavatam's description of Dvārakā. The textual description and the archaeological record are here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "The sacred lakes like Puṣkara and places where saintly persons live, like Kurukṣetra, Gayā, Prayāga, Pulahāśrama, Naimiṣāraṇya, the banks of the Phālgu River, Setubandha, Prabhāsa, Dvārakā, Vārāṇasī, Mathurā... all of these are to be considered most pious and sacred."
 — Śrīmad-Bhāgavatam 7.14.30-33
@@ -52,16 +64,11 @@ The Mahābhārata describes Dvārakā as a city built by Kṛṣṇa after he de
 > "He began to travel along, thinking only of Kṛṣṇa, through various holy places like Ayodhyā, Dvārakā and Mathurā. He traveled where the air, hill, orchard, river and lake are all pure and sinless and where the forms of the Unlimited decorate the temples."
 — Śrīmad-Bhāgavatam 3.1.18
 
-## Themes / angles for the site
+### Thematic context
 
 - **The city the ocean took back**: This is a verifiable fact in the archaeological record, not just a myth. Structures are on the sea floor. The traditional account says the sea reclaimed the city; the sea floor shows ancient structures. The gap between what the texts say and what the divers found is the story.
 - **Typological continuity from Harappa**: The stone anchors at Dvārakā connect to the single-hole anchors at Lothal (the Harappan port city, also in Gujarat, also excavated by S.R. Rao). This traces a maritime tradition that spans the Harappan period to the Mahābhārata period — a continuity of several thousand years.
 - **The city built on reclaimed land**: The Mahābhārata says Dvārakā was built on land reclaimed from the sea. Coastal archaeological sites that show submergence combined with ancient occupation are consistent with this description in a non-trivial way.
 - **A city that was planned**: Unlike most ancient cities, the textual tradition describes Dvārakā as designed — with roads of specific widths, residential areas, royal quarters, harbors. The existence of an ancient jetty structure underwater is consistent with a planned port city.
 
-## Connections
-
-- **Mathurā**: Kṛṣṇa moved from Mathurā to Dvārakā; both are his cities; both appear in SB 3.1.18 as pilgrimage sites
-- **Prabhāsa**: Listed immediately before Dvārakā in SB 7.14.31; in the Mahābhārata, the final events before the submergence of Dvārakā take place at Prabhāsa
-- **Takṣaśilā / Nālandā**: All three represent different types of ancient knowledge infrastructure — Dvārakā as capital city and port, the universities as academic centers
-- **Angkor Wat**: The Vaiṣṇava tradition that built Angkor traces directly to the Yadu lineage associated with Dvārakā; it is the same iconographic tradition translated to Southeast Asia
+</details>

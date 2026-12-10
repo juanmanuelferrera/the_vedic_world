@@ -27,7 +27,14 @@ Caraka is the principal systematizer of internal medicine (*kāyacikitsā*) in t
 - **Agni** (digestive fire): food not properly digested creates *āma* (unprocessed matter) — root cause of chronic disease. Anticipates modern understanding of systemic inflammation
 - **Transmission to Europe**: translated into Arabic as *Kitāb Sharāk al-Hindī* under the Abbasid Caliphate (8th century CE); absorbed by Ibn Sīnā (*Avicenna*) into the *Canon of Medicine* (1025 CE) — the standard European medical textbook until the 17th century
 
-## Vedabase quotes
+The Bhāgavatam names Dhanvantari as the divine source of medical knowledge. The original verse — and what it implies about medicine's origins — is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "The Aśvinī-kumāras were expert in Āyur-veda, as was Dhanvantari. In every department of material science, there is a perfection to be achieved, and to achieve it one must consult the Vedic literature."
 — SB 9.3.11 (purport)
+
+</details>

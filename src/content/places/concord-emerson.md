@@ -27,12 +27,20 @@ What emerged from that encounter was not a curiosity about the exotic East. It w
 - Emerson, journal entry (c. 1845): "I owed a magnificent day to the Bhagavad Geeta. It was the first of books; it was as if an empire spake to us, nothing small or unworthy, but large, serene, consistent, the voice of an old intelligence which in another age and climate had pondered and thus disposed of the same questions which exercise us."
 - Emerson's poem "Brahma" (1856): published in the first issue of *The Atlantic Monthly*; directly translates *Kaṭha Upaniṣad* 2.19–20
 
-## Themes / angles for the site
-- **The founding document of American literature was written at a pond, with a Sanskrit text**: Thoreau's *Walden* is inseparable from his reading of the Gītā
-- **"An empire spake to us"**: Emerson's phrase captures the encounter precisely
-- **Brahma and The Atlantic**: When the first issue of *The Atlantic Monthly* published Emerson's poem "Brahma" in 1857, Boston's literary magazine launched with a Vedic poem
-
 ## Connections
 - **Chicago / Vivekananda**: Vivekananda arrived knowing that Emerson had already prepared the ground
 - **Calcutta / Jones**: The Wilkins translation of the Gītā that Thoreau read was produced in the Calcutta scholarly circle
 - **Frankfurt / Schopenhauer**: Schopenhauer and Emerson were reading the same Upaniṣads in the same decade
+
+Thoreau wrote *Walden* with the Bhagavad-gītā open beside him. The direct textual connections between American Transcendentalism and Vedic philosophy are here.
+
+<details>
+<summary>Go deeper</summary>
+
+### Thematic context
+
+- **The founding document of American literature was written at a pond, with a Sanskrit text**: Thoreau's *Walden* is inseparable from his reading of the Gītā
+- **"An empire spake to us"**: Emerson's phrase captures the encounter precisely
+- **Brahma and The Atlantic**: When the first issue of *The Atlantic Monthly* published Emerson's poem "Brahma" in 1857, Boston's literary magazine launched with a Vedic poem
+
+</details>

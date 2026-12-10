@@ -28,7 +28,14 @@ Suśruta practiced and taught medicine in Vārāṇasī. His *Suśruta Saṃhit�
 - **Anatomy**: advocates direct anatomical study through dissection of corpses soaked in water
 - **Teacher**: student of Divodāsa Dhanvantari, king of Kāśī; Dhanvantari is described in the Bhāgavatam (SB 2.7.21) as the incarnation who "inaugurated the medical science"
 
-## Vedabase quotes
+The Bhāgavatam connects Suśruta's surgical lineage to Dhanvantari — the divine physician. The original verse is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "The Lord in His incarnation of Dhanvantari very quickly cures the diseases of the ever diseased living entities simply by His fame personified... it is He only who inaugurated the medical science or the knowledge of medicine in the universe."
 — SB 2.7.21
+
+</details>

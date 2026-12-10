@@ -39,7 +39,20 @@ UNESCO inscribed yoga on the Representative List of the Intangible Cultural Heri
 
 Approximately 300 million practitioners worldwide derive their practice, directly or indirectly, from the *Yoga Sūtras*. Richard Davidson's neuroscience research at the University of Wisconsin on the effects of meditation on the brain cites Patañjali's framework explicitly. Jon Kabat-Zinn's Mindfulness-Based Stress Reduction (MBSR) is a secularized *pratyāhāra/dhyāna* practice.
 
-## In the texts
+## Western parallel
+
+William James published *The Principles of Psychology* in 1890 — the foundational text of Western psychology. The *Yoga Sūtras* mapped the same territory approximately 2,000 years earlier with comparable systematic precision. The difference: James described mental phenomena; Patañjali prescribed a technology for changing them.
+
+## Connected knowledge
+
+The metaphysical foundation of the *Yoga Sūtras* is Sāṃkhya philosophy — the 25 *tattvas*, the puruṣa/prakṛti distinction. The goal is *kaivalya*: isolation of pure consciousness from material entanglement. Āyurveda shares the *prāṇa* framework. Grammar may share the author.
+
+Patañjali defined yoga in four Sanskrit words that have not been improved upon in 1,800 years. Where the Bhagavad-gītā says the entire system points is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "What is called renunciation is the same as yoga, or linking oneself with the Supreme, for no one can become a yogī unless he renounces the desire for sense gratification."
 >
@@ -52,10 +65,4 @@ The opening three sūtras function as the entire text in compressed form:
 - 1.2: *yogaś citta-vṛtti-nirodhaḥ* — "Yoga is the cessation of the fluctuations of the mind."
 - 1.3: *tadā draṣṭuḥ svarūpe 'vasthānam* — "Then the seer abides in its own nature."
 
-## Western parallel
-
-William James published *The Principles of Psychology* in 1890 — the foundational text of Western psychology. The *Yoga Sūtras* mapped the same territory approximately 2,000 years earlier with comparable systematic precision. The difference: James described mental phenomena; Patañjali prescribed a technology for changing them.
-
-## Connected knowledge
-
-The metaphysical foundation of the *Yoga Sūtras* is Sāṃkhya philosophy — the 25 *tattvas*, the puruṣa/prakṛti distinction. The goal is *kaivalya*: isolation of pure consciousness from material entanglement. Āyurveda shares the *prāṇa* framework. Grammar may share the author.
+</details>

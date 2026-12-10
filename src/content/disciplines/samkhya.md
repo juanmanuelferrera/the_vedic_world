@@ -42,14 +42,6 @@ The antiquity of the system is acknowledged within the texts themselves. SB 3.24
 
 The three *guṇas* — *sattva* (clarity), *rajas* (activity), *tamas* (inertia) — are not separate tattvas but the fundamental modes of all material phenomena. Modern physics' attempts to categorize the states and tendencies of matter are a distant cousin.
 
-## In the texts
-
-> "The Lord's eight separated material energies, the three modes of material nature and the sixteen transformations… within all these, the one spiritual soul exists as the observer."
->
-> — *Śrīmad-Bhāgavatam* 7.7.22
-
-The observer is not modified by what it observes. This is the Sāṃkhyan axiom, stated here with the precision of a theorem.
-
 ## Western parallel
 
 Descartes' mind-body dualism (1641 CE), von Neumann's observer problem in quantum mechanics (1932), and David Chalmers' "hard problem of consciousness" (1995) all address the same question Sāṃkhya systematized around 700 BCE — 1,300 to 2,600 years earlier.
@@ -57,3 +49,18 @@ Descartes' mind-body dualism (1641 CE), von Neumann's observer problem in quantu
 ## Connected knowledge
 
 Patañjali's *Yoga Sūtras* adopt the Sāṃkhya metaphysical framework directly — the goal of yoga (*kaivalya*, isolation of the puruṣa from prakṛti) is a Sāṃkhyan concept. Vaiśeṣika offers an alternative enumeration of reality. Vedānta debates and responds to Sāṃkhya on the nature of Brahman.
+
+Sāṃkhya mapped the layers of reality from pure consciousness to gross matter in 25 categories — the most systematic ontology in ancient philosophy. The original enumeration is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
+
+> "The Lord's eight separated material energies, the three modes of material nature and the sixteen transformations… within all these, the one spiritual soul exists as the observer."
+>
+> — *Śrīmad-Bhāgavatam* 7.7.22
+
+The observer is not modified by what it observes. This is the Sāṃkhyan axiom, stated here with the precision of a theorem.
+
+</details>

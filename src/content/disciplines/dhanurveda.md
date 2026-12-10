@@ -53,14 +53,6 @@ The *Agni Purāṇa* dedicates 23 chapters (229–251) to Dhanurveda. The *Mahā
 
 The Geneva Conventions first codified comparable rules in 1864. The Mahābhārata rules predate them by approximately 2,500–3,000 years.
 
-## In the texts
-
-> "He who thinks that this [soul] is a slayer and he who thinks that this is slain — both of them are in ignorance, for the self neither slays nor is slain."
->
-> — *Bhagavad-gītā* 2.19
-
-The *Bhagavad-gītā* addresses its audience through the lens of Dhanurveda — Arjuna is a warrior in a specific military situation — and uses that context to open every question about action, duty, consciousness, and death. The military science is the hook; the philosophy is the content.
-
 ## The institution
 
 Droṇācārya's academy represents something remarkable: warfare treated as a discipline requiring formal study, not merely inherited reflex. Students learned:
@@ -72,3 +64,18 @@ Droṇācārya's academy represents something remarkable: warfare treated as a d
 ## Connected knowledge
 
 The Mahābhārata is the primary repository of Dhanurvedic knowledge — the entire 18-day battle of Kurukṣetra is documented with tactical detail. Political Philosophy (Arthaśāstra) covers military strategy from the statecraft perspective. Yoga — the inner discipline of the warrior — is inseparable from Dhanurveda: the *Bhagavad-gītā* makes this explicit.
+
+The Bhagavad-gītā was spoken on the battlefield — a manual of archery that opens with a philosophy of why consciousness cannot be destroyed. The passage is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
+
+> "He who thinks that this [soul] is a slayer and he who thinks that this is slain — both of them are in ignorance, for the self neither slays nor is slain."
+>
+> — *Bhagavad-gītā* 2.19
+
+The *Bhagavad-gītā* addresses its audience through the lens of Dhanurveda — Arjuna is a warrior in a specific military situation — and uses that context to open every question about action, duty, consciousness, and death. The military science is the hook; the philosophy is the content.
+
+</details>

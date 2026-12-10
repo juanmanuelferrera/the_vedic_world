@@ -53,7 +53,20 @@ Vedānta reached the West through multiple channels:
 
 Erwin Schrödinger, in *What Is Life?* (Cambridge, 1944), drew explicitly on Vedāntic consciousness philosophy to interpret the measurement problem in quantum mechanics.
 
-## In the texts
+## Western parallel
+
+David Chalmers coined "the hard problem of consciousness" in 1995: why does physical processing give rise to subjective experience? The Māṇḍūkya Upaniṣad mapped four states of consciousness — including *turīya*, pure witnessing awareness — approximately 2,800 years earlier. The question is identical.
+
+## Connected knowledge
+
+Sāṃkhya provides the metaphysical vocabulary Vedānta engages and debates. The *Yoga Sūtras* offer the practical methodology. The Oral Tradition preserved these texts across millennia without writing. Paramparā (teacher-student lineage) is the institutional mechanism that transmitted them.
+
+Vedānta's central statement — *tat tvam asi*, 'That thou art' — predates every Western philosophical formulation of personal identity by 2,500 years. The original is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 **Chāndogya Upaniṣad 6.8.7** — the *mahāvākya* (great saying):
 > *tat tvam asi* — "That thou art."
@@ -71,10 +84,4 @@ The *jīva* and *Paramātmā* — a metaphor later echoed in the Bhagavad-gītā
 > *īśāvāsyam idaṃ sarvam* — "Everything animate or inanimate within the universe is controlled and owned by the Lord."
 The ecological reading of Vedānta: nothing belongs to the individual; stewardship, not ownership.
 
-## Western parallel
-
-David Chalmers coined "the hard problem of consciousness" in 1995: why does physical processing give rise to subjective experience? The Māṇḍūkya Upaniṣad mapped four states of consciousness — including *turīya*, pure witnessing awareness — approximately 2,800 years earlier. The question is identical.
-
-## Connected knowledge
-
-Sāṃkhya provides the metaphysical vocabulary Vedānta engages and debates. The *Yoga Sūtras* offer the practical methodology. The Oral Tradition preserved these texts across millennia without writing. Paramparā (teacher-student lineage) is the institutional mechanism that transmitted them.
+</details>

@@ -28,12 +28,20 @@ The Parliament was part of the World's Columbian Exposition — a global celebra
 - Academic reception: developed friendship with William James (Harvard); James cited Vedāntic concepts in *The Varieties of Religious Experience* (1902)
 - Legacy: Vedanta Society of New York (1894), Vedanta Society of San Francisco (1900); Ramakrishna Mission now operates in 42 countries
 
-## Themes / angles for the site
-- **India speaks**: 1893 is the moment a colonized civilization addressed its colonizers as intellectual equals
-- **The word "religion" was insufficient**: Vivekananda's argument was that Hinduism was not a religion in the Western sense but an investigation into consciousness — compatible with science, pluralistic by design
-- **William James was listening**: James's *The Varieties of Religious Experience* (1902) was written partly in response to what Vivekananda had shown him
-
 ## Connections
 - **Concord / Emerson**: Vivekananda knew Emerson's work and acknowledged that Transcendentalism had prepared the ground
 - **Oxford / Max Müller**: Vivekananda visited Max Müller in Oxford in 1896
 - **Tompkins Square Park / Prabhupāda**: Prabhupāda arrived in New York in 1965 on the same trajectory
+
+1893 was the first time a colonized civilization addressed its colonizers as intellectual equals — in their own parliament of religions. The context is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### Thematic context
+
+- **India speaks**: 1893 is the moment a colonized civilization addressed its colonizers as intellectual equals
+- **The word "religion" was insufficient**: Vivekananda's argument was that Hinduism was not a religion in the Western sense but an investigation into consciousness — compatible with science, pluralistic by design
+- **William James was listening**: James's *The Varieties of Religious Experience* (1902) was written partly in response to what Vivekananda had shown him
+
+</details>

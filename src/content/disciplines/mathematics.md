@@ -27,20 +27,27 @@ The Vedic number system gave the world the decimal place-value system and the ma
 - **Mādhava of Saṅgamagrāma** (1340–1425 CE, Kerala): Developed infinite series for π and trigonometric functions — what Western mathematics calls the "Gregory–Leibniz series" and "Taylor series." These were developed in Kerala 200 years before Newton and Leibniz.
 - **Sulba Sūtras** (800–200 BCE): Geometric texts for altar construction containing the Pythagorean theorem stated explicitly — several centuries before Pythagoras (570–495 BCE).
 
-## Vedabase quotes
+Zero is not obvious — the Greek and Roman worlds had no concept of it. Here is the earliest textual evidence for the Vedic system that made it possible.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "By human calculation, a thousand ages taken together is the duration of Brahmā's one day. And such also is the duration of his night."
 — BG 8.17
 
 The purport elaborates: *Satya-yuga* = 1,728,000 years; *Tretā-yuga* = 1,296,000 years; *Dvāpara-yuga* = 864,000 years; *Kali-yuga* = 432,000 years. One full cycle = 4,320,000 years. One day of Brahmā = 1,000 such cycles = 4.32 billion years.
 
-## Angles for the site
+### Thematic context
 
 - **Angle 1 — The invention that made computing possible**: Zero is not obvious. Greek and Roman mathematics had no zero; they could not do long division without it. The philosophical concept that nothingness is a quantity — *śūnya* — was a Vedic insight that traveled through Baghdad to Europe and eventually into every computer chip.
 - **Angle 2 — Calculus, 200 years early**: Mādhava's infinite series for π, computed in 14th-century Kerala, is what Newton and Leibniz independently discovered in 17th-century Europe.
 - **Angle 3 — The grammar of logic**: Pāṇini's formal grammar anticipates computer science's formal language theory.
 
-## Connected cities
+### Connected cities
 
 - **Nālandā** — Major center of mathematical study; foreign scholars including Chinese pilgrims described its curriculum
 - **Takṣaśilā** — Earlier center; Āryabhaṭa's work built on a tradition traceable here
+
+</details>

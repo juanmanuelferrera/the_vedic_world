@@ -29,12 +29,20 @@ The implications extended well beyond linguistics. If Sanskrit was the oldest do
 - Key translations: *Manusmṛti* (1794), Kālidāsa's *Śakuntalā* (1789), *Hitopadeśa* (1787)
 - Jones's Sanskrit-Greek-Latin observation (verbatim): "The Sanscrit language, whatever be its antiquity, is of a wonderful structure; more perfect than the Greek, more copious than the Latin, and more exquisitely refined than either, yet bearing to both of them a stronger affinity... than could possibly have been produced by accident; so strong indeed, that no philologer could examine them all three, without believing them to have sprung from some common source." — Third Anniversary Discourse, 1786
 
-## Themes / angles for the site
-- **The moment Occident discovered its own roots**: Jones's discovery told European civilization that its languages, and by extension its mythologies, shared ancestry with India's
-- **Sanskrit as the oldest documented language**: The word "yoga" and the word "yoke" have the same root; "deva" and "deus" and "God" trace back to the same Sanskrit root *div-* (to shine)
-- **The chain reaction**: Jones → Schlegel (Sanskrit Grammar, 1808) → Schopenhauer → Schiller → Nietzsche; a single discourse in Calcutta set off a century of European philosophical recalibration
-
 ## Connections
 - **Frankfurt / Schopenhauer**: the direct intellectual descendant
 - **Oxford / Max Müller**: Müller built the entire *Sacred Books of the East* project on the foundation Jones laid
 - **Concord / Emerson**: Emerson read the *Bhagavad-gītā* in Wilkins's translation (1785) — from the same circle of Calcutta scholars
+
+Jones's 1786 paragraph changed how European civilization understood its own origins. The intellectual implications of that moment are explored here.
+
+<details>
+<summary>Go deeper</summary>
+
+### Thematic context
+
+- **The moment Occident discovered its own roots**: Jones's discovery told European civilization that its languages, and by extension its mythologies, shared ancestry with India's
+- **Sanskrit as the oldest documented language**: The word "yoga" and the word "yoke" have the same root; "deva" and "deus" and "God" trace back to the same Sanskrit root *div-* (to shine)
+- **The chain reaction**: Jones → Schlegel (Sanskrit Grammar, 1808) → Schopenhauer → Schiller → Nietzsche; a single discourse in Calcutta set off a century of European philosophical recalibration
+
+</details>

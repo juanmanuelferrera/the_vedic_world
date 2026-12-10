@@ -28,7 +28,18 @@ The comparison to Newton is not casual. Newton's third law (1687 CE): "For every
 - The Jains and Buddhists adopted the karma framework into their own systems (c. 500 BCE).
 - The *Yoga Sūtras* of Patañjali (c. 200 CE) describes *karmāśaya* ("the deposit of karma") — the accumulated store of consequences that determines the conditions of future lives.
 
-## Vedabase quotes
+## Connections
+
+- Yoga — karma-yoga (the yoga of action) is the first path described in the Bhagavad-gītā
+- Consciousness — karma theory requires a theory of the actor (the soul) that is separate from the action
+- Kurukṣetra — the battlefield where the entire theory of karma was expounded
+
+Karma as a causal principle has broader scope than Newton's third law — it operates across time, not just in space. The original formulation is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "Work done as a sacrifice for Viṣṇu has to be performed, otherwise work binds one to this material world. Therefore, O son of Kuntī, perform your prescribed duties for His satisfaction, and in that way you will always remain unattached and free from bondage."
 — BG 3.9
@@ -39,14 +50,10 @@ The comparison to Newton is not casual. Newton's third law (1687 CE): "For every
 > "Everyone is forced to act helplessly according to the qualities he has acquired from the modes of material nature; therefore no one can refrain from doing something, not even for a moment."
 — BG 3.5
 
-## Angles for the site
+### Thematic context
 
 - **"Newton's third law, 2,200 years early"**: karma as a causal principle — with broader scope than physics
 - **"Three types of action"**: the Gītā's technical classification of karma/vikarma/akarma — a system for understanding which actions bind and which liberate
 - **"The word the world borrowed"**: karma is now in every European language. Its Vedic meaning is more precise and more useful than the popular version.
 
-## Connections
-
-- Yoga — karma-yoga (the yoga of action) is the first path described in the Bhagavad-gītā
-- Consciousness — karma theory requires a theory of the actor (the soul) that is separate from the action
-- Kurukṣetra — the battlefield where the entire theory of karma was expounded
+</details>

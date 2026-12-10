@@ -28,10 +28,17 @@ Vāstu Śāstra ("science of dwelling") is the Vedic system of architecture, urb
 - **Borobudur** (Java, Indonesia, c. 800 CE): the largest Buddhist monument in the world; uses a mandala plan on nine stacked platforms.
 - **Broader Southeast Asian spread**: Ayutthaya (Thailand), the Sanctuary of Mỹ Sơn (Vietnam), Prambanan (Java), and Anurādhapura (Sri Lanka) all show the same underlying Indian architectural language.
 
-## Vedabase quotes
+The ancient texts describe a city with mechanical birds and moving streets. Here is what they actually say.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "My dear Lord, those who desire to purify their existence must always engage in the meditation of Your lotus feet, as described above."
 — SB 4.24.53
 
 > "The *yoga* process is compared to the construction of a building."
 — SB 3.15.45 (purport)
+
+</details>

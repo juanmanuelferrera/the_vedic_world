@@ -33,7 +33,16 @@ The *Vṛkṣāyurveda* ("Āyurveda of trees," Surapāla, c. 1000 CE) documents 
 
 Kauṭilya's *Arthaśāstra* (c. 300 BCE) devotes multiple chapters to the state superintendent of agriculture, describing canal irrigation networks, state land management, and crop yield calculations as instruments of governance.
 
-## In the texts
+## Connected knowledge
+
+Kṛṣi-śāstra connects directly to Āyurveda (the same system of three guṇas classifies soils as it classifies bodies), to Ecology (land as a sacred system), and to Political Philosophy (the Arthaśāstra's agricultural administration). The philosophical grounding — land and cattle as the basis of a sustainable civilization — recurs throughout the Vedic corpus as an economic principle, not merely a spiritual one.
+
+The Bhāgavatam identifies agriculture as the foundational economic activity of civilization — not trade, not money. The verse is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 The Śrīmad-Bhāgavatam identifies agriculture as the foundational economic activity:
 
@@ -41,6 +50,4 @@ The Śrīmad-Bhāgavatam identifies agriculture as the foundational economic act
 >
 > — Śrīmad-Bhāgavatam 8.6.12
 
-## Connected knowledge
-
-Kṛṣi-śāstra connects directly to Āyurveda (the same system of three guṇas classifies soils as it classifies bodies), to Ecology (land as a sacred system), and to Political Philosophy (the Arthaśāstra's agricultural administration). The philosophical grounding — land and cattle as the basis of a sustainable civilization — recurs throughout the Vedic corpus as an economic principle, not merely a spiritual one.
+</details>

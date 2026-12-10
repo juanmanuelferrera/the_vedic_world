@@ -28,12 +28,20 @@ Five years later, in 1818, Schopenhauer published *Die Welt als Wille und Vorste
 - Verbatim quote: "In the whole world there is no study so beneficial and so elevating as that of the Upanishads. It has been the solace of my life, it will be the solace of my death." (*Parerga und Paralipomena*, II, §184)
 - Schopenhauer's influence: Nietzsche, Wagner, Freud, Wittgenstein all acknowledged direct debt
 
-## Themes / angles for the site
-- **The philosopher who found Vedānta before India did**: Schopenhauer encountered the Upaniṣads in a Latin translation of a Persian translation of the Sanskrit, and still recognized in them the most precise articulation of what he was trying to say
-- **What "Maya" means in Frankfurt**: Schopenhauer translated *māyā* as *Vorstellung* (representation, appearance) — now a standard premise of Western cognitive science
-- **The Atman problem**: By naming his dogs "Atman," Schopenhauer signaled his identification of the individual self with the universal
-
 ## Connections
 - **Calcutta / Jones**: Jones opened Sanskrit to European scholarship; the *Oupnek'hat* was possible only because of that opening
 - **Oxford / Max Müller**: Müller produced the *Sacred Books* partly to give Europeans direct access to primary texts
 - **Concord / Emerson**: Emerson and Schopenhauer were reading the same Upaniṣads in the same decade; their conclusions diverged
+
+Schopenhauer called the Upaniṣads 'the most rewarding reading in the world.' What he found — and how it changed Western philosophy — is described here.
+
+<details>
+<summary>Go deeper</summary>
+
+### Thematic context
+
+- **The philosopher who found Vedānta before India did**: Schopenhauer encountered the Upaniṣads in a Latin translation of a Persian translation of the Sanskrit, and still recognized in them the most precise articulation of what he was trying to say
+- **What "Maya" means in Frankfurt**: Schopenhauer translated *māyā* as *Vorstellung* (representation, appearance) — now a standard premise of Western cognitive science
+- **The Atman problem**: By naming his dogs "Atman," Schopenhauer signaled his identification of the individual self with the universal
+
+</details>

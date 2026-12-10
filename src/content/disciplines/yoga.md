@@ -28,7 +28,12 @@ In modern usage, yoga means stretching on a mat. In the Vedic system, yoga (from
 - **Haṭha Yoga Pradīpikā** (Svātmārāma, c. 15th century CE): systematizes physical postures as preparation for meditation; this is the direct ancestor of modern postural yoga.
 - **Global spread**: 300+ million people practice some form of yoga globally (2024 estimate). The United Nations designated June 21 International Yoga Day in 2015.
 
-## Vedabase quotes
+The word 'yoga' appears in the Ṛg-veda 3,500 years ago — not as a posture, but as a method of connecting consciousness. The Gītā's definition is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "And of all yogīs, he who always abides in Me with great faith, worshiping Me in transcendental loving service, is most intimately united with Me in yoga and is the highest of all."
 — BG 6.47
@@ -39,14 +44,16 @@ In modern usage, yoga means stretching on a mat. In the Vedic system, yoga (from
 > "Ritualistic ceremonies, regulative principles, austerities and the practice of yoga are all meant to control the senses and mind, but even after one is able to control the senses and mind, if he does not come to the point of meditation upon the Supreme Lord, all such activities are simply labor in frustration."
 — SB 7.15.28
 
-## Angles for the site
+### Thematic context
 
 - **"Yoga is not a posture"**: what yoga actually means in the Vedic system — the full eight-limbed path, and why the modern world has taken only 1/8 of it.
 - **"300 million practitioners don't know the original"**: the gap between global yoga and its source.
 - **The epistemology angle**: yoga as a systematic method for investigating consciousness — comparable to the scientific method but aimed inward.
 
-## Connected cities
+### Connected cities
 
 - **Rishikesh** — the modern yoga capital; where the Beatles came in 1968
 - **Kurukṣetra** — where the Bhagavad-gītā was spoken; the original yoga seminar
 - **Badarikāśrama** — where Nara-Nārāyaṇa performed yoga in the Himalayas
+
+</details>

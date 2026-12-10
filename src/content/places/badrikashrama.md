@@ -39,7 +39,18 @@ Its distinction in the system is structural: Badarikāśrama is one of the four 
 - One of the Chhota Char Dhams of Uttarakhand (Yamunotri, Gangotri, Kedarnath, Badrinath)
 - Mahābhārata, Śiva to Arjuna: "Thou wast Nara in a former body, and, with Nārāyaṇa for thy companion, didst perform dreadful austerity at Badarī for many myriads of years."
 
-## Vedabase quotes
+## Connections
+- Rāmeśvaram (southern dhāma; together they bracket the subcontinent)
+- Dwārakā (western dhāma; Kṛṣṇa's city)
+- Naimiṣāraṇya (where Vyāsa's compiled texts were recited — the other end of the production chain)
+- Concept: *tapas* (austerity) as epistemology; the Himalayas as knowledge production zone
+
+The Bhāgavatam records Badarikāśrama as the site of ongoing austerity by divine beings. What that means as a model of knowledge production is described here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "There in Badarikāśrama the Personality of Godhead, in His incarnation as the sages Nara and Nārāyaṇa, has been undergoing great penance since time immemorial for the welfare of all amiable living entities."
 — SB 3.4.22
@@ -50,14 +61,11 @@ Its distinction in the system is structural: Badarikāśrama is one of the four 
 > "There are four *dhāmas,* or kingdoms of God, which represent the planets of the spiritual sky… These are Badarikāśrama, Rāmeśvaram, Jagannātha Purī and Dvārakā. Faithful Hindus still visit all these holy places for perfection of spiritual realization, following in the footsteps of devotees like Uddhava."
 — SB 3.4.22 (purport)
 
-## Themes / angles for the site
+### Thematic context
+
 - **The laboratory at the top of the world**: Penance as research — the Vedic model of knowledge production through austerity, in one of the most inaccessible places on earth. What drove people to 10,000 feet in pre-modern conditions?
 - **The four dhāmas as a subcontinent-scale network**: Badarikāśrama (north), Rāmeśvaram (south), Jagannātha Purī (east), Dvārakā (west) — a pilgrimage circuit that required traversing all of India. The network as cultural and geographic integration
 - **5,000 years old, already old**: The purport notes that 5,000 years ago the site was "very, very old" — a data point about the depth of the tradition's time horizon
 - **Hot springs and high altitude**: A geothermal anomaly (55°C springs at 3,133m in sub-17°C climate) — measurable, verifiable, still operating
 
-## Connections
-- Rāmeśvaram (southern dhāma; together they bracket the subcontinent)
-- Dwārakā (western dhāma; Kṛṣṇa's city)
-- Naimiṣāraṇya (where Vyāsa's compiled texts were recited — the other end of the production chain)
-- Concept: *tapas* (austerity) as epistemology; the Himalayas as knowledge production zone
+</details>

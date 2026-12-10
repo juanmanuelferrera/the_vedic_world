@@ -40,7 +40,14 @@ Sanskrit (*saṁskṛta*, "perfected, refined") is the oldest documented languag
 - **The language of science**: Sanskrit was the medium for mathematics, astronomy, medicine, and philosophy for 2,000 years. The first systematic description of zero, the first accurate calculation of the solar year, and the first surgical textbooks were all written in Sanskrit.
 - **Sanskrit today**: over 3,000 Sanskrit publications in India annually; Sanskrit departments in Oxford, Harvard, Berlin, and over 30 other Western universities; spoken as a first language in some villages in Karnataka.
 
-## Vedabase quotes
+Sanskrit is the only ancient language with a formal grammar. The text that described it is cited here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "Although Pāṇini composed the *Aṣṭādhyāyī*, Śrī Kṛṣṇa Caitanya Mahāprabhu explained the ātmārāma verse in eighteen ways, like a lion breaking open an elephant's head."
 — CC Ādi 16.31-32 (paraphrase)
+
+</details>

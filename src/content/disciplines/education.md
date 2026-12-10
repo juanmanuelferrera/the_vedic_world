@@ -29,19 +29,26 @@ This is not a footnote in Indian history. The institutions at Takṣaśilā and 
 - The British colonial survey of education in India (c. 1820–1830), compiled by Dharampal in *The Beautiful Tree* (1983), documented that approximately 30% of children aged 6–15 attended formal indigenous schools — before the colonial school system disrupted the network.
 - Gurukula education covered a documented curriculum of 64 disciplines (*catuh-ṣaṣṭi-kalā*), including: grammar, poetry, music, mathematics, archery, medicine, logic, astronomy, and statecraft.
 
-## Vedabase quotes
-
-> "Just try to learn the truth by approaching a spiritual master. Inquire from him submissively and render service unto him. The self-realized soul can impart knowledge unto you because he has seen the truth."
-— BG 4.34
-
-## Angles for the site
-
-- **"The model Oxford copied"**: the residential college system invented in India 1,800 years before Oxford; trace the structural logic from gurukula to Oxford college.
-- **"64 disciplines"**: present the full Vedic curriculum — a student who completed it knew medicine, music, mathematics, archery, grammar, astronomy, statecraft. What does that compare to a modern degree?
-- **The 30% statistic**: British administrators' own documents recorded that more children attended school in India before colonialism than in England at the same time.
-
 ## Connections
 
 - Takṣaśilā — the world's first university at scale; gurukula model expanded to international institution
 - Nālandā — the peak institution of the gurukula tradition, 10,000 students at its height
 - Oral tradition — gurukula is the institutional carrier of oral knowledge transmission
+
+The residential college system — later adopted by Oxford — was operating in India 1,800 years earlier. The original educational model is described here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
+
+> "Just try to learn the truth by approaching a spiritual master. Inquire from him submissively and render service unto him. The self-realized soul can impart knowledge unto you because he has seen the truth."
+— BG 4.34
+
+### Thematic context
+
+- **"The model Oxford copied"**: the residential college system invented in India 1,800 years before Oxford; trace the structural logic from gurukula to Oxford college.
+- **"64 disciplines"**: present the full Vedic curriculum — a student who completed it knew medicine, music, mathematics, archery, grammar, astronomy, statecraft. What does that compare to a modern degree?
+- **The 30% statistic**: British administrators' own documents recorded that more children attended school in India before colonialism than in England at the same time.
+
+</details>

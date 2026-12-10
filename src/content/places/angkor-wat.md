@@ -31,16 +31,25 @@ The civilization that built it had arrived at the same astronomical and cosmolog
 - The bas-relief along the west gallery depicts scenes from the Mahābhārata — including the great battle — and the south gallery portrays Yama's court, the kingdom of the dead
 - Later converted to Theravada Buddhism (13th century CE); still active temple
 
-## Vedabase angles
+## Connections
+- **Kurukṣetra**: depicted in the bas-relief; the battle that generated the Gītā is encoded in Cambodian stone
+- **Nālandā**: Angkor Wat's builders were in contact with Buddhist-Vedic synthesis
+- **Sacred geography**: SB 7.14.30-33 describes the sacred places of India — Angkor Wat shows the same cosmological framework operating outside India
+
+Angkor Wat's measurements encode the Vedic calendar in stone. The cosmological system behind the architecture is described here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
+
 Vedabase does not contain direct references to Angkor Wat or Cambodia. The architectural encoding draws on the same cosmological sources — Viṣṇu as universal substratum, Mount Meru, the Vedic calendar — that run through the *Bhāgavata Purāṇa* and *Viṣṇu Purāṇa*.
 
-## Themes / angles for the site
+### Thematic context
+
 - **Astronomy as architecture**: The temple is a stone computation — its measurements encode the Vedic calendar. No metaphor needed: the numbers are literally in the stone.
 - **Transmission without conquest**: Vedic ideas reached Southeast Asia entirely through cultural prestige and voluntary adoption. The largest temple complex in the world was built by a civilization that chose this knowledge system freely.
 - **The Mahābhārata in Cambodia**: An 800-year-old bas-relief in a Southeast Asian jungle depicts the battle of Kurukṣetra.
 - **Microcosm / macrocosm**: The architectural principle (the temple as a model of the universe) is the same described in the *Bhāgavata*.
 
-## Connections
-- **Kurukṣetra**: depicted in the bas-relief; the battle that generated the Gītā is encoded in Cambodian stone
-- **Nālandā**: Angkor Wat's builders were in contact with Buddhist-Vedic synthesis
-- **Sacred geography**: SB 7.14.30-33 describes the sacred places of India — Angkor Wat shows the same cosmological framework operating outside India
+</details>

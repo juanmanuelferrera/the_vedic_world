@@ -28,12 +28,20 @@ The significance is not sentimental. For the first time in history, a Western re
 - Personal meeting with Vivekananda: 1896, Oxford
 - Müller on the Upaniṣads: "The Upanishads are to me the most sacred works of the world. If philosophy is what it professes to be, the highest wisdom of man, there is no higher philosophy than the Upanishads."
 
-## Themes / angles for the site
-- **50 volumes, 1879–1910**: The most ambitious editorial project of the Victorian era — to make primary texts of non-Western civilizations available in scholarly English
-- **A German in Oxford**: Müller chose England because England had the Sanskrit manuscripts — colonial extraction had produced, accidentally, the largest accessible archive of Sanskrit texts outside India
-- **Müller and Rāmakṛṣṇa**: Two men who never met in person exchanged letters across language, tradition, and epistemology
-
 ## Connections
 - **Calcutta / Jones**: Müller built directly on Jones's foundation
 - **Chicago / Vivekananda**: Müller met Vivekananda in Oxford in 1896; the living tradition met the textual scholarship
 - **Frankfurt / Schopenhauer**: Müller's *Sacred Books* gave later European thinkers access to original texts rather than translations of translations
+
+The *Sacred Books of the East* — 50 volumes in English — was the most ambitious editorial project of the Victorian era. What it accomplished is described here.
+
+<details>
+<summary>Go deeper</summary>
+
+### Thematic context
+
+- **50 volumes, 1879–1910**: The most ambitious editorial project of the Victorian era — to make primary texts of non-Western civilizations available in scholarly English
+- **A German in Oxford**: Müller chose England because England had the Sanskrit manuscripts — colonial extraction had produced, accidentally, the largest accessible archive of Sanskrit texts outside India
+- **Müller and Rāmakṛṣṇa**: Two men who never met in person exchanged letters across language, tradition, and epistemology
+
+</details>

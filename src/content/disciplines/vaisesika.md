@@ -55,7 +55,16 @@ The Greek atomist Democritus (c. 460–370 BCE) proposed a similar theory indepe
 
 Vaiśeṣika merged with the **Nyāya** school (logic) to form **Nyāya-Vaiśeṣika**, the dominant analytical philosophical tradition of classical India, which remained the primary framework for Indian natural philosophy until the 17th century.
 
-## In the texts
+## Connected knowledge
+
+Vaiśeṣika's atomic theory connects directly to the Bhāgavatam's cosmological time scale (SB 3.11), which measures time from the traversal of a single atom up to Brahmā's lifespan of 311 trillion years. The same framework that posits the atom as the smallest unit of matter also posits it as the smallest unit of time — a unified atomic physics that has no Western parallel until the 20th century.
+
+The Śrīmad-Bhāgavatam describes the atom as the ultimate indivisible particle — 2,200 years before Dalton named it. Here is the original verse.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 The *Śrīmad-Bhāgavatam* 3.11.1:
 
@@ -63,6 +72,4 @@ The *Śrīmad-Bhāgavatam* 3.11.1:
 
 *Śrīmad-Bhāgavatam* 3.11.1–5
 
-## Connected knowledge
-
-Vaiśeṣika's atomic theory connects directly to the Bhāgavatam's cosmological time scale (SB 3.11), which measures time from the traversal of a single atom up to Brahmā's lifespan of 311 trillion years. The same framework that posits the atom as the smallest unit of matter also posits it as the smallest unit of time — a unified atomic physics that has no Western parallel until the 20th century.
+</details>

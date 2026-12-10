@@ -56,10 +56,17 @@ Bhartṛhari's deepest claim: *Śabdabrahman* — ultimate reality is Word. Lang
 
 Kumārila Bhaṭṭa and Prābhākara, writing simultaneously in the 7th century, split Mīmāṃsā into two schools over the analysis of error. Their debate — precise, adversarial, conducted through dense philosophical Sanskrit — is one of the most sophisticated epistemological exchanges in pre-modern thought anywhere.
 
-## In the texts
-
-The *Caitanya-caritāmṛta* (Madhya 17.96) names the six classical schools in a conversation at Vārāṇasī — the city where Mīmāṃsā was actively debated alongside Vedānta, Nyāya, and Sāṃkhya. The *Śrīmad-Bhāgavatam* (1.1.7 purport) confirms Jaimini as one of the recognized philosophical authorities of the tradition.
-
 ## Connected knowledge
 
 Mīmāṃsā is inseparable from **Grammar** — Pāṇini's analysis of Sanskrit syntax provides the linguistic foundation Jaimini builds on. It shares the *pramāṇa* (valid knowledge source) framework with **Logic** (Nyāya). Bhartṛhari's *Śabdabrahman* connects it to the **Consciousness** tradition. And its theory of Vedic oral transmission intersects directly with the science of **Oral Tradition**.
+
+Mīmāṃsā was the school that refused to need God — an entirely text-based metaphysics. The source that places it in Vārāṇasī's philosophical landscape is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
+
+The *Caitanya-caritāmṛta* (Madhya 17.96) names the six classical schools in a conversation at Vārāṇasī — the city where Mīmāṃsā was actively debated alongside Vedānta, Nyāya, and Sāṃkhya. The *Śrīmad-Bhāgavatam* (1.1.7 purport) confirms Jaimini as one of the recognized philosophical authorities of the tradition.
+
+</details>

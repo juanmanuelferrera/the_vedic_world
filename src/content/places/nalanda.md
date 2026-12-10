@@ -48,7 +48,19 @@ It stood in Magadha (modern Bihar), on a site inhabited since the 3rd century BC
 - Revival: Indian Parliament established the new Nalanda University at Rajgir in 2010
 - Note on vedabase: Prabhupāda's corpus does not discuss Nālandā directly; it predates the Vedic tradition's focus and belongs primarily to the Buddhist institutional sphere
 
-## Vedabase quotes
+## Connections
+
+- Takṣaśilā: the earlier northern counterpart, 1,000+ years older
+- Naimiṣāraṇya: the forest assembly that preceded the institution of formal universities — oral predecessor to the written archive
+- Vārāṇasī: simultaneous center of debate and scholastic culture
+- The Story (site section): the arc of Vedic knowledge — Nālandā as the institutional peak before the destruction
+
+The question isn't just what Nālandā taught — it's how a knowledge institution sustains itself for 800 years. The model it used is described here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 Nālandā is not referenced by name in Prabhupāda's corpus — the institution is primarily Buddhist and post-classical, outside his thematic focus. The civilizational impulse behind it, however — the assembly of scholars to preserve and transmit knowledge — is precisely what the Bhāgavatam describes at Naimiṣāraṇya (see that file).
 
@@ -64,16 +76,11 @@ The question of what happens to knowledge when its institutional container is de
 
 *Editorial note: Nālandā's connection to the Vedic tradition is thematic, not doctrinal. It represents the same civilizational impulse toward structured knowledge transmission — residential, oral, hierarchical — that is native to both Vedic and Buddhist India. The connection is the culture, not the content.*
 
-## Themes / angles for the site
+### Thematic context
 
 - **The 800-year university**: The question isn't just what Nālandā taught — it's how a knowledge institution sustains itself for 800 years and what happens when it's destroyed. The three-month fire is one of the greatest single acts of cultural destruction in history.
 - **Admission at the gate**: Xuanzang's account of scholars stationed at the entrance to conduct live oral examinations is a compelling specific. What was the exam? What did it test?
 - **The library that burned**: 9 million manuscripts. A historian's accounting of what was in that library — what knowledge was permanently lost — is a powerful angle. Some texts survive only in Tibetan translations made before the fire.
 - **The return**: The new Nalanda University opened in 2014, 800 years after the destruction. Architecture by B.V. Doshi. Worth covering.
 
-## Connections
-
-- Takṣaśilā: the earlier northern counterpart, 1,000+ years older
-- Naimiṣāraṇya: the forest assembly that preceded the institution of formal universities — oral predecessor to the written archive
-- Vārāṇasī: simultaneous center of debate and scholastic culture
-- The Story (site section): the arc of Vedic knowledge — Nālandā as the institutional peak before the destruction
+</details>

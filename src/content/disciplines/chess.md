@@ -28,7 +28,12 @@ Chess is the most widely played strategy game in the world — and it was invent
 - **Ancestor of multiple games**: chaturanga is the common ancestor of chess (Europe), xiangqi (China), janggi (Korea), shogi (Japan), sittuyin (Burma), and makruk (Thailand).
 - **The bishop**: still called "the elephant" (*al-fīl*) in Arabic and Persian chess. The shape of the bishop's miter in Western chess sets is a stylized elephant's tusk.
 
-## Vedabase quotes
+Every chess term — checkmate, rook, pawn — traces to Sanskrit. The original word chain is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 The vedabase does not contain direct commentary on the game of chaturanga. The Bhagavad-gītā, however, was spoken on the battlefield (*kurukṣetra*) that the game was designed to model:
 
@@ -37,14 +42,16 @@ The vedabase does not contain direct commentary on the game of chaturanga. The B
 
 The armies described in the Gītā — elephant corps, chariots, cavalry, infantry — are the exact four elements that became the pieces of chess.
 
-## Angles for the site
+### Thematic context
 
 - **"The word 'checkmate' is Sanskrit"**: trace the etymology of every chess term back to its Indian origin.
 - **"The game that modeled war"**: chaturanga as a simulation tool — the Indian military used it to model strategy.
 - **The global transmission story**: a data-journalism piece — where chess arrived by century, plotted on a map.
 
-## Connected cities
+### Connected cities
 
 - **Hastināpura** — the Mahābhārata capital; site of the dice game that set off the war
 - **Kurukṣetra** — the actual battlefield; the armies arrayed in precisely the four divisions of chaturanga
 - **Takṣaśilā** — major center of learning in the Gupta Empire period
+
+</details>

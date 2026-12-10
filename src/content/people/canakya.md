@@ -28,10 +28,17 @@ He then documented the entire system in the *Arthaśāstra*, a 6,000-verse treat
 - 2,500 operational maxims (*cāṇakya-nīti*) still widely circulated in India
 - Rediscovered by R. Shamasastry in 1904 (manuscript found in Mysore); first English translation 1915
 
-## Vedabase quotes
+Cāṇakya wrote the most comprehensive treatise on statecraft in the ancient world. His observation on how to judge a person — not by words, but by behavior — is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "Cāṇakya Paṇḍita has instructed that one should judge a person by his behavior in certain dealings, not by his words alone."
 — Cāṇakya-nīti 1.16 (referenced in SB purports)
 
 > "An expert administrator is one who controls the uncontrollable."
 — Arthaśāstra (summarized in SB 9.22.44 purport context)
+
+</details>

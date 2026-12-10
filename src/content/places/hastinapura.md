@@ -40,7 +40,18 @@ The city's location has been traced with reasonable archaeological confidence to
 - 2021–22 excavations suggest continuous occupation from antiquity to the late medieval period — revising Lal's "gap" interpretation
 - The name *Indraprastha* (Pāṇḍava capital, built on land given by Dhṛtarāṣṭra) survives as a district of modern Delhi
 
-## Vedabase quotes
+## Connections
+- Kurukṣetra (the battle that Hastināpura's decisions produced)
+- Mathurā (Kṛṣṇa's departure point; the two cities correspond in the narrative)
+- Dwārakā (where Kṛṣṇa went after leaving Hastināpura)
+- Concept: political philosophy, dharma and governance failure
+
+Hastināpura is the case study in institutional failure: the dice game, the blind king, the oath that broke the city. The texts describe it without sentiment. Here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "Śrī Hari or Lord Śrī Kṛṣṇa resided at Hastināpura for a few months to pacify His relatives and please His own sister [Subhadrā]."
 — SB 1.10.7
@@ -54,14 +65,11 @@ The city's location has been traced with reasonable archaeological confidence to
 > "Hastināpura, the capital of the Pāṇḍavas, was situated somewhere near present New Delhi, and the kingdom of Ugrasena was situated in Mathurā."
 — SB 1.14.28–29 (purport)
 
-## Themes / angles for the site
+### Thematic context
+
 - **The city where it all went wrong**: Hastināpura as the case study in institutional failure — the dice game, the blind king, the violated oath. The Mahābhārata as systems analysis of political collapse
 - **Archaeology meets epic**: B.B. Lal's flood evidence and PGW pottery as the first physical thread connecting the text to a datable historical layer
 - **Two capitals, one crisis**: Hastināpura (Kaurava) and Indraprastha (Pāṇḍava) as a divided state — the structural setup for Kurukṣetra
 - **The city that Kṛṣṇa left**: SB 1.8.39 — the city's worth measured by the presence of the Lord; His departure as the city's real ending
 
-## Connections
-- Kurukṣetra (the battle that Hastināpura's decisions produced)
-- Mathurā (Kṛṣṇa's departure point; the two cities correspond in the narrative)
-- Dwārakā (where Kṛṣṇa went after leaving Hastināpura)
-- Concept: political philosophy, dharma and governance failure
+</details>

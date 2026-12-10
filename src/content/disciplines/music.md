@@ -27,7 +27,12 @@ Vedic music is not folk tradition or entertainment: it is one of the four Vedas.
 - **Rāga system**: Each rāga is calibrated to a time of day, season, and emotional state (*rasa*). Morning ragas differ structurally from midnight ragas.
 - **Ravi Shankar** brought the sitar to global audiences; played at Monterey Pop (1967) and Woodstock (1969). The Beatles' incorporation of Indian scales in Western pop is the most recent mass transmission.
 
-## Vedabase quotes
+The seven-note solfège system in every Western music school traces directly to India. The original text that names the seven notes is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "The seven musical notes — ṣa, ṛ, gā, ma, pa, dha and ni — are used in musical instruments, but originally they come from the Sāma Veda."
 — SB 6.5.22
@@ -38,14 +43,16 @@ Vedic music is not folk tradition or entertainment: it is one of the four Vedas.
 > "Of hymns I am the Bṛhat-sāma sung to the Lord Indra... The Sāma-veda is rich with beautiful songs played by the various demigods. One of these songs is the Bṛhat-sāma, which has an exquisite melody and is sung at midnight."
 — BG 10.35 (with purport)
 
-## Angles for the site
+### Thematic context
 
 - **Angle 1 — Do Re Mi came from India**: The seven-note solfège system used in every Western music school today derives from *sa-ri-ga-ma-pa-dha-ni*, documented in the Sāma Veda before 1000 BCE.
 - **Angle 2 — The science of time-calibrated sound**: Each rāga specifies a time of day and season. The oldest documented system of environmental sound design.
 - **Angle 3 — The Living Memory angle**: The Sāma Veda is the purest example of oral transmission as technology — 3,000+ years of musical notation carried without writing.
 
-## Connected cities
+### Connected cities
 
 - **Vārāṇasī** — Ravi Shankar studied the sitar here; living center for Hindustani tradition
 - **Nālandā** — Music and dance (Nāṭyaśāstra) were part of the curriculum
 - **Rishikesh, 1968** — The Beatles' visit marks the most recent high-visibility transmission of Indian music to the West
+
+</details>

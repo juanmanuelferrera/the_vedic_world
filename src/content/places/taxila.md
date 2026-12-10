@@ -49,7 +49,19 @@ The institution was not a single campus in the modern sense but a dispersed netw
 - In 2026, UNESCO warned that unauthorized reconstruction at Mohra Moradu and Sirkap risks delisting
 - No formal vedabase references to Takṣaśilā by name in Prabhupāda's corpus
 
-## Vedabase quotes
+## Connections
+
+- Nālandā: the later, institutionalized successor 1,000 years later; Takṣaśilā = city-university, Nālandā = residential campus
+- Vārāṇasī: simultaneous center of Āyurveda and grammar; Suśruta of Vārāṇasī and Charaka of Takṣaśilā define the two streams of classical Indian medicine
+- Medicine / Āyurveda (discipline file): Takṣaśilā is the central case study
+- Arthaśāstra: could be a standalone section under "The Story" — Vedic political economy
+
+Takṣaśilā had no campus, no admissions criteria, no graduation ceremony — and produced Pāṇini, Cāṇakya, and Jīvaka. The model is described here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 Takṣaśilā is not referenced by name in Prabhupāda's corpus, but the *gurukula* transmission model it perfected is described throughout. The Muṇḍaka Upaniṣad's injunction — quoted repeatedly — captures its operating principle:
 
@@ -66,16 +78,11 @@ The core principle: *tad-vijñānārthaṁ sa gurum evābhigacchet* — "to unde
 > "Cāṇakya Paṇḍita says that the cuckoo bird, although very black, is beautiful because of its sweet voice. Similarly, a woman becomes beautiful by her chastity and faithfulness to her husband, and an ugly person becomes beautiful when he becomes a learned scholar."
 — SB 9.15.40, purport
 
-## Themes / angles for the site
+### Thematic context
 
 - **City as university**: Takṣaśilā had no central campus, no admissions office, no graduation ceremony. Students sought out masters and lived with them. The whole city was the institution. What does it mean to design knowledge transmission into the fabric of a city?
 - **The Chanakya angle**: One teacher. One student (Chandragupta). Result: the unification of the Indian subcontinent and the Maurya Empire — the largest empire in Indian history. The Arthaśāstra as a document is extraordinary — it covers everything from foreign policy to city planning to espionage. Verifiable, non-sectarian.
 - **Āyurveda before it was written**: Jīvaka, trained at Takṣaśilā, performed documented surgeries including brain surgery and abdominal surgery recorded in Pāli sources. This is 500 BCE. The discipline of medicine as transmitted here predated Hippocrates.
 - **1,200 years then fire**: The same question as Nālandā, but here the destruction was military, not ideological. And the knowledge survived — in manuscripts copied to other locations, in living practitioners.
 
-## Connections
-
-- Nālandā: the later, institutionalized successor 1,000 years later; Takṣaśilā = city-university, Nālandā = residential campus
-- Vārāṇasī: simultaneous center of Āyurveda and grammar; Suśruta of Vārāṇasī and Charaka of Takṣaśilā define the two streams of classical Indian medicine
-- Medicine / Āyurveda (discipline file): Takṣaśilā is the central case study
-- Arthaśāstra: could be a standalone section under "The Story" — Vedic political economy
+</details>

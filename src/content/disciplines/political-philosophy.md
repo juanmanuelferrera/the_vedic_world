@@ -27,7 +27,18 @@ The Arthaśāstra, attributed to Kauṭilya (also known as Cāṇakya and Viṣ�
 - The Mahābhārata's **Śānti Parva** (Book of Peace) contains 350 chapters on rāja-dharma — the longest systematic treatment of political philosophy in world literature
 - **Śrīmad-Bhāgavatam** lists 40 qualities expected of a king (SB 1.16.26–30)
 
-## Vedabase quotes
+## Connections
+
+- Hastināpura — the capital where rāja-dharma was tested (and failed) in the Mahābhārata
+- Takṣaśilā — Kauṭilya taught there before advising Chandragupta Maurya
+- Ayodhyā — the archetypal rāma-rājya (ideal governance) described in the Rāmāyaṇa
+
+The Arthaśāstra covers espionage, economic policy, and diplomatic protocol with more precision than Machiavelli — 1,500 years earlier. The Vedic source it builds on is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "In Him reside 1) truthfulness, 2) cleanliness, 3) intolerance of another's unhappiness, 4) the power to control anger, 5) self-satisfaction, 6) straightforwardness, 7) steadiness of mind, 8) control of the sense organs, 9) responsibility, 10) equality, 11) tolerance, 12) equanimity, 13) faithfulness, 14) knowledge, 15) absence of sense enjoyment, 16) leadership, 17) chivalry, 18) influence, 19) the power to make everything possible, 20) the discharge of proper duty, 21) complete independence, 22) dexterity, 23) fullness of all beauty, 24) serenity, 25) kindheartedness, 26) ingenuity, 27) gentility, 28) magnanimity, 29) determination, 30) perfection of all knowledge, 31) proper execution, 32) possession of all objects of enjoyment, 33) joyfulness, 34) immovability, 35) fidelity, 36) fame, 37) worship, 38) pridelessness, 39) being (as the Personality of Godhead), 40) eternity..."
 — SB 1.16.26–30
@@ -35,14 +46,10 @@ The Arthaśāstra, attributed to Kauṭilya (also known as Cāṇakya and Viṣ�
 > "...it is the duty of the king to see that food grains are produced even in desert countries, what to speak of elsewhere."
 — SB 9.4.22 (purport)
 
-## Themes / angles for the site
+### Thematic context
 
 - **1,500 years before Machiavelli**: the Arthaśāstra is not an exotic curiosity — it is a more comprehensive political treatise than *The Prince* by any measure
 - **The 40 qualities of a king**: present SB 1.16.26–30 as a checklist
 - **Lost for a thousand years**: the Arthaśāstra was lost after the decline of the Maurya Empire and rediscovered only in 1905
 
-## Connections
-
-- Hastināpura — the capital where rāja-dharma was tested (and failed) in the Mahābhārata
-- Takṣaśilā — Kauṭilya taught there before advising Chandragupta Maurya
-- Ayodhyā — the archetypal rāma-rājya (ideal governance) described in the Rāmāyaṇa
+</details>

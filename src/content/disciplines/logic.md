@@ -27,7 +27,12 @@ draft: false
 - **Pāṇini's Aṣṭādhyāyī** (c. 500 BCE): the grammar of Sanskrit uses logical operators (pratyāhāra, anuvṛtti) that constitute a formal language centuries before mathematical logic. Noam Chomsky identified Pāṇini's approach as the first formal generative grammar.
 - **Navya-Nyāya** ("New Logic"): developed in Bengal from the 10th–17th centuries; introduced formal notation for logical relations that some historians of logic compare to modern symbolic logic.
 
-## Vedabase quotes
+Every major Vedic philosophical debate was conducted in Nyāya categories. The original description of that logical system is here.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
 
 > "Pāṇini's grammar is composed of brief sūtras, and logicians also present their logic in brief sūtras, but no one could compile a commentary on these sūtras as elaborately as Śrī Caitanya Mahāprabhu explained the ātmārāma verse."
 — CC Ādi 16.31-32
@@ -35,8 +40,10 @@ draft: false
 > "Brahmā, the creator of the universe, is a dependent personality. As such, he was directly educated by the Supreme Personality of Godhead in the matter of Vedic knowledge."
 — SB 3.12.47
 
-## Angles for the site
+### Thematic context
 
 - **Logic as the spine of philosophy**: every major Vedic philosophical debate was conducted using Nyāya categories. The debates between Śaṅkara and Mīmāṃsakas, or between Buddhist logicians (Dharmakīrti) and Hindu logicians (Udayana), are among the most sophisticated philosophical exchanges in human history.
 - **The pramāṇa question**: "How do you know?" The Nyāya answer (perception, inference, analogy, testimony) is a complete epistemology — worth presenting to a Western audience that thinks epistemology begins with Descartes.
 - **Pāṇini as computer scientist**: present Pāṇini's grammar as the ancestor of formal language theory. The Backus-Naur Form (BNF) used in computer science was explicitly modeled on Pāṇini's sūtra notation.
+
+</details>
