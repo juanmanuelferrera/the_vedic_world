@@ -15,7 +15,20 @@ const place = getPlace(id)!;
 // type: 'quote'  = full-bleed image + centered pull quote
 const VARANASI_CHAPTERS = [
   {
+    id: 'shiva',
+    navLabel: 'City of Shiva',
+    type: 'quote',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7d/Dawn_in_the_ghats%2C_Varanasi_%284758053194%29.jpg/1280px-Dawn_in_the_ghats%2C_Varanasi_%284758053194%29.jpg',
+    credit: 'Wikimedia Commons · CC BY-SA 2.0',
+    tint: 'rgba(0,0,0,0.78)',
+    accent: '#b8956a',
+    quote: '"Milk is transformed into curd by the actions of acids, yet the effect is neither the same as nor different from its cause."',
+    attribution: '— Brahma-saṁhitā 5.45',
+    note: 'Govinda is the original. Śiva is the transformation. His city is downstream from that origin — not opposed to it. That is why scholars, musicians, and physicians have always come here: not to leave the tradition, but to enter it more deeply.',
+  },
+  {
     id: 'intro',
+    navLabel: 'The age',
     type: 'image',
     image: 'https://upload.wikimedia.org/wikipedia/commons/b/bd/Ganga_aarti_at_Varanasi.jpg',
     credit: 'Wikimedia Commons · CC BY-SA 2.0',
@@ -28,8 +41,9 @@ const VARANASI_CHAPTERS = [
   },
   {
     id: 'quote',
+    navLabel: 'Mark Twain',
     type: 'quote',
-    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Ghats_of_Varanasi_During_Night_67.jpg/1280px-Ghats_of_Varanasi_During_Night_67.jpg',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Ghats_of_Varanasi_During_Night_67.jpg/1280px-Ghats_of_Varanasi_During_Night_67.jpg',
     credit: 'Wikimedia Commons',
     tint: 'rgba(0,0,0,0.78)',
     accent: '#c8b887',
@@ -39,6 +53,7 @@ const VARANASI_CHAPTERS = [
   },
   {
     id: 'scholars',
+    navLabel: 'The scholars',
     type: 'image',
     image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/13th-century_Cikitsa-sara-sangraha%2C_Vangasena%2C_medical_text%2C_Sanskrit%2C_palm_leaf_manuscript.jpg/1280px-13th-century_Cikitsa-sara-sangraha%2C_Vangasena%2C_medical_text%2C_Sanskrit%2C_palm_leaf_manuscript.jpg',
     credit: 'Wikimedia Commons · CC0',
@@ -53,6 +68,7 @@ const VARANASI_CHAPTERS = [
   },
   {
     id: 'music',
+    navLabel: 'The music',
     type: 'typo',
     bg: '#0d0800',
     accent: '#c47c3a',
@@ -66,8 +82,9 @@ const VARANASI_CHAPTERS = [
   },
   {
     id: 'medicine',
+    navLabel: 'The medicine',
     type: 'image',
-    image: 'https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Varanasi_2010_ghats3.jpg/1280px-Varanasi_2010_ghats3.jpg',
+    image: 'https://upload.wikimedia.org/wikipedia/commons/thumb/b/b1/Varanasi_2010_ghats3.jpg/1280px-Varanasi_2010_ghats3.jpg',
     credit: 'Wikimedia Commons',
     tint: 'rgba(5,15,35,0.76)',
     accent: '#7ea8c4',
@@ -80,6 +97,7 @@ const VARANASI_CHAPTERS = [
   },
   {
     id: 'food',
+    navLabel: 'The food',
     type: 'typo',
     bg: '#0d0900',
     accent: '#c88830',
@@ -92,6 +110,7 @@ const VARANASI_CHAPTERS = [
   },
   {
     id: 'river',
+    navLabel: 'The river',
     type: 'image',
     image: 'https://upload.wikimedia.org/wikipedia/commons/9/9a/Ganga_Aarti_Varanasi.jpg',
     credit: 'Wikimedia Commons · CC BY-SA 4.0',
@@ -99,7 +118,7 @@ const VARANASI_CHAPTERS = [
     accent: '#e06b2a',
     label: 'The river',
     body: 'Every evening, fire lamps are offered to the Gaṅgā. It has happened every day without interruption for centuries.',
-    detail: 'The ritual is not commemorative. It is not historical. It is happening now, as it happened yesterday, as it will happen tomorrow. The city\'s claim to antiquity is not about the past. It is about the refusal to stop.',
+    detail: 'The Bhāgavata Purāṇa records it precisely: Śiva sustained the Ganges on his head because the water "emanated from the toes of Lord Viṣṇu" (SB 9.9.9). The river flows from the highest point in the cosmological hierarchy to this city. The āratī — fire offered to the Gaṅgā — takes place every evening at Dashashwamedh Ghat. The city\'s argument is not about what it was. It is about now.',
   },
 ];
 
@@ -144,7 +163,8 @@ const connected = (place.connected || [])
           <button
             class="ch-dot"
             data-target={`ch-${ch.id}`}
-            aria-label={ch.label || ch.id}
+            aria-label={ch.navLabel || ch.label || ch.id}
+            data-label={ch.navLabel || ch.label || ch.id}
             style={`--dot-color: ${ch.accent}`}
           />
         ))}
@@ -380,6 +400,7 @@ const connected = (place.connected || [])
 }
 
 .ch-dot {
+  position: relative;
   width: 7px;
   height: 7px;
   border-radius: 50%;
@@ -394,6 +415,31 @@ const connected = (place.connected || [])
   background: var(--dot-color, #fff);
   border-color: var(--dot-color, #fff);
   transform: scale(1.4);
+}
+
+/* Label tooltip on hover */
+.ch-dot::before {
+  content: attr(data-label);
+  position: absolute;
+  right: 1.4rem;
+  top: 50%;
+  transform: translateY(-50%) translateX(4px);
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms, transform 200ms;
+  background: rgba(0,0,0,0.6);
+  padding: 0.3rem 0.5rem;
+}
+.ch-dot:hover::before,
+.ch-dot.is-active::before {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
 }
 
 /* ── Chapter base ────────────────────────────────────────────────────── */
@@ -699,6 +745,12 @@ const connected = (place.connected || [])
 }
 
 /* ── Mobile ──────────────────────────────────────────────────────────── */
+/* iOS Safari fix: background-attachment:fixed is broken on iOS */
+@supports (-webkit-touch-callout: none) {
+  .ch--image,
+  .ch--quote { background-attachment: scroll; }
+}
+
 @media (max-width: 600px) {
   .ch--image,
   .ch--quote { background-attachment: scroll; }
