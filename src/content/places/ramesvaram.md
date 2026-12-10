@@ -19,6 +19,7 @@ vedabase_refs:
   - "SB 3.4.22"
   - "SB 9.10.32"
 tagline: "The bridge that NASA photographed and science has not yet explained."
+image: /images/topics/ramesvaram.jpg
 draft: false
 ---
 

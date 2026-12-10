@@ -19,6 +19,7 @@ vedabase_refs:
   - "SB 7.14.30-33"
   - "SB 3.1.18"
 tagline: "The city the texts say the ocean reclaimed — and the divers found structures on the sea floor."
+image: /images/topics/dwaraka.jpg
 draft: false
 ---
 

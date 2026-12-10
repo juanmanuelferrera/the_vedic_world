@@ -23,6 +23,7 @@ vedabase_refs:
   - "SB 3.29.1-2"
   - "SB 7.7.22"
 tagline: "25 elements of reality — the oldest systematic map of consciousness and matter in world history."
+image: /images/topics/samkhya.jpg
 draft: false
 ---
 

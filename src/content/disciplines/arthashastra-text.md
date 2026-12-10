@@ -9,6 +9,7 @@ key_figures: ["Kauṭilya", "Chandragupta Maurya"]
 connections: ["vedic-ecology", "vedic-botany"]
 vedabase_refs: []
 tagline: "Machiavelli came 1,800 years later. Kauṭilya did it first, and in more detail."
+image: /images/topics/arthashastra-text.jpg
 draft: false
 ---
 

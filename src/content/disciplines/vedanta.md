@@ -25,6 +25,7 @@ vedabase_refs:
   - "Iso 1"
   - "SB 1.1.1"
 tagline: "The oldest investigation of consciousness in human history — 108 texts, one question: what is the self?"
+image: /images/topics/vedanta.jpg
 draft: false
 ---
 

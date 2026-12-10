@@ -10,6 +10,7 @@ world_first: "First lunar coordinate system in world astronomy (nakṣatras, c. 
 connections: [astronomy, mathematics, cosmology, yuga-cosmology, vedic-mathematics]
 vedabase_refs: ["SB 10.8.5"]
 tagline: "27 lunar mansions — a star-mapping system 3,200 years old, still used by 1 billion people today."
+image: /images/topics/jyotisa.jpg
 draft: false
 ---
 

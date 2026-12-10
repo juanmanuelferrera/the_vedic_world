@@ -10,6 +10,7 @@ world_first: "First description of binary numbers in world history (Piṅgala, c
 connections: [mathematics, grammar, oral-tradition, vedic-mathematics]
 vedabase_refs: []
 tagline: "Binary numbers, Pascal's triangle, and Fibonacci — all discovered in a treatise on poetry."
+image: /images/topics/chandas.jpg
 draft: false
 ---
 

@@ -10,6 +10,7 @@ world_first: "Binary numeral notation — 2,000 years before Leibniz, in a treat
 connections: ["decimal-system", "kerala-school"]
 vedabase_refs: []
 tagline: "The 0 and 1 of modern computing were first described in a Sanskrit book about poetry."
+image: /images/topics/binary-numbers.jpg
 draft: false
 ---
 

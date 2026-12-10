@@ -9,6 +9,7 @@ region: india
 disciplines: ["cotton-textile"]
 people: []
 tagline: "The world's oldest known dock — built 4,400 years ago in Gujarat."
+image: /images/topics/lothal.jpg
 draft: false
 ---
 

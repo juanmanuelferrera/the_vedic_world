@@ -9,6 +9,7 @@ disciplines: [mathematics, astronomy, vedic-mathematics]
 works: ["Brāhmasphuṭasiddhānta (628 CE)", "Khaṇḍakhādyaka (665 CE)"]
 vedabase_refs: []
 tagline: "He wrote the rules for zero — and negative numbers — in 628 CE. The world's arithmetic changed."
+image: /images/topics/brahmagupta.jpg
 draft: false
 ---
 

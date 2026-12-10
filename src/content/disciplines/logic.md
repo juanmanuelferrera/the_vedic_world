@@ -10,6 +10,7 @@ world_first: "First systematic formal logic outside of Greece (Nyāya Sūtras, c
 connections: [grammar, consciousness, education, political-philosophy]
 vedabase_refs: ["CC Ādi 7.133", "CC Ādi 16.31-32", "SB 3.12.47"]
 tagline: "India had a complete formal logic system by 200 BCE — developed in parallel with Aristotle, but independently."
+image: /images/topics/logic.jpg
 draft: false
 ---
 

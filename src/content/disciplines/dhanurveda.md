@@ -21,6 +21,7 @@ vedabase_refs:
   - "BG 1.47"
   - "BG 2.19"
 tagline: "War as a science: the Vedic military tradition that codified the ethics of combat 3,000 years before the Geneva Convention."
+image: /images/topics/dhanurveda.jpg
 draft: false
 ---
 

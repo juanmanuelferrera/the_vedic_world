@@ -10,6 +10,7 @@ world_first: "First formal logical metalanguage in world history (Gaṅgeśa, c.
 connections: [logic, grammar, consciousness, sanskrit-etymology, mimamsa]
 vedabase_refs: ["CC Madhya 17.96", "SB 1.1.7"]
 tagline: "A formal logical language so precise that 20th-century analytic philosophers compared it to Frege — built in 13th-century India."
+image: /images/topics/navya-nyaya.jpg
 draft: false
 ---
 

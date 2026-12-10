@@ -10,6 +10,7 @@ world_first: "First use of zero as a number (Brahmagupta, 628 CE); first calculu
 connections: [astronomy, ayurveda, grammar]
 vedabase_refs: ["BG 8.17"]
 tagline: "Zero is not an absence — it is the invention that made all computing possible."
+image: /images/topics/mathematics.jpg
 draft: false
 ---
 

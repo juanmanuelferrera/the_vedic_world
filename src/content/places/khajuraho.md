@@ -9,6 +9,7 @@ region: india
 disciplines: []
 people: []
 tagline: "The temples that embarrassed the Victorians — and what they actually encode."
+image: /images/topics/khajuraho.jpg
 draft: false
 ---
 

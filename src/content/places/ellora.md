@@ -9,6 +9,7 @@ region: india
 disciplines: []
 people: []
 tagline: "Thirty-four temples carved out of solid rock — Hindu, Buddhist, and Jain — built side by side over 500 years."
+image: /images/topics/ellora.jpg
 draft: false
 ---
 

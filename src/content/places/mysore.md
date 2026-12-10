@@ -9,6 +9,7 @@ region: india
 disciplines: ["yoga"]
 people: []
 tagline: "The city where modern yoga was born — not in the ancient texts, but in a palace gymnasium."
+image: /images/topics/mysore.jpg
 draft: false
 ---
 

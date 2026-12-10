@@ -14,6 +14,7 @@ works:
   - "Sphuṭacandrāpti"
 vedabase_refs: []
 tagline: "He derived π to 11 decimal places and invented infinite series — 300 years before Newton and Leibniz."
+image: /images/topics/madhava.jpg
 draft: false
 ---
 

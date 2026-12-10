@@ -9,6 +9,7 @@ key_figures: []
 connections: []
 vedabase_refs: []
 tagline: "The oldest systematic cosmology in the world — and the framework Schopenhauer called the highest achievement of human reason."
+image: /images/topics/samkhya-cosmology.jpg
 draft: false
 ---
 

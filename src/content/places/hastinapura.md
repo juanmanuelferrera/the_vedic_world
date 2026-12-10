@@ -21,6 +21,7 @@ vedabase_refs:
   - "KB Chapter 48"
   - "SB 1.14.28-29"
 tagline: "The capital where the decisions were made — and where it all went wrong."
+image: /images/topics/hastinapura.jpg
 draft: false
 ---
 

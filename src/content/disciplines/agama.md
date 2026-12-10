@@ -10,6 +10,7 @@ world_first: "First architectural system to encode cosmology as building proport
 connections: [architecture, vastu-city-planning, cosmology, mathematics, natyasastra]
 vedabase_refs: []
 tagline: "The temple as a map of the cosmos — a building science that encoded the structure of reality in stone."
+image: /images/topics/agama.jpg
 draft: false
 ---
 

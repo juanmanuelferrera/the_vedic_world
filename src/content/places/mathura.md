@@ -20,6 +20,7 @@ vedabase_refs:
   - "SB 3.1.18"
   - "SB 7.14.30-33"
 tagline: "Born in a prison. The founding narrative of a philosophy that spread to Japan."
+image: /images/topics/mathura.jpg
 draft: false
 ---
 

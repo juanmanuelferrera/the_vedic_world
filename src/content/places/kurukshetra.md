@@ -21,6 +21,7 @@ vedabase_refs:
   - "SB 1.15.27"
   - "SB 7.14.30-33"
 tagline: "The only canonical philosophical text spoken on a battlefield — before the battle began."
+image: /images/topics/kurukshetra.jpg
 draft: false
 ---
 

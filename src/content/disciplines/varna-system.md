@@ -10,6 +10,7 @@ world_first: "First merit-based social stratification system — by quality and 
 connections: [political-philosophy, education, karma, mahabharata]
 vedabase_refs: ["BG 4.13", "SB 7.11.35", "SB 1.2.13"]
 tagline: "The Bhagavad-gītā says the four social divisions are by quality and work. That's not the caste system — it's the opposite."
+image: /images/topics/varna-system.jpg
 draft: false
 ---
 
