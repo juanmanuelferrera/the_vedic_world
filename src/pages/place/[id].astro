@@ -62,8 +62,9 @@ const VARANASI_CHAPTERS = [
     label: 'The scholars',
     stat: '500',
     stat_unit: '+',
-    stat_label: 'years without interruption — the same curriculum, the same river',
-    body: 'Students memorize thousands of verses before they understand them. The understanding comes later. The sound carries the meaning.',
+    stat_label: 'years — some pāṭhaśālās have taught without interruption since the 1500s',
+    body: 'The traditional Sanskrit schools still operate here. The same oral transmission methods, the same texts, the same river.',
+    detail: 'Students memorize thousands of verses before they understand them. The understanding comes later. The tradition holds that the sound itself carries the meaning — before interpretation, before translation, before commentary.',
   },
   {
     id: 'debate',
@@ -75,7 +76,7 @@ const VARANASI_CHAPTERS = [
     accent: '#8ab5c8',
     quote: '"Such explanations of the codes of Vedanta Sutra could not be given by anyone else."',
     attribution: '— Prakāśānanda Sarasvatī, Vārāṇasī, 15th century',
-    note: 'He led the Māyāvāda school — Śaṅkara\'s non-dualism — dominant for seven centuries. After a debate with the Vaishnava philosopher Caitanya Mahāprabhu, he said this in public. The city\'s tradition was not monolithic. It argued with itself.',
+    note: 'Prakāśānanda was described as "the spiritual master of the whole world." He led the Māyāvāda school — Śaṅkara\'s non-dualism — which had dominated Indian philosophical discourse for seven centuries. After a philosophical encounter with the Vaishnava philosopher Caitanya Mahāprabhu, he made this admission in public. Vārāṇasī\'s philosophical tradition was not monolithic. It argued with itself.',
   },
   {
     id: 'music',
@@ -87,8 +88,9 @@ const VARANASI_CHAPTERS = [
     label: 'The music',
     bignum: '72',
     bignum_unit: 'melas',
-    bignum_label: 'Parent scales — each generating hundreds of ragas',
-    body: 'A morning raga cannot be played at night. Not as a rule — as a fact. The music is calibrated to something outside itself.',
+    bignum_label: 'Parent scales in the Carnatic system — each generating hundreds of ragas',
+    body: 'Ravi Shankar was born here. The raga tradition — melodic frameworks calibrated to times of day, seasons, and states of consciousness — was formalized in Vārāṇasī.',
+    detail: 'A morning raga cannot be played at night. Not as a rule, but as a fact: the structure is calibrated to something outside the music. The tradition encodes the relationship between sound, time, and the listener\'s inner state. That is not mysticism. That is a theory of perception.',
   },
   {
     id: 'medicine',
@@ -101,8 +103,9 @@ const VARANASI_CHAPTERS = [
     label: 'The medicine',
     stat: '1,120',
     stat_unit: '',
-    stat_label: 'diseases classified — alongside 700 medicinal plants, 6th century BCE',
-    body: 'Plastic surgery. Cataract operations. Limb reconstruction. Composed here, in the 6th century BCE. Europe would not match it for two thousand years.',
+    stat_label: 'diseases classified by Suśruta — alongside 700 medicinal plants, in the 6th century BCE',
+    body: 'The Suśruta Saṃhitā, one of the founding texts of surgery, was composed in Vārāṇasī.',
+    detail: 'Suśruta described plastic surgery, cataract operations, and limb reconstruction in the 6th century BCE. His text remained a primary medical reference in India for over a thousand years. Europe would not develop comparable surgical techniques for another two millennia.',
   },
   {
     id: 'food',
@@ -113,8 +116,9 @@ const VARANASI_CHAPTERS = [
     glow: 'rgba(200,140,40,0.1)',
     label: 'The food',
     bignum: 'annam',
-    bignum_label: 'Sanskrit: food — that which nourishes. Not fuel.',
-    body: 'The lassi is served in clay cups broken after use, returning to the earth. Each preparation has an origin in the medical literature.',
+    bignum_label: 'Sanskrit: food — that which nourishes. Not fuel. Relationship.',
+    body: 'Banarasi cuisine cannot be separated from the river or from āyurvedic principles. Food here is not nutrition management. It is a relationship with season, constitution, and time of day.',
+    detail: 'The breakfast kachori-sabzi. The lassi served in clay cups broken after use, returning to the earth. The thandai with seasonal spices calibrated to the heat. The paan that closes every meal. Each preparation has an origin in the medical literature.',
   },
   {
     id: 'river',
@@ -125,7 +129,8 @@ const VARANASI_CHAPTERS = [
     tint: 'rgba(60,15,0,0.52)',
     accent: '#e06b2a',
     label: 'The river',
-    body: 'The Śrīmad-Bhāgavatam records it: Śiva held the Ganges on his head because the water came from Viṣṇu\'s feet. Every evening, fire lamps are offered to the river. Without interruption, for centuries.',
+    body: 'Every evening, fire lamps are offered to the Gaṅgā. It has happened every day without interruption for centuries.',
+    detail: 'The Bhāgavata Purāṇa records it precisely: Śiva sustained the Ganges on his head because the water "emanated from the toes of Lord Viṣṇu" (SB 9.9.9). The river flows from the highest point in the cosmological hierarchy to this city. The āratī — fire offered to the Gaṅgā — takes place every evening at Dashashwamedh Ghat. The city\'s argument is not about what it was. It is about now.',
   },
 ];
 
@@ -294,7 +299,6 @@ const connected = (place.connected || [])
     </section>
   )}
 
-
   <!-- ── BACK TO MAP ────────────────────────────────────────────────────── -->
   <section class="back-bar">
     <div class="back-inner">
@@ -458,7 +462,6 @@ const connected = (place.connected || [])
   padding: 7rem clamp(2rem, 5vw, 5rem);
   position: relative;
   overflow: hidden;
-  scroll-margin-top: var(--header-h, 60px);
 }
 
 .ch-inner {
@@ -527,19 +530,6 @@ const connected = (place.connected || [])
 /* ── Typography chapters ─────────────────────────────────────────────── */
 .ch--typo {
   background-color: var(--ch-bg, #0d0800);
-  justify-content: center;
-}
-
-.ch--typo .ch-inner {
-  text-align: center;
-}
-
-.ch--typo .typo-num-wrap {
-  justify-content: center;
-}
-
-.ch--typo .ch-label {
-  letter-spacing: 0.15em;
 }
 
 .ch-glow {
@@ -766,7 +756,6 @@ const connected = (place.connected || [])
   letter-spacing: 0.06em;
 }
 
-
 /* ── Mobile ──────────────────────────────────────────────────────────── */
 /* iOS Safari fix: background-attachment:fixed is broken on iOS */
 @supports (-webkit-touch-callout: none) {
@@ -822,49 +811,5 @@ if (dots.length && chapters.length) {
     { threshold: 0.5 }
   );
   chapters.forEach(ch => dotObs.observe(ch));
-}
-</script>
-
-<script>
-// ── Auto-advance (Vārāṇasī only) ───────────────────────────────────────
-const chs = Array.from(document.querySelectorAll<HTMLElement>('.ch[data-ch]'));
-if (chs.length) {
-  let idx = 0;
-  let raf = 0;
-  let chStart = 0;
-  const DURATION = 9000;
-
-  function goTo(i: number) {
-    idx = Math.max(0, Math.min(chs.length - 1, i));
-    chs[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
-    chStart = performance.now();
-    raf = requestAnimationFrame(tick);
-  }
-
-  function tick(ts: number) {
-    if (ts - chStart >= DURATION) {
-      if (idx < chs.length - 1) goTo(idx + 1);
-    } else {
-      raf = requestAnimationFrame(tick);
-    }
-  }
-
-  // Sync idx on manual scroll
-  const viewObs = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        const newIdx = chs.indexOf(e.target as HTMLElement);
-        if (newIdx !== -1 && newIdx !== idx) {
-          cancelAnimationFrame(raf);
-          idx = newIdx;
-          chStart = performance.now();
-          raf = requestAnimationFrame(tick);
-        }
-      }
-    });
-  }, { threshold: 0.55 });
-  chs.forEach(ch => viewObs.observe(ch));
-
-  setTimeout(() => goTo(0), 800);
 }
 </script>
