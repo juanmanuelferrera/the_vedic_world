@@ -299,6 +299,25 @@ const connected = (place.connected || [])
     </section>
   )}
 
+  <!-- ── MOVIE CONTROLS (Vārāṇasī only) ───────────────────────────────── -->
+  {place.id === 'varanasi' && (
+    <div class="movie-bar" id="movie-bar" aria-label="Chapter player">
+      <button class="mb-btn" id="mb-prev" aria-label="Previous chapter">←</button>
+      <button class="mb-btn mb-play" id="mb-play" aria-label="Pause">⏸</button>
+      <button class="mb-btn" id="mb-next" aria-label="Next chapter">→</button>
+      <div class="mb-track" role="progressbar" aria-label="Chapter progress">
+        <div class="mb-fill" id="mb-fill"></div>
+      </div>
+      <span class="mb-label" id="mb-label" aria-live="polite"></span>
+      <div class="mb-sep"></div>
+      <button class="mb-btn mb-sound" id="mb-sound" title="Ganga ceremony audio (CC BY 4.0, Samuel Corwin)">🔇</button>
+      <input type="range" class="mb-volume" id="mb-volume" min="0" max="1" step="0.05" value="0.4" aria-label="Volume">
+    </div>
+    <audio id="aarti-audio" loop preload="none"
+      src="https://upload.wikimedia.org/wikipedia/commons/8/84/Samuel_Corwin_-_02_-_Shiva_Worship_Ceremony_Varanasi.ogg">
+    </audio>
+  )}
+
   <!-- ── BACK TO MAP ────────────────────────────────────────────────────── -->
   <section class="back-bar">
     <div class="back-inner">
@@ -756,6 +775,74 @@ const connected = (place.connected || [])
   letter-spacing: 0.06em;
 }
 
+/* ── Movie bar (Vārāṇasī) ───────────────────────────────────────────── */
+.movie-bar {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 300;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(0,0,0,0.84);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255,255,255,0.08);
+  padding: 0.5rem 1rem;
+  border-radius: 100px;
+  opacity: 0;
+  transition: opacity 700ms;
+  white-space: nowrap;
+}
+.mb-btn {
+  background: none;
+  border: none;
+  color: rgba(255,255,255,0.65);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.2rem 0.45rem;
+  border-radius: 4px;
+  transition: color 140ms;
+  line-height: 1;
+}
+.mb-btn:hover { color: #fff; }
+.mb-track {
+  width: 110px;
+  height: 2px;
+  background: rgba(255,255,255,0.14);
+  border-radius: 2px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.mb-fill {
+  height: 100%;
+  width: 0;
+  background: var(--accent, #b8956a);
+  border-radius: 2px;
+}
+.mb-label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,0.4);
+  min-width: 110px;
+}
+.mb-sep {
+  width: 1px;
+  height: 1.1rem;
+  background: rgba(255,255,255,0.1);
+  flex-shrink: 0;
+  margin: 0 0.1rem;
+}
+.mb-volume {
+  width: 60px;
+  height: 2px;
+  accent-color: var(--accent, #b8956a);
+  cursor: pointer;
+  vertical-align: middle;
+}
+
 /* ── Mobile ──────────────────────────────────────────────────────────── */
 /* iOS Safari fix: background-attachment:fixed is broken on iOS */
 @supports (-webkit-touch-callout: none) {
@@ -772,6 +859,9 @@ const connected = (place.connected || [])
   .stat-hero-num { font-size: clamp(5rem, 24vw, 8rem); }
   .connections-grid { grid-template-columns: 1fr 1fr; }
   .ch-nav { display: none; }
+  .mb-track { width: 72px; }
+  .mb-label { display: none; }
+  .mb-volume { width: 44px; }
 }
 </style>
 
@@ -811,5 +901,128 @@ if (dots.length && chapters.length) {
     { threshold: 0.5 }
   );
   chapters.forEach(ch => dotObs.observe(ch));
+}
+</script>
+
+<script>
+// ── Movie player + audio (Vārāṇasī only) ──────────────────────────────
+const movieBar = document.getElementById('movie-bar');
+if (movieBar) {
+  const chs = Array.from(document.querySelectorAll<HTMLElement>('.ch[data-ch]'));
+  if (!chs.length) { movieBar.remove(); }
+  else {
+    const fill      = document.getElementById('mb-fill')!;
+    const label     = document.getElementById('mb-label')!;
+    const playBtn   = document.getElementById('mb-play')!;
+    const prevBtn   = document.getElementById('mb-prev')!;
+    const nextBtn   = document.getElementById('mb-next')!;
+    const soundBtn  = document.getElementById('mb-sound')!;
+    const volSlider = document.getElementById('mb-volume') as HTMLInputElement;
+    const audio     = document.getElementById('aarti-audio') as HTMLAudioElement | null;
+
+    let idx = 0;
+    let playing = true;
+    let raf = 0;
+    let chStart = 0;
+    let chElapsed = 0;
+    const DURATION = 9000;
+
+    function updateLabel() {
+      const dot = document.querySelector<HTMLElement>(`.ch-dot[data-target="ch-${chs[idx].id}"]`);
+      const name = dot?.dataset.label || chs[idx].id;
+      label.textContent = `${name}  ${idx + 1}/${chs.length}`;
+    }
+
+    function tick(ts: number) {
+      chElapsed = ts - chStart;
+      const progress = Math.min(chElapsed / DURATION, 1);
+      fill.style.width = `${progress * 100}%`;
+      if (progress >= 1) {
+        if (idx < chs.length - 1) {
+          goTo(idx + 1);
+        } else {
+          playing = false;
+          playBtn.textContent = '▶';
+        }
+      } else {
+        raf = requestAnimationFrame(tick);
+      }
+    }
+
+    function startTick() {
+      cancelAnimationFrame(raf);
+      chStart = performance.now() - chElapsed;
+      raf = requestAnimationFrame(tick);
+    }
+
+    function goTo(i: number) {
+      idx = Math.max(0, Math.min(chs.length - 1, i));
+      chs[idx].scrollIntoView({ behavior: 'smooth' });
+      chElapsed = 0;
+      if (playing) startTick();
+      updateLabel();
+    }
+
+    function togglePlay() {
+      playing = !playing;
+      playBtn.textContent = playing ? '⏸' : '▶';
+      if (playing) { startTick(); } else { cancelAnimationFrame(raf); }
+    }
+
+    playBtn.addEventListener('click', togglePlay);
+    prevBtn.addEventListener('click', () => goTo(idx - 1));
+    nextBtn.addEventListener('click', () => goTo(idx + 1));
+
+    // Sync idx when user scrolls manually
+    const viewObs = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const newIdx = chs.indexOf(e.target as HTMLElement);
+          if (newIdx !== -1 && newIdx !== idx) {
+            idx = newIdx;
+            chElapsed = 0;
+            if (playing) startTick();
+            updateLabel();
+          }
+        }
+      });
+    }, { threshold: 0.55 });
+    chs.forEach(ch => viewObs.observe(ch));
+
+    // Keyboard: space = pause, arrows = prev/next, m = mute
+    document.addEventListener('keydown', (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLInputElement) return;
+      if (e.key === ' ')           { e.preventDefault(); togglePlay(); }
+      if (e.key === 'ArrowRight')  goTo(idx + 1);
+      if (e.key === 'ArrowLeft')   goTo(idx - 1);
+      if (e.key === 'm' || e.key === 'M') soundBtn.click();
+    });
+
+    // Audio controls — starts muted, user activates
+    if (audio && soundBtn && volSlider) {
+      audio.volume = parseFloat(volSlider.value);
+      soundBtn.addEventListener('click', () => {
+        if (audio.paused) {
+          audio.play().then(() => { soundBtn.textContent = '🔊'; }).catch(() => {});
+        } else {
+          audio.pause();
+          soundBtn.textContent = '🔇';
+        }
+      });
+      volSlider.addEventListener('input', () => {
+        audio.volume = parseFloat(volSlider.value);
+        if (audio.paused && audio.volume > 0) {
+          audio.play().then(() => { soundBtn.textContent = '🔊'; }).catch(() => {});
+        }
+      });
+    }
+
+    // Show bar + start player
+    setTimeout(() => {
+      movieBar.style.opacity = '1';
+      updateLabel();
+      startTick();
+    }, 1500);
+  }
 }
 </script>
