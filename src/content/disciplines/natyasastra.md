@@ -10,6 +10,8 @@ world_first: "First complete theory of performing arts in world history (Bharata
 connections: [music, grammar, consciousness, oral-tradition]
 vedabase_refs: []
 tagline: "Aristotle's Poetics in one hand, 6,000 verses in the other — and the 6,000 came first."
+image_caption: "Bharatanāṭyam — the living tradition of the Nāṭyaśāstra, performed without interruption for 2,000 years."
+image: "/images/topics/natyasastra.jpg"
 draft: false
 ---
 

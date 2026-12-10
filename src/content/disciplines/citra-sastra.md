@@ -9,6 +9,8 @@ key_figures: []
 connections: [natyasastra, architecture, yoga, consciousness]
 vedabase_refs: []
 tagline: "Painting as meditation — a 1,600-year-old system where technique and inner state were inseparable."
+image_caption: "Ajanta Cave 2, c. 5th century CE — the most extensive ancient painting programme in Asia."
+image: "/images/topics/citra-sastra.jpg"
 draft: false
 ---
 

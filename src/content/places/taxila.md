@@ -24,6 +24,8 @@ vedabase_refs:
   - "SB 9.13.3"
   - "SB 9.15.40"
 tagline: "The first university in the world — 2,400 years before Oxford."
+image_caption: "The ruins of Takṣaśilā (Taxila) — the world's first university city, 7th century BCE."
+image: "/images/topics/taxila.jpg"
 draft: false
 ---
 

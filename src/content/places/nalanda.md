@@ -23,6 +23,8 @@ vedabase_refs:
   - "SB 5.10.16"
   - "SB 6.5.20"
 tagline: "The largest university on Earth for 800 consecutive years — until it burned for three months."
+image_caption: "Nālandā ruins, Bihar — 10,000 students from 20 countries, the world's first residential university."
+image: "/images/topics/nalanda.jpg"
 draft: false
 ---
 

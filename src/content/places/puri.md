@@ -22,6 +22,8 @@ vedabase_refs:
   - "CC Ādi 10.131"
   - "CC Antya 11.101"
 tagline: "The word 'juggernaut' comes from here — the chariot festival of Jagannātha, documented for 1,700 years without interruption."
+image_caption: "Jagannātha's Ratha Yātrā, Puri — the word 'juggernaut' entered English from this festival."
+image: "/images/topics/puri.jpg"
 draft: false
 ---
 

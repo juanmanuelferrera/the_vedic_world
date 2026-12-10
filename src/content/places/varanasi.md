@@ -26,6 +26,8 @@ vedabase_refs:
   - "CC Ādi 7.99"
   - "SB 7.14.30-33"
 tagline: "The city where India argued with itself for 3,000 years."
+image_caption: "The ghats of Vārāṇasī — continuous habitation for at least 3,000 years."
+image: "/images/topics/varanasi.jpg"
 draft: false
 ---
 
