@@ -1,0 +1,625 @@
+---
+import Base from '../layouts/Base.astro';
+
+const ROOTS = [
+  {
+    root: '√vid',
+    transliteration: 'vid',
+    meaning: '"to know, to see"',
+    sanskrit: [
+      { word: 'veda',   gloss: 'knowledge — the texts of that which is known' },
+      { word: 'vidyā',  gloss: 'learning, science, any branch of knowledge' },
+      { word: 'avidyā', gloss: 'ignorance — literally "not-knowing"' },
+      { word: 'viveka', gloss: 'discernment — the act of seeing clearly' },
+    ],
+    cognates: [
+      { lang: 'Latin',   words: 'video, videre, visio' },
+      { lang: 'Greek',   words: 'oida (οἶδα — I know), eidos (form)' },
+      { lang: 'English', words: 'wit, wise, wisdom, vision, video' },
+      { lang: 'German',  words: 'wissen (to know)' },
+    ],
+    story: 'The Vedas take their name from this root — the texts of knowing. The same root traveled west and named every screen you have ever looked at. Video: "I see." The civilization that called its sacred canon "that which is known" and the civilization that calls its entertainment "I see" share one syllable, 3,500 years apart.',
+  },
+  {
+    root: '√jñā',
+    transliteration: 'jñā',
+    meaning: '"to know" — but deeper than √vid: the knowing that transforms',
+    sanskrit: [
+      { word: 'jñāna',   gloss: 'knowledge, wisdom — the highest kind' },
+      { word: 'prajñā',  gloss: 'wisdom — from pra (before, thoroughly) + jñā' },
+      { word: 'vijñāna', gloss: 'discernment — the distinction between jñāna and ignorance' },
+      { word: 'ājñā',    gloss: 'command — literally "that which proceeds from knowing"' },
+    ],
+    cognates: [
+      { lang: 'Greek',   words: 'gnōsis (γνῶσις), gnōskein (to know), gnōme (opinion)' },
+      { lang: 'Latin',   words: 'gnoscere, cognosco, noscere, notus' },
+      { lang: 'English', words: 'know, knowledge, cognition, recognize, ignore' },
+    ],
+    story: 'The Greek mystery traditions called their highest form of knowledge gnōsis. Sanskrit had been calling it jñāna for a thousand years before them. The word "ignore" in English is Latin ignoro — not-knowing. The same root that named the Vedic path to liberation names the act of refusing to look.',
+  },
+  {
+    root: '√yuj',
+    transliteration: 'yuj',
+    meaning: '"to yoke, to join, to harness"',
+    sanskrit: [
+      { word: 'yoga',  gloss: 'union — the joining of individual consciousness with the whole' },
+      { word: 'yukta', gloss: 'joined, united, in proper connection' },
+      { word: 'yuga',  gloss: 'age, era — a span of time joined end to end' },
+    ],
+    cognates: [
+      { lang: 'Latin',   words: 'jugum (yoke), jungere (to join), conjugatio' },
+      { lang: 'Greek',   words: 'zygon (ζυγόν — yoke, pair), zeugma' },
+      { lang: 'English', words: 'yoke, join, junction, conjugal, subjugate' },
+    ],
+    story: 'One root gives you a fitness class, a grammatical term, a cosmological epoch, and an agricultural tool. Yuga — the Sanskrit word for a cosmic age — is the same word as "yoke." Time, to the Vedic mind, was not an empty container but a thing that linked events together, as a yoke links two animals. The word "conjugal" — joined in marriage — is the same root as yoga.',
+  },
+  {
+    root: '√div',
+    transliteration: 'div / dyu',
+    meaning: '"to shine" — from which comes the sky, the day, and the divine',
+    sanskrit: [
+      { word: 'deva',  gloss: 'shining one, god — the beings of light' },
+      { word: 'dyaus', gloss: 'sky, heaven — the shining expanse' },
+      { word: 'divya', gloss: 'divine, celestial, radiant' },
+    ],
+    cognates: [
+      { lang: 'Latin',   words: 'deus (god), divus, dies (day), Juppiter (< Dyeus pater)' },
+      { lang: 'Greek',   words: 'Zeus (Ζεύς), dios, theios' },
+      { lang: 'English', words: 'divine, deity, Tuesday (Tyr < Dyeus)' },
+      { lang: 'Spanish', words: 'dios, divino, día' },
+    ],
+    story: 'Every European word for God — deus, Dieu, dios, Dio, Gott (from a different root) — descends from the same root as Sanskrit deva. Zeus is Dyaus: the shining sky. Jupiter is Dyeus Pater — Sky Father. The god at the top of the Greek and Roman pantheon is a Sanskrit word wearing a Greek accent. The monotheisms that displaced them kept the etymology and forgot where it came from.',
+  },
+  {
+    root: '√man',
+    transliteration: 'man',
+    meaning: '"to think" — the root of the mind and the human',
+    sanskrit: [
+      { word: 'manas',    gloss: 'mind, the instrument of thought and perception' },
+      { word: 'mantra',   gloss: 'instrument of mind — man + tra (tool)' },
+      { word: 'manuṣya',  gloss: 'human being — "that which has manas"' },
+      { word: 'manu',     gloss: 'the first human, the lawgiver — the thinking one' },
+    ],
+    cognates: [
+      { lang: 'Latin',   words: 'mens (mind), mentis, memoria' },
+      { lang: 'Greek',   words: 'menos (μένος — spirit, force), mania' },
+      { lang: 'English', words: 'mind, mental, memory, mania, man' },
+    ],
+    story: 'The Sanskrit word for a human being is manuṣya: "that which has manas." The capacity to think is what defines the species — it is built into the name. Manu, the Vedic lawgiver, is etymologically "the thinking one." The Latin and Greek branches preserved the same root — mens, menos — but assigned it only to cognition. Sanskrit made it the definition of humanity.',
+  },
+  {
+    root: '√dā',
+    transliteration: 'dā',
+    meaning: '"to give"',
+    sanskrit: [
+      { word: 'dāna',  gloss: 'gift, charity, the act of giving — one of the core virtues' },
+      { word: 'dātri', gloss: 'giver, one who bestows' },
+      { word: 'pradā', gloss: 'gift, granting — from pra (forward) + dā' },
+    ],
+    cognates: [
+      { lang: 'Latin',   words: 'dare (to give), datum, dos (dowry), donum (gift)' },
+      { lang: 'Greek',   words: 'didōmi (διδωμι — I give), dōron (gift)' },
+      { lang: 'English', words: 'donate, data, dose, donor, anecdote, pardon' },
+    ],
+    story: '"Data" is the plural of Latin datum — things given. The word entered English through 17th-century scientific Latin meaning "facts given to a problem." In Sanskrit, dāna — giving, charity — was one of the fundamental moral virtues, a religious practice across four millennia. The root traveled from a code of generosity to a server rack without anyone noticing.',
+  },
+  {
+    root: '√sthā',
+    transliteration: 'sthā',
+    meaning: '"to stand, to place, to be established"',
+    sanskrit: [
+      { word: 'sthāna', gloss: 'place, position, standing — where something is established' },
+      { word: 'sthiti',  gloss: 'stability, condition, the state of standing firm' },
+      { word: 'sthira',  gloss: 'firm, stable, immovable' },
+    ],
+    cognates: [
+      { lang: 'Latin',   words: 'stare (to stand), status, stabilis, statio' },
+      { lang: 'Greek',   words: 'histēmi (ἵστημι — I stand), stasis, systēma' },
+      { lang: 'English', words: 'stand, state, stable, station, establish, understand, system' },
+    ],
+    story: '"Understand" in English is a compound: to stand under, or among. "System" is Greek systēma — that which stands together. Sanskrit sthāna is a place of standing, and sthiti is the condition of standing firm — the same root that became the Greek word for political deadlock (stasis) is the Sanskrit word for inner stability. The root that describes the cosmos holding its shape also describes a government in gridlock.',
+  },
+  {
+    root: '√vac',
+    transliteration: 'vac / vak',
+    meaning: '"to speak" — speech as the generative principle',
+    sanskrit: [
+      { word: 'vāk',    gloss: 'speech, the goddess of speech — the creative Word' },
+      { word: 'vacana', gloss: 'utterance, statement, saying' },
+      { word: 'vākya',  gloss: 'sentence, proposition — the unit of meaningful speech' },
+    ],
+    cognates: [
+      { lang: 'Latin',   words: 'vox (voice), vocare (to call), vocabulum (word)' },
+      { lang: 'English', words: 'voice, vocal, vocabulary, vocation, advocate, invoke' },
+    ],
+    story: 'Sanskrit personified speech as a goddess — Vāk. The Rig Veda has a hymn spoken entirely in her voice: she is older than the gods, the medium through which the universe knows itself. Latin distilled this into vox — a physical phenomenon. English inherited "vocal" and "vocabulary" from the Latin without the goddess. The word survives; what it was about is gone.',
+  },
+  {
+    root: '√mri',
+    transliteration: 'mri / mar',
+    meaning: '"to die" — and the prefix a- (not) that made immortality',
+    sanskrit: [
+      { word: 'mṛtyu', gloss: 'death — the lord of endings' },
+      { word: 'mṛta',  gloss: 'dead, that which has died' },
+      { word: 'amṛta', gloss: 'immortal, the nectar of immortality — a- + mṛta (not-dead)' },
+      { word: 'māra',  gloss: 'death, the destroyer' },
+    ],
+    cognates: [
+      { lang: 'Latin',   words: 'mori (to die), mors, mortis, immortalis' },
+      { lang: 'Greek',   words: 'brotos (mortal), ambrosia (a- + brotos = not-mortal)' },
+      { lang: 'English', words: 'mortal, murder, immortal, ambrosia' },
+    ],
+    story: 'The food of the Greek gods — ambrosia — is the same word as Sanskrit amṛta, the nectar of immortality. Both are formed the same way: a- (not) + the root for death. The Vedic gods drink amṛta to remain deathless; the Olympian gods eat ambrosia for the same reason. The substance, the etymology, and the metaphysics are identical. What changed is the address.',
+  },
+  {
+    root: '√dhri',
+    transliteration: 'dhri',
+    meaning: '"to hold, to sustain, to uphold"',
+    sanskrit: [
+      { word: 'dharma',   gloss: 'that which holds — the moral, natural, and cosmic order' },
+      { word: 'dhāraṇā',  gloss: 'concentration — the act of holding the mind in place' },
+      { word: 'dhara',    gloss: 'the earth — she who holds everything' },
+      { word: 'ādhāra',   gloss: 'support, foundation — that which holds from below' },
+    ],
+    cognates: [
+      { lang: 'Note', words: 'No direct European cognate captures the full meaning' },
+    ],
+    story: 'Dharma has no equivalent in Western languages because "the principle that holds the universe together" was not a category that European thought developed a single word for. Latin had lex (law) and natura (nature), but nothing that unified them with ethics, cosmology, and personal duty into one term. The absence of a cognate is itself the information: some distinctions the Vedic mind drew, the Western mind drew differently.',
+  },
+  {
+    root: '√an',
+    transliteration: 'an',
+    meaning: '"to breathe" — the root of life itself',
+    sanskrit: [
+      { word: 'prāṇa',      gloss: 'life-breath, the vital force — from pra (forth) + √an' },
+      { word: 'prāṇāyāma',  gloss: 'breath regulation — the technology of the life-force' },
+      { word: 'ānanda',     gloss: 'bliss — possibly from ā + √an, the fullness of life-breath' },
+    ],
+    cognates: [
+      { lang: 'Latin',   words: 'anima (breath, soul), animus (spirit, mind), animal' },
+      { lang: 'Greek',   words: 'anemos (ἄνεμος — wind), pneuma (breath, spirit)' },
+      { lang: 'English', words: 'animal, animate, unanimous, inanimate' },
+    ],
+    story: 'Latin named its living creatures animalia — "breathing things." The same root in Sanskrit named the vital force itself: prāṇa. English inherited "animal" from the Latin without noticing it means "that which breathes." An inanimate object is literally "not-breathing." Every time you describe something as "animated," you are using the same root the Vedas used to name the life-force that runs the cosmos.',
+  },
+  {
+    root: '√kram',
+    transliteration: 'kram',
+    meaning: '"to step, to proceed in order"',
+    sanskrit: [
+      { word: 'karma',     gloss: 'action — from √kri (to do); by usage related to ordered proceeding' },
+      { word: 'krama',     gloss: 'step, order, sequence — the natural progression of things' },
+      { word: 'vikrama',   gloss: 'stride, valor — a mighty step forward' },
+      { word: 'saṃskāra',  gloss: 'refinement — the purifying steps that shape a person' },
+    ],
+    cognates: [
+      { lang: 'Latin',   words: 'gradi (to step), gradus (step), gradatim, progressus' },
+      { lang: 'English', words: 'grade, graduate, progress, degree, congress, ingredient' },
+    ],
+    story: '"Ingredient" is Latin ingredi — to step into. "Congress" is con + gradi — stepping together. "Graduate" is to proceed step by step. The Vedic concept of saṃskāra — the rites of passage that move a person through life — has the same logic: each stage is a step, each step transforms. The difference is that Latin counted the steps; Sanskrit consecrated them.',
+  },
+];
+---
+<Base title="Sanskrit Roots" description="Sanskrit root words and their cognates across European languages — the generative system behind the shared vocabulary of civilization.">
+
+  <div class="roots-layout">
+
+    <!-- Hero -->
+    <section class="roots-hero">
+      <div class="hero-inner">
+        <p class="hero-label">The Living Roots</p>
+        <h1 class="hero-title">Where the Words Come From</h1>
+        <p class="hero-sub">
+          Sanskrit does not borrow words. It generates them —
+          from ~2,000 root syllables called <em>dhātu</em>, each one
+          a seed the language planted in every direction.
+        </p>
+        <p class="hero-sub">
+          Some of those seeds traveled west. The roots below are still
+          alive in English, Latin, Greek, and Spanish —
+          usually without anyone noticing.
+        </p>
+        <span class="hero-scroll">↓ scroll</span>
+      </div>
+    </section>
+
+    <!-- Root scenes -->
+    {ROOTS.map((root, i) => (
+      <section class="root-scene" data-index={i}>
+        <div class="scene-inner">
+
+          <!-- Root — the hook -->
+          <div class="scene-root reveal-1">
+            <span class="label-dhatu">Sanskrit root</span>
+            <span class="root-symbol">{root.root}</span>
+            <span class="root-meaning">{root.meaning}</span>
+          </div>
+
+          <!-- Sanskrit family -->
+          <div class="scene-family reveal-2">
+            <span class="family-label">In Sanskrit</span>
+            <div class="family-grid">
+              {root.sanskrit.map(w => (
+                <div class="family-item">
+                  <span class="family-word">{w.word}</span>
+                  <span class="family-gloss">{w.gloss}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- European cognates -->
+          <div class="scene-cognates reveal-3">
+            <span class="family-label">In European languages</span>
+            <div class="cognates-grid">
+              {root.cognates.map(c => (
+                <div class="cognate-row">
+                  <span class="cognate-lang">{c.lang}</span>
+                  <span class="cognate-words">{c.words}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Story -->
+          <p class="scene-story reveal-4">{root.story}</p>
+
+        </div>
+      </section>
+    ))}
+
+    <!-- Bridge -->
+    <section class="roots-bridge">
+      <div class="bridge-inner">
+        <hr class="bridge-rule" />
+        <p class="bridge-thread">
+          ~2,000 roots. Hundreds of thousands of words. One civilization
+          that decided to make language a science before it made it a literature.
+        </p>
+        <p class="bridge-question">
+          Pāṇini's grammar — written around 400 BCE — described Sanskrit's
+          generative rules so precisely that modern linguists still use it
+          as a model for formal language theory.
+        </p>
+        <p class="bridge-turn">
+          The roots above are words you already know. The civilization
+          that produced them is the chapter you haven't read yet.
+        </p>
+        <div class="bridge-actions">
+          <a href="/story" class="bridge-cta-primary">The Story of the Civilization →</a>
+          <a href="/words" class="bridge-cta-secondary">← Words you already know</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</Base>
+
+<style>
+/* ── Layout ──────────────────────────────────────────────────────────── */
+.roots-layout {
+  min-height: 100vh;
+}
+
+/* ── Hero ────────────────────────────────────────────────────────────── */
+.roots-hero {
+  min-height: calc(100dvh - var(--header-h));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+  padding: 6rem var(--pad);
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 52ch;
+}
+
+.hero-label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.hero-sub {
+  font-family: var(--font-sans);
+  font-size: clamp(0.9375rem, 2vw, 1.0625rem);
+  color: var(--body);
+  line-height: 1.75;
+  margin: 0;
+  max-width: 46ch;
+  text-align: left;
+}
+
+.hero-scroll {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-top: 2rem;
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); opacity: 0.6; }
+  50%       { transform: translateY(6px); opacity: 1; }
+}
+
+/* ── Root scenes ─────────────────────────────────────────────────────── */
+.root-scene {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  padding: 6rem 0;
+}
+
+.root-scene:nth-child(even) {
+  background: var(--sunken);
+}
+
+.scene-inner {
+  max-width: 56rem;
+  margin: 0 auto;
+  padding: 0 var(--pad);
+  width: 100%;
+}
+
+/* ── Reveal animation ────────────────────────────────────────────────── */
+.reveal-1, .reveal-2, .reveal-3, .reveal-4 {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 600ms ease, transform 600ms ease;
+}
+
+.root-scene.is-visible .reveal-1 { opacity: 1; transform: none; transition-delay:   0ms; }
+.root-scene.is-visible .reveal-2 { opacity: 1; transform: none; transition-delay: 200ms; }
+.root-scene.is-visible .reveal-3 { opacity: 1; transform: none; transition-delay: 450ms; }
+.root-scene.is-visible .reveal-4 { opacity: 1; transform: none; transition-delay: 700ms; }
+
+/* ── Root symbol ─────────────────────────────────────────────────────── */
+.scene-root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 2.5rem;
+}
+
+.label-dhatu {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.root-symbol {
+  font-family: var(--font-serif);
+  font-size: clamp(3.5rem, 10vw, 7rem);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.root-meaning {
+  font-family: var(--font-sans);
+  font-size: clamp(0.9375rem, 2vw, 1.0625rem);
+  color: var(--body);
+  font-style: italic;
+  margin-top: 0.25rem;
+}
+
+/* ── Sanskrit family ─────────────────────────────────────────────────── */
+.scene-family {
+  margin-bottom: 2rem;
+  padding-left: 1.5rem;
+  border-left: 2px solid var(--accent);
+}
+
+.family-label {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+.family-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.family-item {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.family-word {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--accent);
+  flex-shrink: 0;
+  min-width: 8ch;
+}
+
+.family-gloss {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--body);
+  line-height: 1.5;
+}
+
+/* ── Cognates ────────────────────────────────────────────────────────── */
+.scene-cognates {
+  margin-bottom: 2.5rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+
+.cognates-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.cognate-row {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.cognate-lang {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  flex-shrink: 0;
+  min-width: 7ch;
+}
+
+.cognate-words {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+/* ── Story ───────────────────────────────────────────────────────────── */
+.scene-story {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 2vw, 1.125rem);
+  line-height: 1.75;
+  color: var(--body);
+  max-width: 64ch;
+  margin: 0;
+}
+
+/* ── Bridge ──────────────────────────────────────────────────────────── */
+.roots-bridge {
+  padding: 6rem var(--pad) 8rem;
+  max-width: 56rem;
+  margin: 0 auto;
+}
+
+.bridge-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 52ch;
+}
+
+.bridge-rule {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin-bottom: 1rem;
+}
+
+.bridge-thread {
+  font-family: var(--font-sans);
+  font-size: clamp(0.9375rem, 2vw, 1.0625rem);
+  color: var(--muted);
+  line-height: 1.7;
+  margin: 0;
+}
+
+.bridge-question {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.3;
+  margin: 0;
+}
+
+.bridge-turn {
+  font-family: var(--font-sans);
+  font-size: clamp(0.9375rem, 2vw, 1.0625rem);
+  color: var(--body);
+  line-height: 1.75;
+  margin: 0;
+}
+
+.bridge-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.bridge-cta-primary {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--accent);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid transparent;
+  transition: border-color 160ms;
+  align-self: flex-start;
+}
+.bridge-cta-primary:hover { border-bottom-color: var(--accent); }
+
+.bridge-cta-secondary {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.03em;
+  border-bottom: 1px solid transparent;
+  transition: border-color 160ms, color 160ms;
+  align-self: flex-start;
+}
+.bridge-cta-secondary:hover { border-bottom-color: var(--muted); color: var(--body); }
+
+/* ── Mobile ──────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .family-item { flex-direction: column; gap: 0.25rem; }
+  .family-word { min-width: unset; }
+  .cognate-row { flex-direction: column; gap: 0.25rem; }
+  .cognate-lang { min-width: unset; }
+}
+</style>
+
+<script>
+const scenes = document.querySelectorAll('.root-scene');
+
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+      }
+    });
+  },
+  { threshold: 0.15 }
+);
+
+scenes.forEach(scene => observer.observe(scene));
+</script>
