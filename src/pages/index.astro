@@ -51,7 +51,34 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 
-  <!-- ── Pull quote ─────────────────────────────────────────────────────── -->
+  <!-- ── Guided entry ─────────────────────────────────────────────────── -->
+  <section class="gateway">
+    <div class="shell">
+      <p class="gateway-q">Where do you want to start?</p>
+      <div class="gateway-grid">
+        <a href="/discipline/chess" class="gateway-card">
+          <span class="gw-label">Words you use every day</span>
+          <span class="gw-desc">Checkmate. Zero. Yoga. Loot. Every one traces to Sanskrit.</span>
+          <span class="gw-arrow">→</span>
+        </a>
+        <a href="/discipline/ayurveda" class="gateway-card">
+          <span class="gw-label">Medicine before chemistry</span>
+          <span class="gw-desc">5,000 years of documented pharmacology — still prescribed today.</span>
+          <span class="gw-arrow">→</span>
+        </a>
+        <a href="/discipline/sulbasutras" class="gateway-card">
+          <span class="gw-label">The math that got there first</span>
+          <span class="gw-desc">The Pythagorean theorem, written down 500 years before Pythagoras.</span>
+          <span class="gw-arrow">→</span>
+        </a>
+        <a href="/place/varanasi" class="gateway-card">
+          <span class="gw-label">The oldest city still alive</span>
+          <span class="gw-desc">Varanasi has been continuously inhabited longer than any city on Earth.</span>
+          <span class="gw-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
 
 </Base>
 
@@ -173,6 +200,72 @@ if (read.length > 0) {
 }
 @media (max-width: 28rem) {
   .stats-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Guided entry ───────────────────────────────────────────────────────── */
+.gateway {
+  padding-block: 3.5rem 4rem;
+  border-top: 1px solid var(--line);
+}
+.gateway-q {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 1.5rem;
+}
+.gateway-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.gateway-card {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 0.5rem;
+  padding: 1.5rem 1.75rem;
+  text-decoration: none;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  transition: background 150ms;
+  position: relative;
+}
+.gateway-card:nth-child(2n) { border-right: none; }
+.gateway-card:nth-child(3),
+.gateway-card:nth-child(4) { border-bottom: none; }
+.gateway-card:hover { background: var(--surface); }
+.gateway-card:hover .gw-label { color: var(--accent); }
+.gateway-card:hover .gw-arrow { color: var(--accent); transform: translateX(4px); }
+
+.gw-label {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  color: var(--ink);
+  line-height: 1.25;
+  transition: color 150ms;
+}
+.gw-desc {
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--body);
+  line-height: 1.55;
+}
+.gw-arrow {
+  font-size: 1rem;
+  color: var(--muted);
+  align-self: end;
+  transition: color 150ms, transform 150ms;
+  display: inline-block;
+}
+
+@media (max-width: 40rem) {
+  .gateway-grid { grid-template-columns: 1fr; }
+  .gateway-card { border-right: none; }
+  .gateway-card:last-child { border-bottom: none; }
 }
 
 /* ── Secondary button ───────────────────────────────────────────────────── */
