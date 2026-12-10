@@ -35,7 +35,7 @@ Every chess term — checkmate, rook, pawn — traces to Sanskrit. The original 
 
 ### In the texts
 
-The vedabase does not contain direct commentary on the game of chaturanga. The Bhagavad-gītā, however, was spoken on the battlefield (*kurukṣetra*) that the game was designed to model:
+The Bhagavad-gītā was spoken on the battlefield of Kurukṣetra — the same battlefield the game was designed to model:
 
 > "O my teacher, behold the great army of the sons of Pāṇḍu, so expertly arranged by your disciple the son of Drupada."
 — BG 1.3

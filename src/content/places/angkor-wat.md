@@ -43,7 +43,7 @@ Angkor Wat's measurements encode the Vedic calendar in stone. The cosmological s
 
 ### In the texts
 
-Vedabase does not contain direct references to Angkor Wat or Cambodia. The architectural encoding draws on the same cosmological sources — Viṣṇu as universal substratum, Mount Meru, the Vedic calendar — that run through the *Bhāgavata Purāṇa* and *Viṣṇu Purāṇa*.
+The architectural encoding draws on a specific set of cosmological sources — Viṣṇu as universal substratum, Mount Meru, the Vedic calendar — that run through the *Bhāgavata Purāṇa* and *Viṣṇu Purāṇa*.
 
 ### Thematic context
 
