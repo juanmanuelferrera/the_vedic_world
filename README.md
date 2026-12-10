@@ -25,18 +25,30 @@ This project documents that story with primary sources, archaeological data, and
 
 ---
 
-## Structure: A Guided Experience
+## Architecture: A World to Explore
 
-The site is designed as a **linear narrative** — four chapters that carry the reader through the story without exhaustion. Each chapter ends with a question the next chapter answers.
+The site is organized around the **map as the entry point**. Each geographic point opens a full city experience — an immersive, Pudding-style scrollytelling page that explores every dimension of that place.
 
-| Chapter | Section | Status | Hook out |
-|---|---|---|---|
-| 1 | **You Already Know It** | ✅ Live | "Every word lost something in transit. How did they preserve the original?" |
-| 2 | **The Living Memory** | In development | "What were they carrying with such precision?" |
-| 3 | **The Map** | ✅ Live | "These places are real. So is the knowledge that came from them." |
-| 4 | **The Story** | In development | The full arc — cosmology, yugas, medicine, mathematics, transmission |
+### The Map
+25 points across 4 layers: Mahābhārata sites, Rāmāyaṇa sites, Transmission West, and Knowledge Centers. Each dot on the map is a door.
 
-Editorial principle: **never more than 150 words of continuous prose without a visual break**. The site respects the reader's attention at every unit. No section exhausts. Every section leaves a door open.
+### City Experiences
+Each city page is a full narrative — not a summary. Sections reveal:
+
+- **History** — the archaeological and textual record
+- **Knowledge** — what was produced or transmitted here (texts, grammar, medicine, mathematics)
+- **Music** — the living musical tradition of the place
+- **Food** — the cuisine and its āyurvedic roots  
+- **Medicine** — Āyurveda as it was and is practiced locally
+- **The living tradition** — what still functions today
+
+Connected places are linked at the bottom of each city — the reader navigates the network naturally.
+
+### Thematic Sections
+- **You Already Know It** (`/words`) — 11 English words that are Sanskrit
+- **Sanskrit Roots** (`/etymology`) — the generative root system behind the shared vocabulary of civilization
+- **The Living Memory** (`/sonic`) — the mantra tradition, oral transmission, AUM
+- **The Story** (`/story`) — the full arc: cosmology, yugas, transmission
 
 ---
 
@@ -47,23 +59,24 @@ Editorial principle: **never more than 150 words of continuous prose without a v
 2. Primary text cited verbatim (book, canto, verse — exact reference)
 3. Verifiable cultural or linguistic data (etymology with documented chain, historical record with date)
 
-**Tone:** BBC Civilisations · National Geographic · Atlas Obscura. Rigorous and specific — built for a reader with no prior knowledge of the tradition and no patience for vagueness.
+**Tone:** BBC Civilisations · National Geographic · Atlas Obscura · The Pudding. Rigorous and specific — built for a reader with no prior knowledge of the tradition and no patience for vagueness.
 
-**The scope:** Vedic civilization as a holistic knowledge system — cosmology, mathematics, medicine, grammar, music, architecture, moral philosophy, the epics, the transmission to the modern West.
+**The scope:** Vedic civilization as a holistic knowledge system — cosmology, mathematics, medicine, grammar, music, architecture, moral philosophy, the epics, the food culture, the transmission to the modern West.
 
-**Prohibited concepts:** Proto-Indo-European (an unproven hypothesis with no attested texts — Sanskrit is the oldest documented member of its language family, not a descendant of a hypothetical ancestor).
+**Images:** Public domain and CC-licensed material from Wikimedia Commons, the Metropolitan Museum of Art (CC0), the Smithsonian Open Access collection.
+
+**Prohibited:** Proto-Indo-European (unproven hypothesis with no attested texts — Sanskrit is the oldest documented member of its language family). Devotional or sectarian framing. Prabhupāda cited by name in site content.
 
 ---
 
 ## Design
 
-- **Dark canvas:** `#0d0c0a` warm black · saffron accent `#c8923a` used sparingly
+- **Dark canvas:** near-black `#07090f` · accent colors by layer (amber, green, blue, terracotta)
 - **Typography:** EB Garamond (serif) + Inter (sans) · fluid scale via `clamp()`
-- **Zero decorative effects:** no gradients, no glassmorphism, no vibecoded aesthetics
-- **Map:** D3 + TopoJSON + Natural Earth data (public domain) — no external tile service, no API key
-- **Scrollytelling:** Intersection Observer, no external library
+- **Scrollytelling:** full-viewport sections, sticky backgrounds, Intersection Observer reveals — no external library
+- **Map:** D3 + TopoJSON + Natural Earth data (public domain) — no tile service, no API key
 
-Reference projects: ORBIS (Stanford) · Atlas Obscura · The Pudding · Perseus Digital Library
+Reference projects: The Pudding · Atlas Obscura · ORBIS (Stanford) · Perseus Digital Library · Radio Garden
 
 ---
 
@@ -72,7 +85,7 @@ Reference projects: ORBIS (Stanford) · Atlas Obscura · The Pudding · Perseus 
 - **Framework:** [Astro](https://astro.build) (static output)
 - **Deploy:** Cloudflare Pages via GitHub Actions CI/CD
 - **Map:** D3 + topojson-client + world-atlas
-- **Planned:** MapLibre GL + Protomaps for detail views
+- **Place data:** `src/data/places.ts` — shared between map and city pages
 
 ---
 

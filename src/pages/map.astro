@@ -602,8 +602,21 @@ const POINTS = [
   font-size: 0.9rem;
   line-height: 1.7;
   color: var(--body);
-  margin: 0;
+  margin: 0 0 1.5rem;
 }
+
+.panel-explore {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--canvas);
+  background: var(--accent);
+  padding: 0.6rem 1.25rem;
+  text-decoration: none;
+  transition: opacity 150ms;
+}
+.panel-explore:hover { opacity: 0.85; }
 
 /* ── Mobile ──────────────────────────────────────────────────────────── */
 @media (max-width: 600px) {
@@ -755,7 +768,8 @@ const POINTS = JSON.parse(document.getElementById('map-data').textContent);
       `<p class="panel-subtitle">${point.location}&nbsp;·&nbsp;${point.period}</p>` +
       `<hr class="panel-rule">` +
       `<p class="panel-summary">${point.summary}</p>` +
-      `<p class="panel-detail">${point.detail}</p>`;
+      `<p class="panel-detail">${point.detail}</p>` +
+      `<a class="panel-explore" href="/place/${point.id}">Explore ${point.name} →</a>`;
     panel.setAttribute('aria-hidden', 'false');
   }
 
