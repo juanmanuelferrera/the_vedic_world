@@ -25,30 +25,51 @@ This project documents that story with primary sources, archaeological data, and
 
 ---
 
-## Architecture: A World to Explore
+## Architecture
 
-The site is organized around the **map as the entry point**. Each geographic point opens a full city experience — an immersive, Pudding-style scrollytelling page that explores every dimension of that place.
+The site is a knowledge explorer: low friction, direct access to hundreds of well-documented topics.
 
-### The Map
-25 points across 4 layers: Mahābhārata sites, Rāmāyaṇa sites, Transmission West, and Knowledge Centers. Each dot on the map is a door.
+### `/explore` — The Index
+All topics in one searchable page. Three collections:
 
-### City Experiences
-Each city page is a full narrative — not a summary. Sections reveal:
+- **Disciplines** (20+): Āyurveda, Mathematics, Grammar, Yoga, Architecture, Cosmology, Ecology, Logic, Music, Chess, Oral Tradition, Political Philosophy, Consciousness, Karma, Education, Mahābhārata, Vāstu, Varna System, Paramparā, Yuga-Cosmology, Vedic Mathematics, Īśopaniṣad…
+- **Places** (18): Vārāṇasī, Kurukṣetra, Nālandā, Takṣaśilā, Dvārakā, Mathurā, Ayodhyā, Naimiṣāraṇya, Hastināpura, Badrīkāśrama, Rāmeśvaram, Sarasvatī, Angkor Wat, and four western transmission points (Chicago, Concord, Frankfurt, Oxford)
+- **People** (4+): Cāṇakya, Pāṇini, Suśruta, Caraka
 
-- **History** — the archaeological and textual record
-- **Knowledge** — what was produced or transmitted here (texts, grammar, medicine, mathematics)
-- **Music** — the living musical tradition of the place
-- **Food** — the cuisine and its āyurvedic roots  
-- **Medicine** — Āyurveda as it was and is practiced locally
-- **The living tradition** — what still functions today
+Client-side search filters all cards live as you type.
 
-Connected places are linked at the bottom of each city — the reader navigates the network naturally.
+### `/place/[id]`, `/discipline/[id]`, `/person/[id]`
+Each topic page renders its markdown content with:
+- Editorial introduction and historical facts
+- Primary source citations (Bhagavad-gītā, Śrīmad-Bhāgavatam, Upaniṣads) treated as primary documents — same as citing Aristotle or Homer
+- Archaeological and scientific corroboration
+- Connected topics at the foot of the page
 
-### Thematic Sections
-- **You Already Know It** (`/words`) — 11 English words that are Sanskrit
-- **Sanskrit Roots** (`/etymology`) — the generative root system behind the shared vocabulary of civilization
-- **The Living Memory** (`/sonic`) — the mantra tradition, oral transmission, AUM
-- **The Story** (`/story`) — the full arc: cosmology, yugas, transmission
+### `/map`
+D3 + TopoJSON interactive map. 18 geographic points, 3 layers, editorial panel per point.
+
+---
+
+## Knowledge Base
+
+All content lives in `knowledge/` (research notes) and `src/content/` (Astro Content Collections with Zod schemas).
+
+```
+knowledge/
+  disciplines/   — 24 research files
+  places/        — 18 research files
+  people/        — 4 research files
+  editorial/     — tone examples, search strategy
+  concepts/      — sacred geography, cross-cutting concepts
+
+src/content/
+  disciplines/   — 20 typed markdown files (frontmatter + prose)
+  places/        — 18 typed markdown files
+  people/        — 4 typed markdown files
+  config.ts      — Zod schemas for all three collections
+```
+
+Each content file has structured frontmatter: `id`, `name`, `era`, `type`, `connections[]`, `vedabase_refs[]`, `tagline`, `world_first` (where applicable), `draft`.
 
 ---
 
@@ -59,33 +80,33 @@ Connected places are linked at the bottom of each city — the reader navigates 
 2. Primary text cited verbatim (book, canto, verse — exact reference)
 3. Verifiable cultural or linguistic data (etymology with documented chain, historical record with date)
 
-**Tone:** BBC Civilisations · National Geographic · Atlas Obscura · The Pudding. Rigorous and specific — built for a reader with no prior knowledge of the tradition and no patience for vagueness.
+**Tone:** BBC Civilisations · National Geographic · Atlas Obscura. Rigorous and specific — built for a reader with no prior knowledge of the tradition and no patience for vagueness.
 
-**The scope:** Vedic civilization as a holistic knowledge system — cosmology, mathematics, medicine, grammar, music, architecture, moral philosophy, the epics, the food culture, the transmission to the modern West.
+**Primary sources used:** Bhagavad-gītā, Śrīmad-Bhāgavatam, Upaniṣads, Mahābhārata — cited as historical documents, not religious texts. Same treatment as Homer or Herodotus.
 
-**Images:** Public domain and CC-licensed material from Wikimedia Commons, the Metropolitan Museum of Art (CC0), the Smithsonian Open Access collection.
+**External corroboration used:** Marine Archaeology Centre (Dvārakā), ASI, ISRO, NASA/ESA, William Jones 1786, Noam Chomsky on Pāṇini, Carl Sagan on Vedic cosmology, 1794 *Gentleman's Magazine* (rhinoplasty), Ibn Sīnā's *Canon of Medicine*.
 
-**Prohibited:** Proto-Indo-European (unproven hypothesis with no attested texts — Sanskrit is the oldest documented member of its language family). Devotional or sectarian framing. Prabhupāda cited by name in site content.
+**Images:** Public domain and CC-licensed — Wikimedia Commons, Metropolitan Museum (CC0), Smithsonian Open Access.
+
+**Prohibited:** Proto-Indo-European (no attested texts — Sanskrit is the oldest documented member of its language family). Devotional or sectarian framing. Prabhupāda cited by name in site content.
 
 ---
 
 ## Design
 
-- **Dark canvas:** near-black `#07090f` · accent colors by layer (amber, green, blue, terracotta)
-- **Typography:** EB Garamond (serif) + Inter (sans) · fluid scale via `clamp()`
-- **Scrollytelling:** full-viewport sections, sticky backgrounds, Intersection Observer reveals — no external library
-- **Map:** D3 + TopoJSON + Natural Earth data (public domain) — no tile service, no API key
-
-Reference projects: The Pudding · Atlas Obscura · ORBIS (Stanford) · Perseus Digital Library · Radio Garden
+- **Dark canvas:** `#0d0c0a` warm black · accent saffron `#c8923a`
+- **Typography:** EB Garamond (serif headings + quotes) + Inter (sans body) · fluid scale via `clamp()`
+- **No cinematic effects** — content-first, low friction
+- **Map:** D3 + TopoJSON + Natural Earth (public domain) — no tile service, no API key
 
 ---
 
 ## Stack
 
-- **Framework:** [Astro](https://astro.build) (static output)
+- **Framework:** [Astro](https://astro.build) 5 (static output)
+- **Content:** Astro Content Collections + Zod validation
 - **Deploy:** Cloudflare Pages via GitHub Actions CI/CD
 - **Map:** D3 + topojson-client + world-atlas
-- **Place data:** `src/data/places.ts` — shared between map and city pages
 
 ---
 
