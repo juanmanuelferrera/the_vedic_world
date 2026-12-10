@@ -1,0 +1,74 @@
+---
+id: dhanurveda
+name: Dhanurveda
+transliteration: Dhanurveda
+type: science
+era: "c. 1000 BCE – c. 1700 CE"
+origin_places:
+  - kurukshetra
+  - hastinapura
+key_figures:
+  - "Droṇācārya"
+  - "Paraśurāma"
+  - "Arjuna"
+  - "Bhīṣma"
+connections:
+  - mahabharata
+  - political-philosophy
+  - yoga
+  - varna-system
+vedabase_refs:
+  - "BG 1.47"
+  - "BG 2.19"
+tagline: "War as a science: the Vedic military tradition that codified the ethics of combat 3,000 years before the Geneva Convention."
+draft: false
+---
+
+The Bhagavad-gītā begins on a battlefield. Arjuna, the greatest archer of his age, looks across at the opposing army and lowers his bow. What follows — 700 verses, one of the most studied texts in world history — takes place in a few minutes of stopped time between two armies. The military context is not incidental. Dhanurveda, the Vedic science of warfare, is the frame within which one of history's great philosophical dialogues unfolds.
+
+## What it is
+
+Dhanurveda ("knowledge of the bow") is one of the four Upavedas — the applied sciences derived from the Vedas — attached to the Yajur-veda. The name uses *dhanus* (bow) as a synecdoche for the entire military discipline: weapons taxonomy, training methodology, battlefield strategy, the psychology of the warrior, and — unusually for any ancient military tradition — a systematic ethics of combat.
+
+The *Agni Purāṇa* dedicates 23 chapters (229–251) to Dhanurveda. The *Mahābhārata* is its largest repository.
+
+## The historical record
+
+**Droṇācārya's academy** (*Mahābhārata*, Ādi Parva) is the oldest recorded military training institution in world history — an organized school where princes of multiple kingdoms studied warfare together under a master teacher. Arjuna emerged as the greatest graduate; Ekalavya's parallel story shows the institution's social boundaries.
+
+**Weapons taxonomy** (from the Agni Purāṇa):
+- *Mukta* — projectiles released from the hand
+- *Amukta* — retained weapons (sword, spear used in hand)
+- *Muktāmukta* — dual-use (spear that can be thrown or held)
+- *Yantra-mukta* — machine-launched (catapult, bow mechanism)
+- *Mantra-astra* — weapons activated by concentrated mental force, specific to trained adepts
+
+**Ethics of** ***dharma-yuddha*** **(righteous war)**, systematized across the Bhīṣma and Śānti Parvas:
+- Do not attack an unarmed opponent
+- Do not attack from behind
+- Do not attack a warrior engaged with another
+- Charioteers, flagbearers, and musicians are non-combatants
+- Wounded soldiers may be treated and released
+- Combat stops at sunset
+
+The Geneva Conventions first codified comparable rules in 1864. The Mahābhārata rules predate them by approximately 2,500–3,000 years.
+
+## In the texts
+
+> "He who thinks that this [soul] is a slayer and he who thinks that this is slain — both of them are in ignorance, for the self neither slays nor is slain."
+>
+> — *Bhagavad-gītā* 2.19
+
+The *Bhagavad-gītā* addresses its audience through the lens of Dhanurveda — Arjuna is a warrior in a specific military situation — and uses that context to open every question about action, duty, consciousness, and death. The military science is the hook; the philosophy is the content.
+
+## The institution
+
+Droṇācārya's academy represents something remarkable: warfare treated as a discipline requiring formal study, not merely inherited reflex. Students learned:
+- Weapon handling and maintenance
+- Tactical formation (*vyūha*) design and counter-design — several named formations appear in the Mahābhārata battle narrative
+- The *astras* — mantra-activated weapons requiring mental concentration and ethical authorization to deploy
+- The ethics of when to fight, when to stop, and who may not be attacked
+
+## Connected knowledge
+
+The Mahābhārata is the primary repository of Dhanurvedic knowledge — the entire 18-day battle of Kurukṣetra is documented with tactical detail. Political Philosophy (Arthaśāstra) covers military strategy from the statecraft perspective. Yoga — the inner discipline of the warrior — is inseparable from Dhanurveda: the *Bhagavad-gītā* makes this explicit.
