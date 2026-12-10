@@ -1,49 +1,36 @@
-# Vedic Political Philosophy — Arthaśāstra & Rāja-dharma
+# Rāja-dharma & Arthaśāstra — Political Philosophy
 
-## What it is
+## Overview
 
-Vedic civilization produced two parallel streams of political thought. The first is *rāja-dharma* — the duty of the king as described in the Mahābhārata, the Manusmṛti, and the Bhāgavata Purāṇa: a framework for governance grounded in dharma (right order), with the king as the system's guarantor, not its owner. The second is the *Arthaśāstra* of Kauṭilya (Cāṇakya), composed c. 321 BCE: a systematic treatise on statecraft, economics, law, espionage, and military strategy. It predates Machiavelli's *The Prince* by 1,900 years, is more comprehensive, and was composed by a figure whose student — Chandragupta Maurya — went on to build the largest empire in Indian history.
+The Arthaśāstra, attributed to Kauṭilya (also known as Cāṇakya and Viṣṇugupta), is a treatise on statecraft composed around 321 BCE — the same period Chandragupta Maurya founded the Maurya Empire with Kauṭilya as his chief minister. Its 5,300 sentences cover governance, economics, foreign policy, military strategy, intelligence operations, law, and civic administration. The World History Encyclopedia calls it "the first comprehensive statement of political realism." It was composed 1,500 years before Niccolò Machiavelli wrote *The Prince*, and covers terrain Machiavelli never approached: fiscal policy, agricultural management, infrastructure, and a detailed theory of diplomatic alliances.
 
-The *Arthaśāstra* covers 15 books: the training of the king, the structure of the council, the organization of the state treasury, foreign policy, war, the management of agriculture, trade, justice, and covert operations. It is not a philosophical text; it is an administrative manual. Its existence demonstrates that Vedic civilization had already systematized governance theory before Greece produced Plato's *Republic*.
+But the Arthaśāstra is not the only tradition. The Vedic texts contain a parallel framework — rāja-dharma (the dharma of kingship) — running through the Mahābhārata, Manu-smṛti, and the Śrīmad-Bhāgavatam. Where Kauṭilya's model is pragmatic (the king's goal is power and welfare), the rāja-dharma tradition frames the king as responsible for the spiritual welfare of his subjects as much as their material welfare. The two traditions are not in conflict — they address different aspects of the same question: what does a good ruler owe to those he rules?
 
 ## Key facts
 
-- Kauṭilya (Cāṇakya, Viṣṇugupta): c. 350–275 BCE; faculty at Takṣaśilā; author of the *Arthaśāstra*
-- The *Arthaśāstra* was lost to Western scholarship until 1905 (manuscript rediscovered in Mysore by R. Shamasastry; published 1909)
-- Chandragupta Maurya: trained by Cāṇakya at Takṣaśilā; founded the Maurya Empire c. 321 BCE; controlled territory from modern Afghanistan to Bangladesh — the largest empire India has ever seen
-- Megasthenes, the Greek ambassador at Chandragupta's court (c. 300 BCE), documented the empire's administration in his *Indica* — a Greek primary source for Indian political organization
-- *Rāja-dharma* (SB 1–12 passim): the king is *dharma*'s enforcer, not its author; a king who violates dharma loses his kingdom by cosmic law, not rebellion
-- Manusmṛti (c. 200 BCE–200 CE): codified law across 12 books; influenced legal systems across Southeast Asia (Thailand, Cambodia, Java)
+- **Arthaśāstra** (c. 321 BCE): 15 books, 150 chapters, 5,300 sentences; covers taxation (1/6 of produce as standard), military organization, spy networks (*cāra*), trade guilds, irrigation, famine relief, and 18 types of government department
+- **Rediscovered 1905**: the text was lost for over a millennium and rediscovered by R. Shamasastry in Mysore; first published 1909 — it had been referenced but its existence was doubted by Western scholars
+- Arthaśāstra predates Sun Tzu's *Art of War* in some datings, and addresses political economy more comprehensively than any European text until the 18th century
+- **Manu-smṛti** (c. 2nd century BCE–3rd century CE): covers law, governance, social organization, duties of judges, kings, and citizens; first Sanskrit legal text translated into English (1794, William Jones)
+- The Mahābhārata's **Śānti Parva** (Book of Peace) contains 350 chapters on rāja-dharma — the longest systematic treatment of political philosophy in world literature
+- **Śrīmad-Bhāgavatam** lists 40 qualities expected of a king (SB 1.16.26–30) including truthfulness, intolerance of others' unhappiness, control of anger, equanimity, chivalry, and "perfection of all knowledge"
 
 ## Vedabase quotes
 
-Prabhupāda references Cāṇakya frequently as a source of practical wisdom — in the same register as a secular political philosopher, not a devotee:
+> "In Him reside 1) truthfulness, 2) cleanliness, 3) intolerance of another's unhappiness, 4) the power to control anger, 5) self-satisfaction, 6) straightforwardness, 7) steadiness of mind, 8) control of the sense organs, 9) responsibility, 10) equality, 11) tolerance, 12) equanimity, 13) faithfulness, 14) knowledge, 15) absence of sense enjoyment, 16) leadership, 17) chivalry, 18) influence, 19) the power to make everything possible, 20) the discharge of proper duty, 21) complete independence, 22) dexterity, 23) fullness of all beauty, 24) serenity, 25) kindheartedness, 26) ingenuity, 27) gentility, 28) magnanimity, 29) determination, 30) perfection of all knowledge, 31) proper execution, 32) possession of all objects of enjoyment, 33) joyfulness, 34) immovability, 35) fidelity, 36) fame, 37) worship, 38) pridelessness, 39) being (as the Personality of Godhead), 40) eternity..."
+— SB 1.16.26–30
 
-> "Cāṇakya Paṇḍita says, *śarīraṁ kṣaṇa-vidhvāṁsi kalpānta-sthāyino guṇāḥ:* 'The duration of one's life in the material world may end at any moment, but if within this life one does something worthy, that qualification is depicted in history eternally.'"
-— SB 9.13.3, purport
+> "...it is the duty of the king to see that food grains are produced even in desert countries, what to speak of elsewhere."
+— SB 9.4.22 (purport)
 
-> "Cāṇakya Paṇḍita says that the cuckoo bird, although very black, is beautiful because of its sweet voice. Similarly, a woman becomes beautiful by her chastity and faithfulness to her husband, and an ugly person becomes beautiful when he becomes a learned scholar. In the same way, *brāhmaṇas, kṣatriyas, vaiśyas* and *śūdras* become beautiful by their qualities."
-— SB 9.15.40, purport
+## Themes / angles for the site
 
-> "Cāṇakya Paṇḍita has advised, *viśvāso naiva kartavyaḥ strīṣu rāja-kuleṣu ca:* 'Never place your faith in a woman or a politician.'"
-— SB 9.14.36, purport
+- **1,500 years before Machiavelli**: the Arthaśāstra is not an exotic curiosity — it is a more comprehensive political treatise than *The Prince* by any measure; the angle is the asymmetry between its importance and its invisibility in Western political theory courses
+- **The 40 qualities of a king**: present SB 1.16.26–30 as a checklist — this is what ancient India expected of a head of state; the question it raises is obvious
+- **Lost for a thousand years**: the Arthaśāstra was lost after the decline of the Maurya Empire and rediscovered only in 1905; a text governing a civilization of millions, hidden for 1,000 years, found in a manuscript library
 
-> "In this regard, Cāṇakya Paṇḍita gives a very valuable instruction: *dampatyoḥ kalaho nāsti tatra śrīḥ svayam āgatāḥ.* When there are no fights between husband and wife, the goddess of fortune automatically comes to the home."
-— SB 7.11.25, purport
+## Connections
 
-> "A foolish man does not understand the values of human life, nor does he understand how he is wasting his valuable life simply for the maintenance of his family members. Cāṇakya Paṇḍita gives the example that a moment of time is priceless..."
-— SB 7.6.14, purport
-
-## Angles for the site
-
-- **The first political scientist**: Cāṇakya wrote the *Arthaśāstra* 1,900 years before Machiavelli — and it covers more ground. The comparison is factual, not polemical: espionage, taxation, foreign policy, economic regulation. The angle is the completeness of the system.
-- **One teacher, one student, one empire**: Cāṇakya at Takṣaśilā; Chandragupta as his student; the resulting Maurya Empire. The *gurukula* system producing a political outcome on a continental scale.
-- **Lost for 2,000 years**: The *Arthaśāstra* was unknown to the world until 1905. What else is in the manuscripts that hasn't been read yet?
-- **The king as servant of dharma**: The *rāja-dharma* framework in the Bhāgavatam is the opposite of *The Prince* — the king doesn't create the law, he upholds a pre-existing cosmic order. His failure to do so brings automatic collapse. This is a falsifiable political hypothesis, not theology.
-
-## Connected cities / disciplines
-
-- Takṣaśilā: where Cāṇakya taught and the *Arthaśāstra* was developed
-- Hastināpura: where *rāja-dharma* was tested and failed — the Mahābhārata's political case study
-- Ayodhyā: the positive case — Rāma's rule as model of *rāja-dharma*
-- Mahābhārata (discipline file): political philosophy embedded in narrative form
+- Hastināpura (`places/hastinapura.md`) — the capital where rāja-dharma was tested (and failed) in the Mahābhārata
+- Takṣaśilā (`places/taxila.md`) — Kauṭilya taught there before advising Chandragupta Maurya
+- Ayodhyā (`places/ayodhya.md`) — the archetypal rāma-rājya (ideal governance) described in the Rāmāyaṇa
