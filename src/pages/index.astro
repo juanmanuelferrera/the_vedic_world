@@ -1,41 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-
-const sections = [
-  {
-    href: '/words',
-    label: 'Chapter I',
-    chapter: 'You Already Know It',
-    title: 'You Speak Sanskrit Every Day',
-    desc: 'Sugar. Zero. Chess. Orange. Yoga. Karma. Eleven words you use every week — all Sanskrit. The civilization that produced them never received credit for them.',
-    tag: 'Start here',
-    featured: true,
-  },
-  {
-    href: '/map',
-    label: 'Chapter II',
-    chapter: 'The Map',
-    title: 'The Real Geography of the Epics',
-    desc: 'Kurukshetra. Ayodhyā. Dwārakā. The cities of the Mahābhārata and Rāmāyaṇa are real places with real archaeological records. Explore them.',
-    tag: 'Interactive globe',
-  },
-  {
-    href: '/sonic',
-    label: 'Chapter III',
-    chapter: 'The Living Memory',
-    title: 'The Sound That Never Went Silent',
-    desc: '1,028 hymns. 10,600 verses. Every syllable preserved exactly — the same accent, the same rhythm — for 3,500 years. Without writing a single character down.',
-    tag: 'Oral tradition · Sound',
-  },
-  {
-    href: '/story',
-    label: 'Chapter IV',
-    chapter: 'The Story',
-    title: 'What They Actually Knew',
-    desc: 'The mathematics behind your phone. The first formal grammar of any language. Surgery in 600 BCE. And why none of it stopped.',
-    tag: 'Science · History',
-  },
-];
 ---
 <Base title="Home">
 
@@ -49,18 +13,13 @@ const sections = [
         <p class="serif hero-subtitle">5,000 Years to Now</p>
         <hr class="rule" />
         <p class="hero-lead">
-          At university you studied civilization: Athens, Rome, the Pharaohs,
-          Mesopotamia. Those are the foundations, you were told, of science,
-          philosophy, mathematics, and law.
-        </p>
-        <p class="hero-lead">
-          There was one missing from the syllabus. It is older than all of them.
-          It is the source of the number zero, of chess, of algebra's notation,
-          of the words sugar, orange, yoga, and karma. Its texts are the longest
-          continuously transmitted in human history. It never stopped.
+          The internet will tell you yoga comes from India.
+          It won't tell you how it connects to grammar, mathematics, and cosmology.
+          We will.
         </p>
         <div class="hero-cta">
-          <a href="/words" class="btn btn-primary" id="hero-start">Start from the beginning</a>
+          <a href="/explore" class="btn btn-primary" id="hero-start">Explore</a>
+          <a href="/map" class="btn btn-secondary">The Map</a>
         </div>
         <div id="resume-banner" aria-live="polite">
           <span class="resume-label">You left off at: <strong id="resume-chapter"></strong></span>
@@ -71,30 +30,26 @@ const sections = [
     </div>
   </section>
 
-  <!-- ── Section index ─────────────────────────────────────────────────── -->
-  <section class="sections-index">
+  <!-- ── Stats bar ──────────────────────────────────────────────────────── -->
+  <section class="stats-bar">
     <div class="shell">
-      <p class="section-label sections-heading">The Guided Sequence</p>
-      <div class="sections-grid">
-        {sections.map((s, i) => (
-          <a
-            href={s.href}
-            class={`section-card group${s.featured ? ' section-card--featured' : ''}`}
-            style={`--rise-order: ${i}`}
-            data-track={s.href}
-          >
-            <div class="section-card-inner">
-              <div class="section-card-top">
-                <span class="ep-number">{s.label}</span>
-                {s.featured && <span class="section-card-badge">Start here</span>}
-              </div>
-              <p class="section-chapter serif">{s.chapter}</p>
-              <h2 class="serif section-card-title card-title">{s.title}</h2>
-              <p class="section-card-desc">{s.desc}</p>
-              <span class="section-card-tag">{s.tag}</span>
-            </div>
-          </a>
-        ))}
+      <div class="stats-grid">
+        <div class="stat">
+          <strong class="stat-num serif">5,000+</strong>
+          <span class="stat-label">years of continuous civilization</span>
+        </div>
+        <div class="stat">
+          <strong class="stat-num serif">147</strong>
+          <span class="stat-label">topics documented</span>
+        </div>
+        <div class="stat">
+          <strong class="stat-num serif">12+</strong>
+          <span class="stat-label">world firsts traced to primary sources</span>
+        </div>
+        <div class="stat">
+          <strong class="stat-num serif">2</strong>
+          <span class="stat-label">languages — English and Spanish</span>
+        </div>
       </div>
     </div>
   </section>
@@ -203,98 +158,58 @@ if (read.length > 0) {
   margin-top: 0.5rem;
 }
 
-/* ── Section index ─────────────────────────────────────────────────────── */
+/* ── Stats bar ─────────────────────────────────────────────────────────── */
 
-.sections-index { padding-block: 4rem; }
+.stats-bar { padding-block: 3rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 
-.sections-heading { margin-bottom: 2rem; }
-
-.sections-grid {
+.stats-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  border: 1px solid var(--line);
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2rem;
 }
 
-.section-card {
-  display: block;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  text-decoration: none;
-  color: inherit;
-  transition: background 200ms ease;
-}
-
-.section-card:nth-child(2n) { border-right: 0; }
-.section-card:nth-child(n+3) { border-bottom: 0; }
-
-.section-card:hover { background: var(--surface); }
-
-.section-card--featured {
-  border-top: 2px solid var(--accent);
-  margin-top: -1px;
-}
-
-.section-card-inner {
-  padding: 2rem 1.75rem;
+.stat {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  height: 100%;
+  gap: 0.3rem;
 }
 
-.section-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.section-card-badge {
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-  border: 1px solid var(--accent);
-  padding: 0.15rem 0.5rem;
-  border-radius: 2px;
-}
-
-.section-chapter {
-  font-size: 1.0625rem;
-  font-weight: 400;
+.stat-num {
+  font-size: clamp(1.6rem, 1.4rem + 0.8vw, 2.2rem);
   color: var(--ink);
-  font-style: italic;
-  margin: 0;
-  line-height: 1.2;
-}
-
-.section-card-title {
-  font-size: var(--text-title);
   font-weight: 400;
-  line-height: 1.2;
-  letter-spacing: -0.012em;
-  color: var(--muted);
-  margin-top: 0.1rem;
+  line-height: 1;
 }
 
-.section-card-desc {
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+@media (max-width: 48rem) {
+  .stats-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 28rem) {
+  .stats-grid { grid-template-columns: 1fr; }
+}
+
+/* ── Secondary button ───────────────────────────────────────────────────── */
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.65rem 1.25rem;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--body);
+  font-family: var(--font-sans);
   font-size: 0.875rem;
-  color: var(--muted);
-  line-height: 1.6;
-  flex: 1;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: border-color 150ms, color 150ms;
 }
-
-.section-card-tag {
-  font-size: 0.6875rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-top: 0.5rem;
-  align-self: flex-start;
-  border-top: 1px solid var(--line);
-  padding-top: 0.75rem;
-  width: 100%;
-}
+.btn-secondary:hover { border-color: var(--accent); color: var(--ink); }
 
 /* ── Pull quote ────────────────────────────────────────────────────────── */
 
