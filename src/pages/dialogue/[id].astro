@@ -28,15 +28,32 @@ const articleKey = `dialogue-${data.id}`;
       <span>Dialogues</span>
     </nav>
 
-    <header class="topic-header">
-      <span class="topic-meta">{data.tradition} · {data.dates}</span>
-      <h1 class="topic-title serif">{data.name}</h1>
-      <p class="topic-tagline">{data.tagline}</p>
+    {data.image ? (
+      <div class="topic-hero--image">
+        <img src={data.image} alt={data.name} />
+        <div class="topic-hero-overlay">
+          <header class="topic-header">
+            <span class="topic-meta">{data.tradition} · {data.dates}</span>
+            <h1 class="topic-title serif">{data.name}</h1>
+            <p class="topic-tagline">{data.tagline}</p>
+          </header>
+        </div>
+      </div>
       <div class="vedic-concept">
         <span class="vc-label">Vedic concept</span>
         <span class="vc-text">{data.vedic_concept}</span>
       </div>
-    </header>
+    ) : (
+      <header class="topic-header">
+        <span class="topic-meta">{data.tradition} · {data.dates}</span>
+        <h1 class="topic-title serif">{data.name}</h1>
+        <p class="topic-tagline">{data.tagline}</p>
+        <div class="vedic-concept">
+          <span class="vc-label">Vedic concept</span>
+          <span class="vc-text">{data.vedic_concept}</span>
+        </div>
+      </header>
+    )}
 
     <div class="topic-body prose">
       <Content />
@@ -61,6 +78,36 @@ const articleKey = `dialogue-${data.id}`;
 }
 .breadcrumb a { color: var(--accent); }
 .breadcrumb span::before { content: '/'; margin-right: 0.75rem; color: var(--line-strong); }
+
+/* ── Hero image ─────────────────────────────────────────────────────────── */
+.topic-hero--image {
+  position: relative;
+  margin-bottom: 2rem;
+  margin-inline: calc(-1 * var(--gutter));
+}
+.topic-hero--image img {
+  width: 100%;
+  height: clamp(320px, 50vw, 520px);
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+.topic-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(13,12,10,0.05) 0%, rgba(13,12,10,0.1) 35%, rgba(13,12,10,0.80) 70%, rgba(13,12,10,0.96) 100%);
+  display: flex;
+  align-items: flex-end;
+}
+.topic-hero-overlay .topic-header {
+  padding: 2rem 2.5rem;
+  margin: 0;
+}
+.topic-hero-overlay .topic-meta { color: rgba(255,255,255,0.6); }
+.topic-hero-overlay .topic-title { color: #fff; }
+.topic-hero-overlay .topic-tagline { color: rgba(255,255,255,0.82); }
+
+.vedic-concept { margin-bottom: 2rem; }
 
 .topic-header { margin-bottom: 2.5rem; }
 

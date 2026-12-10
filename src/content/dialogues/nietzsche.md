@@ -7,6 +7,7 @@ central_question: If God is dead and values have no transcendent grounding, can 
 vedic_concept: The misidentification of the material will as the self and the actual source of vitality
 connections: [schopenhauer, hegel]
 tagline: God is dead, long live the will to power — Nietzsche's revolt and the consciousness he was looking for
+image: /images/topics/nietzsche.jpg
 draft: false
 ---
 

@@ -7,6 +7,7 @@ central_question: Can a system of philosophy capture subjective existence, and w
 vedic_concept: The subjective reality of the self and the leap that the Vedas describe as a practice
 connections: [hegel, pascal, sartre]
 tagline: Subjectivity is truth — the existentialist cry and the Vedic tradition that answers it with a method
+image: /images/topics/kierkegaard.jpg
 draft: false
 ---
 

@@ -7,6 +7,7 @@ central_question: Are souls pre-existent, and does all creation move toward fina
 vedic_concept: The pre-existence of the soul and universal return (apokatastasis)
 connections: [plotinus, augustine]
 tagline: Souls before birth, universal return — the early Church's most Vedic theologian
+image: /images/topics/origen.jpg
 draft: false
 ---
 

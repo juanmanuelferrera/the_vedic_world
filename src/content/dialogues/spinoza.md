@@ -7,6 +7,7 @@ central_question: Is God identical with nature, and is freedom possible in a wor
 vedic_concept: Brahman as the ground of all existence and the distinction of spirit from matter
 connections: [descartes, leibniz]
 tagline: God or Nature — Spinoza's monism and where the Vedic tradition draws the decisive line
+image: /images/topics/spinoza.jpg
 draft: false
 ---
 

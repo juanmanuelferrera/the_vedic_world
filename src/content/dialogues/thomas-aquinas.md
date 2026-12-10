@@ -7,6 +7,7 @@ central_question: Can reason and faith be reconciled, and what does existence it
 vedic_concept: The Five Causes and the primacy of Being (sat)
 connections: [aristotle, augustine, duns-scotus]
 tagline: Five ways to God — the medieval synthesis and the Vedic answer it was reaching for
+image: /images/topics/thomas-aquinas.jpg
 draft: false
 ---
 

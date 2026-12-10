@@ -7,6 +7,7 @@ central_question: What are the limits of human reason, and what can we know of t
 vedic_concept: The veil of the senses and the difference between phenomenon and noumenon
 connections: [hume, fichte, hegel]
 tagline: Things in themselves — Kant's unreachable noumenon and the Vedic path that reaches it
+image: /images/topics/kant.jpg
 draft: false
 ---
 

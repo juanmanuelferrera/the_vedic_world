@@ -7,6 +7,7 @@ central_question: Is the will to live the fundamental force of the universe, and
 vedic_concept: Desire (kāma) as bondage and the path of renunciation
 connections: [kant, hegel, nietzsche]
 tagline: The will and its denial — the Western philosopher who read the Upaniṣads and arrived home
+image: /images/topics/schopenhauer.jpg
 draft: false
 ---
 

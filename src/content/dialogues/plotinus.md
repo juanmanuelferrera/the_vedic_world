@@ -7,6 +7,7 @@ central_question: How does multiplicity emerge from perfect unity, and how does 
 vedic_concept: Emanation from Brahman and the return to source
 connections: [plato, origen, augustine]
 tagline: The One and the Many — Plotinus mapped the soul's return to its source centuries before it became Christian theology
+image: /images/topics/plotinus.jpg
 draft: false
 ---
 

@@ -7,6 +7,7 @@ central_question: What is the nature of the soul, and how does one attain wisdom
 vedic_concept: ātmā and the path of jñāna
 connections: [plato, aristotle]
 tagline: The examined life and the immortal self — how Athens and the Vedas asked the same question
+image: /images/topics/socrates.jpg
 draft: false
 ---
 

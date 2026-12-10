@@ -7,6 +7,7 @@ central_question: What is the nature of substance, causation, and the unmoved mo
 vedic_concept: The Brahman as the ultimate efficient and final cause
 connections: [plato, thomas-aquinas]
 tagline: The unmoved mover and the ultimate cause — Aristotle's god at the edge of motion
+image: /images/topics/aristotle.jpg
 draft: false
 ---
 

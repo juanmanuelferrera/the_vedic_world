@@ -7,6 +7,7 @@ central_question: Does the mind begin as a blank slate, and what are the natural
 vedic_concept: The soul's pre-existing knowledge and the dharmic basis of governance
 connections: [thomas-hobbes, hume, berkeley]
 tagline: The blank slate and born rights — Locke's tabula rasa against the soul that knows
+image: /images/topics/locke.jpg
 draft: false
 ---
 

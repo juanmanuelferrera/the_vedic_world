@@ -7,6 +7,7 @@ central_question: Can sociology become a science, and should religion be replace
 vedic_concept: The limits of the positivist method and the nature of genuine social order
 connections: [mill, marx]
 tagline: The religion of Humanity — Comte's secular church and the social order that dharma describes
+image: /images/topics/comte.jpg
 draft: false
 ---
 

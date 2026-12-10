@@ -7,6 +7,7 @@ central_question: Can systematic empirical inquiry give humanity power over natu
 vedic_concept: The limits of empirical knowledge and the place of pramāṇa
 connections: [descartes, hobbes]
 tagline: Knowledge is power — Bacon's program and the Vedic science of valid knowing
+image: /images/topics/francis-bacon.jpg
 draft: false
 ---
 

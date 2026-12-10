@@ -7,6 +7,7 @@ central_question: Is the unconscious the actual determinant of human behavior, a
 vedic_concept: The layers of the mind and the authentic source of spiritual experience
 connections: [jung, nietzsche]
 tagline: The unconscious and its contents — Freud mapped the basement but missed the sky
+image: /images/topics/freud.jpg
 draft: false
 ---
 

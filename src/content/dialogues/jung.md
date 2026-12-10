@@ -7,6 +7,7 @@ central_question: Does the collective unconscious contain universal patterns tha
 vedic_concept: The archetypes, the universal symbols, and the actual structure of the cosmos they point toward
 connections: [freud, schopenhauer]
 tagline: The archetypes of the unconscious — Jung found the maps and the Vedas show what they're maps of
+image: /images/topics/jung.jpg
 draft: false
 ---
 

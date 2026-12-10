@@ -7,6 +7,7 @@ central_question: What can be known with certainty, and what is the relationship
 vedic_concept: The consciousness-matter distinction and the limits of methodic doubt
 connections: [francis-bacon, spinoza, pascal]
 tagline: I think therefore I am — Descartes found the self but lost the world
+image: /images/topics/descartes.jpg
 draft: false
 ---
 

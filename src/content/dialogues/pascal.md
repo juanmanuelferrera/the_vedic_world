@@ -7,6 +7,7 @@ central_question: Can reason resolve the question of God, or is faith the only h
 vedic_concept: The limits of reason and the faculty of direct experience (anubhava)
 connections: [descartes, kierkegaard]
 tagline: The heart has reasons — Pascal's wager and the Vedic path beyond argument
+image: /images/topics/pascal.jpg
 draft: false
 ---
 

@@ -7,6 +7,7 @@ central_question: Does history have a direction, and is the absolute Spirit real
 vedic_concept: The Vedic theory of cosmic time (kāla) and the limits of immanent teleology
 connections: [kant, fichte, marx]
 tagline: Spirit unfolding in history — Hegel's absolute and the God who is already complete
+image: /images/topics/hegel.jpg
 draft: false
 ---
 

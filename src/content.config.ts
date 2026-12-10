@@ -93,6 +93,7 @@ const dialogues = defineCollection({
     vedic_concept:    z.string(),
     connections:      z.array(z.string()).default([]),
     tagline:          z.string(),
+    image:            z.string().optional(),
     draft:            z.boolean().default(false),
   }),
 });

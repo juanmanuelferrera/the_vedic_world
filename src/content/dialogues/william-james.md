@@ -7,6 +7,7 @@ central_question: Are religious experiences genuine contacts with a wider realit
 vedic_concept: The Varieties of Spiritual Experience and the pragmatic test of spiritual practice
 connections: [dewey, bergson]
 tagline: The varieties of religious experience — the psychologist who took mysticism seriously
+image: /images/topics/william-james.jpg
 draft: false
 ---
 

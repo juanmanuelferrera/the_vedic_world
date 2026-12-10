@@ -7,6 +7,7 @@ central_question: Is there a realm of perfect, eternal Forms behind the imperfec
 vedic_concept: The Brahman and the world of māyā
 connections: [socrates, aristotle, plotinus]
 tagline: The cave and the light — Plato's world of shadows mirrors the Vedic understanding of illusion
+image: /images/topics/plato.jpg
 draft: false
 ---
 

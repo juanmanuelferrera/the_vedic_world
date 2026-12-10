@@ -7,6 +7,7 @@ central_question: Is reality a continuous creative flux rather than a collection
 vedic_concept: Time (kāla), creative evolution, and the intuition that surpasses intellect
 connections: [samuel-alexander, william-james]
 tagline: Duration and the living flux — Bergson's intuition and the Vedic inner faculty that knows time from inside
+image: /images/topics/bergson.jpg
 draft: false
 ---
 

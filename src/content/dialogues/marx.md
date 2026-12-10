@@ -7,6 +7,7 @@ central_question: Does material economic reality determine consciousness, and ca
 vedic_concept: The primacy of consciousness over matter — the reversal of Marx's inversion
 connections: [hegel, comte]
 tagline: Matter determines consciousness — Marx inverted Hegel and the Vedas put the picture upright
+image: /images/topics/marx.jpg
 draft: false
 ---
 

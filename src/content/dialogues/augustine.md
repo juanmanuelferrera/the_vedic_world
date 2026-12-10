@@ -7,6 +7,7 @@ central_question: What is the relationship between human will, divine grace, and
 vedic_concept: The jīva's constitutional longing for its origin in the absolute
 connections: [origen, plotinus, thomas-aquinas]
 tagline: "\"Our heart is restless until it rests in Thee\" — Augustine's hunger for the absolute"
+image: /images/topics/augustine.jpg
 draft: false
 ---
 
