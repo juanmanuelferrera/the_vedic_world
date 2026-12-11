@@ -650,29 +650,28 @@ function initBubbles() {
   // Tooltip on hover
   if (tooltip) {
     stage.addEventListener('mouseover', e => {
-      const b = (e.target as Element).closest('.bubble') as HTMLElement | null;
+      const b = e.target.closest('.bubble');
       if (!b) return;
-      tooltip.textContent = b.dataset.tagline ?? '';
+      tooltip.textContent = b.dataset.tagline || '';
       tooltip.hidden = false;
     });
     stage.addEventListener('mousemove', e => {
       if (tooltip.hidden) return;
-      tooltip.style.left = `${(e as MouseEvent).clientX + 14}px`;
-      tooltip.style.top  = `${(e as MouseEvent).clientY - 10}px`;
+      tooltip.style.left = `${e.clientX + 14}px`;
+      tooltip.style.top  = `${e.clientY - 10}px`;
     });
     stage.addEventListener('mouseout', e => {
-      if (!(e.target as Element).closest('.bubble')) tooltip.hidden = true;
+      if (!e.target.closest('.bubble')) tooltip.hidden = true;
     });
   }
 
   // Filters
   document.querySelectorAll('.bfilter').forEach(btn => {
     btn.addEventListener('click', () => {
-      const col = (btn as HTMLElement).dataset.col!;
+      const col = btn.dataset.col;
       document.querySelectorAll('.bfilter').forEach(b => b.classList.toggle('active', b === btn));
       document.querySelectorAll('.bubble').forEach(b => {
-        (b as HTMLElement).dataset.hidden =
-          (col !== 'all' && (b as HTMLElement).dataset.collection !== col) ? 'true' : 'false';
+        b.dataset.hidden = (col !== 'all' && b.dataset.collection !== col) ? 'true' : 'false';
       });
     });
   });
