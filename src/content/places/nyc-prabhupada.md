@@ -1,5 +1,5 @@
 ---
-id: new-york-1966
+id: nyc-prabhupada
 name: "New York, 1966"
 type: transmission-point
 era: "1965–1966 CE"
@@ -18,7 +18,7 @@ draft: false
 
 ## The moment
 
-On September 9, 1966, in Tompkins Square Park in Manhattan's East Village, a seventy-year-old Indian monk named A.C. Bhaktivedanta Swami sat beneath a large elm tree and began chanting the Hare Kṛṣṇa mantra — a sixteen-word Sanskrit phrase drawn from the Upaniṣads and the Kali-santaraṇa Upaniṣad — accompanied by a small group of American followers on drums and hand cymbals.
+On October 9, 1966, in Tompkins Square Park in Manhattan's East Village, a seventy-year-old Indian monk named A.C. Bhaktivedanta Swami sat beneath a large elm tree and began chanting the Hare Kṛṣṇa mantra — a sixteen-word Sanskrit phrase drawn from the Upaniṣads and the Kali-santaraṇa Upaniṣad — accompanied by a small group of American followers on drums and hand cymbals.
 
 It was not the first time Vedic ideas had reached New York. Swami Vivekananda had addressed the Parliament of the World's Religions in Chicago in 1893. Thoreau had read the *Bhagavad Gītā* in Concord in the 1840s. But this was different: not a lecture, not a text, not a philosophy — but sound. The oral tradition of India, 3,500 years old, performed live in a public park in the United States.
 
