@@ -55,7 +55,7 @@ const connPlaces      = allPlaces.filter(p => data.connections.includes(p.data.i
       </header>
     )}
 
-    <div class="topic-body prose">
+    <div class="topic-body prose" id="prose-body">
       <Content />
     </div>
 
@@ -351,4 +351,118 @@ const connPlaces      = allPlaces.filter(p => data.connections.includes(p.data.i
 }
 .conn-card strong { font-size: 0.95rem; color: var(--ink); }
 .conn-card span:last-child { font-size: 0.78rem; color: var(--muted); line-height: 1.3; }
+
+/* ── Prose section accordions ───────────────────────────────────────────── */
+.prose :global(details.ps) {
+  border: none;
+  border-radius: 0;
+  overflow: visible;
+  margin: 0;
+  max-width: 72ch;
+  border-top: 1px solid var(--line);
+}
+.prose :global(details.ps:last-of-type) { border-bottom: 1px solid var(--line); }
+.prose :global(details.ps > summary) {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  color: var(--ink);
+  background: transparent;
+  padding: 1.1rem 0;
+  border-radius: 0;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.prose :global(details.ps > summary:hover) { color: var(--accent); }
+.prose :global(details.ps > summary::after) {
+  font-family: var(--font-sans);
+  font-size: 1.1rem;
+  font-weight: 300;
+}
+.prose :global(details.ps > *:not(summary)) { padding: 0 0 1.25rem; }
+.prose :global(details.ps > .ps-teaser) {
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.5;
+  margin: -0.4rem 0 0.9rem;
+  padding-bottom: 0.9rem;
+}
+.prose :global(details.ps[open] > .ps-teaser) { display: none; }
+.prose :global(details summary .ps-hook) {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--accent);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.prose :global(details:not(.ps) summary) {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
 </style>
+
+<script>
+(function () {
+  const prose = document.getElementById('prose-body');
+  if (!prose) return;
+
+  // Wrap h2 sections as collapsible accordions
+  const h2s = [...prose.querySelectorAll(':scope > h2')];
+  if (h2s.length >= 2) {
+    h2s.forEach((h2, i) => {
+      const details = document.createElement('details');
+      details.className = 'ps';
+      if (i === 0) details.open = true;
+
+      const summary = document.createElement('summary');
+      summary.textContent = h2.textContent;
+      details.appendChild(summary);
+
+      const bodyNodes: Node[] = [];
+      let node = h2.nextSibling;
+      while (node && node.nodeName !== 'H2') {
+        const next = node.nextSibling;
+        bodyNodes.push(node);
+        details.appendChild(node);
+        node = next;
+      }
+
+      // teaser: first sentence of first paragraph, shown when closed
+      if (i > 0) {
+        const firstP = bodyNodes.find(n => (n as Element).nodeName === 'P') as HTMLElement | undefined;
+        if (firstP) {
+          const text = firstP.textContent ?? '';
+          const sentence = text.split(/(?<=[.!?])\s/)[0]?.slice(0, 120);
+          if (sentence) {
+            const teaser = document.createElement('p');
+            teaser.className = 'ps-teaser';
+            teaser.textContent = sentence + (sentence.length < text.trim().length ? '…' : '');
+            details.insertBefore(teaser, firstP);
+          }
+        }
+      }
+
+      h2.replaceWith(details);
+    });
+  }
+
+  // Replace "Go deeper" with a hook from inside
+  prose.querySelectorAll('details').forEach(det => {
+    const sumEl = det.querySelector('summary');
+    if (!sumEl || sumEl.textContent?.trim() !== 'Go deeper') return;
+    const bq = det.querySelector('blockquote p');
+    const fp = det.querySelector('p');
+    const src = bq ?? fp;
+    if (!src) return;
+    const raw = (src.textContent ?? '').trim().replace(/\s+/g, ' ');
+    const hook = raw.slice(0, 110);
+    sumEl.textContent = '';
+    const span = document.createElement('span');
+    span.className = 'ps-hook';
+    span.textContent = '“' + hook + (hook.length < raw.length ? '…”' : '”');
+    sumEl.appendChild(span);
+  });
+})();
+</script>
