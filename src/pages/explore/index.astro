@@ -172,8 +172,8 @@ const allTopics = [
       </header>
       <!-- Constellation canvas — pure SVG, no CSS layout dependency -->
       <div class="constel-wrap" id="constel-wrap">
-        <svg id="constel-svg" width="100%" height="520" viewBox="0 0 820 520"
-             xmlns="http://www.w3.org/2000/svg" aria-label="Constellation map"></svg>
+        <svg id="constel-svg" width="100%" height="620"
+             xmlns="http://www.w3.org/2000/svg" aria-label="Topic graph"></svg>
       </div>
       <!-- Info panel under canvas -->
       <div class="constel-info" id="constel-info" hidden>
@@ -352,7 +352,7 @@ const allTopics = [
 .constel-wrap {
   position: relative;
   width: 100%;
-  height: 520px;
+  height: 620px;
   margin: 1rem 0;
   overflow: hidden;
   border-radius: 12px;
@@ -721,9 +721,8 @@ document.getElementById('read-reset')?.addEventListener('click', () => { readSet
 buildTypeFilters();
 render();
 
-// ── DISCOVER / Constellation mode (pure SVG — no CSS layout dependency) ───────
+// ── DISCOVER / D3 Force Graph ─────────────────────────────────────────────────
 let bubblesReady = false;
-let bubblePositions = null;
 let focusedId = null;
 const topicMap = {};
 allTopics.forEach(t => { topicMap[t.id] = t; });
@@ -738,117 +737,152 @@ function resolveTopic(rawId) {
 
 const COL_FILL = { disciplines: '#b87d2e', places: '#1e5c82', people: '#1e6b3e', dialogues: '#5a3080' };
 
-function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-
-function computeBubbleLayout(topics) {
-  // Phyllotaxis spiral — instant, overlap-free, beautiful
-  const W = 820, H = 520, cx = 410, cy = 260;
-  const n = topics.length;
-  const golden = Math.PI * (3 - Math.sqrt(5));
-  const map = {};
-  topics.forEach((t, i) => {
-    const frac = (i + 0.5) / n;
-    const r = Math.sqrt(frac) * 230;
-    const theta = i * golden;
-    map[t.id] = {
-      x: Math.max(32, Math.min(788, cx + r * Math.cos(theta))),
-      y: Math.max(32, Math.min(488, cy + r * Math.sin(theta))),
-    };
-  });
-  return map;
-}
-
-function updateInfo(topic) {
-  const info   = document.getElementById('constel-info');
-  const ciName = document.getElementById('ci-name');
-  const ciTag  = document.getElementById('ci-tagline');
-  const ciLink = document.getElementById('ci-link');
-  const hint   = document.getElementById('constel-hint');
-  if (!info || !ciName || !ciTag || !ciLink) return;
-  ciName.textContent = topic.name;
-  ciTag.textContent  = topic.tagline || '';
-  ciLink.href        = topic.url;
-  info.hidden = false;
-  if (hint) hint.textContent = 'Click again to open the article · click another topic to explore';
-}
-
-function renderBubbleMap(focusId) {
-  const svg = document.getElementById('constel-svg');
-  if (!svg) return;
-
-  const displayTopics = allTopics.filter(t => t.collection !== 'questions');
-  if (!bubblePositions) bubblePositions = computeBubbleLayout(displayTopics);
-
-  focusedId = focusId || null;
-  const focusTopic = focusId ? topicMap[focusId] : null;
-  const connectedIds = new Set();
-  if (focusTopic) {
-    (focusTopic.connections || []).forEach(c => { const r = resolveTopic(c); if (r) connectedIds.add(r.id); });
-  }
-
-  let html = '';
-
-  if (focusTopic && bubblePositions[focusTopic.id]) {
-    const fp = bubblePositions[focusTopic.id];
-    connectedIds.forEach(cid => {
-      const cp = bubblePositions[cid];
-      if (cp) html += `<line x1="${fp.x.toFixed(1)}" y1="${fp.y.toFixed(1)}" x2="${cp.x.toFixed(1)}" y2="${cp.y.toFixed(1)}" stroke="#c8923a" stroke-width="2" stroke-dasharray="5 3" stroke-opacity="0.7"/>`;
-    });
-  }
-
-  displayTopics.forEach(t => {
-    const pos = bubblePositions[t.id];
-    if (!pos) return;
-    const isFocused = focusId === t.id;
-    const isConnected = connectedIds.has(t.id);
-    const isDimmed = !!focusId && !isFocused && !isConnected;
-    const fill = COL_FILL[t.collection] || '#6b5a4e';
-    const r = isFocused ? 42 : 28;
-    const opacity = isDimmed ? '0.15' : '1';
-    const strokeAttr = isFocused ? ` stroke="#f0d090" stroke-width="3" stroke-opacity="0.8"` : (isConnected ? ` stroke="#c8923a" stroke-width="1.5" stroke-opacity="0.6"` : '');
-    const rawName = t.name.length > 14 ? t.name.slice(0,13) + '…' : t.name;
-    const label = esc(rawName);
-    const fs = isFocused ? 11 : 9;
-    const fw = isFocused ? '600' : '400';
-    const hint = isFocused ? esc(' (click to open)') : '';
-    html += `<g transform="translate(${pos.x.toFixed(1)},${pos.y.toFixed(1)})" opacity="${opacity}" data-tid="${esc(t.id)}" style="cursor:pointer">` +
-      `<circle r="${r}" fill="${fill}"${strokeAttr}/>` +
-      `<text text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="${fs}" font-family="Inter,sans-serif" font-weight="${fw}">${label}</text>` +
-      `</g>`;
-  });
-
-  svg.innerHTML = html;
-  if (focusTopic) updateInfo(focusTopic);
-  else {
-    const info = document.getElementById('constel-info');
-    if (info) info.hidden = true;
-    const hint = document.getElementById('constel-hint');
-    if (hint) hint.textContent = 'Click any topic to explore its connections';
-  }
-}
-
-function initBubbles() {
+async function initBubbles() {
   if (bubblesReady) return;
   bubblesReady = true;
+
+  const svgEl = document.getElementById('constel-svg');
+  if (!svgEl) return;
+
   try {
-  const svg = document.getElementById('constel-svg');
-  if (svg) {
-    svg.addEventListener('click', e => {
-      const g = e.target.closest('[data-tid]');
-      if (!g) return;
-      const tid = g.dataset.tid;
-      if (tid === focusedId) {
-        const topic = topicMap[tid];
-        if (topic) window.location.href = topic.url;
-      } else {
-        renderBubbleMap(tid);
-      }
+    const d3 = await import('https://cdn.jsdelivr.net/npm/d3@7/+esm');
+
+    const displayTopics = allTopics.filter(t => t.collection !== 'questions');
+
+    // Build links (deduplicated)
+    const linkSet = new Set();
+    const links = [];
+    displayTopics.forEach(t => {
+      (t.connections || []).forEach(cid => {
+        const r = resolveTopic(cid);
+        if (!r || r.collection === 'questions') return;
+        const key = [t.id, r.id].sort().join('||');
+        if (!linkSet.has(key)) { linkSet.add(key); links.push({ source: t.id, target: r.id }); }
+      });
     });
-  }
-  renderBubbleMap(null);
+
+    const nodes = displayTopics.map(t => ({
+      id: t.id, name: t.name, url: t.url, tagline: t.tagline,
+      collection: t.collection, connections: t.connections || [],
+      r: Math.max(18, Math.min(46, 18 + (t.connections?.length || 0) * 2.5)),
+      fill: COL_FILL[t.collection] || '#6b5a4e',
+    }));
+
+    const W = 1400, H = 900;
+
+    const svg = d3.select(svgEl)
+      .attr('viewBox', `0 0 ${W} ${H}`)
+      .attr('height', '100%');
+
+    svg.selectAll('*').remove();
+
+    const g = svg.append('g').attr('class', 'graph-g');
+
+    // Pan + zoom
+    const zoomBeh = d3.zoom()
+      .scaleExtent([0.15, 4])
+      .on('zoom', ev => g.attr('transform', ev.transform));
+    svg.call(zoomBeh).on('dblclick.zoom', null);
+
+    // Connection lines
+    const linkEl = g.append('g').selectAll('line')
+      .data(links).join('line')
+      .attr('stroke', '#c8923a')
+      .attr('stroke-opacity', 0.14)
+      .attr('stroke-width', 1);
+
+    // Node groups
+    const nodeEl = g.append('g').selectAll('g.node')
+      .data(nodes).join('g').attr('class', 'node').attr('cursor', 'pointer')
+      .call(d3.drag()
+        .on('start', (ev, d) => { if (!ev.active) sim.alphaTarget(0.3).restart(); d.fx = d.x; d.fy = d.y; })
+        .on('drag',  (ev, d) => { d.fx = ev.x; d.fy = ev.y; })
+        .on('end',   (ev, d) => { if (!ev.active) sim.alphaTarget(0); d.fx = null; d.fy = null; })
+      );
+
+    nodeEl.append('circle')
+      .attr('r', d => d.r)
+      .attr('fill', d => d.fill)
+      .attr('fill-opacity', 0.88);
+
+    nodeEl.append('text')
+      .text(d => d.name.length > 15 ? d.name.slice(0, 14) + '…' : d.name)
+      .attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
+      .attr('fill', '#fff')
+      .attr('font-size', d => d.r > 36 ? 11 : 9)
+      .attr('font-family', 'Inter,sans-serif')
+      .attr('pointer-events', 'none');
+
+    // Highlight on click
+    function highlight(d) {
+      focusedId = d ? d.id : null;
+      const connSet = new Set();
+      if (d) (d.connections || []).forEach(c => { const r = resolveTopic(c); if (r) connSet.add(r.id); });
+
+      nodeEl.select('circle')
+        .attr('fill-opacity', nd => d ? (nd.id === d.id ? 1 : connSet.has(nd.id) ? 0.9 : 0.18) : 0.88)
+        .attr('stroke', nd => d ? (nd.id === d.id ? '#f0d090' : connSet.has(nd.id) ? '#c8923a' : 'none') : 'none')
+        .attr('stroke-width', nd => nd.id === d?.id ? 3 : 1.5);
+
+      linkEl
+        .attr('stroke-opacity', l => {
+          if (!d) return 0.14;
+          const s = l.source.id || l.source, t = l.target.id || l.target;
+          return (s === d.id || t === d.id) ? 0.75 : 0.04;
+        })
+        .attr('stroke-width', l => {
+          if (!d) return 1;
+          const s = l.source.id || l.source, t = l.target.id || l.target;
+          return (s === d.id || t === d.id) ? 2 : 1;
+        });
+
+      const info = document.getElementById('constel-info');
+      const hint = document.getElementById('constel-hint');
+      if (!d) {
+        if (info) info.hidden = true;
+        if (hint) hint.textContent = 'Click any topic to explore its connections · drag to pan · scroll to zoom';
+        return;
+      }
+      if (info) info.hidden = false;
+      const ciName = document.getElementById('ci-name');
+      const ciTag  = document.getElementById('ci-tagline');
+      const ciLink = document.getElementById('ci-link');
+      if (ciName) ciName.textContent = d.name;
+      if (ciTag)  ciTag.textContent  = d.tagline || '';
+      if (ciLink) ciLink.href        = d.url;
+      if (hint) hint.textContent = 'Click again to open the article · click another topic to explore';
+    }
+
+    nodeEl.on('click', (ev, d) => {
+      ev.stopPropagation();
+      if (focusedId === d.id) { window.location.href = d.url; return; }
+      highlight(d);
+    });
+    svg.on('click', () => highlight(null));
+
+    // Force simulation
+    const sim = d3.forceSimulation(nodes)
+      .force('link',      d3.forceLink(links).id(d => d.id).distance(90).strength(0.35))
+      .force('charge',    d3.forceManyBody().strength(-320))
+      .force('center',    d3.forceCenter(W / 2, H / 2).strength(0.06))
+      .force('collision', d3.forceCollide(d => d.r + 10).strength(0.85));
+
+    sim.on('tick', () => {
+      linkEl
+        .attr('x1', d => d.source.x).attr('y1', d => d.source.y)
+        .attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+      nodeEl.attr('transform', d => `translate(${d.x},${d.y})`);
+    });
+
+    // Initial hint
+    const hint = document.getElementById('constel-hint');
+    if (hint) hint.textContent = 'Loading graph…';
+    sim.on('end', () => {
+      if (hint) hint.textContent = 'Click any topic to explore its connections · drag to pan · scroll to zoom';
+    });
+
   } catch(e) {
-    const svg = document.getElementById('constel-svg');
-    if (svg) svg.innerHTML = `<text x="410" y="260" text-anchor="middle" fill="#c8923a" font-size="13" font-family="Inter,sans-serif">Error: ${e.message}</text>`;
+    svgEl.innerHTML = `<text x="700" y="450" text-anchor="middle" fill="#c8923a" font-size="13" font-family="Inter,sans-serif">Error: ${e.message}</text>`;
   }
 }
 
