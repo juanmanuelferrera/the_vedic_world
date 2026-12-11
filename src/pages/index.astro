@@ -79,7 +79,8 @@ import Base from '../layouts/Base.astro';
   <!-- ── Kicker ───────────────────────────────────────────────────────────── -->
   <section class="kicker-section">
     <div class="shell">
-      <p class="kicker-text serif">No Western curriculum or encyclopedia covers this.<br>We do. In context.</p>
+      <p class="kicker-text serif">No Western curriculum or encyclopedia covers this.</p>
+      <p class="kicker-text serif kicker-line2">We do. In context.</p>
     </div>
   </section>
 
@@ -418,6 +419,10 @@ if (input) {
   line-height: 1.4;
   max-width: 36rem;
   margin: 0 auto;
+}
+.kicker-line2 {
+  margin-top: 0.6rem;
+  color: var(--accent);
 }
 
 /* ── Living language ───────────────────────────────────────────────── */
