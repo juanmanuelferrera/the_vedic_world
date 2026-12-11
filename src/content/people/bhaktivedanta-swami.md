@@ -14,7 +14,7 @@ works:
   - "Caitanya-caritāmṛta (17 vols, 1973–1975)"
 vedabase_refs: []
 tagline: "He arrived in New York at 69 with $7 and a trunk of Sanskrit books. Twelve years later, 108 temples existed on six continents."
-image: "/images/topics/nyc-prabhupada.jpg"
+image: "/images/topics/bhaktivedanta-swami.jpg"
 draft: false
 ---
 
