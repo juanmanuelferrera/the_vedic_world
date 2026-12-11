@@ -736,9 +736,9 @@ function renderJourneyActive() {
 }
 
 function startJourney(url) {
-  const topic = allTopics.find(t => t.url === url);
-  if (!topic) return;
-  const journey = { path: [topic.id], startedAt: Date.now() };
+  // Cache full topic list so journey bar can resolve connections by ID
+  try { localStorage.setItem('vw_topics_cache', JSON.stringify(allTopics)); } catch {}
+  const journey = { path: [], startedAt: Date.now() };
   saveJourney(journey);
   location.href = url;
 }

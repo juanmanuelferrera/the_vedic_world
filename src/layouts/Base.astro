@@ -203,9 +203,26 @@ const switchLabel = t(lang, 'lang.switch');
   header?.addEventListener('focusin', () => header.removeAttribute('data-hidden'));
 
   // ── Journey bar ────────────────────────────────────────────────────────
-  const JOURNEY_KEY = 'vw_journey';
+  const JOURNEY_KEY  = 'vw_journey';
+  const TOPICS_KEY   = 'vw_topics_cache';
+
   function getJourney() {
     try { return JSON.parse(localStorage.getItem(JOURNEY_KEY) || 'null'); } catch { return null; }
+  }
+  function saveJourney(j) {
+    try { localStorage.setItem(JOURNEY_KEY, JSON.stringify(j)); } catch {}
+  }
+  function getTopics() {
+    try { return JSON.parse(localStorage.getItem(TOPICS_KEY) || '[]'); } catch { return []; }
+  }
+
+  function resolveConnection(connId, topics) {
+    return topics.find(t =>
+      t.id === `discipline-${connId}` ||
+      t.id === `place-${connId}` ||
+      t.id === `person-${connId}` ||
+      t.id === `dialogue-${connId}`
+    ) || null;
   }
 
   function initJourneyBar() {
@@ -213,20 +230,47 @@ const switchLabel = t(lang, 'lang.switch');
     const bar = document.getElementById('journey-bar');
     if (!bar) return;
 
-    // Only on article pages (not explore itself)
     const isExplorePage = location.pathname.startsWith('/explore');
     if (!journey || journey.path.length === 0 || isExplorePage) return;
 
-    bar.hidden = false;
-    const count = document.getElementById('jb-count');
-    if (count) count.textContent = `${journey.path.length} visited`;
+    // Record current page
+    const currentUrl = location.pathname.replace(/\/$/, '');
+    if (!journey.path.includes(currentUrl)) {
+      journey.path.push(currentUrl);
+      saveJourney(journey);
+    }
 
-    // Record this page as visited
-    const path = location.pathname;
-    if (!journey.path.includes(path)) {
-      journey.path.push(path);
-      try { localStorage.setItem(JOURNEY_KEY, JSON.stringify(journey)); } catch {}
-      if (count) count.textContent = `${journey.path.length} visited`;
+    bar.hidden = false;
+
+    // Count
+    const countEl = document.getElementById('jb-count');
+    if (countEl) countEl.textContent = `${journey.path.length} visited`;
+
+    // Find next unvisited connection
+    const topics = getTopics();
+    const meta = document.getElementById('vw-meta');
+    const connections = JSON.parse(meta?.dataset.connections || '[]');
+
+    let nextTopic = null;
+    for (const connId of connections) {
+      const t = resolveConnection(connId, topics);
+      if (t && !journey.path.includes(t.url)) { nextTopic = t; break; }
+    }
+
+    // Fallback: first unvisited topic of same collection
+    if (!nextTopic && topics.length > 0) {
+      const col = currentUrl.split('/')[1]; // discipline, place, person, dialogue
+      const unvisited = topics.filter(t => t.collection === col + 's' && !journey.path.includes(t.url));
+      if (unvisited.length > 0) nextTopic = unvisited[Math.floor(Math.random() * Math.min(5, unvisited.length))];
+    }
+
+    const nextBtn = document.getElementById('jb-next');
+    if (nextBtn && nextTopic) {
+      nextBtn.href = nextTopic.url;
+      nextBtn.textContent = `Next: ${nextTopic.name} →`;
+    } else if (nextBtn) {
+      nextBtn.textContent = 'Back to journey →';
+      nextBtn.href = '/explore?mode=journey';
     }
   }
 

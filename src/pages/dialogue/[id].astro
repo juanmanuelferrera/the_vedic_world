@@ -14,6 +14,7 @@ const articleKey = `dialogue-${data.id}`;
 ---
 
 <Base title={`${data.name} — The Vedic Dialogue`} description={data.tagline}>
+<div id="vw-meta" data-connections={JSON.stringify(data.connections ?? [])} data-name={data.name} hidden></div>
 <script define:vars={{ articleKey }}>
   try {
     const r = JSON.parse(localStorage.getItem('vw_read') || '[]');

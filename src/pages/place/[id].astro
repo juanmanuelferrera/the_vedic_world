@@ -22,6 +22,7 @@ const connPlaces      = allPlaces.filter(p => data.connections.includes(p.data.i
 ---
 
 <Base title={data.name} description={data.tagline}>
+<div id="vw-meta" data-connections={JSON.stringify(data.connections ?? [])} data-name={data.name} hidden></div>
 <script define:vars={{ articleKey }}>
   try {
     const r = JSON.parse(localStorage.getItem('vw_read') || '[]');
