@@ -7,7 +7,7 @@ era: "c. 300 CE – present"
 origin_places: [varanasi]
 key_figures: ["Rājarāja Chola I"]
 world_first: "First architectural system to encode cosmology as building proportions — temple geometry as a three-dimensional model of the universe"
-connections: [architecture, vastu-city-planning, cosmology, mathematics, natyasastra]
+connections: [architecture, vastu-city-planning, cosmology, mathematics, natyasastra, agama-architecture]
 vedabase_refs: []
 tagline: "The temple as a map of the cosmos — a building science that encoded the structure of reality in stone."
 image: /images/topics/agama.jpg

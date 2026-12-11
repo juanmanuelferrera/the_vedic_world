@@ -7,7 +7,7 @@ era: "c. 1st century BCE – present"
 origin_places: []
 key_figures: []
 world_first: "The world's most comprehensive body of sacred architecture specifications — temple as a precisely calibrated instrument"
-connections: []
+connections: [agama, architecture, vastu-city-planning, mathematics]
 vedabase_refs: []
 tagline: "Every South Indian temple is a machine. The Āgamas are the engineering manual."
 image: /images/topics/agama-architecture.jpg
@@ -15,6 +15,8 @@ draft: false
 ---
 
 # Āgama Temple Science — The Architecture of Consciousness
+
+*This article covers the technical specifications of the Āgama building system. For the cosmological framework behind the architecture, see [Āgama](/discipline/agama).*
 
 ## What it is
 
