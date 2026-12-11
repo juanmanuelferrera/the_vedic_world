@@ -60,7 +60,6 @@ The Bhāgavatam records Kṛṣṇa's birth in a prison cell — a birth narrati
 > "The Personality of Godhead, Lord Śrī Kṛṣṇa, being prayed to by Brahmā to bring welfare to the earth, was begotten by Vasudeva in the womb of his wife Devakī in the prison of the King of Bhoja."
 — Śrīmad-Bhāgavatam 3.2.25
 
-*Note: "King of Bhoja" refers to Kaṁsa, who ruled Mathurā. This verse establishes the birth as an act of intervention: a divine response to a world "overburdened by the unnecessary defense force of different kings" (KB 1).*
 
 > "He began to travel along, thinking only of Kṛṣṇa, through various holy places like Ayodhyā, Dvārakā and Mathurā. He traveled where the air, hill, orchard, river and lake are all pure and sinless and where the forms of the Unlimited decorate the temples."
 — Śrīmad-Bhāgavatam 3.1.18

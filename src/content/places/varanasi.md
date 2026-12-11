@@ -67,7 +67,7 @@ The *Caitanya Caritāmṛta* records the exchange in direct speech. The debate d
 > "Due to my past deeds, I am residing at Vārāṇasī, but here I do not hear anything but the words māyā and Brahman."
 — Candraśekhara, *Caitanya Caritāmṛta* Madhya 17.95
 
-*Candraśekhara was a devotee living in Vārāṇasī — his complaint records the city's intellectual climate: abstract impersonalism dominated every public conversation.*
+*Candraśekhara was a practitioner and follower of Caitanya living in Vārāṇasī — his complaint records the city's intellectual climate: abstract impersonalism dominated every public conversation.*
 
 > "Kāśī is another name for Vārāṇasī (Benares). It has been a place of pilgrimage since time immemorial. Two rivers named Asiḥ and Varuṇā merge there. Maṇikarṇikā is famous because, according to the opinion of great personalities, a bejeweled earring fell there from the ear of Lord Viṣṇu. According to some, it fell from the ear of Lord Śiva."
 — *CC* Madhya 17.82
@@ -93,8 +93,8 @@ The *Śrīmad-Bhāgavatam* (7.14.30-33) lists Vārāṇasī alongside Kurukṣet
 |---|---|---|
 | Prakāśānanda Sarasvatī | Māyāvādī leader at Vārāṇasī, 15th c.; *jagad-guru* | CC Madhya 25.72 |
 | Caitanya Mahāprabhu | Visited c. 1510; stayed at Tapana Miśra's house near Pañcanadī-ghāṭa | CC Madhya 17.89 |
-| Tapana Miśra | Devotee resident; sent to Vārāṇasī by Caitanya | CC Ādi 16.16-17 |
-| Candraśekhara | Devotee resident; documented the city's Māyāvāda environment | CC Madhya 17.95 |
+| Tapana Miśra | Resident practitioner; sent to Vārāṇasī by Caitanya | CC Ādi 16.16-17 |
+| Candraśekhara | Resident practitioner; documented the city's Māyāvāda environment | CC Madhya 17.95 |
 | Suśruta | Surgeon; authored *Suśruta Saṃhitā* in Vārāṇasī | 6th c. BCE |
 
 ### Concepts linked to this page

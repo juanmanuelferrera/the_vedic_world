@@ -34,7 +34,7 @@ The scale of what this produced:
 
 **Angkor Wat, Cambodia (1113–1150 CE)**: built by the Khmer empire following Āgamic proportions. Its layout encodes Mount Meru at the centre of the universe surrounded by the cosmic ocean — a geographical diagram, at 1:1 scale of a cosmological model.
 
-UNESCO has inscribed 36 Āgama-designed temple complexes on the World Heritage List.
+UNESCO has inscribed more than 30 Āgama-designed temple complexes on the World Heritage List (exact count varies by categorization).
 
 ## Connected knowledge
 

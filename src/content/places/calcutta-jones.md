@@ -43,7 +43,7 @@ Jones's 1786 paragraph changed how European civilization understood its own orig
 ### Thematic context
 
 - **The moment Occident discovered its own roots**: Jones's discovery told European civilization that its languages, and by extension its mythologies, shared ancestry with India's
-- **Sanskrit as the oldest documented language**: The word "yoga" and the word "yoke" have the same root; "deva" and "deus" and "God" trace back to the same Sanskrit root *div-* (to shine)
+- **Sanskrit as the oldest documented language**: The word "yoga" and the word "yoke" have the same root; "deva", "deus", and "dios" trace back to the same Sanskrit root *div-* (to shine)
 - **The chain reaction**: Jones → Schlegel (Sanskrit Grammar, 1808) → Schopenhauer → Schiller → Nietzsche; a single discourse in Calcutta set off a century of European philosophical recalibration
 
 </details>

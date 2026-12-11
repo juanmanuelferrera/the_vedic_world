@@ -7,7 +7,7 @@ era: "c. 800 BCE – c. 200 BCE"
 origin_places: [varanasi]
 key_figures: ["Baudhāyana", "Āpastamba", "Kātyāyana"]
 world_first: "First written statement of the Pythagorean theorem (Baudhāyana, c. 800 BCE) — 300 years before Pythagoras, in a manual for building fire altars"
-connections: [mathematics, astronomy, vedic-mathematics, chandas, architecture, vastu-city-planning]
+connections: [mathematics, astronomy, chandas, architecture, vastu-city-planning]
 vedabase_refs: []
 tagline: "The Pythagorean theorem — written in India 300 years before Pythagoras, in a manual for building fire altars."
 image_caption: "A Vedic fire ritual (homa) — the Śulbasūtras prescribed the geometry for constructing the fire altar."

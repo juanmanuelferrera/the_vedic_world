@@ -46,7 +46,6 @@ It stood in Magadha (modern Bihar), on a site inhabited since the 3rd century BC
 - Admission: Xuanzang reports only 2 in 10 applicants were admitted after a rigorous oral entrance examination conducted by scholars at the gate
 - Archaeological site: 12+ hectares excavated by the Archaeological Survey of India (ASI). Includes stupas, viharas, lecture halls, temples. Museum on-site
 - Revival: Indian Parliament established the new Nalanda University at Rajgir in 2010
-- Note on vedabase: Prabhupāda's corpus does not discuss Nālandā directly; it predates the Vedic tradition's focus and belongs primarily to the Buddhist institutional sphere
 
 ## Connections
 
@@ -62,19 +61,17 @@ The question isn't just what Nālandā taught — it's how a knowledge instituti
 
 ### In the texts
 
-Nālandā is not referenced by name in Prabhupāda's corpus — the institution is primarily Buddhist and post-classical, outside his thematic focus. The civilizational impulse behind it, however — the assembly of scholars to preserve and transmit knowledge — is precisely what the Bhāgavatam describes at Naimiṣāraṇya (see that file).
-
 The *guru-paramparā* model that underpins both institutions is stated explicitly:
 
 > "As stated in the Vedas: *tad vijñānārthaṁ sa gurum evābhigacchet* [MU 1.2.12]... a *guru* must prove his position not only by wearing a sacred thread but by advancing knowledge in spiritual life. It is also significant that [the student] asked which family [the teacher] belonged to. There are two types of families — one according to dynasty and the other according to disciplic succession. In either way, one can be enlightened."
-— SB 5.10.16, purport
+— SB 5.10.16
 
 The question of what happens to knowledge when its institutional container is destroyed is addressed in the Bhāgavatam's framing: knowledge belongs to *paramparā* (living transmission), not to buildings. Nālandā's manuscripts burned. The chanted and memorized tradition did not.
 
 > "The śāstras instruct that one should end his material way of life... *Śāstra,* scripture, is the real father. All the śāstras instruct that one should end his material way of life."
-— SB 6.5.20, purport
+— SB 6.5.20
 
-*Editorial note: Nālandā's connection to the Vedic tradition is thematic, not doctrinal. It represents the same civilizational impulse toward structured knowledge transmission — residential, oral, hierarchical — that is native to both Vedic and Buddhist India. The connection is the culture, not the content.*
+Nālandā's connection to the Vedic tradition is thematic, not doctrinal. It represents the same civilizational impulse toward structured knowledge transmission — residential, oral, hierarchical — that is native to both Vedic and Buddhist India. The connection is the culture, not the content.
 
 ### Thematic context
 

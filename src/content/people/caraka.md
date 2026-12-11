@@ -37,6 +37,6 @@ The Bhāgavatam names Dhanvantari as the divine source of medical knowledge. The
 ### In the texts
 
 > "The Aśvinī-kumāras were expert in Āyur-veda, as was Dhanvantari. In every department of material science, there is a perfection to be achieved, and to achieve it one must consult the Vedic literature."
-— SB 9.3.11 (purport)
+— SB 9.3.11
 
 </details>

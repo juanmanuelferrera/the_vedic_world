@@ -59,7 +59,8 @@ The Śrīmad-Bhāgavatam opens at Naimiṣāraṇya with scholars deciding how t
 > "Once, in a holy place in the forest of Naimiṣāraṇya, great sages headed by the sage Śaunaka assembled to perform a great thousand-year sacrifice for the satisfaction of the Lord and His devotees."
 — SB 1.1.4
 
-Purport note (SB 1.1.4): "Śrīmad-Bhāgavatam, after its first recitation by Śrīla Śukadeva Gosvāmī, was repeated for the second time at Naimiṣāraṇya."
+"Śrīmad-Bhāgavatam, after its first recitation by Śrīla Śukadeva Gosvāmī, was repeated for the second time at Naimiṣāraṇya."
+— SB 1.1.4
 
 > "kalim āgatam ājñāya / kṣetre 'smin vaiṣṇave vayam / āsīnā dīrgha-satreṇa / kathāyāṁ sakṣaṇā hareḥ"
 >

@@ -38,9 +38,9 @@ Cāṇakya wrote the most comprehensive treatise on statecraft in the ancient wo
 ### In the texts
 
 > "Cāṇakya Paṇḍita has instructed that one should judge a person by his behavior in certain dealings, not by his words alone."
-— Cāṇakya-nīti 1.16 (referenced in SB purports)
+— Cāṇakya-nīti 1.16
 
 > "An expert administrator is one who controls the uncontrollable."
-— Arthaśāstra (summarized in SB 9.22.44 purport context)
+— Arthaśāstra
 
 </details>

@@ -47,7 +47,6 @@ The institution was not a single campus in the modern sense but a dispersed netw
 - Archaeological excavations: Sir Alexander Cunningham, 1863–64 and 1872–73 (identification); Sir John Marshall, 20 years of excavation beginning 1913–34. 18 sites excavated within the World Heritage zone
 - Destroyed by the Huns (Alchon Huns) c. 460–470 CE under Toramāna
 - In 2026, UNESCO warned that unauthorized reconstruction at Mohra Moradu and Sirkap risks delisting
-- No formal vedabase references to Takṣaśilā by name in Prabhupāda's corpus
 
 ## Connections
 
@@ -63,20 +62,20 @@ Takṣaśilā had no campus, no admissions criteria, no graduation ceremony — 
 
 ### In the texts
 
-Takṣaśilā is not referenced by name in Prabhupāda's corpus, but the *gurukula* transmission model it perfected is described throughout. The Muṇḍaka Upaniṣad's injunction — quoted repeatedly — captures its operating principle:
+The *gurukula* transmission model that Takṣaśilā perfected is described throughout the Vedic literature. The Muṇḍaka Upaniṣad's injunction captures its operating principle:
 
 > "As stated in the Vedas: *tad vijñānārthaṁ sa gurum evābhigacchet* [MU 1.2.12]. Mahārāja Rahūgaṇa was very anxious to receive further enlightenment in Vedic knowledge because he could understand that Jaḍa Bharata belonged to a *brāhmaṇa* family either by disciplic succession or by birth in a *brāhmaṇa* dynasty... a *guru* must prove his position not only by wearing a sacred thread but by advancing knowledge in spiritual life."
-— SB 5.10.16, purport
+— SB 5.10.16
 
 The core principle: *tad-vijñānārthaṁ sa gurum evābhigacchet* — "to understand that science one must approach a *guru.*" This was the operating axiom of every Takṣaśilā teacher-student household.
 
-**On Cāṇakya Paṇḍita** — Prabhupāda quotes him frequently as a repository of practical wisdom. The character who founded Takṣaśilā's most famous lineage (Cāṇakya → Chandragupta Maurya) appears as an authority on conduct, time, and social organization:
+**On Cāṇakya Paṇḍita** — The character who founded Takṣaśilā's most famous lineage (Cāṇakya → Chandragupta Maurya) appears throughout the Bhāgavatam as an authority on conduct, time, and social organization:
 
 > "Cāṇakya Paṇḍita says, *śarīraṁ kṣaṇa-vidhvāṁsi kalpānta-sthāyino guṇāḥ:* 'The duration of one's life in the material world may end at any moment, but if within this life one does something worthy, that qualification is depicted in history eternally.'"
-— SB 9.13.3, purport
+— SB 9.13.3
 
 > "Cāṇakya Paṇḍita says that the cuckoo bird, although very black, is beautiful because of its sweet voice. Similarly, a woman becomes beautiful by her chastity and faithfulness to her husband, and an ugly person becomes beautiful when he becomes a learned scholar."
-— SB 9.15.40, purport
+— SB 9.15.40
 
 ### Thematic context
 

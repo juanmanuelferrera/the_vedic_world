@@ -19,7 +19,7 @@ const allPlaces = await getCollection('places');
 const connectedPlaces = allPlaces.filter(p => (data.origin_places ?? []).includes(p.data.id));
 ---
 
-<Base title={data.name} description={data.tagline}>
+<Base title={data.name} description={data.tagline} ogImage={data.image}>
 <div id="vw-meta" data-connections={JSON.stringify(data.connections ?? [])} data-name={data.name} hidden></div>
 <script define:vars={{ articleKey }}>
   try {

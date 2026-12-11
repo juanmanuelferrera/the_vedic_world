@@ -19,7 +19,7 @@ const connPlaces      = allPlaces.filter(p => data.places.includes(p.data.id));
 const connDisciplines = allDisciplines.filter(d => data.disciplines.includes(d.data.id));
 ---
 
-<Base title={data.name} description={data.tagline}>
+<Base title={data.name} description={data.tagline} ogImage={data.image}>
 <div id="vw-meta" data-connections={JSON.stringify(data.connections ?? [])} data-name={data.name} hidden></div>
 <script define:vars={{ articleKey }}>
   try {

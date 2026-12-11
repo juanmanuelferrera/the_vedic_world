@@ -5,7 +5,7 @@ dates: "1469–1527 CE"
 tradition: Renaissance Political Philosophy
 central_question: What is the nature of political power, and can a ruler act effectively without moral constraint?
 vedic_concept: The Arthaśāstra tradition and the limits of amoral statecraft
-connections: [hobbes]
+connections: [thomas-hobbes]
 tagline: Power without dharma — why Machiavelli's prince and the Arthaśāstra lead to opposite conclusions
 image: /images/topics/machiavelli.jpg
 draft: false

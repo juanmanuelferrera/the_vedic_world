@@ -57,16 +57,16 @@ The Bhāgavatam records Badarikāśrama as the site of ongoing austerity by divi
 — SB 3.4.22
 
 > "Badarikāśrama on the Himalayas, the abode of the Nara-Nārāyaṇa sages, is a great place of pilgrimage for the Hindus. Even up to the present, hundreds and thousands of pious Hindus go to pay respects to the incarnation of Godhead Nara-Nārāyaṇa. It appears that even five thousand years ago this holy place was being visited by such a holy being as Uddhava, and even at that time the place was known to be very, very old."
-— SB 3.4.22 (purport)
+— SB 3.4.22
 
 > "There are four *dhāmas,* or kingdoms of God, which represent the planets of the spiritual sky… These are Badarikāśrama, Rāmeśvaram, Jagannātha Purī and Dvārakā. Faithful Hindus still visit all these holy places for perfection of spiritual realization, following in the footsteps of devotees like Uddhava."
-— SB 3.4.22 (purport)
+— SB 3.4.22
 
 ### Thematic context
 
 - **The laboratory at the top of the world**: Penance as research — the Vedic model of knowledge production through austerity, in one of the most inaccessible places on earth. What drove people to 10,000 feet in pre-modern conditions?
 - **The four dhāmas as a subcontinent-scale network**: Badarikāśrama (north), Rāmeśvaram (south), Jagannātha Purī (east), Dvārakā (west) — a pilgrimage circuit that required traversing all of India. The network as cultural and geographic integration
-- **5,000 years old, already old**: The purport notes that 5,000 years ago the site was "very, very old" — a data point about the depth of the tradition's time horizon
+- **5,000 years old, already old**: The SB notes that 5,000 years ago the site was "very, very old" — a data point about the depth of the tradition's time horizon
 - **Hot springs and high altitude**: A geothermal anomaly (55°C springs at 3,133m in sub-17°C climate) — measurable, verifiable, still operating
 
 </details>

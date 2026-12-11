@@ -33,7 +33,7 @@ The Vedic tradition had arrived at Aquinas's conclusion — that there must be a
 
 Aquinas maintained, against some Neoplatonic interpretations, that God is personal — not merely Being but a knowing, willing being who acts in history. This is precisely the Vedic distinction between *Brahman* (the impersonal absolute) and *Bhagavān* (the personal absolute). Aquinas argued that the highest conception of the divine includes intellect and will.
 
-The Vedic tradition agrees — and goes further: not only is the absolute personal, but the relationship possible between the individual soul and the personal absolute is the highest of all spiritual accomplishments. Aquinas glimpsed the threshold; the Vedas map what lies beyond it.
+The Vedic tradition arrives at the same conclusion — the absolute is personal, not merely impersonal Being — and develops it further: the *Bhāgavata Purāṇa* and *Bhagavad-gītā* elaborate the specific qualities of that personal absolute and the forms of relationship available to the individual soul. The parallel stops where Aquinas's theological commitments diverge from the Vedic account — a difference of framework rather than of depth.
 
 ## Intellect and Transcendence
 

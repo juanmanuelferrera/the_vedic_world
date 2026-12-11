@@ -5,8 +5,11 @@ interface Props {
   title: string;
   description?: string;
   lang?: Lang;
+  ogImage?: string;
 }
-const { title, description = 'The oldest living civilization. 5,000 years to now.', lang = 'en' } = Astro.props;
+const { title, description = 'The oldest living civilization. 5,000 years to now.', lang = 'en', ogImage } = Astro.props;
+const ogTitle = title === 'Home' ? 'The Vedic World — 5,000 Years to Now' : `${title} — The Vedic World`;
+const ogUrl = `https://vedicworld.vedabase.cc${Astro.url.pathname}`;
 
 const nav = [
   { href: lang === 'es' ? '/es/explore' : '/explore', label: t(lang, 'nav.explore') },
@@ -27,7 +30,17 @@ const switchLabel = t(lang, 'lang.switch');
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content={description} />
-  <title>{title === 'Home' ? 'The Vedic World — 5,000 Years to Now' : `${title} — The Vedic World`}</title>
+  <title>{ogTitle}</title>
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="The Vedic World" />
+  <meta property="og:title" content={ogTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={ogUrl} />
+  {ogImage && <meta property="og:image" content={`https://vedicworld.vedabase.cc${ogImage}`} />}
+  <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+  <meta name="twitter:title" content={ogTitle} />
+  <meta name="twitter:description" content={description} />
+  {ogImage && <meta name="twitter:image" content={`https://vedicworld.vedabase.cc${ogImage}`} />}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="/styles/global.css" />
@@ -74,7 +87,7 @@ const switchLabel = t(lang, 'lang.switch');
 
   <footer class="site-footer">
     <div class="shell">
-      <span>The Vedic World · © 2026 Centers of Bhakti Yoga</span>
+      <span>The Vedic World · © 2026</span>
     </div>
   </footer>
 

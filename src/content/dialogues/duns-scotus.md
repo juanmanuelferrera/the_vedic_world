@@ -39,4 +39,4 @@ The *Bhagavad-gītā* (2.12) makes this irreducibility explicit: *never was ther
 
 ## His Legacy
 
-Duns Scotus was later caricatured by his opponents — his followers called *Dunces* — but his insights about divine freedom and irreducible individuality were among the most sophisticated positions in medieval philosophy, and they point toward a view of reality that the Vedic tradition had developed with far greater completeness.
+Duns Scotus was later caricatured by his opponents — his followers called *Dunces* — but his insights about divine freedom and irreducible individuality were among the most sophisticated positions in medieval philosophy. They map onto a territory the Vedic tradition also explored extensively: the Vaiṣṇava schools developed an elaborate technical vocabulary for the same terrain — with distinctions Scotus's framework did not require and his theological context did not invite.

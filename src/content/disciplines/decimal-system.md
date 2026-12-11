@@ -7,7 +7,7 @@ era: "c. 5th century CE"
 origin_places: []
 key_figures: ["Brahmagupta", "Āryabhaṭa"]
 world_first: "The positional decimal system — the number system the entire world uses today"
-connections: ["zero", "sulbasutras", "kerala-school"]
+connections: ["sulbasutras", "kerala-school"]
 vedabase_refs: []
 tagline: "Every number you have ever written uses a system invented in India."
 image: /images/topics/decimal-system.jpg

@@ -19,7 +19,7 @@ These archetypes manifest in myths, symbols, dreams, and religious images across
 
 ## The Vedic Convergence
 
-Jung's engagement with Vedic material was direct and sustained. He wrote introductions to translations of the *Tibetan Book of the Dead* and the *I Ching*, commented extensively on Vedic yoga, and corresponded with Heinrich Zimmer on Hindu mythology. He saw in the Vedic tradition a sophisticated mapping of the psyche's depths that Western psychology was only beginning to reach.
+Jung's engagement with Asian thought was sustained. He wrote introductions to translations of the *Tibetan Book of the Dead* and the *I Ching*, and corresponded with Heinrich Zimmer on Hindu mythology. His documented primary engagements were with Buddhist and Chinese texts; his exposure to Vedic ideas came largely through Zimmer and through his broader comparative study of Eastern philosophy. He saw in these traditions sophisticated mappings of the psyche's depths that Western psychology was only beginning to reach.
 
 The *Vedic* analysis of the mind's levels — particularly the *Sāṅkhya* enumeration of the constituents of nature, and the *Upaniṣadic* account of the *pañca-kośas* — provided Jung with frameworks that his clinical experience with the collective unconscious had led him toward independently.
 

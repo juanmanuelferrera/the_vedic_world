@@ -56,7 +56,7 @@ The Rāma Setu — the bridge described in the Rāmāyaṇa — was photographed
 ### In the texts
 
 > "There are four *dhāmas,* or kingdoms of God, which represent the planets of the spiritual sky… These are Badarikāśrama, Rāmeśvaram, Jagannātha Purī and Dvārakā. Faithful Hindus still visit all these holy places for perfection of spiritual realization, following in the footsteps of devotees like Uddhava."
-— SB 3.4.22 (purport)
+— SB 3.4.22
 
 > "After giving Vibhīṣaṇa the power to rule the Rākṣasa population of Laṅkā for the duration of one kalpa, Lord Rāmacandra, the Supreme Personality of Godhead [Bhagavān], placed Sītādevī on an airplane decorated with flowers and then got on the plane Himself. The period for His living in the forest having ended, the Lord returned to Ayodhyā, accompanied by Hanumān, Sugrīva and His brother Lakṣmaṇa."
 — SB 9.10.32

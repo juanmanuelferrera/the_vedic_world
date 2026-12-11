@@ -5,7 +5,7 @@ dates: "1561–1626 CE"
 tradition: Early Modern Philosophy
 central_question: Can systematic empirical inquiry give humanity power over nature?
 vedic_concept: The limits of empirical knowledge and the place of pramāṇa
-connections: [descartes, hobbes]
+connections: [descartes, thomas-hobbes]
 tagline: Knowledge is power — Bacon's program and the Vedic science of valid knowing
 image: /images/topics/francis-bacon.jpg
 draft: false

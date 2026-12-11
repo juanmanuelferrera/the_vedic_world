@@ -33,9 +33,9 @@ The Socratic method — stripping away false identification — is precisely wha
 
 ## Where They Diverge
 
-Socrates reached the threshold but stopped there. His *psyche* is immortal and rational, but its ultimate destination — what happens after the body, what the soul does, what it becomes — remained in the realm of myth and conjecture for the Greeks. His execution left the question open.
+Where Socrates ends with the question, the Upaniṣads begin with an answer — though both traditions agree the question is worth asking. The Socratic *psyche* is immortal and rational, but its ultimate destination after the body remained in the realm of myth and conjecture for the Greeks.
 
-The Vedic framework provides what the Socratic inquiry pointed toward: not merely that the ātmā survives the body, but that it has a specific nature (*sac-cid-ānanda* — eternal, knowing, blissful), a specific origin, and a specific possibility of return to its source. The examined life, the Vedas suggest, culminates not in a question but in liberation — *mokṣa*.
+The Vedic framework addresses what the Socratic inquiry left open: not merely that the ātmā survives the body, but that it has a specific nature (*sac-cid-ānanda* — eternal, knowing, blissful), a specific origin, and a described path of return to its source. The examined life, the Vedas hold, can culminate not in a question but in liberation — *mokṣa*. Whether that answer satisfies is precisely the philosophical question the two traditions pose to each other.
 
 ## Legacy
 

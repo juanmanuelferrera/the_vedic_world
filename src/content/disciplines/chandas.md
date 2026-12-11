@@ -7,7 +7,7 @@ era: "c. 300 BCE – present"
 origin_places: []
 key_figures: ["Piṅgala", "Virahāṅka", "Hemacandra"]
 world_first: "First description of binary numbers in world history (Piṅgala, c. 300 BCE) — discovered while analyzing the rhythm of Vedic verse, 1,979 years before Leibniz"
-connections: [mathematics, grammar, oral-tradition, vedic-mathematics]
+connections: [mathematics, grammar, oral-tradition]
 vedabase_refs: []
 tagline: "Binary numbers, Pascal's triangle, and Fibonacci — all discovered in a treatise on poetry."
 image: /images/topics/chandas.jpg

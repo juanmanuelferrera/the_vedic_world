@@ -61,12 +61,14 @@ The Bhagavad-gītā begins with an army arranged for battle and a warrior who re
 > "Dhṛtarāṣṭra said: O Sañjaya, after assembling in the place of pilgrimage at Kurukṣetra, what did my sons and the sons of Pāṇḍu do, being desirous to fight?"
 — Bhagavad-gītā 1.1
 
-*Commentary from BG 1.1 purport:* "It is understood that this philosophy evolved on the Battlefield of Kurukṣetra, which is a sacred place of pilgrimage from the immemorial time of the Vedic age. It was spoken by the Lord when He was present personally on this planet for the guidance of mankind. The word *dharma-kṣetra* (a place where religious rituals are performed) is significant because, on the Battlefield of Kurukṣetra, the Supreme Personality of Godhead was present on the side of Arjuna."
+"It is understood that this philosophy evolved on the Battlefield of Kurukṣetra, which is a sacred place of pilgrimage from the immemorial time of the Vedic age. It was spoken by the Lord when He was present personally on this planet for the guidance of mankind. The word *dharma-kṣetra* (a place where religious rituals are performed) is significant because, on the Battlefield of Kurukṣetra, the Supreme Personality of Godhead was present on the side of Arjuna."
+— BG 1.1
 
 > "Now I am attracted to those instructions imparted to me by the Personality of Godhead [Govinda] because they are impregnated with instructions for relieving the burning heart in all circumstances of time and space."
 — Śrīmad-Bhāgavatam 1.15.27
 
-*Commentary from SB 1.15.27 purport:* "Herein Arjuna refers to the instruction of the Bhagavad-gītā, which was imparted to him by the Lord in the Battlefield of Kurukṣetra. The Lord left behind Him the instructions of the Bhagavad-gītā not only for the benefit of Arjuna alone, but also for all time and in all lands."
+"Herein Arjuna refers to the instruction of the Bhagavad-gītā, which was imparted to him by the Lord in the Battlefield of Kurukṣetra. The Lord left behind Him the instructions of the Bhagavad-gītā not only for the benefit of Arjuna alone, but also for all time and in all lands."
+— SB 1.15.27
 
 > "The sacred lakes like Puṣkara and places where saintly persons live, like Kurukṣetra, Gayā, Prayāga, Pulahāśrama, Naimiṣāraṇya... all of these are to be considered most pious and sacred."
 — Śrīmad-Bhāgavatam 7.14.30-33

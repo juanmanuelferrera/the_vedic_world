@@ -9,7 +9,7 @@ key_figures: []
 world_first: "Oldest documented system of musical notation (Sāma Veda, before 1000 BCE)"
 connections: [oral-tradition, grammar, cosmology]
 vedabase_refs: ["SB 6.5.22", "SB 1.6.32", "BG 10.35", "SB 3.12.47"]
-tagline: "Do-Re-Mi came from India. The seven notes of every music school in the world trace to the Sāma Veda."
+tagline: "The seven notes of every music school in the world — sa-ri-ga-ma and do-re-mi — both trace to the Sāma Veda."
 image: /images/topics/music.jpg
 audio: https://upload.wikimedia.org/wikipedia/commons/a/a8/Rag_Bahar_-_NCERT.opus
 draft: false
@@ -20,7 +20,7 @@ audio_credit: "Rāg Bahār — NCERT, CC BY 3.0, via Wikimedia Commons"
 
 ## What it is
 
-Vedic music is not folk tradition or entertainment: it is one of the four Vedas. The *Sāma Veda* is the Veda of song — 1,875 verses set to specific melodic formulae for liturgical performance. The seven-note scale *sa-ri-ga-ma-pa-dha-ni* is documented in the *Sāma Veda* and its auxiliary literature. The same seven pitches are used globally today: in Western notation as Do-Re-Mi-Fa-Sol-La-Si. The transfer of this system from India to Europe is not mythology; it is documented through Arabic intermediaries between the 8th and 13th centuries.
+Vedic music is not folk tradition or entertainment: it is one of the four Vedas. The *Sāma Veda* is the Veda of song — 1,875 verses set to specific melodic formulae for liturgical performance. The seven-note scale *sa-ri-ga-ma-pa-dha-ni* is documented in the *Sāma Veda* and its auxiliary literature. The same seven pitches appear globally today: in Western notation as Do-Re-Mi-Fa-Sol-La-Si, formalized by Guido d'Arezzo in 11th-century Italy. The parallel has long intrigued musicologists; a possible chain of influence via Arabic intermediaries between the 8th and 13th centuries has been proposed, though the direct transmission remains a subject of scholarly debate.
 
 ## Historical facts
 
@@ -48,7 +48,7 @@ The seven-note solfège system in every Western music school traces directly to 
 
 ### Thematic context
 
-- **Angle 1 — Do Re Mi came from India**: The seven-note solfège system used in every Western music school today derives from *sa-ri-ga-ma-pa-dha-ni*, documented in the Sāma Veda before 1000 BCE.
+- **Angle 1 — The seven notes**: Both the Indian *sa-ri-ga-ma-pa-dha-ni* and Western solfège Do-Re-Mi share the same seven-pitch structure, documented in the Sāma Veda before 1000 BCE. A possible line of transmission via Arabic intermediaries has been proposed; the structural parallel is not in dispute.
 - **Angle 2 — The science of time-calibrated sound**: Each rāga specifies a time of day and season. The oldest documented system of environmental sound design.
 - **Angle 3 — The Living Memory angle**: The Sāma Veda is the purest example of oral transmission as technology — 3,000+ years of musical notation carried without writing.
 

@@ -50,7 +50,7 @@ The Mahābhārata describes Dvārakā as a city built by Kṛṣṇa after he de
 - **Takṣaśilā / Nālandā**: All three represent different types of ancient knowledge infrastructure — Dvārakā as capital city and port, the universities as academic centers
 - **Angkor Wat**: The Vaiṣṇava tradition that built Angkor traces directly to the Yadu lineage associated with Dvārakā; it is the same iconographic tradition translated to Southeast Asia
 
-Structures at 30–70 meters depth in the Gulf of Khambhat match the Bhāgavatam's description of Dvārakā. The textual description and the archaeological record are here.
+Structures at 3–6 meters depth off the coast match the Bhāgavatam's description of Dvārakā. The textual description and the archaeological record are here.
 
 <details>
 <summary>Go deeper</summary>
