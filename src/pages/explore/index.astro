@@ -688,25 +688,28 @@ function collectionColor(col) {
 
 function initConstellation() {
   if (constelReady) return;
+  constelReady = true;
   const stage = document.getElementById('constel-stage');
   const svg   = document.getElementById('constel-svg');
-  if (!stage || !svg) return;
-  constelReady = true;
+  if (!stage || !svg) { constelReady = false; return; }
 
-  // Wait one frame so layout is calculated (offsetWidth is reliable)
-  requestAnimationFrame(() => {
+  function run() {
     const start = allTopics[Math.floor(Math.random() * allTopics.length)];
     renderConstellation(start, stage, svg);
-  });
+  }
+
+  // Give browser two frames to lay out after removing hidden attr
+  requestAnimationFrame(() => requestAnimationFrame(run));
 }
 
 function renderConstellation(center, stage, svg) {
-  // Clear
   stage.innerHTML = '';
   svg.innerHTML = '';
 
-  const W = stage.offsetWidth  || 800;
-  const H = stage.offsetHeight || 520;
+  // Measure; fall back to parent or hardcoded size
+  const wrap = stage.parentElement;
+  const W = stage.offsetWidth || wrap?.offsetWidth || 820;
+  const H = stage.offsetHeight || wrap?.offsetHeight || 520;
   const cx = W / 2, cy = H / 2;
 
   // Resolve satellite topics from connections
