@@ -74,10 +74,14 @@ const allTopics = [
         </div>
       </div>
 
+      <div class="explore-statsbar">
+        <span class="explore-stats" id="explore-stats"></span>
+        <button class="read-reset" id="read-reset" hidden>Clear progress</button>
+      </div>
+
       <div class="read-bar" id="read-bar" hidden>
         <span class="read-label">Already read:</span>
         <div class="read-chips" id="read-chips"></div>
-        <button class="read-reset" id="read-reset">Reset</button>
       </div>
 
       <section class="topic-section" id="disciplines" data-section="disciplines">
@@ -295,7 +299,8 @@ const allTopics = [
 .wf-toggle.active { background: var(--accent); border-color: var(--accent); color: #0d0c0a; font-weight: 600; }
 .chip-count { font-size: 0.68rem; opacity: 0.6; font-weight: 400; }
 
-.explore-stats { color: var(--muted); font-size: 0.85rem; margin-top: 1rem; margin-bottom: 1.5rem; }
+.explore-statsbar { display: flex; align-items: center; gap: 1.25rem; margin-top: 1rem; margin-bottom: 1.5rem; }
+.explore-stats { color: var(--muted); font-size: 0.85rem; }
 .topic-section { margin-bottom: 4rem; }
 .topic-section[hidden] { display: none; }
 .section-heading { font-family: var(--font-serif); font-size: var(--text-section); color: var(--ink); margin-bottom: 1.25rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
@@ -683,6 +688,8 @@ function render() {
       ? `${visible} of ${totalAll} topics match "${state.search}"`
       : readCount > 0 ? `${totalAll} topics · ${readCount} read` : `${totalAll} topics`;
   }
+  const resetBtn = document.getElementById('read-reset') as HTMLButtonElement | null;
+  if (resetBtn) resetBtn.hidden = readCount === 0;
 
   const readBar = document.getElementById('read-bar');
   if (readBar) readBar.hidden = true;
@@ -727,7 +734,12 @@ document.getElementById('filters')?.addEventListener('click', e => {
   }
   render();
 });
-document.getElementById('read-reset')?.addEventListener('click', () => { readSet.clear(); saveRead(readSet); render(); });
+document.getElementById('read-reset')?.addEventListener('click', () => {
+  readSet.clear();
+  saveRead(readSet);
+  try { localStorage.removeItem('vw_journey'); } catch {}
+  render();
+});
 
 buildTypeFilters();
 render();

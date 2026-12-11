@@ -37,11 +37,25 @@ import Base from '../layouts/Base.astro';
     <h2>Contact</h2>
     <p>Editorial correspondence: <a href="mailto:jaganat@mail.com">jaganat@mail.com</a></p>
 
+    <h2>Your data</h2>
+    <p>This site stores two things in your browser: which articles you have read, and whether a guided journey is in progress. Nothing is sent to any server. No account, no tracking, no cookies beyond what your browser sets locally.</p>
+    <p>To clear your reading history and any active journey: <button id="about-reset" class="about-reset-btn">Clear my progress</button></p>
+
     <p class="about-legal">© 2026 The Vedic World. Content is published for educational and cultural purposes. Primary text quotations are attributed to their source editions. Images are credited where they appear.</p>
 
   </section>
 
 </article>
+
+<script>
+document.getElementById('about-reset')?.addEventListener('click', () => {
+  try { localStorage.removeItem('vw_read'); } catch {}
+  try { localStorage.removeItem('vw_journey'); } catch {}
+  try { localStorage.removeItem('vw_support_seen'); } catch {}
+  const btn = document.getElementById('about-reset') as HTMLButtonElement | null;
+  if (btn) { btn.textContent = 'Done — progress cleared'; btn.disabled = true; }
+});
+</script>
 
 </Base>
 
@@ -89,6 +103,17 @@ import Base from '../layouts/Base.astro';
 .about-body a:hover {
   text-decoration: underline;
 }
+.about-reset-btn {
+  background: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 3px;
+  color: var(--muted);
+  font-size: 0.875rem;
+  padding: 0.25rem 0.75rem;
+  cursor: pointer;
+  transition: color 120ms, border-color 120ms;
+}
+.about-reset-btn:hover { color: var(--accent); border-color: var(--accent); }
 .about-legal {
   margin-top: 3rem;
   padding-top: 1.5rem;
