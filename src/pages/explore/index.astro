@@ -15,12 +15,12 @@ dialogues.sort(sortByName);
 
 const total = places.length + disciplines.length + people.length + dialogues.length;
 
-// All topics for bubbles + journey
+// All topics for bubbles + journey (connections are plain IDs, resolved at runtime)
 const allTopics = [
-  ...disciplines.map(d => ({ id: `discipline-${d.data.id}`, url: `/discipline/${d.data.id}`, name: d.data.name, tagline: d.data.tagline, collection: 'disciplines', connections: (d.data.connections ?? []).map((c: string) => `discipline-${c}`) })),
-  ...places.map(p => ({ id: `place-${p.data.id}`, url: `/place/${p.data.id}`, name: p.data.name, tagline: p.data.tagline, collection: 'places', connections: (p.data.connections ?? []).map((c: string) => `place-${c}`) })),
-  ...people.map(p => ({ id: `person-${p.data.id}`, url: `/person/${p.data.id}`, name: p.data.name, tagline: p.data.tagline, collection: 'people', connections: (p.data.connections ?? []).map((c: string) => `person-${c}`) })),
-  ...dialogues.map(d => ({ id: `dialogue-${d.data.id}`, url: `/dialogue/${d.data.id}`, name: d.data.name, tagline: d.data.tagline, collection: 'dialogues', connections: (d.data.connections ?? []).map((c: string) => `dialogue-${c}`) })),
+  ...disciplines.map(d => ({ id: `discipline-${d.data.id}`, url: `/discipline/${d.data.id}`, name: d.data.name, tagline: d.data.tagline, collection: 'disciplines', connections: d.data.connections ?? [] })),
+  ...places.map(p => ({ id: `place-${p.data.id}`, url: `/place/${p.data.id}`, name: p.data.name, tagline: p.data.tagline, collection: 'places', connections: p.data.connections ?? [] })),
+  ...people.map(p => ({ id: `person-${p.data.id}`, url: `/person/${p.data.id}`, name: p.data.name, tagline: p.data.tagline, collection: 'people', connections: p.data.connections ?? [] })),
+  ...dialogues.map(d => ({ id: `dialogue-${d.data.id}`, url: `/dialogue/${d.data.id}`, name: d.data.name, tagline: d.data.tagline, collection: 'dialogues', connections: d.data.connections ?? [] })),
 ];
 ---
 
@@ -688,14 +688,16 @@ function collectionColor(col) {
 
 function initConstellation() {
   if (constelReady) return;
-  constelReady = true;
   const stage = document.getElementById('constel-stage');
   const svg   = document.getElementById('constel-svg');
   if (!stage || !svg) return;
+  constelReady = true;
 
-  // Pick a random starting topic
-  const start = allTopics[Math.floor(Math.random() * allTopics.length)];
-  renderConstellation(start, stage, svg);
+  // Wait one frame so layout is calculated (offsetWidth is reliable)
+  requestAnimationFrame(() => {
+    const start = allTopics[Math.floor(Math.random() * allTopics.length)];
+    renderConstellation(start, stage, svg);
+  });
 }
 
 function renderConstellation(center, stage, svg) {
