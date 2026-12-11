@@ -11,6 +11,7 @@ connections: ["sulbasutras", "kerala-school"]
 vedabase_refs: []
 tagline: "Every number you have ever written uses a system invented in India."
 image: /images/topics/decimal-system.jpg
+image_position: center 20%
 draft: false
 ---
 

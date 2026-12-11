@@ -11,6 +11,7 @@ connections: [grammar, logic, oral-tradition, sanskrit-etymology, consciousness]
 vedabase_refs: ["CC Madhya 17.96", "SB 1.1.7"]
 tagline: "How do you know what a text means? Jaimini asked the question 2,300 years ago — and built a formal system to answer it."
 image: /images/topics/mimamsa.jpg
+image_position: center top
 draft: false
 ---
 
