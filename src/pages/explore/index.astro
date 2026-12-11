@@ -620,7 +620,7 @@ let currentMode = localStorage.getItem(MODE_KEY) || 'browse';
 
 function activateMode(mode) {
   currentMode = mode;
-  localStorage.setItem(MODE_KEY, mode);
+  if (mode !== 'bubbles') localStorage.setItem(MODE_KEY, mode);
   Object.entries(modes).forEach(([k, el]) => { if (el) el.hidden = k !== mode; });
   modeBtns.forEach(btn => {
     btn.classList.toggle('active', btn.dataset.mode === mode);
