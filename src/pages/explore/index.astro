@@ -44,16 +44,12 @@ const allTopics = [
 
     <!-- ── MODE: BROWSE ─────────────────────────────────────────────── -->
     <div id="mode-browse">
-      <header class="explore-head">
-        <p class="explore-sub">The Vedic knowledge system — {total} topics</p>
-      </header>
-
       <div class="explore-search">
         <input type="search" id="topic-search" placeholder="Search topics…" autocomplete="off" aria-label="Search topics" />
       </div>
 
       <div class="filters" id="filters">
-        <div class="filter-row" role="group" aria-label="Collection">
+        <div class="filter-row" role="group" aria-label="Filter">
           <button class="filter-chip active" data-filter="collection" data-value="all">
             All <span class="chip-count"></span>
           </button>
@@ -72,20 +68,11 @@ const allTopics = [
           <button class="filter-chip" data-filter="collection" data-value="questions">
             Philosophy <span class="chip-count"></span>
           </button>
-        </div>
-        <div class="filter-row type-row">
-          <div class="type-select-wrap">
-            <select id="type-select" class="type-select" aria-label="Filter by topic type">
-              <option value="">All topics</option>
-            </select>
-          </div>
           <button class="wf-toggle" id="wf-toggle" data-filter="worldfirst" data-value="true">
             ★ World Firsts <span class="chip-count" id="wf-count"></span>
           </button>
         </div>
       </div>
-
-      <p class="explore-stats" id="explore-stats">{total} topics · {places.length} places · {disciplines.length} disciplines · {people.length} people · {dialogues.length} dialogues · {philosophyQuestions.length} philosophy</p>
 
       <div class="read-bar" id="read-bar" hidden>
         <span class="read-label">Already read:</span>
