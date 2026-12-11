@@ -16,6 +16,17 @@ draft: false
 
 # New York, 1966
 
+## The sound
+
+This is what it sounded like. The original 1966 recording — made in a New York studio weeks after the Tompkins Square kirtan, with the same group.
+
+<figure class="audio-figure">
+  <audio controls preload="none" style="width:100%;max-width:36rem;">
+    <source src="https://prabhupada-books.de/hare-krsna-mantra/Prabhupada-Hare-Krishna-Kirtan.mp3" type="audio/mpeg">
+  </audio>
+  <figcaption>Hare Kṛṣṇa mantra chant · New York, 1966 · 15 min</figcaption>
+</figure>
+
 ## The moment
 
 On October 9, 1966, in Tompkins Square Park in Manhattan's East Village, a seventy-year-old Indian monk named A.C. Bhaktivedanta Swami sat beneath a large elm tree and began chanting the Hare Kṛṣṇa mantra — a sixteen-word Sanskrit phrase drawn from the Upaniṣads and the Kali-santaraṇa Upaniṣad — accompanied by a small group of American followers on drums and hand cymbals.
