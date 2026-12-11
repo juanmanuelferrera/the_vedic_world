@@ -13,6 +13,7 @@ connections: [vedanta, oral-tradition, grammar, samkhya]
 vedabase_refs: ["Iso 1", "SB 1.1.1"]
 tagline: "108 texts. One question. What is the self? The Upaniṣads posed it in 800 BCE. Philosophy has not answered it since."
 draft: false
+image: /images/topics/upanishads.jpg
 ---
 
 # Upaniṣads — The End of the Veda and the Beginning of Philosophy

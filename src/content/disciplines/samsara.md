@@ -11,6 +11,7 @@ connections: [karma, vedanta, cosmology, samkhya-cosmology]
 vedabase_refs: ["BG 15.7", "SB 11.9.17"]
 tagline: "The wheel of birth and death: Vedic civilization mapped it in 800 BCE. Pythagoras borrowed the outline 300 years later."
 draft: false
+image: /images/topics/samsara.jpg
 ---
 
 # Saṃsāra — The Architecture of Rebirth
