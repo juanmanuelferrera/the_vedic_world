@@ -63,3 +63,37 @@ Robert Sewell's *A Forgotten Empire* (1900) brought Nunes's and Paes's Portugues
 ## UNESCO status
 
 World Heritage Site: 1986. Major archaeological excavations by the Archaeological Survey of India from 1976 onward have progressively uncovered the royal enclosure, the water supply system, and the market areas.
+
+Half a million people lived here. Six months of burning. 1,600 monuments survived. The question Hampi asks is not what was lost — but what was considered worth building in the first place.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
+
+The *Vijayanagara* period produced a remarkable body of Telugu and Kannada court literature under royal patronage. Kṛṣṇadevarāya himself wrote *Āmuktamālyada* ("She Who Wears the Garland She Has Woven"), a Telugu poem considered one of the five great works of Telugu literature — written by an emperor at the height of his power, on the subject of devotion.
+
+The temple inscriptions at Hampi — over 300 documented at the Viṭṭhala and Virūpākṣa temple complexes — record land grants, festival schedules, and the salaries of temple functionaries. They are administrative documents, not devotional texts, and they describe an economy in which the temple was the primary employer, landlord, and distributor of food across the region.
+
+### The musical pillars — acoustic analysis
+
+The 56 musical pillars of the Viṭṭhala Temple (*sārangī-stambha*) are each carved from a single piece of granite. When struck, each pillar produces a distinct pitch. Structural engineers and acousticians from the Archaeological Survey of India have not been able to identify how the acoustic properties were engineered into solid stone — the variation in tone does not correlate with measurable differences in pillar dimensions or density.
+
+The British, investigating in the colonial period, cut two pillars in half to find hollow chambers inside. No chambers were found. The pillars were solid stone with controlled acoustic properties.
+
+### The scale question — primary sources
+
+Abdur Razzaq (1443), Domingo Paes (c. 1520), and Fernão Nunes (c. 1535) are the three main Western primary sources. All describe a city of extraordinary scale:
+
+- Paes: "It is the best-provided city in the world... Everything necessary for life is very abundant."
+- Nunes, on the army: "1,100,000 foot soldiers, 32,000 cavalry, 551 elephants."
+
+These numbers should be read as expressions of overwhelming scale rather than precise census data, but the independent convergence of three sources from different countries over 90 years strengthens the core claim: Hampi at its peak was one of the largest and wealthiest cities in the world.
+
+### Sources
+
+- Fernão Nunes and Domingo Paes, *Vijayanagara: Narrative of Paes and Nunes*, trans. R. Sewell (1900) — primary Western sources
+- Robert Sewell, *A Forgotten Empire* (1900) — the work that reintroduced Hampi to English scholarship
+- George Michell, *Hampi* (1994) — archaeological survey with detailed architectural analysis
+
+</details>

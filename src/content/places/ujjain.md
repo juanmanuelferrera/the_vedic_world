@@ -55,3 +55,38 @@ One of the 12 *jyotirliṅgas* — temples of Śiva considered most sacred in th
 ## Kumbh Mela
 
 Every 12 years, Ujjain hosts the Siṃhastha Kumbh Mela — the largest periodic human gathering in world history. The 2016 Siṃhastha drew an estimated 75 million visitors over 30 days.
+
+Ujjain is simultaneously a prime meridian, the city of Kālidāsa, and a site of a gathering larger than any event in Western history. It has held all three roles at once for fifteen centuries.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
+
+Āryabhaṭa's *Āryabhaṭīya* (499 CE), composed when he was 23 years old, opens with an invocation and immediately establishes Ujjain as the reference meridian:
+
+> *laṅkā-ujjayinī-rohitaka-sthānake* — "at Laṅkā, Ujjayinī, Rohitaka" — the three meridian cities of classical Indian geography.
+
+Varāhamihira's *Bṛhajjātaka* and *Pañca-siddhāntikā*, both composed at Ujjain in the 6th century CE, synthesise five competing astronomical traditions (*siddhāntas*) into a comparative analysis — the first systematic comparison of astronomical schools in any culture. Varāhamihira was explicit about his method: he compared results, noted discrepancies, and indicated which system gave the most accurate predictions.
+
+Brahmagupta's *Brāhmasphuṭasiddhānta* (628 CE), composed at Bhillamāla (now Bhinmal, Rajasthan) but using Ujjain as its meridian, contains the first rigorous statement of arithmetic rules for zero: zero minus zero equals zero; a negative number minus a negative number follows sign rules; and — the step that troubled even Brahmagupta — division by zero. He acknowledged the problem rather than avoiding it.
+
+### The *Meghadūta* of Kālidāsa
+
+The poem is a message sent by a *yakṣa* (nature spirit) via a monsoon cloud from exile in central India to his wife in the Himalayas. The route passes through Ujjain — and the description of the city is the most detailed in the poem:
+
+> *vastu-sthitaṃ tat priyam āśu draṣṭuṃ* — the cloud is urged to pause over Ujjain before proceeding north.
+
+Kālidāsa describes the city's streets, its women, its river, and the sound of the temple bells. The description has the quality of local knowledge — a poet writing about a city he lived in, not one he imagined.
+
+### Technical background — zero longitude
+
+Ujjain lies at approximately 75.78° East longitude. The Vedic astronomers chose it on geographic grounds — roughly the longitudinal center of the Indian subcontinent — and maintained the convention across competing schools. When Arab astronomers translated Indian astronomical texts in the 8th–9th centuries CE, they adopted the Ujjain meridian in their own calculations, calling it the *qubba al-arḍ* (dome of the earth). It remained in use in Islamic astronomy until the adoption of European standards.
+
+### Sources
+
+- Kim Plofker, *Mathematics in India* (2009) — definitive history of Indian mathematics
+- David Pingree, *Census of the Exact Sciences in Sanskrit* (1970–1994) — catalogue of Sanskrit astronomical texts
+- Wendy Doniger, *The Hindus: An Alternative History* (2009) — chapter on the Gupta period
+
+</details>

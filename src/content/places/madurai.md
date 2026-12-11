@@ -63,3 +63,32 @@ The temple complex functions as a city within a city — the original urban plan
 ## Tamil as classical language
 
 Tamil is officially recognised by the Government of India as a Classical Language (2004), the oldest Dravidian language with this status. The classical period — 300 BCE to 700 CE — produced a literary tradition entirely independent of Sanskrit influence in its origins, demonstrating that the Vedic civilisation's drive toward systematic knowledge was not confined to Sanskrit-speaking cultures.
+
+Two independent grammars of comparable sophistication — Pāṇini's *Aṣṭādhyāyī* in Sanskrit and the *Tolkāppiyam* in Tamil — emerged in the same subcontinent within a century of each other. The story of Madurai is partly the story of what that means.
+
+<details>
+<summary>Go deeper</summary>
+
+### In the texts
+
+The *Tolkāppiyam*'s third section, *Poruḷatikāram*, analyzes poetry not by form but by emotional landscape (*tiṇai*) — classifying poems according to the five geographical settings that correspond to five emotional registers: mountains (love's union), forests (waiting), farmland (infidelity), seacoast (separation), wasteland (patient waiting). This is a system of meaning-making as sophisticated as anything in Aristotle's *Poetics*, and it precedes most Western literary theory by centuries.
+
+The *Tirukkuṟaḷ* of Tiruvaḷḷuvar organises 1,330 couplets (*kuṟaḷ*) into three books — Virtue (*Aṟam*), Wealth (*Poruḷ*), Love (*Inbam*) — reflecting the same tripartite structure found in Sanskrit *dharmaśāstra* (the three *puruṣārthas*: dharma, artha, kāma). The parallel suggests not derivation but convergence: two traditions independently arriving at a framework for human life through systematic reflection.
+
+### The Sangam corpus — scale and structure
+
+The surviving Third Sangam texts — edited by U.V. Svāminātaiyar beginning in 1887, after the manuscripts had been lost to general scholarship for centuries — comprise:
+
+- **Eight Anthologies** (*Eṭṭuttokai*): collected poems, 300 BCE–300 CE
+- **Ten Idylls** (*Pattuppāṭṭu*): longer narrative poems
+- **18 Minor Works** (*Patiṉeṇkīḻkaṇakku*): ethical and gnomic literature, including the *Tirukkuṟaḷ*
+
+The total body of identified Sangam poets is 473 — a named authorship far more extensive than anything surviving from classical Greece or Rome's equivalent period. Many poets are women.
+
+### Sources
+
+- Kamil Zvelebil, *The Smile of Murugan: On Tamil Literature of South India* (1973) — standard academic overview
+- A.K. Ramanujan, *Poems of Love and War* (1985) — Sangam poetry in English translation
+- George Hart, *The Poems of Ancient Tamil* (1975) — analysis of the Sangam tradition
+
+</details>
