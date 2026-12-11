@@ -17,10 +17,10 @@ const total = places.length + disciplines.length + people.length + dialogues.len
 
 // All topics for bubbles + journey
 const allTopics = [
-  ...disciplines.map(d => ({ id: `discipline-${d.data.id}`, url: `/discipline/${d.data.id}`, name: d.data.name, tagline: d.data.tagline, collection: 'disciplines' })),
-  ...places.map(p => ({ id: `place-${p.data.id}`, url: `/place/${p.data.id}`, name: p.data.name, tagline: p.data.tagline, collection: 'places' })),
-  ...people.map(p => ({ id: `person-${p.data.id}`, url: `/person/${p.data.id}`, name: p.data.name, tagline: p.data.tagline, collection: 'people' })),
-  ...dialogues.map(d => ({ id: `dialogue-${d.data.id}`, url: `/dialogue/${d.data.id}`, name: d.data.name, tagline: d.data.tagline, collection: 'dialogues' })),
+  ...disciplines.map(d => ({ id: `discipline-${d.data.id}`, url: `/discipline/${d.data.id}`, name: d.data.name, tagline: d.data.tagline, collection: 'disciplines', connections: (d.data.connections ?? []).map((c: string) => `discipline-${c}`) })),
+  ...places.map(p => ({ id: `place-${p.data.id}`, url: `/place/${p.data.id}`, name: p.data.name, tagline: p.data.tagline, collection: 'places', connections: (p.data.connections ?? []).map((c: string) => `place-${c}`) })),
+  ...people.map(p => ({ id: `person-${p.data.id}`, url: `/person/${p.data.id}`, name: p.data.name, tagline: p.data.tagline, collection: 'people', connections: (p.data.connections ?? []).map((c: string) => `person-${c}`) })),
+  ...dialogues.map(d => ({ id: `dialogue-${d.data.id}`, url: `/dialogue/${d.data.id}`, name: d.data.name, tagline: d.data.tagline, collection: 'dialogues', connections: (d.data.connections ?? []).map((c: string) => `dialogue-${c}`) })),
 ];
 ---
 
@@ -147,35 +147,19 @@ const allTopics = [
     <div id="mode-bubbles" hidden>
       <header class="explore-head">
         <h1 class="serif explore-title">Discover</h1>
-        <p class="explore-sub">Click anything that catches your eye</p>
+        <p class="explore-sub" id="constel-hint">Click any topic to explore its connections</p>
       </header>
-      <div class="bubble-filters" id="bubble-filters">
-        <button class="bfilter active" data-col="all">All</button>
-        <button class="bfilter" data-col="disciplines">Disciplines</button>
-        <button class="bfilter" data-col="places">Places</button>
-        <button class="bfilter" data-col="people">People</button>
-        <button class="bfilter" data-col="dialogues">Dialogues</button>
+      <!-- Constellation canvas -->
+      <div class="constel-wrap" id="constel-wrap">
+        <svg class="constel-svg" id="constel-svg" aria-hidden="true"></svg>
+        <div class="constel-stage" id="constel-stage"></div>
       </div>
-      <div class="bubble-stage" id="bubble-stage" aria-label="Topic bubbles">
-        {allTopics.map((topic, i) => {
-          const sizes = [80, 92, 100, 88, 96];
-          const sz = sizes[i % sizes.length];
-          const dur = (3.5 + (i % 7) * 0.5).toFixed(1);
-          const delay = -((i * 1.3) % 8).toFixed(1);
-          return (
-            <a
-              href={topic.url}
-              class={`bubble bubble--${topic.collection}`}
-              data-collection={topic.collection}
-              data-tagline={topic.tagline}
-              style={`width:${sz}px;height:${sz}px;animation-duration:${dur}s;animation-delay:${delay}s`}
-            >
-              <span class="bubble-name">{topic.name}</span>
-            </a>
-          );
-        })}
+      <!-- Info panel under canvas -->
+      <div class="constel-info" id="constel-info" hidden>
+        <div class="ci-name" id="ci-name"></div>
+        <div class="ci-tagline" id="ci-tagline"></div>
+        <a class="ci-link" id="ci-link" href="#">Read more →</a>
       </div>
-      <div class="bubble-tooltip" id="bubble-tooltip" hidden></div>
     </div>
 
     <!-- ── MODE: JOURNEY ────────────────────────────────────────────── -->
@@ -340,62 +324,109 @@ const allTopics = [
 .read-reset:hover { color: var(--accent); border-color: var(--accent); }
 .no-results { color: var(--muted); text-align: center; padding: 3rem 0; font-size: 1rem; }
 
-/* ── Bubble mode ───────────────────────────────────────────────────────────── */
-.bubble-filters {
-  display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem;
+/* ── Discover / Constellation mode ─────────────────────────────────────────── */
+.constel-wrap {
+  position: relative;
+  width: 100%;
+  height: 520px;
+  margin: 1rem 0;
+  overflow: hidden;
+  border-radius: 12px;
+  background: radial-gradient(ellipse at center, #16130e 0%, #0d0c0a 70%);
 }
-.bfilter {
-  padding: 0.35rem 0.9rem; border: 1px solid var(--line); border-radius: 20px;
-  background: none; color: var(--muted); font-size: 0.8rem; font-family: var(--font-sans);
-  cursor: pointer; transition: all 140ms;
-}
-.bfilter:hover { border-color: var(--accent); color: var(--accent); }
-.bfilter.active { background: var(--accent); border-color: var(--accent); color: #0d0c0a; font-weight: 600; }
 
-.bubble-stage {
+.constel-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.constel-stage {
+  position: absolute;
+  inset: 0;
+}
+
+/* Constellation nodes */
+.cnode {
+  position: absolute;
   display: flex;
-  flex-wrap: wrap;
-  gap: 14px;
-  justify-content: flex-start;
-  align-items: flex-start;
-  padding: 1rem 0 3rem;
-  min-height: 400px;
-}
-
-.bubble {
-  display: inline-flex;
   align-items: center;
   justify-content: center;
   text-align: center;
   border-radius: 50%;
   cursor: pointer;
   text-decoration: none;
-  flex-shrink: 0;
-  transition: transform 220ms ease, box-shadow 220ms ease;
-  animation: float linear infinite;
-  padding: 0.65rem;
+  transition: left 500ms cubic-bezier(.4,0,.2,1),
+              top  500ms cubic-bezier(.4,0,.2,1),
+              width 500ms cubic-bezier(.4,0,.2,1),
+              height 500ms cubic-bezier(.4,0,.2,1),
+              opacity 400ms ease,
+              transform 200ms ease;
+  transform: translate(-50%, -50%);
+  padding: 0.6rem;
   line-height: 1.2;
+  user-select: none;
 }
-.bubble:hover {
-  transform: scale(1.12);
-  z-index: 10;
-  box-shadow: 0 0 24px rgba(200,146,58,0.35);
-}
-.bubble[data-hidden="true"] { display: none; }
+.cnode:hover { transform: translate(-50%, -50%) scale(1.08); }
+.cnode.is-center { cursor: default; }
+.cnode.is-center:hover { transform: translate(-50%, -50%); }
+.cnode.is-bg { opacity: 0.22; cursor: pointer; }
+.cnode.is-bg:hover { opacity: 0.55; }
 
-.bubble--disciplines { background: rgba(200,146,58,0.18); border: 1.5px solid rgba(200,146,58,0.5); color: #e8b46a; }
-.bubble--places     { background: rgba(74,127,165,0.18); border: 1.5px solid rgba(74,127,165,0.5); color: #7ab3d4; }
-.bubble--people     { background: rgba(90,154,106,0.18); border: 1.5px solid rgba(90,154,106,0.5); color: #8ec9a0; }
-.bubble--dialogues  { background: rgba(138,106,154,0.18); border: 1.5px solid rgba(138,106,154,0.5); color: #b89ac8; }
+.cnode--disciplines { background: #c8923a; color: #0d0c0a; }
+.cnode--places      { background: #1e5c82; color: #d4eaf7; }
+.cnode--people      { background: #1e5c38; color: #c8f0d8; }
+.cnode--dialogues   { background: #4a2d6a; color: #d8c8f0; }
 
-.bubble-name {
+.cnode-name {
   font-family: var(--font-serif);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   font-weight: 500;
   pointer-events: none;
   display: block;
 }
+.cnode.is-center .cnode-name { font-size: 0.95rem; }
+.cnode.is-satellite .cnode-name { font-size: 0.72rem; }
 
+/* SVG connection lines */
+.constel-line {
+  stroke: rgba(200,146,58,0.3);
+  stroke-width: 1;
+  stroke-dasharray: 4 4;
+}
+
+/* Info panel */
+.constel-info {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: 1rem 0 2rem;
+  border-top: 1px solid var(--line);
+  margin-top: 0.5rem;
+}
+.ci-name {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--ink);
+}
+.ci-tagline {
+  font-size: 0.88rem;
+  color: var(--body);
+  flex: 1;
+}
+.ci-link {
+  font-size: 0.85rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.ci-link:hover { text-decoration: underline; }
+
+/* keep tooltip for other uses */
 .bubble-tooltip {
   position: fixed;
   z-index: 100;
@@ -635,47 +666,147 @@ document.getElementById('read-reset')?.addEventListener('click', () => { readSet
 buildTypeFilters();
 render();
 
-// ── BUBBLES mode ───────────────────────────────────────────────────────────
-// Bubbles are rendered server-side — only filters and tooltip need JS
-let bubblesReady = false;
+// ── DISCOVER / Constellation mode ──────────────────────────────────────────
+let constelReady = false;
+// Build lookup map id → topic
+const topicMap = {};
+allTopics.forEach(t => { topicMap[t.id] = t; });
 
-function initBubbles() {
-  if (bubblesReady) return;
-  bubblesReady = true;
+// Resolve a connection id (plain or prefixed) to a topic
+function resolveTopic(rawId) {
+  if (topicMap[rawId]) return topicMap[rawId];
+  const prefixes = ['discipline-', 'place-', 'person-', 'dialogue-'];
+  for (const p of prefixes) {
+    if (topicMap[p + rawId]) return topicMap[p + rawId];
+  }
+  return null;
+}
 
-  const stage = document.getElementById('bubble-stage');
-  const tooltip = document.getElementById('bubble-tooltip');
-  if (!stage) return;
+function collectionColor(col) {
+  return { disciplines: '#c8923a', places: '#1e5c82', people: '#1e5c38', dialogues: '#4a2d6a' }[col] || '#555';
+}
 
-  // Tooltip on hover
-  if (tooltip) {
-    stage.addEventListener('mouseover', e => {
-      const b = e.target.closest('.bubble');
-      if (!b) return;
-      tooltip.textContent = b.dataset.tagline || '';
-      tooltip.hidden = false;
-    });
-    stage.addEventListener('mousemove', e => {
-      if (tooltip.hidden) return;
-      tooltip.style.left = `${e.clientX + 14}px`;
-      tooltip.style.top  = `${e.clientY - 10}px`;
-    });
-    stage.addEventListener('mouseout', e => {
-      if (!e.target.closest('.bubble')) tooltip.hidden = true;
-    });
+function initConstellation() {
+  if (constelReady) return;
+  constelReady = true;
+  const stage = document.getElementById('constel-stage');
+  const svg   = document.getElementById('constel-svg');
+  if (!stage || !svg) return;
+
+  // Pick a random starting topic
+  const start = allTopics[Math.floor(Math.random() * allTopics.length)];
+  renderConstellation(start, stage, svg);
+}
+
+function renderConstellation(center, stage, svg) {
+  // Clear
+  stage.innerHTML = '';
+  svg.innerHTML = '';
+
+  const W = stage.offsetWidth  || 800;
+  const H = stage.offsetHeight || 520;
+  const cx = W / 2, cy = H / 2;
+
+  // Resolve satellite topics from connections
+  const rawConns = center.connections || [];
+  const satellites = rawConns
+    .map(c => resolveTopic(c))
+    .filter(Boolean)
+    .slice(0, 8); // max 8 satellites
+
+  // If no connections, pick random neighbours from same collection
+  if (satellites.length === 0) {
+    const pool = allTopics.filter(t => t.collection === center.collection && t.id !== center.id);
+    for (let i = 0; i < Math.min(5, pool.length); i++) satellites.push(pool[i]);
   }
 
-  // Filters
-  document.querySelectorAll('.bfilter').forEach(btn => {
-    btn.addEventListener('click', () => {
-      const col = btn.dataset.col;
-      document.querySelectorAll('.bfilter').forEach(b => b.classList.toggle('active', b === btn));
-      document.querySelectorAll('.bubble').forEach(b => {
-        b.dataset.hidden = (col !== 'all' && b.dataset.collection !== col) ? 'true' : 'false';
+  // Background nodes (all others, faded)
+  const bgTopics = allTopics
+    .filter(t => t.id !== center.id && !satellites.find(s => s.id === t.id))
+    .sort(() => Math.random() - 0.5)
+    .slice(0, 30);
+
+  function makeNode(topic, role, x, y, size) {
+    const el = document.createElement('div');
+    el.className = `cnode cnode--${topic.collection} is-${role}`;
+    el.style.left   = `${x}px`;
+    el.style.top    = `${y}px`;
+    el.style.width  = `${size}px`;
+    el.style.height = `${size}px`;
+    const span = document.createElement('span');
+    span.className = 'cnode-name';
+    span.textContent = topic.name;
+    el.appendChild(span);
+    if (role !== 'center') {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        renderConstellation(topic, stage, svg);
+        updateInfo(topic);
       });
-    });
+    } else {
+      el.style.cursor = 'default';
+    }
+    stage.appendChild(el);
+    return el;
+  }
+
+  // Draw SVG line from center to satellite
+  function drawLine(x2, y2) {
+    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+    line.setAttribute('x1', cx); line.setAttribute('y1', cy);
+    line.setAttribute('x2', x2); line.setAttribute('y2', y2);
+    line.classList.add('constel-line');
+    svg.appendChild(line);
+  }
+
+  // Background nodes scattered randomly
+  bgTopics.forEach(t => {
+    let bx, by, attempts = 0;
+    do {
+      bx = 50 + Math.random() * (W - 100);
+      by = 50 + Math.random() * (H - 100);
+      attempts++;
+    } while (Math.hypot(bx - cx, by - cy) < 160 && attempts < 20);
+    makeNode(t, 'bg', bx, by, 52);
+  });
+
+  // Satellite nodes in a circle
+  const radius = Math.min(W, H) * 0.32;
+  satellites.forEach((t, i) => {
+    const angle = (2 * Math.PI * i / satellites.length) - Math.PI / 2;
+    const sx = cx + Math.cos(angle) * radius;
+    const sy = cy + Math.sin(angle) * radius;
+    drawLine(sx, sy);
+    makeNode(t, 'satellite', sx, sy, 80);
+  });
+
+  // Center node (last so it renders on top)
+  makeNode(center, 'center', cx, cy, 110);
+
+  // Update info panel
+  updateInfo(center);
+}
+
+function updateInfo(topic) {
+  const info    = document.getElementById('constel-info');
+  const ciName  = document.getElementById('ci-name');
+  const ciTag   = document.getElementById('ci-tagline');
+  const ciLink  = document.getElementById('ci-link');
+  const hint    = document.getElementById('constel-hint');
+  if (!info || !ciName || !ciTag || !ciLink) return;
+  ciName.textContent  = topic.name;
+  ciTag.textContent   = topic.tagline;
+  ciLink.href         = topic.url;
+  info.hidden = false;
+  if (hint) hint.textContent = 'Click any satellite to explore — or the center to open';
+  // Make center node clickable as a link
+  document.querySelectorAll('.cnode.is-center').forEach(el => {
+    el.style.cursor = 'pointer';
+    el.onclick = () => { window.location.href = topic.url; };
   });
 }
+
+function initBubbles() { initConstellation(); }
 
 // ── JOURNEY mode ───────────────────────────────────────────────────────────
 function renderJourneyActive() {
