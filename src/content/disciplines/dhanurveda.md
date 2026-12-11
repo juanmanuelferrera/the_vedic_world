@@ -17,9 +17,7 @@ connections:
   - political-philosophy
   - yoga
   - varna-system
-vedabase_refs:
-  - "BG 1.47"
-  - "BG 2.19"
+vedabase_refs: []
 tagline: "War as a science: the Vedic military tradition that codified the ethics of combat 3,000 years before the Geneva Convention."
 image: /images/topics/dhanurveda.jpg
 draft: false
@@ -71,12 +69,24 @@ The Bhagavad-gītā was spoken on the battlefield — a manual of archery that o
 <details>
 <summary>Go deeper</summary>
 
-### In the texts
+### The rules — in the source
 
-> "He who thinks that this [soul] is a slayer and he who thinks that this is slain — both of them are in ignorance, for the self neither slays nor is slain."
+The *Mahābhārata* (Bhīṣma Parva) states the conditions of *dharma-yuddha* explicitly. The following rules appear across Books 6 and 12:
+
+> "One should not slay a person who has fled, nor one who has surrendered, nor one whose hair is unbound — a signal of non-combat — nor one already engaged with another enemy, nor one whose bow has been broken."
 >
-> — *Bhagavad-gītā* 2.19
+> — *Mahābhārata*, Bhīṣma Parva
 
-The *Bhagavad-gītā* addresses its audience through the lens of Dhanurveda — Arjuna is a warrior in a specific military situation — and uses that context to open every question about action, duty, consciousness, and death. The military science is the hook; the philosophy is the content.
+> "Charioteers, flagbearers, drummers, and those who carry provisions are not to be attacked. When the sun has set, combat ceases."
+>
+> — *Mahābhārata*, Śānti Parva 95-96 (summary of the dharma-yuddha rules)
+
+### The weapons system — Agni Purāṇa
+
+Chapters 229–251 of the *Agni Purāṇa* constitute the most systematic extant text of Dhanurveda. Chapter 249 specifies the archer's stance (*sthāna*), grip (*graha*), and the moment of release (*mukti*) as a unified physical and mental discipline. The taxonomy of weapons occupies chapters 234–241: the five classes (mukta, amukta, muktāmukta, yantra-mukta, mantra-astra) with specific sub-entries for each.
+
+### Droṇācārya's test
+
+The *Mahābhārata* (Ādi Parva, "Droṇa's teaching") records one of the oldest documented training sequences in military history. Droṇa placed a wooden bird in a tree and asked each student what they saw before releasing the arrow. Each described the tree, the branch, the sky. Arjuna said: *only the eye of the bird*. The lesson encoded in the story — total concentration on the single point of action — became foundational to the martial arts traditions that trace lineage through this text.
 
 </details>
