@@ -20,14 +20,29 @@ draft: false
 
 Thousands of years before William James described a "stream of consciousness" or Freud mapped the unconscious, the Vedic tradition produced a systematic, layered model of the mind — not as metaphor, but as applied epistemology. The framework distinguishes at least five levels of inner experience: gross sensation, mental processing, discernment (intelligence), the ego-function, and pure awareness itself.
 
-## Historical facts
+## Five layers, not one mind
 
-- **Pañca-kośa** ("five sheaths"): the Taittirīya Upaniṣad (c. 700 BCE) describes five layers of the self — from the gross physical body (*annamaya*) to pure bliss-consciousness (*ānandamaya*). This is a systematic phenomenology, not a religious claim.
-- **Three states of consciousness**: The Māṇḍūkya Upaniṣad (12 verses) describes waking, dreaming, and deep sleep as three distinct modes of consciousness — and proposes a fourth, *turīya*, that underlies all three. Carl Jung's concept of the collective unconscious parallels the third and fourth states, though he arrived there 2,500 years later.
-- **BG 3.42**: The Bhagavad-gītā maps the faculties in hierarchical order — senses, mind, intelligence, self — and uses this map to explain how the senses override judgment and how to reverse that process. This is a cognitive science of agency.
-- **Yoga Sūtras of Patañjali** (c. 200 CE): 196 aphorisms that constitute a complete psychology of attention — how the mind moves, what stops it, what results from stopping it. Translated into 40+ languages; more editions than most Western psychological texts.
+Western psychology took two millennia to arrive at the idea that the mind has layers. Freud proposed the unconscious in 1899. The Taittirīya Upaniṣad described five nested layers of inner experience around 700 BCE — and did so with enough precision that each layer is named, defined, and assigned a function.
 
-The Bhagavad-gītā's statement about the nature of consciousness predates Descartes by 1,800 years.
+The model is called the **pañca-kośa** ("five sheaths"). From outside in:
+
+| Kośa | Literal meaning | What it covers |
+|---|---|---|
+| Annamaya | "made of food" | The physical body |
+| Prāṇamaya | "made of breath" | Vital energy, autonomic function |
+| Manomaya | "made of mind" | Sensory processing, emotion, memory |
+| Vijñānamaya | "made of discernment" | Intelligence, judgment, will |
+| Ānandamaya | "made of bliss" | Deep rest; experienced in dreamless sleep |
+
+Beyond all five is *ātman* — pure awareness — which the Upaniṣads describe not as another layer but as the witness of all layers. The Māṇḍūkya Upaniṣad (12 verses, among the shortest canonical texts) maps this further into four states: waking (*jāgrat*), dreaming (*svapna*), deep sleep (*suṣupti*), and a fourth, *turīya*, described as the ground from which the other three arise.
+
+## The Bhagavad-gītā as cognitive science
+
+The Bhagavad-gītā (c. 200 BCE–200 CE) contains a theory of agency built on the pañca-kośa framework. Chapter 3, verse 42 gives the hierarchy: *"indriyāṇi parāṇy āhur indriyebhyaḥ paraṁ manaḥ / manasas tu parā buddhir yo buddheḥ paratas tu saḥ"* — senses are superior to matter, mind is superior to senses, intelligence is superior to mind, and the self is superior to intelligence.
+
+The practical application follows immediately: if the senses override the intelligence (which the Gītā treats as the normal condition), the result is compulsive action. The corrective is not suppression but *reordering* — placing the intelligence in its proper relation to the senses. This is a cognitive model of behavior that Western psychology would not independently articulate until the 20th century.
+
+Descartes proposed "I think, therefore I am" in 1637 as the irreducible datum of experience. The Māṇḍūkya Upaniṣad had identified pure awareness — prior to thought — as the foundational datum approximately 2,300 years earlier.
 
 <details>
 <summary>Go deeper</summary>
@@ -39,5 +54,15 @@ The Bhagavad-gītā's statement about the nature of consciousness predates Desca
 
 > "The working senses are superior to dull matter; mind is higher than the senses; intelligence is still higher than the mind; and he [the soul] is even higher than the intelligence."
 — BG 3.42
+
+### The Yoga Sūtras as psychology of attention
+
+Patañjali's *Yoga Sūtras* (c. 200 CE) are 196 aphorisms that constitute a systematic psychology of attention — what the mind does, what disrupts it, what results from sustained concentration. Sūtra 1.2 defines the entire project: *"Yogaś citta-vṛtti-nirodhaḥ"* — yoga is the cessation of the fluctuations of consciousness. The sūtras then catalogue those fluctuations (*vṛttis*), identify their causes (*kleśas*), and prescribe specific practices for each.
+
+The taxonomy of mental disturbances (*pañca kleśa*: ignorance, ego, attachment, aversion, fear of death) maps closely onto modern cognitive-behavioral models — developed independently and 1,800 years earlier.
+
+### Jung and the fourth state
+
+Carl Jung corresponded with Indian scholars and explicitly noted the parallel between the Māṇḍūkya's *turīya* and what he called the collective unconscious — the layer of the mind that underlies individual experience and connects to something transpersonal. Jung acknowledged the Upaniṣadic sources; the encounter shaped his later psychology directly.
 
 </details>
