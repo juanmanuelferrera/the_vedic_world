@@ -13,6 +13,7 @@ works:
 vedabase_refs: []
 tagline: "The physicist who invented quantum wave mechanics read the Upaniṣads every day."
 image: /images/topics/schrodinger.jpg
+image_position: center bottom
 draft: false
 ---
 

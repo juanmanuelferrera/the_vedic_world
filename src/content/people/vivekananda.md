@@ -17,6 +17,7 @@ vedabase_refs: []
 tagline: "In 1893, he walked onto a stage in Chicago and introduced the Western world to the idea that the divine is within every human being."
 image_caption: "The Swami Vivekananda memorial at the Art Institute of Chicago, site of his 1893 address."
 image: "/images/topics/vivekananda.jpg"
+image_position: center bottom
 draft: false
 ---
 

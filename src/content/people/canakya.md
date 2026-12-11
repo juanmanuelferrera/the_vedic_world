@@ -10,6 +10,7 @@ works: ["Arthaśāstra", "Nīti-śāstra", "Cāṇakya Paṇḍita's maxims"]
 vedabase_refs: ["SB 9.22.44", "SB 1.9.1", "CC Ādi 7.133"]
 tagline: "Max Weber: 'Compared to Chanakya's Arthashastra, Machiavelli's Prince is harmless.' 1,800 years earlier, 15 times longer."
 image: /images/topics/canakya.jpg
+image_position: center bottom
 draft: false
 ---
 

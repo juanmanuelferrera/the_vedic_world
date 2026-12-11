@@ -10,6 +10,7 @@ works: ["Suśruta Saṃhitā (186 chapters, 1,120 diseases)"]
 vedabase_refs: ["SB 2.7.21", "SB 9.3.11"]
 tagline: "Rhinoplasty described 600 BCE. British surgeons copied it in 1794 from practitioners still using Suśruta's unchanged technique."
 image: /images/topics/sushruta.jpg
+image_position: center bottom
 draft: false
 ---
 

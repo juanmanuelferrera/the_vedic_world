@@ -10,6 +10,7 @@ works: ["Āryabhaṭīya (499 CE)", "Āryabhaṭa-siddhānta (lost)"]
 vedabase_refs: []
 tagline: "At 23, he calculated the circumference of the Earth to within 107 kilometres — in 499 CE."
 image: /images/topics/aryabhata.jpg
+image_position: center bottom
 draft: false
 ---
 

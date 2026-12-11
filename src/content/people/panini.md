@@ -10,6 +10,7 @@ works: ["Aṣṭādhyāyī (3,959 sūtras in 8 books)"]
 vedabase_refs: ["CC Ādi 16.31-32", "SB 3.12.47"]
 tagline: "Leonard Bloomfield: 'One of the greatest monuments of human intelligence.' Pāṇini's grammar is a Turing machine — 2,400 years before Turing."
 image: /images/topics/panini.jpg
+image_position: center bottom
 draft: false
 ---
 

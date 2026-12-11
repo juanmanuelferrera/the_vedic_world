@@ -17,6 +17,7 @@ vedabase_refs: []
 tagline: "In 1786, he proved that Sanskrit, Greek and Latin share a common ancestor — and founded comparative linguistics with one paragraph."
 image_caption: "Sir William Jones (1746–1794), founder of comparative linguistics."
 image: "/images/topics/william-jones.jpg"
+image_position: center bottom
 draft: false
 ---
 

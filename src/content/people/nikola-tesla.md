@@ -12,6 +12,7 @@ works:
 vedabase_refs: []
 tagline: "He said the ether was what the Vedas called ākāśa. This was not metaphor."
 image: /images/topics/nikola-tesla.jpg
+image_position: center bottom
 draft: false
 ---
 

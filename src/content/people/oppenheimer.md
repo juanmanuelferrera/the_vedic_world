@@ -12,6 +12,7 @@ works:
   - "The Open Mind (1955)"
 tagline: "He learned Sanskrit to read the Bhagavad-gītā in the original. It stayed with him."
 image: /images/topics/oppenheimer.jpg
+image_position: center bottom
 image_caption: "J. Robert Oppenheimer, Los Alamos, 1944. © Wikimedia Commons / AIP"
 draft: false
 ---
