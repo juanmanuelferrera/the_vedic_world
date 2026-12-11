@@ -10,7 +10,7 @@ for (const q of questions) {
 }
 ---
 
-<Base title="Philosophy — The Vedic World" description="114 fundamental questions of Vaiṣṇava philosophy answered from primary sources.">
+<Base title="Philosophy — The Vedic World" description="114 fundamental questions answered across four Vedic philosophical traditions: Vaiṣṇava, Advaita, Viśiṣṭādvaita, and Dvaita.">
   <div class="shell phil-shell">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="/explore">← Explore</a>
@@ -18,13 +18,21 @@ for (const q of questions) {
     </nav>
 
     <header class="phil-header">
-      <h1 class="serif">Fundamental Questions</h1>
+      <h1 class="serif">Fundamental Questions — Four Perspectives</h1>
       <p class="phil-sub">
-        {questions.length} questions in Vaiṣṇava philosophy — answered in plain language,
-        with citations from primary sources linked inline.
+        Vedic philosophy is not a single school. The same {questions.length} questions — on existence,
+        consciousness, causation, liberation — have been answered, debated, and refined across four
+        major Vedāntic traditions for over a thousand years. Select any question to read how
+        Vaiṣṇava, Advaita, Viśiṣṭādvaita, and Dvaita thinkers each address it.
       </p>
+      <div class="phil-traditions">
+        <span class="trad-chip trad-vaishnava">Vaiṣṇava · Gauḍīya</span>
+        <span class="trad-chip trad-advaita">Advaita · Śaṅkara</span>
+        <span class="trad-chip trad-visistadvaita">Viśiṣṭādvaita · Rāmānuja</span>
+        <span class="trad-chip trad-dvaita">Dvaita · Madhva</span>
+      </div>
       <a class="phil-source-link" href="https://philosophy.vedabase.cc" target="_blank" rel="noopener">
-        Read the full philosophy site →
+        Read the full Vaiṣṇava philosophy site →
       </a>
     </header>
 
@@ -57,7 +65,29 @@ for (const q of questions) {
 
 .phil-header { margin-bottom: 3rem; }
 .phil-header h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin-bottom: 0.6rem; }
-.phil-sub { color: var(--muted); font-size: 1rem; line-height: 1.6; max-width: 600px; }
+.phil-sub { color: var(--muted); font-size: 1rem; line-height: 1.6; max-width: 600px; margin-bottom: 1rem; }
+
+.phil-traditions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.trad-chip {
+  display: inline-block;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border: 1px solid;
+}
+.trad-vaishnava   { color: #c8923a; border-color: rgba(200,146,58,0.4); background: rgba(200,146,58,0.08); }
+.trad-advaita     { color: #4a9fd4; border-color: rgba(30,92,130,0.4);  background: rgba(30,92,130,0.08); }
+.trad-visistadvaita { color: #4caf74; border-color: rgba(30,92,56,0.4); background: rgba(30,92,56,0.08); }
+.trad-dvaita      { color: #a07ac8; border-color: rgba(74,45,106,0.4);  background: rgba(74,45,106,0.08); }
+
 .phil-source-link {
   display: inline-block;
   margin-top: 0.75rem;

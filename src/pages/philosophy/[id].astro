@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import questions from '../../data/philosophy-questions.json';
+import perspectives from '../../data/philosophy-perspectives.json';
 
 export function getStaticPaths() {
   return questions.map(q => ({ params: { id: q.id }, props: { q } }));
@@ -27,6 +28,11 @@ const SECTION_TOPICS: Record<string, string[]> = {
   'Comparative':   ['vedanta', 'grammar', 'panini', 'paninian-linguistics'],
 };
 const relatedIds = SECTION_TOPICS[q.section] ?? [];
+
+// Multi-perspective data
+type PerspectiveEntry = { advaita?: string; visistadvaita?: string; dvaita?: string };
+const persp: PerspectiveEntry = (perspectives as Record<string, PerspectiveEntry>)[q.id] ?? {};
+const hasAlternatives = !!(persp.advaita || persp.visistadvaita || persp.dvaita);
 ---
 
 <Base title={q.q} description={q.plain.slice(0, 160)}>
@@ -44,14 +50,118 @@ const relatedIds = SECTION_TOPICS[q.section] ?? [];
         <h1 class="serif phil-question">{q.q}</h1>
       </header>
 
-      <div class="phil-answer" set:html={q.html} />
+      {hasAlternatives ? (
+        <div class="darshana-view" id="darshana-view">
+          <!-- Tab bar -->
+          <div class="darshana-tabs" role="tablist" aria-label="Philosophical traditions">
+            <button
+              class="dtab dtab--vaishnava dtab--active"
+              role="tab"
+              aria-selected="true"
+              aria-controls="panel-vaishnava"
+              id="tab-vaishnava"
+              data-tradition="vaishnava"
+            >Vaiṣṇava</button>
+            {persp.advaita && (
+              <button
+                class="dtab dtab--advaita"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-advaita"
+                id="tab-advaita"
+                data-tradition="advaita"
+              >Advaita</button>
+            )}
+            {persp.visistadvaita && (
+              <button
+                class="dtab dtab--visistadvaita"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-visistadvaita"
+                id="tab-visistadvaita"
+                data-tradition="visistadvaita"
+              >Viśiṣṭādvaita</button>
+            )}
+            {persp.dvaita && (
+              <button
+                class="dtab dtab--dvaita"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-dvaita"
+                id="tab-dvaita"
+                data-tradition="dvaita"
+              >Dvaita</button>
+            )}
+          </div>
+
+          <!-- Vaiṣṇava panel -->
+          <div class="darshana-panel darshana-panel--active" role="tabpanel" id="panel-vaishnava" aria-labelledby="tab-vaishnava">
+            <div class="darshana-label darshana-label--vaishnava">
+              <span class="darshana-name">Vaiṣṇava</span>
+              <span class="darshana-founder">Gauḍīya tradition</span>
+            </div>
+            <div class="phil-answer" set:html={q.html} />
+          </div>
+
+          <!-- Advaita panel -->
+          {persp.advaita && (
+            <div class="darshana-panel" role="tabpanel" id="panel-advaita" aria-labelledby="tab-advaita" hidden>
+              <div class="darshana-label darshana-label--advaita">
+                <span class="darshana-name">Advaita Vedānta</span>
+                <span class="darshana-founder">Ādi Śaṅkarācārya · non-dualism</span>
+              </div>
+              <div class="phil-answer">
+                <p>{persp.advaita}</p>
+              </div>
+            </div>
+          )}
+
+          <!-- Viśiṣṭādvaita panel -->
+          {persp.visistadvaita && (
+            <div class="darshana-panel" role="tabpanel" id="panel-visistadvaita" aria-labelledby="tab-visistadvaita" hidden>
+              <div class="darshana-label darshana-label--visistadvaita">
+                <span class="darshana-name">Viśiṣṭādvaita</span>
+                <span class="darshana-founder">Rāmānuja · qualified non-dualism</span>
+              </div>
+              <div class="phil-answer">
+                <p>{persp.visistadvaita}</p>
+              </div>
+            </div>
+          )}
+
+          <!-- Dvaita panel -->
+          {persp.dvaita && (
+            <div class="darshana-panel" role="tabpanel" id="panel-dvaita" aria-labelledby="tab-dvaita" hidden>
+              <div class="darshana-label darshana-label--dvaita">
+                <span class="darshana-name">Dvaita Vedānta</span>
+                <span class="darshana-founder">Madhvācārya · dualism</span>
+              </div>
+              <div class="phil-answer">
+                <p>{persp.dvaita}</p>
+              </div>
+            </div>
+          )}
+        </div>
+      ) : (
+        <div class="phil-answer" set:html={q.html} />
+      )}
 
       <footer class="phil-art-footer">
-        <p class="phil-source-note">
-          Answers draw on the teachings of Śrīla Prabhupāda. Citations link to the verbatim
-          source at <a href="https://vedabase.cc" target="_blank" rel="noopener">vedabase.cc</a>.
-          Full philosophy at <a href={`https://philosophy.vedabase.cc`} target="_blank" rel="noopener">philosophy.vedabase.cc</a>.
-        </p>
+        {hasAlternatives ? (
+          <p class="phil-source-note">
+            Vaiṣṇava answers draw on the teachings of Śrīla Prabhupāda, with citations linking to verbatim sources
+            at <a href="https://vedabase.cc" target="_blank" rel="noopener">vedabase.cc</a>.
+            Advaita, Viśiṣṭādvaita, and Dvaita summaries characterize the positions of each school
+            based on their principal texts and commentaries.
+            Full Vaiṣṇava philosophy at <a href="https://philosophy.vedabase.cc" target="_blank" rel="noopener">philosophy.vedabase.cc</a>.
+          </p>
+        ) : (
+          <p class="phil-source-note">
+            Answers draw on the teachings of Śrīla Prabhupāda. Citations link to the verbatim
+            source at <a href="https://vedabase.cc" target="_blank" rel="noopener">vedabase.cc</a>.
+            Full philosophy at <a href="https://philosophy.vedabase.cc" target="_blank" rel="noopener">philosophy.vedabase.cc</a>.
+          </p>
+        )}
       </footer>
     </article>
 
@@ -87,8 +197,99 @@ const relatedIds = SECTION_TOPICS[q.section] ?? [];
   </div>
 </Base>
 
+<script>
+  const view = document.getElementById('darshana-view');
+  if (view) {
+    const tabs = view.querySelectorAll<HTMLButtonElement>('.dtab');
+    const panels = view.querySelectorAll<HTMLDivElement>('.darshana-panel');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('aria-controls');
+        tabs.forEach(t => {
+          t.classList.remove('dtab--active');
+          t.setAttribute('aria-selected', 'false');
+        });
+        panels.forEach(p => {
+          p.classList.remove('darshana-panel--active');
+          p.hidden = true;
+        });
+        tab.classList.add('dtab--active');
+        tab.setAttribute('aria-selected', 'true');
+        const panel = view.querySelector<HTMLDivElement>(`#${target}`);
+        if (panel) {
+          panel.hidden = false;
+          panel.classList.add('darshana-panel--active');
+        }
+      });
+    });
+  }
+</script>
+
 <style>
 .phil-article-shell { max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+/* ── Darśana tab view ── */
+.darshana-view { margin-bottom: 2rem; }
+
+.darshana-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.75rem;
+}
+
+.dtab {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-size: 0.8rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  cursor: pointer;
+  color: var(--muted);
+  transition: background 140ms, color 140ms, border-color 140ms;
+  letter-spacing: 0.02em;
+}
+.dtab:hover { background: var(--surface); color: var(--text); }
+
+.dtab--vaishnava.dtab--active  { background: rgba(200,146,58,0.12);  color: #c8923a; border-color: rgba(200,146,58,0.4); }
+.dtab--advaita.dtab--active    { background: rgba(30,92,130,0.12);   color: #4a9fd4; border-color: rgba(30,92,130,0.4); }
+.dtab--visistadvaita.dtab--active { background: rgba(30,92,56,0.14); color: #4caf74; border-color: rgba(30,92,56,0.4); }
+.dtab--dvaita.dtab--active     { background: rgba(74,45,106,0.14);   color: #a07ac8; border-color: rgba(74,45,106,0.4); }
+
+.darshana-panel { display: none; }
+.darshana-panel--active { display: block; animation: fade-in 180ms ease; }
+@keyframes fade-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+.darshana-label {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
+  padding: 0.65rem 1rem;
+  border-left: 3px solid;
+  border-radius: 0 6px 6px 0;
+}
+.darshana-label--vaishnava  { border-color: #c8923a; background: rgba(200,146,58,0.07); }
+.darshana-label--advaita    { border-color: #1e5c82; background: rgba(30,92,130,0.07); }
+.darshana-label--visistadvaita { border-color: #1e5c38; background: rgba(30,92,56,0.07); }
+.darshana-label--dvaita     { border-color: #4a2d6a; background: rgba(74,45,106,0.07); }
+
+.darshana-name {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: var(--text);
+}
+.darshana-founder {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  color: var(--muted);
+}
 
 .breadcrumb { display: flex; align-items: center; gap: 0.3rem; margin-bottom: 2rem; font-size: 0.875rem; color: var(--muted); flex-wrap: wrap; }
 .breadcrumb a { color: var(--accent); text-decoration: none; }
