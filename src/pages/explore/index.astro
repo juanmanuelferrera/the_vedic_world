@@ -322,10 +322,10 @@ const allTopics = [
 .card-name { font-size: 1.15rem; color: var(--ink); line-height: 1.2; }
 .card-tagline { font-size: 0.85rem; color: var(--body); line-height: 1.4; margin-top: 0.1rem; }
 .card-badge { display: inline-block; margin-top: 0.5rem; padding: 0.2rem 0.5rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-radius: 3px; align-self: flex-start; }
-.topic-card { position: relative; }
+.topic-card { position: relative; overflow: hidden; }
 .topic-card.is-read { opacity: 0.5; }
 .topic-card.is-read:hover { opacity: 1; }
-.card-read-badge { position: absolute; top: 1rem; right: -1.6rem; width: 4.5rem; text-align: center; padding: 0.18rem 0; font-size: 0.75rem; color: var(--muted); background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); transform: rotate(45deg); pointer-events: none; overflow: hidden; }
+.card-read-badge { position: absolute; top: 0.85rem; right: -1.5rem; width: 4.8rem; text-align: center; padding: 0.15rem 0; font-size: 0.72rem; color: var(--muted); background: var(--surface); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); transform: rotate(45deg); pointer-events: none; }
 
 .read-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding: 0.65rem 1rem; margin-bottom: 3rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; font-size: 0.8rem; }
 .read-label { color: var(--muted); font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; }
