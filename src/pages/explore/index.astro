@@ -463,23 +463,54 @@ const allTopics = [
 }
 
 .journey-random {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.3rem;
-  padding: 1.5rem 2rem;
-  background: var(--accent);
-  border: none;
-  border-radius: 10px;
+  gap: 0.4rem;
+  padding: 1.6rem 2.4rem;
+  background: linear-gradient(150deg, #1d1a13 0%, #0f0e0c 100%);
+  border: 1.5px solid rgba(200,146,58,0.45);
+  border-radius: 12px;
   cursor: pointer;
-  transition: transform 160ms, box-shadow 160ms;
-  min-width: 160px;
-  color: #0d0c0a;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+  min-width: 170px;
+  color: #e0c688;
+  box-shadow: 0 0 28px rgba(200,146,58,0.07), inset 0 1px 0 rgba(200,146,58,0.12);
+  overflow: hidden;
 }
-.journey-random:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(200,146,58,0.4); }
-.jr-icon { font-size: 1.75rem; }
-.jr-label { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 600; }
-.jr-sub { font-size: 0.72rem; opacity: 0.7; font-family: var(--font-sans); }
+.journey-random::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 0%, rgba(200,146,58,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.journey-random:hover {
+  transform: translateY(-3px);
+  border-color: rgba(200,146,58,0.85);
+  box-shadow: 0 0 40px rgba(200,146,58,0.22), 0 10px 30px rgba(0,0,0,0.5);
+}
+.journey-random:active { transform: translateY(-1px); }
+.jr-icon {
+  font-size: 1.5rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 8px rgba(200,146,58,0.6));
+}
+.jr-label {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: #e8cf8a;
+}
+.jr-sub {
+  font-size: 0.7rem;
+  color: rgba(200,146,58,0.55);
+  font-family: var(--font-sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
 
 .journey-or { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
 
@@ -849,8 +880,12 @@ function startJourney(url) {
 }
 
 document.getElementById('journey-random')?.addEventListener('click', () => {
+  if (!allTopics.length) return;
   const random = allTopics[Math.floor(Math.random() * allTopics.length)];
-  startJourney(random.url);
+  if (!random?.url) return;
+  try { localStorage.setItem('vw_topics_cache', JSON.stringify(allTopics)); } catch {}
+  try { localStorage.setItem(JOURNEY_KEY, JSON.stringify({ path: [], startedAt: Date.now() })); } catch {}
+  window.location.href = random.url;
 });
 
 const journeySelect = document.getElementById('journey-select');
