@@ -11,6 +11,7 @@ connections: [grammar, music, consciousness]
 vedabase_refs: ["BG 4.2"]
 tagline: "The Ṛg Veda was transmitted for 3,000 years without writing — with zero phonemic variation. That is an engineering problem, and they solved it."
 image: /images/topics/oral-tradition.jpg
+audio: https://upload.wikimedia.org/wikipedia/commons/1/11/Gayatri_mantra.ogg
 draft: false
 ---
 

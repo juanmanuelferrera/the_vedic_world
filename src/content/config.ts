@@ -59,6 +59,7 @@ const disciplines = defineCollection({
     image:            z.string().optional(),
     image_caption:    z.string().optional(),
     image_position:   z.string().optional(),
+    audio:            z.string().url().optional(),
     draft:            z.boolean().default(false),
   }),
 });

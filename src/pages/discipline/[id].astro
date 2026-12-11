@@ -59,6 +59,25 @@ const connectedPlaces = allPlaces.filter(p => (data.origin_places ?? []).include
     </header>
     )}
 
+    {data.audio && (
+      <div class="audio-strip">
+        <div class="audio-toggle-row">
+          <span class="audio-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            </svg>
+          </span>
+          <span class="audio-label">Listen</span>
+        </div>
+        <audio class="audio-player" controls preload="none">
+          <source src={data.audio} type={data.audio.endsWith('.mp3') ? 'audio/mpeg' : data.audio.endsWith('.opus') ? 'audio/ogg; codecs=opus' : 'audio/ogg'} />
+          Your browser does not support audio.
+        </audio>
+      </div>
+    )}
+
     <div class="topic-body prose" id="prose-body">
       <Content />
     </div>
@@ -447,6 +466,37 @@ const connectedPlaces = allPlaces.filter(p => (data.origin_places ?? []).include
   font-size: 0.875rem;
   font-weight: 500;
   letter-spacing: 0.03em;
+}
+
+/* ── Audio strip ─────────────────────────────────────────────────────────── */
+.audio-strip {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+  margin: 1.5rem 0;
+  background: rgba(200,146,58,0.07);
+  border: 1px solid rgba(200,146,58,0.2);
+  border-radius: 8px;
+  max-width: 72ch;
+}
+.audio-toggle-row {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--accent);
+  font-size: 0.8rem;
+  font-family: var(--font-sans);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.audio-player {
+  flex: 1;
+  height: 32px;
+  min-width: 0;
+  accent-color: #c8923a;
 }
 </style>
 
