@@ -102,7 +102,7 @@ const switchLabel = t(lang, 'lang.switch');
       </div>
       <div id="gm-body">
         <p id="gm-headline">Want to support the site?</p>
-        <p id="gm-desc">No ads. No institution. Pay as you like — $3 is suggested, but you choose the amount. You'll get the full site as a PDF &amp; epub to read anywhere.</p>
+        <p id="gm-desc">No ads. No institution. Pay as you like — you choose the amount. You get the full site as a PDF &amp; ePub to read anywhere.</p>
         <div id="gm-formats">
           <span class="gm-badge">PDF</span>
           <span class="gm-badge">epub</span>
@@ -110,7 +110,7 @@ const switchLabel = t(lang, 'lang.switch');
         <a id="gm-buy" href="https://buy.stripe.com/8x228q9jNbWtb6h4w78og0I" target="_blank" rel="noopener">
           Pay as you like &amp; download
         </a>
-        <button id="gm-dismiss">Maybe later</button>
+        <button id="gm-dismiss">Not now</button>
       </div>
     </div>
   </div>
@@ -121,7 +121,8 @@ const switchLabel = t(lang, 'lang.switch');
 <script>
   (function () {
     if (localStorage.getItem('vw_supporter') === '1') return;
-    if (localStorage.getItem('vw_support_seen') === '1') return;
+    const seenAt = parseInt(localStorage.getItem('vw_support_seen') || '0', 10);
+    if (seenAt && Date.now() - seenAt < 7 * 24 * 60 * 60 * 1000) return;
     const read = JSON.parse(localStorage.getItem('vw_read') || '[]');
     if (read.length < 5) return;
 
@@ -131,7 +132,7 @@ const switchLabel = t(lang, 'lang.switch');
     setTimeout(() => { overlay.hidden = false; }, 800);
 
     function dismiss() {
-      localStorage.setItem('vw_support_seen', '1');
+      localStorage.setItem('vw_support_seen', String(Date.now()));
       overlay.hidden = true;
     }
     document.getElementById('gm-close')?.addEventListener('click', dismiss);
