@@ -39,6 +39,47 @@ The approximation of √2 in BS 1.61–62 gives 1.4142156, against the true valu
 
 George Thibaut's 1875 translation first brought the Śulbasūtras to Western academic attention. Kim Plofker's *Mathematics in India* (Princeton, 2009) provides the definitive modern treatment.
 
+## Geometry as ritual obligation
+
+What drove all this precision? Not abstract curiosity — obligation. The Śulbasūtras specify that the fire altar (*agni*) must be constructed to an exact area, in one of several prescribed shapes, depending on the ritual purpose. A circular altar for the same area as a square one was not a preference — it was required. Getting it wrong was not an error; it was a ritual failure.
+
+This constraint — produce geometrically equivalent shapes with no measurement tool except knotted rope — forced the development of real mathematics. The word *śulba* means "cord" or "string." The practitioner doing the construction was the one who needed to know that the diagonal of a rectangle *produces by itself* the area that the two sides produce separately. The theorem was not a theoretical curiosity. It was a construction specification.
+
+The result is a body of geometry derived not from contemplation but from the demand that religious practice be executed precisely. When Kim Plofker, historian of Indian mathematics, examined the Śulbasūtra approximation of √2, she noted it represents a level of numerical refinement that "implies considerable computational experience" — the work of a tradition that had been refining these procedures for generations before Baudhāyana wrote them down.
+
+<details>
+<summary>Go deeper — irrational numbers, circle-squaring, and the transmission question</summary>
+
+### √2 and irrational numbers
+
+The Baudhāyana Śulbasūtra (BS 1.61–62) gives this approximation of √2:
+
+> "The measure is to be increased by its third, and this third again by its own fourth, and this fourth by its own thirty-fourth. This is the value with a small difference."
+
+Working it out: 1 + 1/3 + 1/(3×4) − 1/(3×4×34) = **1.4142156**.  
+True value: **1.4142135**.  
+Error: 0.0002%. Five decimal places of accuracy using only fractions, in the 8th century BCE.
+
+This is not an approximation that falls out of simple trial. It follows a pattern — a continued-fraction-style refinement — that implies a systematic method for computing square roots. The tradition knew these values were approximations: the sūtra itself says "with a small difference."
+
+### Circle-squaring
+
+Āpastamba (c. 600 BCE) tackled one of geometry's hardest classical problems — constructing a square equal in area to a given circle, and vice versa. His approximation uses a sequence of constructive steps that produce a result accurate to about 0.2%. For altar construction, this was sufficient.
+
+Kātyāyana (c. 300 BCE) extended the methods and introduced additional transformations, including combining two squares into one — a construction equivalent to what Western historians later called "the problem of the two squares."
+
+### The transmission question
+
+Did Pythagoras know the Indian result? There is no documented link. What is documented: Pythagoras traveled to Egypt and possibly Babylon; Babylonian tablets (Plimpton 322, c. 1800 BCE) list Pythagorean triples; and the Baudhāyana Śulbasūtra (c. 800 BCE) states the general theorem in explicit verbal form before Pythagoras was born. The question of independent discovery vs. transmission remains open in the history of mathematics. What is not open: the Indian statement precedes the Greek by roughly three centuries.
+
+### Primary sources
+
+- Baudhāyana Śulbasūtra: George Thibaut, *The Sulvasutras*, Indian Antiquary, 1875 (first Western translation)
+- Kim Plofker, *Mathematics in India*, Princeton University Press, 2009 — the definitive scholarly treatment
+- S.N. Sen & A.K. Bag, *The Śulbasūtras*, Indian National Science Academy, 1983
+
+</details>
+
 ## Connected knowledge
 
 The Śulbasūtras fed directly into the later tradition: Āryabhaṭa's trigonometry, Brahmagupta's algebra, Bhāskara's work on equations. The same geometric precision appears in Vāstu Śāstra (city and temple design) and Āgama (temple proportions). The binary structure of Chandas (Piṅgala's prosody) draws on the same combinatorial mathematical culture.

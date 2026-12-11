@@ -36,6 +36,44 @@ The *Arthaśāstra* (c. 300 BCE) devotes a full chapter to the *nāvadhyakṣa* 
 **The India–Rome trade axis.**
 The *Periplus of the Erythraean Sea* (c. 60 CE), a Greek merchant's handbook, names Indian ports — Barbarikon, Barygaza, Muziri — with practical detail: monsoon timing for the crossing, local currencies, what to bring and what to expect in return. Pliny the Elder complained in *Naturalis Historia* (77 CE) that India was draining 50 million sestercios annually from the Roman Empire in exchange for spices, cotton, and gems. Archaeology has confirmed the direction of that trade: Roman coins have been found across south India; Indian pepper was found in Ramesses II's tomb.
 
+## Open-ocean navigation
+
+A dock is infrastructure. The harder problem is what happens once you leave it. Indian sailors were crossing the Arabian Sea and Bay of Bengal — open ocean, out of sight of land — well before the common era. The *Arthaśāstra* (c. 300 BCE) distinguishes between *nadīyā* (river craft) and *samudra* (ocean-going vessels), noting that ocean ships were exempt from certain river tariffs — suggesting regular, institutionalized ocean trade, not occasional adventure.
+
+The navigational method relied on *Jyotiṣa* — the astronomical tradition. Stars provided bearing; the pole star (*Dhruva*) provided north. The *Mānasāra* (c. 5th century CE) describes ship designs for different purposes, including warships, merchant vessels, and passenger craft, with length-to-beam ratios that maritime historians recognize as seaworthy.
+
+The word the Indian Ocean received its name before it had one in any European language. Arab sailors called it *Hind Mahāsāgara* — the great ocean of Hind. The monsoon system, which made the crossing predictable, was understood in India centuries before Hippalus of Alexandria is credited (c. 45 CE) with "discovering" it for Greek sailors.
+
+<details>
+<summary>Go deeper — ship types, monsoon knowledge, and the Chola naval record</summary>
+
+### Ship classification in the Arthaśāstra
+
+The *Arthaśāstra* Book 2, Chapter 28 (*nāvadhyakṣa-prakaraṇam*) specifies:
+
+- Ships are classified by use: *sarvajanapravāhiṇī* (public ferry), *peṭā* (small light vessel), *dīrgha* (long ocean vessel)
+- The harbourmaster (*nāvadhyakṣa*) collects 5% of cargo value as port duty
+- Overloaded ships are fined; ships that break down en route owe compensation
+- Night travel on rivers is prohibited without a lamp
+
+This is not narrative — it is administrative law. It implies a maritime economy large enough to require regulation.
+
+### The monsoon system
+
+Seasonal wind reversal across the Arabian Sea — southwest monsoon June–September, northeast October–February — makes the India–Arabia–Africa triangle predictable. Sailors who understood it could plan round trips timed to the wind. The *Periplus of the Erythraean Sea* (c. 60 CE) explicitly notes that the crossing "is made with a westerly wind" — the Greek merchant was using knowledge that Indian sailors had possessed for centuries.
+
+### Chola naval power (9th–13th century CE)
+
+The Chola Empire of south India maintained a blue-water navy that projected force across the Bay of Bengal. The 1025 CE naval expedition of Rājendra Chola I reached the Malay Peninsula and Sumatra — documented in Tamil inscriptions at Thanjavur and confirmed by architectural evidence at Kadaram (Kedah, Malaysia). This is the most thoroughly documented case of Indian naval power, but it was the product of a navigational tradition stretching back millennia.
+
+### Etymology
+
+- Sanskrit *nāu* (boat, ship) → Latin *navis* → French *navire* → English *navy*, *navigate*, *navigation*
+- Sanskrit *nāvika* (sailor) → the same root
+- The English word "navigation" is a Sanskrit descendant
+
+</details>
+
 ## Connected knowledge
 
 The navigational tradition drew on astronomical knowledge — particularly *Jyotiṣa* — for open-ocean position-finding using stars. The *Arthaśāstra*'s harbour regulations were part of the same economic framework as its taxation and trade chapters.
