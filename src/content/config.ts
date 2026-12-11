@@ -27,6 +27,7 @@ const places = defineCollection({
     tagline_es:       z.string().optional(),
     image:            z.string().optional(),  // path: /images/topics/[id].jpg
     image_caption:    z.string().optional(),
+    image_position:   z.string().optional(),  // CSS object-position, e.g. "center top"
     draft:            z.boolean().default(false),
   }),
 });
@@ -57,6 +58,7 @@ const disciplines = defineCollection({
     tagline_es:       z.string().optional(),
     image:            z.string().optional(),
     image_caption:    z.string().optional(),
+    image_position:   z.string().optional(),
     draft:            z.boolean().default(false),
   }),
 });
@@ -78,6 +80,7 @@ const people = defineCollection({
     tagline_es:       z.string().optional(),
     image:            z.string().optional(),
     image_caption:    z.string().optional(),
+    image_position:   z.string().optional(),
     draft:            z.boolean().default(false),
   }),
 });

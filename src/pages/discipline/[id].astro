@@ -36,7 +36,7 @@ const connectedPlaces = allPlaces.filter(p => (data.origin_places ?? []).include
 
     {data.image ? (
       <figure class="topic-hero topic-hero--image">
-        <img src={data.image} alt={data.image_caption || data.name} loading="eager" />
+        <img src={data.image} alt={data.image_caption || data.name} loading="eager" style={data.image_position ? `object-position: ${data.image_position}` : undefined} />
         <div class="topic-hero-overlay">
           <header class="topic-header">
             <span class="topic-meta">{data.type} · {data.era}</span>
@@ -121,7 +121,7 @@ const connectedPlaces = allPlaces.filter(p => (data.origin_places ?? []).include
   width: 100%;
   height: clamp(320px, 50vw, 560px);
   object-fit: cover;
-  object-position: center 20%;
+  object-position: center top;
   display: block;
 }
 .topic-hero-overlay {
