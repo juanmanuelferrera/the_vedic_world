@@ -67,10 +67,4 @@ Translations currently number in the hundreds across dozens of languages. No oth
 > "Work done as a sacrifice for Viṣṇu has to be performed; otherwise work causes bondage in this material world."
 — BG 3.9
 
-### Thematic context
-
-- **"The philosophy of action"**: the Gītā's central instruction — act according to your duty, without attachment to results — has been applied by thinkers from Thoreau to Gandhi
-- **"Three paths, one architecture"**: jñāna, bhakti, and karma yoga as a unified system, not competing schools
-- **"The first English translation"**: Wilkins 1785 — the event that opened Sanskrit philosophy to European scholarship
-
 </details>

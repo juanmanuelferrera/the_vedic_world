@@ -79,10 +79,4 @@ Kṛṣṇa identifies himself as the ultimate principle behind specific cosmic 
 **Śatapatha Brāhmaṇa 4.5.7.2:**
 The 33 devas enumerated: 8 Vasus, 11 Rudras, 12 Ādityas, plus Indra and Prajāpati.
 
-### Thematic context
-
-- **"Not gods, administrators"**: the Vedic framework distinguishes between cosmic officers (*devas*) and the ultimate ground (*Brahman/Paramātmā*) — a distinction absent from Greek and Roman polytheism
-- **"The seven-day week"**: the Vedic planetary deva system is the direct ancestor of the seven-day week still used globally
-- **"Ṛta and logos"**: Vedic cosmic order (*ṛta*) and Greek rational order (*logos*) describe the same structural principle — the Vedic formulation precedes the Greek by several centuries
-
 </details>

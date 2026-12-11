@@ -90,10 +90,4 @@ The Vedic number for one cosmic day is 4,320,000,000 years. The source for that 
 > "By human calculation, a thousand ages taken together is the duration of Brahmā's one day. And such also is the duration of his night."
 — BG 8.17
 
-### Thematic context
-
-- **The numbers that matched**: the Vedic kalpa is of the same order of magnitude as modern astrophysics — the only ancient system to reach this scale
-- **Time as a cosmological coordinate**: the yuga system is not mythology; it is a systematic description of where we are in cosmic time
-- **The multiverse**: the Bhāgavatam describes innumerable Brahmās "rising and disappearing like bubbles in the Atlantic" — a cyclical multiverse 2,500 years before the concept existed in Western physics
-
 </details>

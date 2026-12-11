@@ -76,10 +76,4 @@ Swami Vivekananda's lectures at the Parliament of World's Religions (Chicago, 18
 > "That is the way of the spiritual and godly life, after attaining which a man is not bewildered. Being so situated, even at the hour of death, one can enter into the kingdom of God."
 — BG 2.72
 
-### Thematic context
-
-- **"The debate that produced philosophy"**: the disagreement between Śaṅkara, Rāmānuja, and Madhva generated one of the most sophisticated bodies of epistemological literature in world history — not despite disagreeing, but because of it
-- **"Liberation while living"**: the concept of *jīvanmukti* — liberation in embodied life — is unique to the Vedic framework among ancient philosophical traditions
-- **"Three answers to one question"**: merger, intimate proximity, or eternal coexistence — the debate is not resolved, and the Vedic tradition treats that irreducibility as philosophically honest
-
 </details>

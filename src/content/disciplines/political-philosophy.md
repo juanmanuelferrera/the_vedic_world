@@ -47,10 +47,4 @@ The Arthaśāstra covers espionage, economic policy, and diplomatic protocol wit
 > "...it is the duty of the king to see that food grains are produced even in desert countries, what to speak of elsewhere."
 — SB 9.4.22
 
-### Thematic context
-
-- **1,500 years before Machiavelli**: the Arthaśāstra is not an exotic curiosity — it is a more comprehensive political treatise than *The Prince* by any measure
-- **The 40 qualities of a king**: present SB 1.16.26–30 as a checklist
-- **Lost for a thousand years**: the Arthaśāstra was lost after the decline of the Maurya Empire and rediscovered only in 1905
-
 </details>

@@ -39,7 +39,6 @@ The Vedic estimate for the age of the universe is 4.32 billion years — the sam
 > "By human calculation, a thousand ages taken together is the duration of Brahmā's one day. And such also is the duration of his night."
 — BG 8.17
 
-
 - *Satya-yuga*: 1,728,000 years
 - *Tretā-yuga*: 1,296,000 years
 - *Dvāpara-yuga*: 864,000 years
@@ -49,18 +48,5 @@ The Vedic estimate for the age of the universe is 4.32 billion years — the sam
 
 > "The duration of the two parts of Brahmā's life, as above mentioned, is calculated to be equal to one nimeṣa [less than a second] for the Supreme Personality of Godhead, who is unchanging and unlimited and is the cause of all causes of the universe."
 — SB 3.11.38
-
-### Thematic context
-
-- **Angle 1 — The numbers that matched**: The Vedic *kalpa* (one day of Brahmā = 4.32 billion years) is of the same order of magnitude as the modern estimate for the age of the Earth (~4.5 billion years).
-- **Angle 2 — The astronomer who was 1,000 years ahead**: Āryabhaṭa's 499 CE text states that the Earth rotates — not the sky. This is the same conclusion Copernicus reached in 1543 CE.
-- **Angle 3 — Time as a subject of science**: The yuga system is not mythology; it is a cosmological coordinate system.
-
-### Connected cities
-
-- **Nālandā** — Astronomy taught systematically; Chinese pilgrim Xuanzang describes the curriculum in 629 CE
-- **Takṣaśilā** — Earlier university tradition; pre-Āryabhaṭan astronomical lineage
-- **Badarikāśrama** — High Himalayan observatory tradition; Vyāsa recorded astronomical data
-- **Kurukṣetra** — The Mahābhārata contains detailed astronomical data used by scholars to date the war
 
 </details>

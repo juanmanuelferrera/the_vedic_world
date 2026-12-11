@@ -40,15 +40,4 @@ Zero is not obvious — the Greek and Roman worlds had no concept of it. Here is
 
 *Satya-yuga* = 1,728,000 years; *Tretā-yuga* = 1,296,000 years; *Dvāpara-yuga* = 864,000 years; *Kali-yuga* = 432,000 years. One full cycle = 4,320,000 years. One day of Brahmā = 1,000 such cycles = 4.32 billion years.
 
-### Thematic context
-
-- **Angle 1 — The invention that made computing possible**: Zero is not obvious. Greek and Roman mathematics had no zero; they could not do long division without it. The philosophical concept that nothingness is a quantity — *śūnya* — was a Vedic insight that traveled through Baghdad to Europe and eventually into every computer chip.
-- **Angle 2 — Calculus, 200 years early**: Mādhava's infinite series for π, computed in 14th-century Kerala, is what Newton and Leibniz independently discovered in 17th-century Europe.
-- **Angle 3 — The grammar of logic**: Pāṇini's formal grammar anticipates computer science's formal language theory.
-
-### Connected cities
-
-- **Nālandā** — Major center of mathematical study; foreign scholars including Chinese pilgrims described its curriculum
-- **Takṣaśilā** — Earlier center; Āryabhaṭa's work built on a tradition traceable here
-
 </details>

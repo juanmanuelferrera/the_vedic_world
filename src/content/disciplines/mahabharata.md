@@ -43,10 +43,4 @@ The Mahābhārata is seven times the size of the Iliad and the Odyssey combined.
 > "Simply by hearing this Mahābhārata, one can attain the supreme destination that is achieved by performing all Vedic rituals."
 — SB 1.9.5
 
-### Thematic context
-
-- **"The encyclopedia that tells a story"**: use the contrast with Homer — the Iliad covers 51 days, the Mahābhārata covers 18 days of war and 100,000 verses of civilization. What does that tell us about what each culture thought was worth preserving?
-- **"18 days that changed everything"**: the Bhagavad-gītā is spoken in the gap between the two armies — before a single arrow is fired. The whole war is a frame for a philosophy.
-- **The Gītā's global reach**: 700 verses, 75+ languages, cited by Thoreau, Emerson, Einstein, Oppenheimer. No other non-Western text has had comparable impact on Western intellectual life.
-
 </details>

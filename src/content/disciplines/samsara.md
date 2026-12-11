@@ -69,10 +69,4 @@ Saṃsāra is not a permanent condition in the Vedic framework. It is the proble
 
 The soul is described as a fragment (*aṃśa*) of the ultimate — eternal, not created at birth, not destroyed at death.
 
-### Thematic context
-
-- **"The oldest rebirth theory"**: Upaniṣadic texts document saṃsāra with philosophical precision eight centuries before analogous ideas appear in Western philosophy
-- **"Karma as physics"**: the Vedic framework treats rebirth not as mystical but as governed by causal law — action produces consequence across lives as naturally as across moments
-- **"8.4 million species"**: the Bhāgavata's cosmological taxonomy predates modern biology by more than a millennium
-
 </details>

@@ -50,10 +50,4 @@ Sixty-three verses address the earth as a living entity with rights and obligati
 
 Kauṭilya's *Arthaśāstra* (c. 300 BCE, Book 2.17) mandates state management of forests (*araṇya*), classifying them by function: elephant forests (inviolable), timber reserves, and common forests. Cutting protected trees carried fixed penalties. This is the earliest documented legal framework for environmental protection.
 
-### Thematic context
-
-- **3,000 years before deep ecology**: the rights-of-nature legal tradition (Ecuador's *Pachamama* law, 2008; New Zealand's Whanganui River as a legal person, 2017) are framed as modern innovations. The Vedic system had this built in 3,000 years ago.
-- **Ashoka's environmental law**: the first state-mandated environmental protection in recorded history — 2,250 years before the first Earth Day.
-- **The five elements as physics**: present the pañca-bhūta not as mysticism but as the first systematic ontology of matter — earth, water, fire, air, ether as categories of physical state.
-
 </details>

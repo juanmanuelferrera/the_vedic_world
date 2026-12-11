@@ -51,10 +51,4 @@ Karma as a causal principle has broader scope than Newton's third law — it ope
 > "Everyone is forced to act helplessly according to the qualities he has acquired from the modes of material nature; therefore no one can refrain from doing something, not even for a moment."
 — BG 3.5
 
-### Thematic context
-
-- **"Newton's third law, 2,200 years early"**: karma as a causal principle — with broader scope than physics
-- **"Three types of action"**: the Gītā's technical classification of karma/vikarma/akarma — a system for understanding which actions bind and which liberate
-- **"The word the world borrowed"**: karma is now in every European language. Its Vedic meaning is more precise and more useful than the popular version.
-
 </details>

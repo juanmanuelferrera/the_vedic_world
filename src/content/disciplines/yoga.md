@@ -44,16 +44,4 @@ The word 'yoga' appears in the Ṛg-veda 3,500 years ago — not as a posture, b
 > "Ritualistic ceremonies, regulative principles, austerities and the practice of yoga are all meant to control the senses and mind, but even after one is able to control the senses and mind, if he does not come to the point of meditation upon the Supreme Lord, all such activities are simply labor in frustration."
 — SB 7.15.28
 
-### Thematic context
-
-- **"Yoga is not a posture"**: what yoga actually means in the Vedic system — the full eight-limbed path, and why the modern world has taken only 1/8 of it.
-- **"300 million practitioners don't know the original"**: the gap between global yoga and its source.
-- **The epistemology angle**: yoga as a systematic method for investigating consciousness — comparable to the scientific method but aimed inward.
-
-### Connected cities
-
-- **Rishikesh** — the modern yoga capital; where the Beatles came in 1968
-- **Kurukṣetra** — where the Bhagavad-gītā was spoken; the original yoga seminar
-- **Badarikāśrama** — where Nara-Nārāyaṇa performed yoga in the Himalayas
-
 </details>

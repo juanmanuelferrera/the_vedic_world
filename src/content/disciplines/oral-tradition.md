@@ -50,10 +50,4 @@ The Jaṭā-pāṭha recitation method recites every word-pair forward and backw
 
 *(Sanskrit: evaṁ paramparā-prāptam imaṁ rājarṣayo viduḥ / sa kāleneha mahatā yogo naṣṭaḥ parantapa)*
 
-### Thematic context
-
-- **The error-correction algorithm**: describe the Jaṭā-pāṭha recitation mode — where every pair of words is recited forward, backward, forward — as a data integrity system
-- **3,000 years, zero typos**: present the manuscript comparison data as a forensic finding
-- **UNESCO's quiet acknowledgment**: in 2008 the world's leading cultural heritage body recognized that this oral tradition is as valuable as any written monument
-
 </details>

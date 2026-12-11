@@ -42,16 +42,4 @@ The Harshacharita of Bāṇabhaṭṭa (c. 625 CE) is the earliest dateable lite
 
 The armies arrayed at Kurukṣetra — elephant corps, chariots, cavalry, infantry — are the exact four elements that became the pieces every player moves today.
 
-### Thematic context
-
-- **"The word 'checkmate' is Sanskrit"**: trace the etymology of every chess term back to its Indian origin.
-- **"The game that modeled war"**: chaturanga as a simulation tool — the Indian military used it to model strategy.
-- **The global transmission story**: a data-journalism piece — where chess arrived by century, plotted on a map.
-
-### Connected cities
-
-- **Hastināpura** — the Mahābhārata capital; site of the dice game that set off the war
-- **Kurukṣetra** — the actual battlefield; the armies arrayed in precisely the four divisions of chaturanga
-- **Takṣaśilā** — major center of learning in the Gupta Empire period
-
 </details>

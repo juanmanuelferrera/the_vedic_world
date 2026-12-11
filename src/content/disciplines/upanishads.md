@@ -84,10 +84,4 @@ The *jīva* (individual soul) and *Paramātmā* (the witness) — a metaphor lat
 > *īśāvāsyam idaṃ sarvam* — "Everything animate or inanimate within the universe is controlled and owned by the Lord."
 The foundational statement of Vedic ecological ethics: the world is not owned by its inhabitants.
 
-### Thematic context
-
-- **"The oldest consciousness inquiry"**: 2,800 years before neuroscience framed "the hard problem," the Upaniṣads posed the identical question with technical vocabulary
-- **"Schopenhauer's desk"**: the most direct line of Upaniṣadic influence on Western philosophy — not borrowed terminology but structural influence on how consciousness was understood
-- **"The Persian bridge"**: Dara Shikoh's 1657 translation preserved these texts for European scholars — a Mughal prince as the unexpected vector of Vedic philosophy to the West
-
 </details>
