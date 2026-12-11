@@ -40,22 +40,6 @@ import Base from '../layouts/Base.astro';
           <a href="/map" class="cta-secondary">◎ The Map</a>
         </div>
 
-        <!-- Teasers — 3 hooks del catálogo -->
-        <div class="hero-teasers">
-          <a href="/discipline/chess" class="teaser">
-            <span class="teaser-text">"Every time you say 'checkmate' you are speaking Sanskrit."</span>
-            <span class="teaser-arr" aria-hidden="true">→</span>
-          </a>
-          <a href="/person/aryabhata" class="teaser">
-            <span class="teaser-text">"At 23, he calculated Earth's circumference to within 107 km."</span>
-            <span class="teaser-arr" aria-hidden="true">→</span>
-          </a>
-          <a href="/discipline/binary-numbers" class="teaser">
-            <span class="teaser-text">"The 0 and 1 of computing were first described in a Sanskrit book about poetry."</span>
-            <span class="teaser-arr" aria-hidden="true">→</span>
-          </a>
-        </div>
-
         <div id="resume-banner" aria-live="polite">
           <span class="resume-label">You left off at: <strong id="resume-chapter"></strong></span>
           <a href="#" class="resume-link" id="resume-link">Continue reading →</a>
@@ -334,48 +318,6 @@ if (input) {
   transition: border-color 150ms, color 150ms;
 }
 .cta-secondary:hover { border-color: var(--accent); color: var(--ink); }
-
-/* ── Article teasers ─────────────────────────────────────────────── */
-.hero-teasers {
-  width: 100%;
-  border-top: 1px solid var(--line);
-  padding-top: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-  text-align: left;
-}
-
-.teaser {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 1rem;
-  padding: 1rem 0;
-  border-bottom: 1px solid var(--line);
-  text-decoration: none;
-  transition: border-bottom-color 160ms;
-}
-.teaser:hover { border-bottom-color: var(--accent); }
-
-.teaser-text {
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  font-style: italic;
-  color: var(--body);
-  line-height: 1.5;
-  transition: color 160ms;
-}
-.teaser:hover .teaser-text { color: var(--ink); }
-
-.teaser-arr {
-  color: var(--accent);
-  font-size: 1rem;
-  flex-shrink: 0;
-  margin-top: 0.1rem;
-  transition: transform 160ms;
-}
-.teaser:hover .teaser-arr { transform: translateX(3px); }
 
 /* ── Search results ──────────────────────────────────────────────── */
 .search-results {
