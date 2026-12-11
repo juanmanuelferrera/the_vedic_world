@@ -61,40 +61,12 @@ import Base from '../layouts/Base.astro';
         <div class="living-facts">
           <div class="lfact">
             <strong class="lfact-num">3</strong>
-            <span class="lfact-text">villages in India where Sanskrit is the primary spoken language today</span>
+            <span class="lfact-text">villages in India where Sanskrit is still the primary spoken language today</span>
           </div>
           <div class="lfact">
-            <strong class="lfact-num">1818</strong>
-            <span class="lfact-text">year Germany began teaching Sanskrit — still taught continuously</span>
+            <strong class="lfact-num">12+</strong>
+            <span class="lfact-text">world firsts documented here — traced to primary sources</span>
           </div>
-          <div class="lfact">
-            <strong class="lfact-num">60+</strong>
-            <span class="lfact-text">countries where spoken Sanskrit is taught today</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ── Stats bar ──────────────────────────────────────────────────────── -->
-  <section class="stats-bar">
-    <div class="shell">
-      <div class="stats-grid">
-        <div class="stat">
-          <strong class="stat-num serif">5,000+</strong>
-          <span class="stat-label">years of continuous civilization</span>
-        </div>
-        <div class="stat">
-          <strong class="stat-num serif">149</strong>
-          <span class="stat-label">topics documented</span>
-        </div>
-        <div class="stat">
-          <strong class="stat-num serif">12+</strong>
-          <span class="stat-label">world firsts traced to primary sources</span>
-        </div>
-        <div class="stat">
-          <strong class="stat-num serif">2</strong>
-          <span class="stat-label">languages — English and Spanish</span>
         </div>
       </div>
     </div>
@@ -471,12 +443,6 @@ if (input) {
 }
 .lfact-text { font-size: 0.88rem; color: var(--body); line-height: 1.5; padding-top: 0.4rem; }
 
-/* ── Stats bar ─────────────────────────────────────────────────────── */
-.stats-bar { padding-block: 2rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
-.stat { display: flex; flex-direction: column; gap: 0.3rem; }
-.stat-num { font-size: clamp(1.6rem, 1.4rem + 0.8vw, 2.2rem); color: var(--ink); font-weight: 400; line-height: 1; }
-.stat-label { font-size: 0.8rem; color: var(--muted); line-height: 1.4; }
 
 /* ── Responsive ────────────────────────────────────────────────────── */
 @media (max-width: 56rem) {
