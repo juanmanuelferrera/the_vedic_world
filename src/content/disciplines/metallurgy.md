@@ -12,6 +12,7 @@ vedabase_refs: []
 tagline: "An iron pillar standing since 402 CE — still rust-free. Modern metallurgists still can't fully explain it."
 image_caption: "Standing since 402 CE — still rust-free after 1,600 years."
 image: "/images/topics/metallurgy.jpg"
+image_position: center top
 draft: false
 ---
 

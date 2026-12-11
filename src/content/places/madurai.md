@@ -21,6 +21,7 @@ vedabase_refs: []
 tagline: "3,000 years of literary culture — the city where Tamil poetry was systematized before Rome was founded."
 image_caption: "Meenakshi Amman Temple gopuram, Madurai — over 1,500 sculptures on each tower."
 image: "/images/topics/madurai.jpg"
+image_position: center top
 draft: false
 ---
 
