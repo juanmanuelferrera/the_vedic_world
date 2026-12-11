@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import philosophyQuestions from '../../data/philosophy-questions.json';
 
 const places      = (await getCollection('places')).filter(e => !e.data.draft);
 const disciplines = (await getCollection('disciplines')).filter(e => !e.data.draft);
@@ -13,7 +14,7 @@ disciplines.sort(sortByName);
 people.sort(sortByName);
 dialogues.sort(sortByName);
 
-const total = places.length + disciplines.length + people.length + dialogues.length;
+const total = places.length + disciplines.length + people.length + dialogues.length + philosophyQuestions.length;
 
 // All topics for bubbles + journey (connections are plain IDs, resolved at runtime)
 const allTopics = [
@@ -21,6 +22,7 @@ const allTopics = [
   ...places.map(p => ({ id: `place-${p.data.id}`, url: `/place/${p.data.id}`, name: p.data.name, tagline: p.data.tagline, collection: 'places', connections: p.data.connections ?? [] })),
   ...people.map(p => ({ id: `person-${p.data.id}`, url: `/person/${p.data.id}`, name: p.data.name, tagline: p.data.tagline, collection: 'people', connections: p.data.connections ?? [] })),
   ...dialogues.map(d => ({ id: `dialogue-${d.data.id}`, url: `/dialogue/${d.data.id}`, name: d.data.name, tagline: d.data.tagline, collection: 'dialogues', connections: d.data.connections ?? [] })),
+  ...philosophyQuestions.map(q => ({ id: `question-${q.id}`, url: `/philosophy/${q.id}`, name: q.q, tagline: q.plain.slice(0, 120), collection: 'questions', connections: [] })),
 ];
 ---
 
@@ -68,6 +70,9 @@ const allTopics = [
           <button class="filter-chip" data-filter="collection" data-value="dialogues">
             Dialogues <span class="chip-count"></span>
           </button>
+          <button class="filter-chip" data-filter="collection" data-value="questions">
+            Philosophy <span class="chip-count"></span>
+          </button>
         </div>
         <div class="filter-row type-row">
           <div class="type-select-wrap">
@@ -81,7 +86,7 @@ const allTopics = [
         </div>
       </div>
 
-      <p class="explore-stats" id="explore-stats">{total} topics · {places.length} places · {disciplines.length} disciplines · {people.length} people · {dialogues.length} dialogues</p>
+      <p class="explore-stats" id="explore-stats">{total} topics · {places.length} places · {disciplines.length} disciplines · {people.length} people · {dialogues.length} dialogues · {philosophyQuestions.length} philosophy</p>
 
       <div class="read-bar" id="read-bar" hidden>
         <span class="read-label">Already read:</span>
@@ -137,6 +142,22 @@ const allTopics = [
               <span class="card-type">{d.data.tradition} · {d.data.dates}</span>
               <strong class="card-name serif">{d.data.name}</strong>
               <span class="card-tagline">{d.data.tagline}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="topic-section" id="questions" data-section="questions">
+        <h2 class="section-heading">
+          Philosophy
+          <a class="section-link" href="/philosophy">See all 114 questions →</a>
+        </h2>
+        <div class="topic-grid">
+          {philosophyQuestions.map(q => (
+            <a href={`/philosophy/${q.id}`} class="topic-card topic-card--question" data-id={`question-${q.id}`} data-name={q.q.toLowerCase()} data-tagline={q.plain.slice(0,120).toLowerCase()} data-collection="questions" data-type={q.section.toLowerCase()}>
+              <span class="card-type">{q.section}</span>
+              <strong class="card-name serif" style="font-size:0.9rem;line-height:1.4">{q.q}</strong>
+              <span class="card-tagline">{q.plain.slice(0, 90)}{q.plain.length > 90 ? '…' : ''}</span>
             </a>
           ))}
         </div>
@@ -294,7 +315,10 @@ const allTopics = [
 .explore-stats { color: var(--muted); font-size: 0.85rem; margin-top: 1rem; margin-bottom: 1.5rem; }
 .topic-section { margin-bottom: 4rem; }
 .topic-section[hidden] { display: none; }
-.section-heading { font-family: var(--font-serif); font-size: var(--text-section); color: var(--ink); margin-bottom: 1.25rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); }
+.section-heading { font-family: var(--font-serif); font-size: var(--text-section); color: var(--ink); margin-bottom: 1.25rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.section-link { font-family: var(--font-sans); font-size: 0.75rem; font-weight: 400; color: var(--accent); text-decoration: none; white-space: nowrap; }
+.section-link:hover { text-decoration: underline; }
+.topic-card--question { border-left-color: rgba(74,45,106,0.5); }
 
 .topic-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));

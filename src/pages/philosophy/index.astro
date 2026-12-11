@@ -1,0 +1,101 @@
+---
+import Base from '../../layouts/Base.astro';
+import questions from '../../data/philosophy-questions.json';
+
+const sections = ['Metaphysics', 'Epistemology', 'Mind', 'Ethics', 'Aesthetics', 'Science', 'Political', 'Religion', 'Comparative'];
+const bySection: Record<string, typeof questions> = {};
+for (const q of questions) {
+  if (!bySection[q.section]) bySection[q.section] = [];
+  bySection[q.section].push(q);
+}
+---
+
+<Base title="Philosophy — The Vedic World" description="114 fundamental questions of Vaiṣṇava philosophy answered from primary sources.">
+  <div class="shell phil-shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/explore">← Explore</a>
+      <span>Philosophy</span>
+    </nav>
+
+    <header class="phil-header">
+      <h1 class="serif">Fundamental Questions</h1>
+      <p class="phil-sub">
+        {questions.length} questions in Vaiṣṇava philosophy — answered in plain language,
+        with citations from primary sources linked inline.
+      </p>
+      <a class="phil-source-link" href="https://philosophy.vedabase.cc" target="_blank" rel="noopener">
+        Read the full philosophy site →
+      </a>
+    </header>
+
+    {sections.filter(s => bySection[s]).map(section => (
+      <section class="phil-section" id={section.toLowerCase()}>
+        <h2 class="phil-section-title serif">{section}</h2>
+        <ol class="phil-list">
+          {bySection[section].map((q, i) => (
+            <li>
+              <a class="phil-q-link" href={`/philosophy/${q.id}`}>
+                {q.q}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </section>
+    ))}
+  </div>
+</Base>
+
+<style>
+.phil-shell { max-width: 760px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+.phil-header { margin-bottom: 3rem; }
+.phil-header h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin-bottom: 0.6rem; }
+.phil-sub { color: var(--muted); font-size: 1rem; line-height: 1.6; max-width: 600px; }
+.phil-source-link {
+  display: inline-block;
+  margin-top: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(200,146,58,0.3);
+  padding-bottom: 1px;
+  transition: border-color 160ms;
+}
+.phil-source-link:hover { border-color: var(--accent); }
+
+.phil-section { margin-bottom: 2.5rem; }
+.phil-section-title {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.5rem;
+}
+
+.phil-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.phil-q-link {
+  display: block;
+  padding: 0.55rem 0.75rem;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  border-radius: 6px;
+  transition: background 140ms, color 140ms;
+}
+.phil-q-link:hover {
+  background: var(--surface);
+  color: var(--accent);
+}
+</style>
