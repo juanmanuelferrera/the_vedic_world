@@ -89,34 +89,23 @@ import Base from '../layouts/Base.astro';
 <script>
 import { create, insertMultiple, search } from '@orama/orama';
 
-// ── Resume banner ────────────────────────────────────────────────────
-const CHAPTERS: Array<{ href: string; label: string }> = [
-  { href: '/words', label: 'You Already Know It' },
-  { href: '/map',   label: 'The Map' },
-  { href: '/sonic', label: 'The Living Memory' },
-  { href: '/story', label: 'The Story' },
-];
-function getRead(): string[] {
-  try { return JSON.parse(localStorage.getItem('vw_read') || '[]'); } catch { return []; }
-}
-const read = getRead();
-if (read.length > 0) {
-  const lastIdx = CHAPTERS.reduce((max, ch, i) => read.includes(ch.href) ? i : max, -1);
-  if (lastIdx >= 0) {
-    const last = CHAPTERS[lastIdx];
-    const next = CHAPTERS[lastIdx + 1] ?? last;
+// ── Resume banner — only shown if a journey is active ────────────────
+(function () {
+  try {
+    const journey = JSON.parse(localStorage.getItem('vw_journey') || 'null');
+    if (!journey) return;
+    const path: string[] = journey.path || [];
     const banner = document.getElementById('resume-banner');
     const label  = document.getElementById('resume-chapter');
     const link   = document.getElementById('resume-link') as HTMLAnchorElement | null;
-    if (banner && label && link) {
-      label.textContent = lastIdx + 1 < CHAPTERS.length ? next.label : last.label;
-      link.href = next.href;
-      link.textContent = lastIdx + 1 < CHAPTERS.length
-        ? `Continue: ${next.label} →` : `Re-read: ${last.label} →`;
-      banner.classList.add('show');
-    }
-  }
-}
+    if (!banner || !label || !link) return;
+    const last = path[path.length - 1];
+    label.textContent = last ? `Journey · ${path.length} article${path.length !== 1 ? 's' : ''}` : 'Journey in progress';
+    link.href = '/explore#journey';
+    link.textContent = 'Continue journey →';
+    banner.classList.add('show');
+  } catch {}
+})();
 
 // ── Orama search ─────────────────────────────────────────────────────
 let db: Awaited<ReturnType<typeof create>> | null = null;
