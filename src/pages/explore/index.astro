@@ -166,20 +166,17 @@ const allTopics = [
 
     <!-- ── MODE: BUBBLES ────────────────────────────────────────────── -->
     <div id="mode-bubbles" hidden>
-      <header class="explore-head">
-        <h1 class="serif explore-title">Discover</h1>
-        <p class="explore-sub" id="constel-hint">Click any topic to explore its connections</p>
-      </header>
-      <!-- Constellation canvas — pure SVG, no CSS layout dependency -->
       <div class="constel-wrap" id="constel-wrap">
-        <svg id="constel-svg" width="100%" height="620"
+        <svg id="constel-svg" width="100%" height="100%"
              xmlns="http://www.w3.org/2000/svg" aria-label="Topic graph"></svg>
-      </div>
-      <!-- Info panel under canvas -->
-      <div class="constel-info" id="constel-info" hidden>
-        <div class="ci-name" id="ci-name"></div>
-        <div class="ci-tagline" id="ci-tagline"></div>
-        <a class="ci-link" id="ci-link" href="#">Read more →</a>
+        <!-- Hint overlay -->
+        <p class="constel-hint-overlay" id="constel-hint">Click any topic to explore its connections · drag to pan · scroll to zoom</p>
+        <!-- Info panel overlay -->
+        <div class="constel-info" id="constel-info" hidden>
+          <div class="ci-name" id="ci-name"></div>
+          <div class="ci-tagline" id="ci-tagline"></div>
+          <a class="ci-link" id="ci-link" href="#">Read more →</a>
+        </div>
       </div>
     </div>
 
@@ -352,11 +349,25 @@ const allTopics = [
 .constel-wrap {
   position: relative;
   width: 100%;
-  height: 620px;
-  margin: 1rem 0;
+  height: calc(100vh - 130px);
+  min-height: 500px;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: 10px;
   background: radial-gradient(ellipse at center, #16130e 0%, #0d0c0a 70%);
+}
+
+.constel-hint-overlay {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: rgba(255,255,255,0.35);
+  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 10;
 }
 
 .constel-svg {
@@ -423,23 +434,29 @@ const allTopics = [
 
 /* Info panel */
 .constel-info {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
   display: flex;
-  align-items: center;
-  gap: 1.5rem;
-  flex-wrap: wrap;
-  padding: 1rem 0 2rem;
-  border-top: 1px solid var(--line);
-  margin-top: 0.5rem;
+  flex-direction: column;
+  gap: 0.3rem;
+  background: rgba(13,12,10,0.82);
+  border: 1px solid rgba(200,146,58,0.25);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+  max-width: 280px;
+  z-index: 20;
+  backdrop-filter: blur(4px);
 }
 .ci-name {
   font-family: var(--font-serif);
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   color: var(--ink);
 }
 .ci-tagline {
-  font-size: 0.88rem;
-  color: var(--body);
-  flex: 1;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.4;
 }
 .ci-link {
   font-size: 0.85rem;
@@ -887,7 +904,7 @@ async function initBubbles() {
       const maxY = d3.max(nodes, d => d.y + d.r + 20 + pad);
       const gW = maxX - minX, gH = maxY - minY;
       const svgW = svgEl.clientWidth || 900;
-      const svgH = 620;
+      const svgH = svgEl.clientHeight || 700;
       const sc = Math.min(svgW / gW, svgH / gH, 1.2);
       const tx = (svgW - gW * sc) / 2 - minX * sc;
       const ty = (svgH - gH * sc) / 2 - minY * sc;
