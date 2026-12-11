@@ -511,7 +511,11 @@ function activateMode(mode) {
 
 modeBtns.forEach(btn => btn.addEventListener('click', () => activateMode(btn.dataset.mode)));
 
-// Check hash for section anchor (from dialogue breadcrumb)
+// Query param ?mode= from homepage links overrides stored mode
+const urlMode = new URLSearchParams(location.search).get('mode');
+if (urlMode && modes[urlMode]) currentMode = urlMode;
+
+// Hash anchors (from breadcrumbs)
 if (location.hash === '#dialogues' || location.hash === '#places' || location.hash === '#people' || location.hash === '#disciplines') {
   activateMode('browse');
   setTimeout(() => document.querySelector(location.hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);

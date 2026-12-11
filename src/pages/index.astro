@@ -15,10 +15,37 @@ import Base from '../layouts/Base.astro';
           It won't tell you how it connects to grammar, mathematics, and cosmology.
           We will.
         </p>
-        <div class="hero-cta">
-          <a href="/explore" class="btn btn-primary" id="hero-start">Explore</a>
-          <a href="/map" class="btn btn-secondary">The Map</a>
+        <!-- Central search -->
+        <div class="hero-search-wrap">
+          <div class="search-box-wrap">
+            <input
+              id="vw-search"
+              class="search-input"
+              type="search"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="astronomy, yoga, Vārāṇasī, chess…"
+              aria-label="Search the Vedic World"
+            />
+            <span class="search-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <circle cx="8.5" cy="8.5" r="5.75" stroke="currentColor" stroke-width="1.5"/>
+                <path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+              </svg>
+            </span>
+          </div>
+          <div id="search-results" class="search-results" aria-live="polite" aria-atomic="true"></div>
         </div>
+
+        <!-- Entry modes -->
+        <nav class="hero-modes" aria-label="Exploration modes">
+          <span class="hero-modes-or">or</span>
+          <a href="/explore" class="hmode">≡ Browse all</a>
+          <a href="/explore?mode=bubbles" class="hmode">◉ Discover</a>
+          <a href="/explore?mode=journey" class="hmode">→ Journey</a>
+          <a href="/map" class="hmode">◎ The Map</a>
+        </nav>
+
         <div id="resume-banner" aria-live="polite">
           <span class="resume-label">You left off at: <strong id="resume-chapter"></strong></span>
           <a href="#" class="resume-link" id="resume-link">Continue reading →</a>
@@ -51,30 +78,6 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 
-  <!-- ── Search ───────────────────────────────────────────────────────── -->
-  <section class="search-section">
-    <div class="shell">
-      <p class="search-label">Ask anything about Vedic civilization</p>
-      <div class="search-box-wrap">
-        <input
-          id="vw-search"
-          class="search-input"
-          type="search"
-          autocomplete="off"
-          spellcheck="false"
-          placeholder="What did ancient India know about astronomy?"
-          aria-label="Search the Vedic World"
-        />
-        <span class="search-icon" aria-hidden="true">
-          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
-            <circle cx="8.5" cy="8.5" r="5.75" stroke="currentColor" stroke-width="1.5"/>
-            <path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-          </svg>
-        </span>
-      </div>
-      <div id="search-results" class="search-results" aria-live="polite" aria-atomic="true"></div>
-    </div>
-  </section>
 
 </Base>
 
@@ -218,12 +221,33 @@ if (input) {
   max-width: 46rem;
 }
 
-.hero-cta {
-  display: flex;
-  gap: 0.75rem;
-  flex-wrap: wrap;
+/* ── Hero search ───────────────────────────────────────────────────────── */
+.hero-search-wrap {
   margin-top: 0.5rem;
+  max-width: 52rem;
 }
+
+.hero-modes {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  flex-wrap: wrap;
+  margin-top: 1.1rem;
+}
+.hero-modes-or {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin-right: 0.25rem;
+}
+.hmode {
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-decoration: none;
+  font-family: var(--font-sans);
+  transition: color 140ms;
+  white-space: nowrap;
+}
+.hmode:hover { color: var(--accent); }
 
 /* ── Stats bar ─────────────────────────────────────────────────────────── */
 
@@ -285,11 +309,11 @@ if (input) {
 .search-input {
   width: 100%;
   background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-  padding: 0.9rem 3rem 0.9rem 1.1rem;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 8px;
+  padding: 1.1rem 3.2rem 1.1rem 1.4rem;
   font-family: var(--font-sans);
-  font-size: 1rem;
+  font-size: 1.1rem;
   color: var(--ink);
   outline: none;
   transition: border-color 150ms, box-shadow 150ms;
