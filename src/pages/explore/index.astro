@@ -722,7 +722,9 @@ buildTypeFilters();
 render();
 
 // ── DISCOVER / Constellation mode (pure SVG — no CSS layout dependency) ───────
-let constelReady = false;
+let bubblesReady = false;
+let bubblePositions = null;
+let focusedId = null;
 const topicMap = {};
 allTopics.forEach(t => { topicMap[t.id] = t; });
 
@@ -734,117 +736,38 @@ function resolveTopic(rawId) {
   return null;
 }
 
-const COL_FILL = { disciplines: '#c8923a', places: '#1e5c82', people: '#1e5c38', dialogues: '#4a2d6a' };
-const COL_TEXT = { disciplines: '#0d0c0a', places: '#d4eaf7', people: '#c8f0d8', dialogues: '#d8c8f0' };
+const COL_FILL = { disciplines: '#b87d2e', places: '#1e5c82', people: '#1e6b3e', dialogues: '#5a3080' };
 
-function svgEl(tag) { return document.createElementNS('http://www.w3.org/2000/svg', tag); }
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
-function makeSVGNode(topic, role, x, y, r, svg, center, currentCenter) {
-  const fill = COL_FILL[topic.collection] || '#555';
-  const textFill = COL_TEXT[topic.collection] || '#fff';
-  const opacity = role === 'bg' ? '0.2' : '1';
-
-  const g = svgEl('g');
-  g.setAttribute('transform', `translate(${x},${y})`);
-  g.setAttribute('opacity', opacity);
-  if (role !== 'bg') g.style.cursor = 'pointer';
-
-  const circle = svgEl('circle');
-  circle.setAttribute('r', r);
-  circle.setAttribute('fill', fill);
-  if (role === 'center') {
-    circle.setAttribute('stroke', '#fff');
-    circle.setAttribute('stroke-width', '2');
-    circle.setAttribute('stroke-opacity', '0.3');
+function computeBubbleLayout(topics) {
+  const W = 800, H = 500, R = 30;
+  const pts = topics.map(t => ({
+    id: t.id,
+    x: R + 10 + Math.random() * (W - R*2 - 20),
+    y: R + 10 + Math.random() * (H - R*2 - 20),
+  }));
+  const minD = R * 2 + 6;
+  for (let iter = 0; iter < 30; iter++) {
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        const dx = pts[j].x - pts[i].x;
+        const dy = pts[j].y - pts[i].y;
+        const d = Math.sqrt(dx*dx + dy*dy);
+        if (d < minD && d > 0.01) {
+          const push = (minD - d) / 2 + 1;
+          const nx = dx / d, ny = dy / d;
+          pts[i].x = Math.max(R+8, Math.min(812-R, pts[i].x - nx * push));
+          pts[i].y = Math.max(R+8, Math.min(512-R, pts[i].y - ny * push));
+          pts[j].x = Math.max(R+8, Math.min(812-R, pts[j].x + nx * push));
+          pts[j].y = Math.max(R+8, Math.min(512-R, pts[j].y + ny * push));
+        }
+      }
+    }
   }
-  g.appendChild(circle);
-
-  // Wrap text into lines of max 12 chars
-  const words = topic.name.split(' ');
-  const lines = [];
-  let cur = '';
-  for (const w of words) {
-    const test = cur ? cur + ' ' + w : w;
-    if (test.length > 12 && cur) { lines.push(cur); cur = w; }
-    else cur = test;
-  }
-  if (cur) lines.push(cur);
-
-  const fs = role === 'center' ? 11 : role === 'satellite' ? 9 : 7;
-  const lh = fs * 1.35;
-  const startY = -(lines.length - 1) * lh / 2;
-
-  lines.forEach((line, i) => {
-    const t = svgEl('text');
-    t.setAttribute('text-anchor', 'middle');
-    t.setAttribute('dominant-baseline', 'middle');
-    t.setAttribute('y', startY + i * lh);
-    t.setAttribute('fill', textFill);
-    t.setAttribute('font-size', fs);
-    t.setAttribute('font-family', 'Inter, sans-serif');
-    if (role === 'center') t.setAttribute('font-weight', '600');
-    t.textContent = line;
-    g.appendChild(t);
-  });
-
-  if (role === 'center') {
-    g.addEventListener('click', () => { window.location.href = topic.url; });
-  } else if (role === 'satellite') {
-    g.addEventListener('click', () => { renderConstellation(topic); });
-  }
-
-  svg.appendChild(g);
-}
-
-function renderConstellation(center) {
-  const svg = document.getElementById('constel-svg');
-  if (!svg) return;
-  svg.innerHTML = '';
-
-  const W = 820, H = 520, cx = 410, cy = 260;
-
-  // Resolve connections
-  const rawConns = center.connections || [];
-  let satellites = rawConns.map(c => resolveTopic(c)).filter(Boolean).slice(0, 8);
-  if (satellites.length === 0) {
-    const pool = allTopics.filter(t => t.collection === center.collection && t.id !== center.id);
-    satellites = pool.slice(0, 5);
-  }
-
-  // Background nodes
-  const used = new Set([center.id, ...satellites.map(s => s.id)]);
-  const bg = allTopics.filter(t => !used.has(t.id)).sort(() => Math.random() - 0.5).slice(0, 28);
-  bg.forEach(t => {
-    let bx, by, att = 0;
-    do { bx = 55 + Math.random() * 710; by = 40 + Math.random() * 440; att++; }
-    while (Math.hypot(bx - cx, by - cy) < 165 && att < 25);
-    makeSVGNode(t, 'bg', bx, by, 24, svg, null, center);
-  });
-
-  // Lines + satellites
-  const radius = 165;
-  satellites.forEach((t, i) => {
-    const angle = (2 * Math.PI * i / satellites.length) - Math.PI / 2;
-    const sx = cx + Math.cos(angle) * radius;
-    const sy = cy + Math.sin(angle) * radius;
-
-    const line = svgEl('line');
-    line.setAttribute('x1', cx); line.setAttribute('y1', cy);
-    line.setAttribute('x2', sx); line.setAttribute('y2', sy);
-    line.setAttribute('stroke', '#c8923a');
-    line.setAttribute('stroke-width', '1');
-    line.setAttribute('stroke-dasharray', '4 4');
-    line.setAttribute('stroke-opacity', '0.4');
-    svg.appendChild(line);
-
-    makeSVGNode(t, 'satellite', sx, sy, 38, svg, null, center);
-  });
-
-  // Center (on top)
-  makeSVGNode(center, 'center', cx, cy, 55, svg, null, center);
-
-  // Update info panel
-  updateInfo(center);
+  const map = {};
+  pts.forEach(p => { map[p.id] = { x: p.x, y: p.y }; });
+  return map;
 }
 
 function updateInfo(topic) {
@@ -855,17 +778,85 @@ function updateInfo(topic) {
   const hint   = document.getElementById('constel-hint');
   if (!info || !ciName || !ciTag || !ciLink) return;
   ciName.textContent = topic.name;
-  ciTag.textContent  = topic.tagline;
+  ciTag.textContent  = topic.tagline || '';
   ciLink.href        = topic.url;
   info.hidden = false;
-  if (hint) hint.textContent = 'Click the center to open · click any satellite to explore';
+  if (hint) hint.textContent = 'Click again to open the article · click another topic to explore';
+}
+
+function renderBubbleMap(focusId) {
+  const svg = document.getElementById('constel-svg');
+  if (!svg) return;
+
+  const displayTopics = allTopics.filter(t => t.collection !== 'questions');
+  if (!bubblePositions) bubblePositions = computeBubbleLayout(displayTopics);
+
+  focusedId = focusId || null;
+  const focusTopic = focusId ? topicMap[focusId] : null;
+  const connectedIds = new Set();
+  if (focusTopic) {
+    (focusTopic.connections || []).forEach(c => { const r = resolveTopic(c); if (r) connectedIds.add(r.id); });
+  }
+
+  let html = '';
+
+  if (focusTopic && bubblePositions[focusTopic.id]) {
+    const fp = bubblePositions[focusTopic.id];
+    connectedIds.forEach(cid => {
+      const cp = bubblePositions[cid];
+      if (cp) html += `<line x1="${fp.x.toFixed(1)}" y1="${fp.y.toFixed(1)}" x2="${cp.x.toFixed(1)}" y2="${cp.y.toFixed(1)}" stroke="#c8923a" stroke-width="2" stroke-dasharray="5 3" stroke-opacity="0.7"/>`;
+    });
+  }
+
+  displayTopics.forEach(t => {
+    const pos = bubblePositions[t.id];
+    if (!pos) return;
+    const isFocused = focusId === t.id;
+    const isConnected = connectedIds.has(t.id);
+    const isDimmed = !!focusId && !isFocused && !isConnected;
+    const fill = COL_FILL[t.collection] || '#6b5a4e';
+    const r = isFocused ? 42 : 28;
+    const opacity = isDimmed ? '0.15' : '1';
+    const strokeAttr = isFocused ? ` stroke="#f0d090" stroke-width="3" stroke-opacity="0.8"` : (isConnected ? ` stroke="#c8923a" stroke-width="1.5" stroke-opacity="0.6"` : '');
+    const rawName = t.name.length > 14 ? t.name.slice(0,13) + '…' : t.name;
+    const label = esc(rawName);
+    const fs = isFocused ? 11 : 9;
+    const fw = isFocused ? '600' : '400';
+    const hint = isFocused ? esc(' (click to open)') : '';
+    html += `<g transform="translate(${pos.x.toFixed(1)},${pos.y.toFixed(1)})" opacity="${opacity}" data-tid="${esc(t.id)}" style="cursor:pointer">` +
+      `<circle r="${r}" fill="${fill}"${strokeAttr}/>` +
+      `<text text-anchor="middle" dominant-baseline="middle" fill="#fff" font-size="${fs}" font-family="Inter,sans-serif" font-weight="${fw}">${label}</text>` +
+      `</g>`;
+  });
+
+  svg.innerHTML = html;
+  if (focusTopic) updateInfo(focusTopic);
+  else {
+    const info = document.getElementById('constel-info');
+    if (info) info.hidden = true;
+    const hint = document.getElementById('constel-hint');
+    if (hint) hint.textContent = 'Click any topic to explore its connections';
+  }
 }
 
 function initBubbles() {
-  if (constelReady) return;
-  constelReady = true;
-  const start = allTopics[Math.floor(Math.random() * allTopics.length)];
-  renderConstellation(start);
+  if (bubblesReady) return;
+  bubblesReady = true;
+  const svg = document.getElementById('constel-svg');
+  if (svg) {
+    svg.addEventListener('click', e => {
+      const g = e.target.closest('[data-tid]');
+      if (!g) return;
+      const tid = g.dataset.tid;
+      if (tid === focusedId) {
+        const topic = topicMap[tid];
+        if (topic) window.location.href = topic.url;
+      } else {
+        renderBubbleMap(tid);
+      }
+    });
+  }
+  renderBubbleMap(null);
 }
 
 // ── JOURNEY mode ───────────────────────────────────────────────────────────

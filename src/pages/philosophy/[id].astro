@@ -90,6 +90,13 @@ const relatedIds = SECTION_TOPICS[q.section] ?? [];
 <style>
 .phil-article-shell { max-width: 720px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
 
+.breadcrumb { display: flex; align-items: center; gap: 0.3rem; margin-bottom: 2rem; font-size: 0.875rem; color: var(--muted); flex-wrap: wrap; }
+.breadcrumb a { color: var(--accent); text-decoration: none; }
+.breadcrumb a:hover { opacity: 0.8; }
+.breadcrumb span { color: var(--muted); }
+.breadcrumb a + span::before,
+.breadcrumb a + a::before { content: '/'; margin-right: 0.3rem; color: var(--muted); opacity: 0.5; }
+
 .phil-art-header { margin-bottom: 2.5rem; }
 .phil-section-badge {
   display: inline-block;
