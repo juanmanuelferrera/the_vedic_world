@@ -19,6 +19,13 @@ draft: false
 
 # Purandara Dāsa
 
+<figure class="audio-figure">
+  <audio controls preload="none" style="width:100%;max-width:36rem;">
+    <source src="https://archive.org/download/vasumathi-nagarajan-purandaradasa/Vasumathi%20LRC%20K054B/03%20Rama%20Nama%20Payasake%20-%20Anandabhairavi%20-%20Purandaradasa.mp3" type="audio/mpeg">
+  </audio>
+  <figcaption>Rāma Nāma Pāyasake · rāga Ānandabhairavi · Vasumathi Nagarajan · composition by Purandara Dāsa</figcaption>
+</figure>
+
 Every student of Carnatic classical music begins with the same exercise sequence — Sarali Varisai, Janti Varisai, Alankaras — and the same rāga: Māyāmāḷavagauḷa. That curriculum was designed five centuries ago by a diamond merchant who had given away everything he owned.
 
 ## Who he is

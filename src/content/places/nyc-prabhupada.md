@@ -10,7 +10,7 @@ people: []
 connections: [calcutta-jones, oxford-muller, concord-emerson, frankfurt-schopenhauer]
 vedabase_refs: []
 tagline: "In September 1966, a 70-year-old Indian monk sat under an elm tree in a New York park and chanted Sanskrit mantras. Within a decade, millions of people on six continents were doing the same."
-image: /images/topics/new-york-1966.jpg
+image: /images/topics/nyc-prabhupada.jpg
 draft: false
 ---
 
