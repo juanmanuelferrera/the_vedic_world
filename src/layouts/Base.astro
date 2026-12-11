@@ -62,6 +62,16 @@ const switchLabel = t(lang, 'lang.switch');
     <slot />
   </main>
 
+  <!-- Journey footer — shown on article pages when a journey is active -->
+  <div class="journey-bar" id="journey-bar" hidden>
+    <div class="jb-inner shell">
+      <span class="jb-label">Journey</span>
+      <span class="jb-count" id="jb-count"></span>
+      <a class="jb-next" id="jb-next" href="/explore#journey">Continue →</a>
+      <button class="jb-end" id="jb-end">End</button>
+    </div>
+  </div>
+
   <footer class="site-footer">
     <div class="shell">
       <span>The Vedic World · <a href="https://vedabase.cc">vedabase.cc</a></span>
@@ -126,6 +136,52 @@ const switchLabel = t(lang, 'lang.switch');
   margin-left: 0.5rem;
 }
 .lang-switch:hover { color: var(--accent); border-color: var(--accent); }
+
+/* ── Journey bar ─────────────────────────────────────────────────────────── */
+.journey-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--line-strong);
+  padding: 0.6rem 0;
+}
+.jb-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.jb-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.jb-count { font-size: 0.8rem; color: var(--muted); flex: 1; }
+.jb-next {
+  padding: 0.3rem 0.9rem;
+  background: var(--accent);
+  color: #0d0c0a;
+  border-radius: 4px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity 140ms;
+}
+.jb-next:hover { opacity: 0.85; }
+.jb-end {
+  padding: 0.3rem 0.7rem;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: color 120ms, border-color 120ms;
+}
+.jb-end:hover { color: #e55; border-color: #e55; }
 </style>
 
 <script>
@@ -145,6 +201,42 @@ const switchLabel = t(lang, 'lang.switch');
   sync();
   window.addEventListener('scroll', sync, { passive: true });
   header?.addEventListener('focusin', () => header.removeAttribute('data-hidden'));
+
+  // ── Journey bar ────────────────────────────────────────────────────────
+  const JOURNEY_KEY = 'vw_journey';
+  function getJourney() {
+    try { return JSON.parse(localStorage.getItem(JOURNEY_KEY) || 'null'); } catch { return null; }
+  }
+
+  function initJourneyBar() {
+    const journey = getJourney();
+    const bar = document.getElementById('journey-bar');
+    if (!bar) return;
+
+    // Only on article pages (not explore itself)
+    const isExplorePage = location.pathname.startsWith('/explore');
+    if (!journey || journey.path.length === 0 || isExplorePage) return;
+
+    bar.hidden = false;
+    const count = document.getElementById('jb-count');
+    if (count) count.textContent = `${journey.path.length} visited`;
+
+    // Record this page as visited
+    const path = location.pathname;
+    if (!journey.path.includes(path)) {
+      journey.path.push(path);
+      try { localStorage.setItem(JOURNEY_KEY, JSON.stringify(journey)); } catch {}
+      if (count) count.textContent = `${journey.path.length} visited`;
+    }
+  }
+
+  document.getElementById('jb-end')?.addEventListener('click', () => {
+    localStorage.removeItem(JOURNEY_KEY);
+    const bar = document.getElementById('journey-bar');
+    if (bar) bar.hidden = true;
+  });
+
+  initJourneyBar();
 </script>
 
 <script>

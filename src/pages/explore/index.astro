@@ -14,231 +14,265 @@ people.sort(sortByName);
 dialogues.sort(sortByName);
 
 const total = places.length + disciplines.length + people.length + dialogues.length;
+
+// All topics for bubbles + journey
+const allTopics = [
+  ...disciplines.map(d => ({ id: `discipline-${d.data.id}`, url: `/discipline/${d.data.id}`, name: d.data.name, tagline: d.data.tagline, collection: 'disciplines' })),
+  ...places.map(p => ({ id: `place-${p.data.id}`, url: `/place/${p.data.id}`, name: p.data.name, tagline: p.data.tagline, collection: 'places' })),
+  ...people.map(p => ({ id: `person-${p.data.id}`, url: `/person/${p.data.id}`, name: p.data.name, tagline: p.data.tagline, collection: 'people' })),
+  ...dialogues.map(d => ({ id: `dialogue-${d.data.id}`, url: `/dialogue/${d.data.id}`, name: d.data.name, tagline: d.data.tagline, collection: 'dialogues' })),
+];
 ---
 
 <Base title="Explore">
   <div class="shell explore-shell">
 
-    <header class="explore-head">
-      <h1 class="serif explore-title">Explore</h1>
-      <p class="explore-sub">The Vedic knowledge system — {total} topics</p>
-    </header>
-
-    <div class="explore-search">
-      <input type="search" id="topic-search" placeholder="Search topics…" autocomplete="off" aria-label="Search topics" />
+    <!-- Mode switcher -->
+    <div class="mode-bar" role="group" aria-label="Exploration mode">
+      <button class="mode-btn active" data-mode="browse" aria-pressed="true">
+        <span class="mode-icon">≡</span> Browse
+      </button>
+      <button class="mode-btn" data-mode="bubbles" aria-pressed="false">
+        <span class="mode-icon">◉</span> Discover
+      </button>
+      <button class="mode-btn" data-mode="journey" aria-pressed="false">
+        <span class="mode-icon">→</span> Journey
+      </button>
     </div>
 
-    <div class="filters" id="filters">
-      <div class="filter-row" role="group" aria-label="Collection">
-        <button class="filter-chip active" data-filter="collection" data-value="all">
-          All <span class="chip-count"></span>
-        </button>
-        <button class="filter-chip" data-filter="collection" data-value="disciplines">
-          Disciplines <span class="chip-count"></span>
-        </button>
-        <button class="filter-chip" data-filter="collection" data-value="places">
-          Places <span class="chip-count"></span>
-        </button>
-        <button class="filter-chip" data-filter="collection" data-value="people">
-          People <span class="chip-count"></span>
-        </button>
-        <button class="filter-chip" data-filter="collection" data-value="dialogues">
-          Dialogues <span class="chip-count"></span>
-        </button>
+    <!-- ── MODE: BROWSE ─────────────────────────────────────────────── -->
+    <div id="mode-browse">
+      <header class="explore-head">
+        <h1 class="serif explore-title">Explore</h1>
+        <p class="explore-sub">The Vedic knowledge system — {total} topics</p>
+      </header>
+
+      <div class="explore-search">
+        <input type="search" id="topic-search" placeholder="Search topics…" autocomplete="off" aria-label="Search topics" />
       </div>
-      <div class="filter-row type-row">
-        <div class="type-select-wrap">
-          <select id="type-select" class="type-select" aria-label="Filter by topic type">
-            <option value="">All topics</option>
-          </select>
+
+      <div class="filters" id="filters">
+        <div class="filter-row" role="group" aria-label="Collection">
+          <button class="filter-chip active" data-filter="collection" data-value="all">
+            All <span class="chip-count"></span>
+          </button>
+          <button class="filter-chip" data-filter="collection" data-value="disciplines">
+            Disciplines <span class="chip-count"></span>
+          </button>
+          <button class="filter-chip" data-filter="collection" data-value="places">
+            Places <span class="chip-count"></span>
+          </button>
+          <button class="filter-chip" data-filter="collection" data-value="people">
+            People <span class="chip-count"></span>
+          </button>
+          <button class="filter-chip" data-filter="collection" data-value="dialogues">
+            Dialogues <span class="chip-count"></span>
+          </button>
         </div>
-        <button class="wf-toggle" id="wf-toggle" data-filter="worldfirst" data-value="true">
-          ★ World Firsts <span class="chip-count" id="wf-count"></span>
+        <div class="filter-row type-row">
+          <div class="type-select-wrap">
+            <select id="type-select" class="type-select" aria-label="Filter by topic type">
+              <option value="">All topics</option>
+            </select>
+          </div>
+          <button class="wf-toggle" id="wf-toggle" data-filter="worldfirst" data-value="true">
+            ★ World Firsts <span class="chip-count" id="wf-count"></span>
+          </button>
+        </div>
+      </div>
+
+      <p class="explore-stats" id="explore-stats">{total} topics · {places.length} places · {disciplines.length} disciplines · {people.length} people · {dialogues.length} dialogues</p>
+
+      <div class="read-bar" id="read-bar" hidden>
+        <span class="read-label">Already read:</span>
+        <div class="read-chips" id="read-chips"></div>
+        <button class="read-reset" id="read-reset">Reset</button>
+      </div>
+
+      <section class="topic-section" id="disciplines" data-section="disciplines">
+        <h2 class="section-heading">Disciplines</h2>
+        <div class="topic-grid">
+          {disciplines.map(d => (
+            <a href={`/discipline/${d.data.id}`} class="topic-card" data-id={`discipline-${d.data.id}`} data-name={d.data.name.toLowerCase()} data-tagline={d.data.tagline.toLowerCase()} data-collection="disciplines" data-type={d.data.type} data-worldfirst={d.data.world_first ? 'true' : undefined}>
+              <span class="card-type">{d.data.type}</span>
+              <strong class="card-name serif">{d.data.name}</strong>
+              <span class="card-tagline">{d.data.tagline}</span>
+              {d.data.world_first && <span class="card-badge">★ World first</span>}
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="topic-section" id="places" data-section="places">
+        <h2 class="section-heading">Places</h2>
+        <div class="topic-grid">
+          {places.map(p => (
+            <a href={`/place/${p.data.id}`} class="topic-card" data-id={`place-${p.data.id}`} data-name={p.data.name.toLowerCase()} data-tagline={p.data.tagline.toLowerCase()} data-collection="places" data-type={p.data.type}>
+              <span class="card-type">{p.data.type.replace(/-/g, ' ')}</span>
+              <strong class="card-name serif">{p.data.name}</strong>
+              <span class="card-tagline">{p.data.tagline}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="topic-section" id="people" data-section="people">
+        <h2 class="section-heading">People</h2>
+        <div class="topic-grid">
+          {people.map(p => (
+            <a href={`/person/${p.data.id}`} class="topic-card" data-id={`person-${p.data.id}`} data-name={p.data.name.toLowerCase()} data-tagline={p.data.tagline.toLowerCase()} data-collection="people" data-type="person">
+              <span class="card-type">{p.data.dates}</span>
+              <strong class="card-name serif">{p.data.name}</strong>
+              <span class="card-tagline">{p.data.tagline}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section class="topic-section" id="dialogues" data-section="dialogues">
+        <h2 class="section-heading">Dialogues</h2>
+        <div class="topic-grid">
+          {dialogues.map(d => (
+            <a href={`/dialogue/${d.data.id}`} class="topic-card" data-id={`dialogue-${d.data.id}`} data-name={d.data.name.toLowerCase()} data-tagline={d.data.tagline.toLowerCase()} data-collection="dialogues" data-type="dialogue">
+              <span class="card-type">{d.data.tradition} · {d.data.dates}</span>
+              <strong class="card-name serif">{d.data.name}</strong>
+              <span class="card-tagline">{d.data.tagline}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
+
+    <!-- ── MODE: BUBBLES ────────────────────────────────────────────── -->
+    <div id="mode-bubbles" hidden>
+      <header class="explore-head">
+        <h1 class="serif explore-title">Discover</h1>
+        <p class="explore-sub">Click anything that catches your eye</p>
+      </header>
+      <div class="bubble-filters" id="bubble-filters">
+        <button class="bfilter active" data-col="all">All</button>
+        <button class="bfilter" data-col="disciplines">Disciplines</button>
+        <button class="bfilter" data-col="places">Places</button>
+        <button class="bfilter" data-col="people">People</button>
+        <button class="bfilter" data-col="dialogues">Dialogues</button>
+      </div>
+      <div class="bubble-stage" id="bubble-stage" aria-label="Topic bubbles"></div>
+      <div class="bubble-tooltip" id="bubble-tooltip" hidden></div>
+    </div>
+
+    <!-- ── MODE: JOURNEY ────────────────────────────────────────────── -->
+    <div id="mode-journey" hidden>
+      <header class="explore-head journey-head">
+        <h1 class="serif explore-title">Take me somewhere</h1>
+        <p class="explore-sub">Pick a starting point. Each article leads you to the next.</p>
+      </header>
+      <div class="journey-launch">
+        <button class="journey-random" id="journey-random">
+          <span class="jr-icon">⚡</span>
+          <span class="jr-label">Surprise me</span>
+          <span class="jr-sub">Random starting point</span>
         </button>
+        <div class="journey-or">or</div>
+        <div class="journey-pick">
+          <label class="journey-pick-label" for="journey-select">Choose where to start</label>
+          <select id="journey-select" class="journey-select">
+            <option value="">— pick a topic —</option>
+            <optgroup label="Disciplines">
+              {disciplines.map(d => <option value={`/discipline/${d.data.id}`}>{d.data.name}</option>)}
+            </optgroup>
+            <optgroup label="Places">
+              {places.map(p => <option value={`/place/${p.data.id}`}>{p.data.name}</option>)}
+            </optgroup>
+            <optgroup label="People">
+              {people.map(p => <option value={`/person/${p.data.id}`}>{p.data.name}</option>)}
+            </optgroup>
+            <optgroup label="Dialogues">
+              {dialogues.map(d => <option value={`/dialogue/${d.data.id}`}>{d.data.name}</option>)}
+            </optgroup>
+          </select>
+          <button class="journey-go" id="journey-go" disabled>Start here →</button>
+        </div>
+      </div>
+
+      <!-- Active journey panel (shown if journey in progress) -->
+      <div class="journey-active" id="journey-active" hidden>
+        <div class="ja-header">
+          <span class="ja-label">Journey in progress</span>
+          <span class="ja-count" id="ja-count"></span>
+        </div>
+        <div class="ja-visited" id="ja-visited"></div>
+        <button class="ja-end" id="ja-end">End journey</button>
       </div>
     </div>
-
-    <p class="explore-stats" id="explore-stats">{total} topics · {places.length} places · {disciplines.length} disciplines · {people.length} people · {dialogues.length} dialogues</p>
-
-    <div class="read-bar" id="read-bar" hidden>
-      <span class="read-label">Already read:</span>
-      <div class="read-chips" id="read-chips"></div>
-      <button class="read-reset" id="read-reset">Reset</button>
-    </div>
-
-    <section class="topic-section" data-section="disciplines">
-      <h2 class="section-heading">Disciplines</h2>
-      <div class="topic-grid">
-        {disciplines.map(d => (
-          <a
-            href={`/discipline/${d.data.id}`}
-            class="topic-card"
-            data-id={`discipline-${d.data.id}`}
-            data-name={d.data.name.toLowerCase()}
-            data-tagline={d.data.tagline.toLowerCase()}
-            data-collection="disciplines"
-            data-type={d.data.type}
-            data-worldfirst={d.data.world_first ? 'true' : undefined}
-          >
-            <span class="card-type">{d.data.type}</span>
-            <strong class="card-name serif">{d.data.name}</strong>
-            <span class="card-tagline">{d.data.tagline}</span>
-            {d.data.world_first && <span class="card-badge">★ World first</span>}
-          </a>
-        ))}
-      </div>
-    </section>
-
-    <section class="topic-section" data-section="places">
-      <h2 class="section-heading">Places</h2>
-      <div class="topic-grid">
-        {places.map(p => (
-          <a
-            href={`/place/${p.data.id}`}
-            class="topic-card"
-            data-id={`place-${p.data.id}`}
-            data-name={p.data.name.toLowerCase()}
-            data-tagline={p.data.tagline.toLowerCase()}
-            data-collection="places"
-            data-type={p.data.type}
-          >
-            <span class="card-type">{p.data.type.replace(/-/g, ' ')}</span>
-            <strong class="card-name serif">{p.data.name}</strong>
-            <span class="card-tagline">{p.data.tagline}</span>
-          </a>
-        ))}
-      </div>
-    </section>
-
-    <section class="topic-section" data-section="people">
-      <h2 class="section-heading">People</h2>
-      <div class="topic-grid">
-        {people.map(p => (
-          <a
-            href={`/person/${p.data.id}`}
-            class="topic-card"
-            data-id={`person-${p.data.id}`}
-            data-name={p.data.name.toLowerCase()}
-            data-tagline={p.data.tagline.toLowerCase()}
-            data-collection="people"
-            data-type="person"
-          >
-            <span class="card-type">{p.data.dates}</span>
-            <strong class="card-name serif">{p.data.name}</strong>
-            <span class="card-tagline">{p.data.tagline}</span>
-          </a>
-        ))}
-      </div>
-    </section>
-
-    <section class="topic-section" data-section="dialogues">
-      <h2 class="section-heading">Dialogues</h2>
-      <div class="topic-grid">
-        {dialogues.map(d => (
-          <a
-            href={`/dialogue/${d.data.id}`}
-            class="topic-card"
-            data-id={`dialogue-${d.data.id}`}
-            data-name={d.data.name.toLowerCase()}
-            data-tagline={d.data.tagline.toLowerCase()}
-            data-collection="dialogues"
-            data-type="dialogue"
-          >
-            <span class="card-type">{d.data.tradition} · {d.data.dates}</span>
-            <strong class="card-name serif">{d.data.name}</strong>
-            <span class="card-tagline">{d.data.tagline}</span>
-          </a>
-        ))}
-      </div>
-    </section>
 
   </div>
 </Base>
 
 <style>
-.explore-shell { padding-block: 2.5rem 5rem; }
+/* ── Mode bar ──────────────────────────────────────────────────────────────── */
+.mode-bar {
+  display: flex;
+  gap: 0;
+  margin-bottom: 2.5rem;
+  border-bottom: 1px solid var(--line);
+}
+.mode-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  padding: 0.65rem 1.4rem 0.65rem 0;
+  margin-right: 0.25rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 140ms, border-color 140ms;
+}
+.mode-btn:hover { color: var(--ink); }
+.mode-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
+.mode-icon { font-size: 1rem; opacity: 0.7; }
 
+/* ── Browse mode ───────────────────────────────────────────────────────────── */
+.explore-shell { padding-block: 2.5rem 5rem; }
 .explore-head { margin-bottom: 2rem; }
 .explore-title { font-size: var(--text-headline); line-height: 1.1; color: var(--ink); margin-bottom: 0.4rem; }
 .explore-sub { color: var(--muted); font-size: var(--text-lead); }
 
 .explore-search { margin-bottom: 0.75rem; }
 .explore-search input {
-  width: 100%;
-  max-width: 36rem;
-  padding: 0.65rem 1rem;
-  background: var(--surface);
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-  color: var(--ink);
-  font-size: 1rem;
-  font-family: var(--font-sans);
+  width: 100%; max-width: 36rem; padding: 0.65rem 1rem;
+  background: var(--surface); border: 1px solid var(--line-strong); border-radius: 6px;
+  color: var(--ink); font-size: 1rem; font-family: var(--font-sans);
 }
 .explore-search input::placeholder { color: var(--muted); }
 .explore-search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-color: transparent; }
 
-/* Filters */
-.filters {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
-}
-.filter-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0;
-}
-
-/* ── Collection tabs (All / Disciplines / Places / People) ─── */
-.filter-row:first-child {
-  gap: 0;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 0;
-}
+.filters { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 1.5rem; }
+.filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0; }
+.filter-row:first-child { gap: 0; border-bottom: 1px solid var(--line); padding-bottom: 0; }
 .filter-row:first-child .filter-chip {
-  background: none;
-  border: none;
-  border-bottom: 2px solid transparent;
-  border-radius: 0;
-  margin-bottom: -1px;
-  padding: 0.5rem 1.1rem 0.5rem 0;
-  margin-right: 0.5rem;
-  color: var(--body);
-  font-size: 0.82rem;
-  font-family: var(--font-sans);
-  font-weight: 500;
-  cursor: pointer;
-  transition: color 120ms, border-color 120ms;
-  white-space: nowrap;
+  background: none; border: none; border-bottom: 2px solid transparent; border-radius: 0;
+  margin-bottom: -1px; padding: 0.5rem 1.1rem 0.5rem 0; margin-right: 0.5rem;
+  color: var(--body); font-size: 0.82rem; font-family: var(--font-sans); font-weight: 500;
+  cursor: pointer; transition: color 120ms, border-color 120ms; white-space: nowrap;
 }
 .filter-row:first-child .filter-chip:hover { color: var(--ink); }
-.filter-row:first-child .filter-chip.active {
-  color: var(--accent);
-  border-bottom-color: var(--accent);
-  font-weight: 600;
-}
+.filter-row:first-child .filter-chip.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
 
-/* ── Type select + World Firsts row ───────────────────────── */
 .type-row { gap: 0.75rem; align-items: center; }
-
 .type-select-wrap { position: relative; }
 .type-select {
-  appearance: none;
-  -webkit-appearance: none;
-  background-color: var(--surface);
+  appearance: none; -webkit-appearance: none; background-color: var(--surface);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat: no-repeat;
-  background-position: right 0.6rem center;
-  border: 1px solid var(--line-strong);
-  border-radius: 6px;
-  color: var(--body);
-  font-size: 0.82rem;
-  font-family: var(--font-sans);
-  padding: 0.4rem 2rem 0.4rem 0.75rem;
-  cursor: pointer;
-  transition: border-color 120ms, color 120ms;
+  background-repeat: no-repeat; background-position: right 0.6rem center;
+  border: 1px solid var(--line-strong); border-radius: 6px; color: var(--body);
+  font-size: 0.82rem; font-family: var(--font-sans); padding: 0.4rem 2rem 0.4rem 0.75rem;
+  cursor: pointer; transition: border-color 120ms, color 120ms;
 }
 .type-select:hover { border-color: var(--accent); color: var(--ink); }
 .type-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -246,61 +280,27 @@ const total = places.length + disciplines.length + people.length + dialogues.len
 .type-select.has-value { border-color: var(--accent); color: var(--ink); }
 
 .wf-toggle {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.3rem;
-  background: none;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  color: var(--muted);
-  font-size: 0.82rem;
-  font-family: var(--font-sans);
-  padding: 0.4rem 0.75rem;
-  cursor: pointer;
-  transition: border-color 120ms, color 120ms, background 120ms;
-  white-space: nowrap;
+  display: inline-flex; align-items: center; gap: 0.3rem; background: none;
+  border: 1px solid var(--line); border-radius: 6px; color: var(--muted);
+  font-size: 0.82rem; font-family: var(--font-sans); padding: 0.4rem 0.75rem;
+  cursor: pointer; transition: border-color 120ms, color 120ms, background 120ms; white-space: nowrap;
 }
 .wf-toggle:hover { border-color: var(--accent); color: var(--accent); }
 .wf-toggle.active { background: var(--accent); border-color: var(--accent); color: #0d0c0a; font-weight: 600; }
-
-.chip-count {
-  font-size: 0.68rem;
-  opacity: 0.6;
-  font-weight: 400;
-}
+.chip-count { font-size: 0.68rem; opacity: 0.6; font-weight: 400; }
 
 .explore-stats { color: var(--muted); font-size: 0.85rem; margin-top: 1rem; margin-bottom: 1.5rem; }
-
 .topic-section { margin-bottom: 4rem; }
 .topic-section[hidden] { display: none; }
-
-.section-heading {
-  font-family: var(--font-serif);
-  font-size: var(--text-section);
-  color: var(--ink);
-  margin-bottom: 1.25rem;
-  padding-bottom: 0.5rem;
-  border-bottom: 1px solid var(--line);
-}
+.section-heading { font-family: var(--font-serif); font-size: var(--text-section); color: var(--ink); margin-bottom: 1.25rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); }
 
 .topic-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 8px; overflow: hidden;
 }
-
 .topic-card {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  padding: 1.1rem 1.25rem;
-  background: var(--surface);
-  border-left: 3px solid transparent;
-  text-decoration: none;
+  display: flex; flex-direction: column; gap: 0.3rem; padding: 1.1rem 1.25rem;
+  background: var(--surface); border-left: 3px solid transparent; text-decoration: none;
   transition: background 150ms ease, border-color 150ms ease;
 }
 .topic-card:hover { background: var(--sunken); }
@@ -308,277 +308,445 @@ const total = places.length + disciplines.length + people.length + dialogues.len
 .topic-card[data-worldfirst] { border-left-color: var(--accent); }
 .topic-card[hidden] { display: none !important; }
 
-.card-type {
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
+.card-type { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.card-name { font-size: 1.15rem; color: var(--ink); line-height: 1.2; }
+.card-tagline { font-size: 0.85rem; color: var(--body); line-height: 1.4; margin-top: 0.1rem; }
+.card-badge { display: inline-block; margin-top: 0.5rem; padding: 0.2rem 0.5rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-radius: 3px; align-self: flex-start; }
+
+.read-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding: 0.65rem 1rem; margin-bottom: 3rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; font-size: 0.8rem; }
+.read-label { color: var(--muted); font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; }
+.read-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; flex: 1; }
+.read-chip { display: inline-block; padding: 0.15rem 0.5rem; background: var(--sunken); border: 1px solid var(--line); border-radius: 3px; color: var(--muted); text-decoration: none; font-size: 0.75rem; transition: color 120ms, border-color 120ms; }
+.read-chip:hover { color: var(--accent); border-color: var(--accent); }
+.read-reset { margin-left: auto; padding: 0.2rem 0.65rem; background: none; border: 1px solid var(--line); border-radius: 3px; color: var(--muted); font-size: 0.75rem; cursor: pointer; white-space: nowrap; transition: color 120ms, border-color 120ms; }
+.read-reset:hover { color: var(--accent); border-color: var(--accent); }
+.no-results { color: var(--muted); text-align: center; padding: 3rem 0; font-size: 1rem; }
+
+/* ── Bubble mode ───────────────────────────────────────────────────────────── */
+.bubble-filters {
+  display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem;
 }
-.card-name {
-  font-size: 1.15rem;
-  color: var(--ink);
-  line-height: 1.2;
+.bfilter {
+  padding: 0.35rem 0.9rem; border: 1px solid var(--line); border-radius: 20px;
+  background: none; color: var(--muted); font-size: 0.8rem; font-family: var(--font-sans);
+  cursor: pointer; transition: all 140ms;
 }
-.card-tagline {
-  font-size: 0.85rem;
-  color: var(--body);
-  line-height: 1.4;
-  margin-top: 0.1rem;
+.bfilter:hover { border-color: var(--accent); color: var(--accent); }
+.bfilter.active { background: var(--accent); border-color: var(--accent); color: #0d0c0a; font-weight: 600; }
+
+.bubble-stage {
+  position: relative;
+  min-height: 600px;
+  overflow: hidden;
 }
-.card-badge {
-  display: inline-block;
-  margin-top: 0.5rem;
-  padding: 0.2rem 0.5rem;
-  font-size: 0.68rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border-radius: 3px;
-  align-self: flex-start;
-}
-/* ── Read bar ────────────────────────────────────────────────────────────── */
-.read-bar {
+
+.bubble {
+  position: absolute;
   display: flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  padding: 0.65rem 1rem;
-  margin-bottom: 3rem;
+  justify-content: center;
+  text-align: center;
+  border-radius: 50%;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 220ms ease, opacity 220ms ease, box-shadow 220ms ease;
+  animation: float linear infinite;
+  padding: 0.5rem;
+  line-height: 1.2;
+}
+.bubble:hover {
+  transform: scale(1.15) !important;
+  z-index: 10;
+  box-shadow: 0 0 24px rgba(200,146,58,0.35);
+}
+.bubble[data-hidden="true"] { opacity: 0; pointer-events: none; }
+
+.bubble--disciplines { background: rgba(200,146,58,0.18); border: 1.5px solid rgba(200,146,58,0.5); color: #e8b46a; }
+.bubble--places     { background: rgba(74,127,165,0.18); border: 1.5px solid rgba(74,127,165,0.5); color: #7ab3d4; }
+.bubble--people     { background: rgba(90,154,106,0.18); border: 1.5px solid rgba(90,154,106,0.5); color: #8ec9a0; }
+.bubble--dialogues  { background: rgba(138,106,154,0.18); border: 1.5px solid rgba(138,106,154,0.5); color: #b89ac8; }
+
+.bubble-name {
+  font-family: var(--font-serif);
+  font-size: 0.78rem;
+  font-weight: 500;
+  pointer-events: none;
+  display: block;
+}
+
+.bubble-tooltip {
+  position: fixed;
+  z-index: 100;
+  padding: 0.5rem 0.85rem;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid var(--line-strong);
   border-radius: 6px;
   font-size: 0.8rem;
+  color: var(--body);
+  max-width: 220px;
+  pointer-events: none;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.4);
 }
-.read-label {
-  color: var(--muted);
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  white-space: nowrap;
-}
-.read-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; flex: 1; }
-.read-chip {
-  display: inline-block;
-  padding: 0.15rem 0.5rem;
-  background: var(--sunken);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  color: var(--muted);
-  text-decoration: none;
-  font-size: 0.75rem;
-  transition: color 120ms, border-color 120ms;
-}
-.read-chip:hover { color: var(--accent); border-color: var(--accent); }
-.read-reset {
-  margin-left: auto;
-  padding: 0.2rem 0.65rem;
-  background: none;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  color: var(--muted);
-  font-size: 0.75rem;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: color 120ms, border-color 120ms;
-}
-.read-reset:hover { color: var(--accent); border-color: var(--accent); }
 
-.no-results {
-  color: var(--muted);
-  text-align: center;
-  padding: 3rem 0;
-  font-size: 1rem;
+@keyframes float {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-8px); }
+  100% { transform: translateY(0px); }
 }
+
+/* ── Journey mode ──────────────────────────────────────────────────────────── */
+.journey-head { margin-bottom: 2.5rem; }
+
+.journey-launch {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  flex-wrap: wrap;
+  padding: 2rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin-bottom: 2rem;
+}
+
+.journey-random {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 1.5rem 2rem;
+  background: var(--accent);
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: transform 160ms, box-shadow 160ms;
+  min-width: 160px;
+  color: #0d0c0a;
+}
+.journey-random:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(200,146,58,0.4); }
+.jr-icon { font-size: 1.75rem; }
+.jr-label { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 600; }
+.jr-sub { font-size: 0.72rem; opacity: 0.7; font-family: var(--font-sans); }
+
+.journey-or { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+
+.journey-pick { display: flex; flex-direction: column; gap: 0.75rem; flex: 1; min-width: 200px; }
+.journey-pick-label { font-size: 0.8rem; color: var(--muted); font-weight: 500; letter-spacing: 0.04em; text-transform: uppercase; }
+.journey-select {
+  appearance: none; -webkit-appearance: none; background-color: var(--sunken);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 0.75rem center;
+  border: 1px solid var(--line-strong); border-radius: 6px; padding: 0.65rem 2.5rem 0.65rem 0.9rem;
+  color: var(--ink); font-size: 0.95rem; font-family: var(--font-sans); cursor: pointer;
+}
+.journey-select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.journey-select option, .journey-select optgroup { background: #1a1810; color: var(--ink); }
+
+.journey-go {
+  align-self: flex-start; padding: 0.6rem 1.25rem;
+  background: none; border: 1.5px solid var(--accent); border-radius: 6px;
+  color: var(--accent); font-size: 0.9rem; font-family: var(--font-sans); font-weight: 600;
+  cursor: pointer; transition: background 140ms, color 140ms;
+}
+.journey-go:hover:not(:disabled) { background: var(--accent); color: #0d0c0a; }
+.journey-go:disabled { opacity: 0.35; cursor: not-allowed; }
+
+/* Active journey panel */
+.journey-active {
+  padding: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 10px;
+  margin-top: 2rem;
+}
+.ja-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.ja-label { font-size: 0.8rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
+.ja-count { font-size: 0.8rem; color: var(--muted); }
+.ja-visited { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 1rem; }
+.ja-chip { padding: 0.2rem 0.6rem; background: var(--sunken); border: 1px solid var(--line); border-radius: 3px; color: var(--muted); text-decoration: none; font-size: 0.78rem; }
+.ja-chip:hover { color: var(--accent); border-color: var(--accent); }
+.ja-end { padding: 0.4rem 1rem; background: none; border: 1px solid var(--line); border-radius: 4px; color: var(--muted); font-size: 0.8rem; cursor: pointer; transition: color 120ms, border-color 120ms; }
+.ja-end:hover { color: #e55; border-color: #e55; }
 </style>
 
-<script>
-// ── Read tracking ──────────────────────────────────────────────────────────
-const READ_KEY = 'vw_read';
-function getRead(): Set<string> {
-  try { return new Set(JSON.parse(localStorage.getItem(READ_KEY) || '[]')); }
-  catch { return new Set(); }
+<script define:vars={{ allTopics }}>
+// ── Helpers ────────────────────────────────────────────────────────────────
+const READ_KEY    = 'vw_read';
+const MODE_KEY    = 'vw_explore_mode';
+const JOURNEY_KEY = 'vw_journey';
+
+function getRead() {
+  try { return new Set(JSON.parse(localStorage.getItem(READ_KEY) || '[]')); } catch { return new Set(); }
 }
-function saveRead(s: Set<string>) {
+function saveRead(s) {
   try { localStorage.setItem(READ_KEY, JSON.stringify([...s])); } catch {}
 }
+function getJourney() {
+  try { return JSON.parse(localStorage.getItem(JOURNEY_KEY) || 'null'); } catch { return null; }
+}
+function saveJourney(j) {
+  try { localStorage.setItem(JOURNEY_KEY, JSON.stringify(j)); } catch {}
+}
 
+// ── Mode switching ─────────────────────────────────────────────────────────
+const modes = { browse: document.getElementById('mode-browse'), bubbles: document.getElementById('mode-bubbles'), journey: document.getElementById('mode-journey') };
+const modeBtns = document.querySelectorAll('.mode-btn');
+let currentMode = localStorage.getItem(MODE_KEY) || 'browse';
+
+function activateMode(mode) {
+  currentMode = mode;
+  localStorage.setItem(MODE_KEY, mode);
+  Object.entries(modes).forEach(([k, el]) => { if (el) el.hidden = k !== mode; });
+  modeBtns.forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+    btn.setAttribute('aria-pressed', String(btn.dataset.mode === mode));
+  });
+  if (mode === 'bubbles') initBubbles();
+  if (mode === 'journey') renderJourneyActive();
+}
+
+modeBtns.forEach(btn => btn.addEventListener('click', () => activateMode(btn.dataset.mode)));
+
+// Check hash for section anchor (from dialogue breadcrumb)
+if (location.hash === '#dialogues' || location.hash === '#places' || location.hash === '#people' || location.hash === '#disciplines') {
+  activateMode('browse');
+  setTimeout(() => document.querySelector(location.hash)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80);
+} else {
+  activateMode(currentMode);
+}
+
+// ── BROWSE mode ────────────────────────────────────────────────────────────
 const readSet = getRead();
-
-const state = {
-  search: '',
-  collection: 'all',
-  types: new Set<string>(),
-  worldFirst: false,
-};
-
-const cards = Array.from(document.querySelectorAll<HTMLElement>('.topic-card'));
-const sections = document.querySelectorAll<HTMLElement>('.topic-section');
-const searchInput = document.getElementById('topic-search') as HTMLInputElement;
+const state = { search: '', collection: 'all', types: new Set(), worldFirst: false };
+const cards = Array.from(document.querySelectorAll('.topic-card'));
+const sections = document.querySelectorAll('.topic-section');
+const searchInput = document.getElementById('topic-search');
 const statsEl = document.getElementById('explore-stats');
 const totalAll = cards.length;
 
-function matches(card: HTMLElement): boolean {
-  const name = card.dataset.name ?? '';
-  const tagline = card.dataset.tagline ?? '';
-  const collection = card.dataset.collection ?? '';
-  const type = card.dataset.type ?? '';
-  const isWorldFirst = card.dataset.worldfirst === 'true';
-  const id = card.dataset.id ?? '';
-
-  if (readSet.has(id)) return false;  // hide read articles
-  if (state.search && !name.includes(state.search) && !tagline.includes(state.search)) return false;
-  if (state.collection !== 'all' && collection !== state.collection) return false;
-  if (state.types.size > 0 && !state.types.has(type)) return false;
-  if (state.worldFirst && !isWorldFirst) return false;
+function matches(card) {
+  if (readSet.has(card.dataset.id)) return false;
+  if (state.search && !card.dataset.name.includes(state.search) && !card.dataset.tagline.includes(state.search)) return false;
+  if (state.collection !== 'all' && card.dataset.collection !== state.collection) return false;
+  if (state.types.size > 0 && !state.types.has(card.dataset.type)) return false;
+  if (state.worldFirst && card.dataset.worldfirst !== 'true') return false;
   return true;
 }
 
 function render() {
   let visible = 0;
-  cards.forEach(card => {
-    const show = matches(card);
-    card.hidden = !show;
-    if (show) visible++;
-  });
+  cards.forEach(card => { const show = matches(card); card.hidden = !show; if (show) visible++; });
+  sections.forEach(section => { section.hidden = section.querySelectorAll('.topic-card:not([hidden])').length === 0; });
 
-  sections.forEach(section => {
-    section.hidden = section.querySelectorAll('.topic-card:not([hidden])').length === 0;
-  });
-
-  // No results message
-  let noResults = document.getElementById('no-results') as HTMLElement | null;
-  if (!noResults) {
-    noResults = document.createElement('p');
-    noResults.id = 'no-results';
-    noResults.className = 'no-results';
-    noResults.textContent = 'No topics found.';
-    document.querySelector('.explore-shell')?.appendChild(noResults);
-  }
+  let noResults = document.getElementById('no-results');
+  if (!noResults) { noResults = document.createElement('p'); noResults.id = 'no-results'; noResults.className = 'no-results'; noResults.textContent = 'No topics found.'; document.getElementById('mode-browse')?.appendChild(noResults); }
   noResults.hidden = visible > 0;
 
-  // Stats
   const readCount = readSet.size;
   if (statsEl) {
-    if (readCount > 0) {
-      statsEl.textContent = state.search
-        ? `${visible} match "${state.search}" · ${readCount} read`
-        : `${visible} unread · ${readCount} read`;
-    } else {
-      statsEl.textContent = state.search
-        ? `${visible} of ${totalAll} topics match "${state.search}"`
-        : `${visible} topics`;
-    }
+    statsEl.textContent = readCount > 0
+      ? (state.search ? `${visible} match "${state.search}" · ${readCount} read` : `${visible} unread · ${readCount} read`)
+      : (state.search ? `${visible} of ${totalAll} topics match "${state.search}"` : `${visible} topics`);
   }
 
-  // Read bar
-  const readBar = document.getElementById('read-bar') as HTMLElement | null;
+  const readBar = document.getElementById('read-bar');
   const readChips = document.getElementById('read-chips');
   if (readBar && readChips) {
-    if (readCount === 0) {
-      readBar.hidden = true;
-    } else {
-      readBar.hidden = false;
+    readBar.hidden = readCount === 0;
+    if (readCount > 0) {
       readChips.innerHTML = '';
-      cards.filter(c => readSet.has(c.dataset.id ?? '')).forEach(c => {
+      cards.filter(c => readSet.has(c.dataset.id)).forEach(c => {
         const a = document.createElement('a');
-        a.href = (c as HTMLAnchorElement).href;
-        a.className = 'read-chip';
+        a.href = c.href; a.className = 'read-chip';
         a.textContent = c.querySelector('.card-name')?.textContent ?? '';
         readChips.appendChild(a);
       });
     }
   }
 
-  // Update collection chip counts
-  document.querySelectorAll<HTMLElement>('[data-filter="collection"]').forEach(chip => {
-    const val = chip.dataset.value!;
-    const count = val === 'all'
-      ? cards.filter(c => !c.hidden).length
-      : cards.filter(c => !c.hidden && c.dataset.collection === val).length;
+  document.querySelectorAll('[data-filter="collection"]').forEach(chip => {
+    const val = chip.dataset.value;
+    const count = val === 'all' ? cards.filter(c => !c.hidden).length : cards.filter(c => !c.hidden && c.dataset.collection === val).length;
     const countEl = chip.querySelector('.chip-count');
     if (countEl) countEl.textContent = count > 0 ? String(count) : '';
   });
 }
 
 function buildTypeFilters() {
-  const typeCounts = new Map<string, number>();
-  cards.forEach(card => {
-    const t = card.dataset.type;
-    if (t && card.dataset.collection !== 'people') {
-      typeCounts.set(t, (typeCounts.get(t) ?? 0) + 1);
-    }
-  });
-
-  // Populate select
-  const sel = document.getElementById('type-select') as HTMLSelectElement | null;
-  if (sel && sel.options.length === 1) { // only add once
-    const sorted = [...typeCounts.entries()].sort((a, b) => b[1] - a[1]);
-    sorted.forEach(([type, count]) => {
+  const typeCounts = new Map();
+  cards.forEach(card => { const t = card.dataset.type; if (t && card.dataset.collection !== 'people') typeCounts.set(t, (typeCounts.get(t) ?? 0) + 1); });
+  const sel = document.getElementById('type-select');
+  if (sel && sel.options.length === 1) {
+    [...typeCounts.entries()].sort((a,b) => b[1]-a[1]).forEach(([type,count]) => {
       const opt = document.createElement('option');
-      opt.value = type;
-      const label = type.replace(/-/g, ' ');
-      opt.textContent = `${label.charAt(0).toUpperCase() + label.slice(1)} (${count})`;
+      opt.value = type; opt.textContent = `${type.replace(/-/g,' ').replace(/^./,c=>c.toUpperCase())} (${count})`;
       sel.appendChild(opt);
     });
   }
-
-  // World Firsts count
   const wfCount = cards.filter(c => c.dataset.worldfirst === 'true').length;
   const wfCountEl = document.getElementById('wf-count');
   if (wfCountEl) wfCountEl.textContent = String(wfCount);
 }
 
-searchInput?.addEventListener('input', () => {
-  state.search = searchInput.value.toLowerCase().trim();
-  render();
-});
-
-// Type select
-document.getElementById('type-select')?.addEventListener('change', e => {
-  const sel = e.target as HTMLSelectElement;
-  state.types.clear();
-  if (sel.value) state.types.add(sel.value);
-  sel.classList.toggle('has-value', !!sel.value);
-  render();
-});
-
-// World Firsts toggle
-document.getElementById('wf-toggle')?.addEventListener('click', () => {
-  state.worldFirst = !state.worldFirst;
-  document.getElementById('wf-toggle')?.classList.toggle('active', state.worldFirst);
-  render();
-});
-
+searchInput?.addEventListener('input', () => { state.search = searchInput.value.toLowerCase().trim(); render(); });
+document.getElementById('type-select')?.addEventListener('change', e => { state.types.clear(); if (e.target.value) state.types.add(e.target.value); e.target.classList.toggle('has-value', !!e.target.value); render(); });
+document.getElementById('wf-toggle')?.addEventListener('click', () => { state.worldFirst = !state.worldFirst; document.getElementById('wf-toggle')?.classList.toggle('active', state.worldFirst); render(); });
 document.getElementById('filters')?.addEventListener('click', e => {
-  const chip = (e.target as Element).closest<HTMLElement>('.filter-chip');
+  const chip = e.target.closest('.filter-chip');
   if (!chip) return;
-  const filter = chip.dataset.filter!;
-  const value = chip.dataset.value!;
-
-  if (filter === 'collection') {
-    state.collection = value;
-    // Reset type filters when switching collection
-    state.types.clear();
-    state.worldFirst = false;
-    const sel = document.getElementById('type-select') as HTMLSelectElement | null;
+  if (chip.dataset.filter === 'collection') {
+    state.collection = chip.dataset.value;
+    state.types.clear(); state.worldFirst = false;
+    const sel = document.getElementById('type-select');
     if (sel) { sel.value = ''; sel.classList.remove('has-value'); }
     document.getElementById('wf-toggle')?.classList.remove('active');
-    document.querySelectorAll<HTMLElement>('[data-filter="collection"]').forEach(c => {
-      c.classList.toggle('active', c.dataset.value === value);
-    });
+    document.querySelectorAll('[data-filter="collection"]').forEach(c => c.classList.toggle('active', c.dataset.value === chip.dataset.value));
   }
-
   render();
 });
-
-document.getElementById('read-reset')?.addEventListener('click', () => {
-  readSet.clear();
-  saveRead(readSet);
-  render();
-});
+document.getElementById('read-reset')?.addEventListener('click', () => { readSet.clear(); saveRead(readSet); render(); });
 
 buildTypeFilters();
 render();
+
+// ── BUBBLES mode ───────────────────────────────────────────────────────────
+let bubblesInit = false;
+let activeBubbleFilter = 'all';
+
+function initBubbles() {
+  if (bubblesInit) { layoutBubbles(); return; }
+  bubblesInit = true;
+  const stage = document.getElementById('bubble-stage');
+  if (!stage) return;
+
+  allTopics.forEach((topic, i) => {
+    const a = document.createElement('a');
+    a.href = topic.url;
+    a.className = `bubble bubble--${topic.collection}`;
+    a.dataset.collection = topic.collection;
+    a.dataset.tagline = topic.tagline;
+    a.title = topic.name;
+    // Animation: each bubble gets a slightly different duration and delay
+    const dur = 4 + (i % 7) * 0.6;
+    const delay = -(i % 11) * 0.4;
+    a.style.animationDuration = `${dur}s`;
+    a.style.animationDelay = `${delay}s`;
+    const span = document.createElement('span');
+    span.className = 'bubble-name';
+    span.textContent = topic.name;
+    a.appendChild(span);
+    stage.appendChild(a);
+  });
+
+  layoutBubbles();
+
+  // Tooltip
+  const tooltip = document.getElementById('bubble-tooltip');
+  stage.addEventListener('mouseover', e => {
+    const b = e.target.closest('.bubble');
+    if (!b || !tooltip) return;
+    tooltip.textContent = b.dataset.tagline;
+    tooltip.hidden = false;
+  });
+  stage.addEventListener('mousemove', e => {
+    if (!tooltip || tooltip.hidden) return;
+    tooltip.style.left = `${e.clientX + 14}px`;
+    tooltip.style.top = `${e.clientY - 10}px`;
+  });
+  stage.addEventListener('mouseout', e => {
+    if (!e.target.closest('.bubble') && tooltip) tooltip.hidden = true;
+  });
+
+  // Bubble filters
+  document.querySelectorAll('.bfilter').forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeBubbleFilter = btn.dataset.col;
+      document.querySelectorAll('.bfilter').forEach(b => b.classList.toggle('active', b === btn));
+      document.querySelectorAll('.bubble').forEach(b => {
+        b.dataset.hidden = (activeBubbleFilter !== 'all' && b.dataset.collection !== activeBubbleFilter) ? 'true' : 'false';
+      });
+    });
+  });
+}
+
+function layoutBubbles() {
+  const stage = document.getElementById('bubble-stage');
+  if (!stage) return;
+  const bubbles = Array.from(stage.querySelectorAll('.bubble'));
+  const W = stage.clientWidth || 900;
+  const SIZE = 96;
+  const PAD = 14;
+  const STEP = SIZE + PAD;
+  const cols = Math.max(3, Math.floor(W / STEP));
+  let maxY = 0;
+
+  bubbles.forEach((b, i) => {
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const offsetX = (row % 2 === 0) ? 0 : STEP / 2;
+    const x = col * STEP + offsetX + (Math.random() - 0.5) * 8;
+    const y = row * (SIZE + PAD * 0.6) + (Math.random() - 0.5) * 6;
+    b.style.left = `${x}px`;
+    b.style.top = `${y}px`;
+    b.style.width = `${SIZE}px`;
+    b.style.height = `${SIZE}px`;
+    if (y + SIZE > maxY) maxY = y + SIZE;
+  });
+  stage.style.height = `${maxY + 40}px`;
+}
+
+window.addEventListener('resize', () => { if (currentMode === 'bubbles') layoutBubbles(); });
+
+// ── JOURNEY mode ───────────────────────────────────────────────────────────
+function renderJourneyActive() {
+  const journey = getJourney();
+  const panel = document.getElementById('journey-active');
+  const launch = document.querySelector('.journey-launch');
+  if (!panel || !launch) return;
+
+  if (journey && journey.path && journey.path.length > 0) {
+    panel.hidden = false;
+    const count = document.getElementById('ja-count');
+    if (count) count.textContent = `${journey.path.length} topic${journey.path.length !== 1 ? 's' : ''} visited`;
+    const visited = document.getElementById('ja-visited');
+    if (visited) {
+      visited.innerHTML = '';
+      journey.path.forEach(topicId => {
+        const topic = allTopics.find(t => t.id === topicId);
+        if (!topic) return;
+        const a = document.createElement('a');
+        a.href = topic.url; a.className = 'ja-chip'; a.textContent = topic.name;
+        visited.appendChild(a);
+      });
+    }
+  } else {
+    panel.hidden = true;
+  }
+}
+
+function startJourney(url) {
+  const topic = allTopics.find(t => t.url === url);
+  if (!topic) return;
+  const journey = { path: [topic.id], startedAt: Date.now() };
+  saveJourney(journey);
+  location.href = url;
+}
+
+document.getElementById('journey-random')?.addEventListener('click', () => {
+  const random = allTopics[Math.floor(Math.random() * allTopics.length)];
+  startJourney(random.url);
+});
+
+const journeySelect = document.getElementById('journey-select');
+const journeyGo = document.getElementById('journey-go');
+journeySelect?.addEventListener('change', () => {
+  if (journeyGo) journeyGo.disabled = !journeySelect.value;
+});
+journeyGo?.addEventListener('click', () => {
+  if (journeySelect?.value) startJourney(journeySelect.value);
+});
+document.getElementById('ja-end')?.addEventListener('click', () => {
+  localStorage.removeItem(JOURNEY_KEY);
+  renderJourneyActive();
+});
 </script>
