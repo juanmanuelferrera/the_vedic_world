@@ -102,13 +102,14 @@ const switchLabel = t(lang, 'lang.switch');
       </div>
       <div id="gm-body">
         <p id="gm-headline">Want to support the site?</p>
-        <p id="gm-desc">No ads. No institution. Pay as you like — you choose the amount. You get the full site as a PDF &amp; ePub to read anywhere.</p>
+        <p id="gm-tagline">No ads. No institution.</p>
+        <p id="gm-desc">Pay as you like — you choose the amount. You get the full site to read anywhere.</p>
         <div id="gm-formats">
           <span class="gm-badge">PDF</span>
-          <span class="gm-badge">epub</span>
+          <span class="gm-badge">ePub</span>
         </div>
         <a id="gm-buy" href="https://buy.stripe.com/8x228q9jNbWtb6h4w78og0I" target="_blank" rel="noopener">
-          Pay as you like &amp; download
+          Get PDF &amp; ePub →
         </a>
         <button id="gm-dismiss">Not now</button>
       </div>
@@ -329,6 +330,13 @@ const switchLabel = t(lang, 'lang.switch');
   color: var(--ink);
   margin: 0;
   line-height: 1.4;
+}
+#gm-tagline {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+  letter-spacing: 0.02em;
 }
 #gm-desc {
   font-size: 0.82rem;
