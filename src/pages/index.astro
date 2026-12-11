@@ -54,6 +54,33 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 
+  <!-- ── Living language ──────────────────────────────────────────────────── -->
+  <section class="living-section">
+    <div class="shell">
+      <div class="living-inner">
+        <div class="living-hook">
+          <p class="living-eyebrow">A living language</p>
+          <p class="living-claim serif">In Mattur, Karnataka, every resident speaks Sanskrit as their daily language — as they have for generations.</p>
+          <a href="/discipline/grammar" class="living-link">The language that catalogued the universe →</a>
+        </div>
+        <div class="living-facts">
+          <div class="lfact">
+            <strong class="lfact-num">3</strong>
+            <span class="lfact-text">villages in India where Sanskrit is the primary spoken language today</span>
+          </div>
+          <div class="lfact">
+            <strong class="lfact-num">1818</strong>
+            <span class="lfact-text">year Germany began teaching Sanskrit — still taught continuously</span>
+          </div>
+          <div class="lfact">
+            <strong class="lfact-num">60+</strong>
+            <span class="lfact-text">countries where spoken Sanskrit is taught today</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ── Stats bar ──────────────────────────────────────────────────────── -->
   <section class="stats-bar">
     <div class="shell">
@@ -248,6 +275,81 @@ if (input) {
   white-space: nowrap;
 }
 .hmode:hover { color: var(--accent); }
+
+/* ── Living language section ───────────────────────────────────────────── */
+.living-section {
+  padding-block: 3.5rem;
+  border-top: 1px solid var(--line);
+  background: color-mix(in srgb, var(--accent) 4%, var(--canvas));
+}
+
+.living-inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.living-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.9rem;
+}
+
+.living-claim {
+  font-size: clamp(1.2rem, 1rem + 0.8vw, 1.55rem);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.45;
+  margin-bottom: 1.25rem;
+}
+
+.living-link {
+  font-size: 0.88rem;
+  color: var(--accent);
+  text-decoration: none;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  transition: opacity 140ms;
+}
+.living-link:hover { opacity: 0.75; }
+
+.living-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-top: 0.5rem;
+}
+
+.lfact {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.lfact-num {
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--accent);
+  line-height: 1;
+  min-width: 3.5rem;
+  flex-shrink: 0;
+}
+
+.lfact-text {
+  font-size: 0.88rem;
+  color: var(--body);
+  line-height: 1.5;
+  padding-top: 0.4rem;
+}
+
+@media (max-width: 48rem) {
+  .living-inner { grid-template-columns: 1fr; gap: 2rem; }
+}
 
 /* ── Stats bar ─────────────────────────────────────────────────────────── */
 
