@@ -94,23 +94,10 @@ const switchLabel = t(lang, 'lang.switch');
   <div id="gm-overlay" hidden aria-modal="true" role="dialog">
     <div id="gm-card">
       <button id="gm-close" aria-label="Close">✕</button>
-      <div id="gm-cover">
-        <div id="gm-cover-inner">
-          <span id="gm-cover-title">The Vedic World</span>
-          <span id="gm-cover-sub">5,000 Years to Now</span>
-        </div>
-      </div>
       <div id="gm-body">
-        <p id="gm-headline">Want to support the site?</p>
-        <p id="gm-tagline">No ads. No institution.</p>
-        <p id="gm-desc">Pay as you like — you choose the amount. You get the full site to read anywhere.</p>
-        <div id="gm-formats">
-          <span class="gm-badge">PDF</span>
-          <span class="gm-badge">ePub</span>
-        </div>
-        <a id="gm-buy" href="https://buy.stripe.com/8x228q9jNbWtb6h4w78og0I" target="_blank" rel="noopener">
-          Get PDF &amp; ePub →
-        </a>
+        <p id="gm-headline">Get the site in PDF &amp; ePub.<br>Support if it was useful.</p>
+        <p id="gm-sub">Pay what you like.</p>
+        <a id="gm-buy" href="https://buy.stripe.com/8x228q9jNbWtb6h4w78og0I" target="_blank" rel="noopener">Get the download →</a>
         <button id="gm-dismiss">Not now</button>
       </div>
     </div>
@@ -277,108 +264,56 @@ const switchLabel = t(lang, 'lang.switch');
   position: absolute;
   top: 0.75rem;
   right: 0.75rem;
-  z-index: 2;
-  background: rgba(0,0,0,0.4);
+  background: none;
   border: none;
-  color: #fff;
-  width: 1.75rem;
-  height: 1.75rem;
-  border-radius: 50%;
-  font-size: 0.75rem;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  opacity: 0.7;
-}
-#gm-close:hover { opacity: 1; }
-#gm-cover {
-  height: 9rem;
-  background: linear-gradient(135deg, #2a1f0e 0%, #3d2a0a 50%, #1a1206 100%);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-bottom: 1px solid var(--line);
-}
-#gm-cover-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.3rem;
-}
-#gm-cover-title {
-  font-family: var(--text-display, Georgia, serif);
-  font-size: 1.4rem;
-  color: var(--accent, #c8923a);
-  letter-spacing: 0.03em;
-}
-#gm-cover-sub {
-  font-size: 0.75rem;
   color: var(--muted);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  line-height: 1;
 }
+#gm-close:hover { color: var(--ink); }
+#gm-card { max-width: 20rem; }
 #gm-body {
-  padding: 1.5rem 1.75rem 1.75rem;
+  padding: 2.25rem 2rem 2rem;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  align-items: center;
+  gap: 1.25rem;
+  text-align: center;
 }
 #gm-headline {
-  font-size: 1rem;
-  font-weight: 600;
-  color: var(--ink);
-  margin: 0;
-  line-height: 1.4;
-}
-#gm-tagline {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--ink);
-  margin: 0;
-  letter-spacing: 0.02em;
-}
-#gm-desc {
-  font-size: 0.82rem;
-  color: var(--muted);
-  margin: 0;
-  line-height: 1.6;
-}
-#gm-formats {
-  display: flex;
-  gap: 0.5rem;
-}
-.gm-badge {
-  font-size: 0.7rem;
+  font-size: 1.15rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  padding: 0.2rem 0.55rem;
-  border: 1px solid var(--line);
-  border-radius: 3px;
+  color: var(--ink);
+  line-height: 1.4;
+  margin: 0;
+}
+#gm-sub {
+  font-size: 0.8rem;
   color: var(--muted);
-  text-transform: uppercase;
+  margin-top: -0.5rem;
 }
 #gm-buy {
   display: block;
+  width: 100%;
   text-align: center;
   background: var(--accent, #c8923a);
   color: #0d0c0a;
   font-size: 0.95rem;
-  font-weight: 600;
-  padding: 0.75rem 1.5rem;
+  font-weight: 700;
+  padding: 0.85rem 1.5rem;
   border-radius: 4px;
   text-decoration: none;
-  margin-top: 0.25rem;
 }
 #gm-buy:hover { opacity: 0.88; }
 #gm-dismiss {
   background: none;
   border: none;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   cursor: pointer;
-  text-align: center;
-  padding: 0.25rem;
+  padding: 0;
   align-self: center;
 }
 #gm-dismiss:hover { color: var(--ink); }
