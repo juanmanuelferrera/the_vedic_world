@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="About" description="About The Vedic World — a cultural publication on Vedic civilization as a system of knowledge.">
+
+<article class="about-page shell">
+
+  <header class="about-header">
+    <h1 class="serif">About This Publication</h1>
+  </header>
+
+  <section class="about-body">
+
+    <h2>What this is</h2>
+    <p><em>The Vedic World</em> is an independent cultural publication covering Vedic civilization as a holistic system of knowledge — cosmology, mathematics, medicine, grammar, music, architecture, philosophy, and the transmission of these disciplines across time and geography.</p>
+    <p>The editorial frame: the Vedic tradition does not separate science from consciousness, medicine from psychology, or astronomy from cosmology. That integration is the subject — and what makes it relevant to a contemporary audience.</p>
+
+    <h2>Editorial approach</h2>
+    <p>Every article rests on one of three types of source:</p>
+    <ul>
+      <li><strong>Verifiable archaeological data</strong> — excavation, institution, date, specific finding</li>
+      <li><strong>Verbatim primary text</strong> — with exact reference (book, canto, verse)</li>
+      <li><strong>Verifiable cultural or linguistic data</strong> — documented etymology, historical record with date</li>
+    </ul>
+    <p>The tone is journalistic, not devotional. This publication reports what the civilization says about itself and what archaeology and linguistics confirm. It does not advocate for any religious interpretation.</p>
+
+    <h2>How to explore</h2>
+    <p><strong>The Map</strong> is the entry point — 17 cities and sites across the subcontinent, each with an editorial panel explaining what happened there and why it matters. Start there if you want geography as context.</p>
+    <p><strong>Explore</strong> is the library — 150+ articles across disciplines, people, places, and philosophical questions. Use the filters to browse by subject, or search by keyword. Articles you have read are marked; you can pick up where you left off.</p>
+    <p><strong>Dialogues</strong> are the depth layer — structured questions that place Vedic philosophy in conversation with Western thought: Plato, Kant, Hume, Schopenhauer. No prior knowledge required.</p>
+    <p>Each article stands alone. There is no required sequence — follow what interests you.</p>
+
+    <h2>Curator</h2>
+    <p>This publication is curated by <strong>Jagannatha Mishra Dasa</strong>, independent researcher and author on Vedic civilization and philosophy. His work on the subject spans two decades of study of primary Sanskrit sources and comparative cultural history.</p>
+    <p>A companion print edition — <em>The Vedic World: Encyclopedia</em> — is available on Amazon.</p>
+
+    <h2>Contact</h2>
+    <p>Editorial correspondence: <a href="mailto:contact@vedicworld.vedabase.cc">contact@vedicworld.vedabase.cc</a></p>
+
+    <p class="about-legal">© 2026 The Vedic World. Content is published for educational and cultural purposes. Primary text quotations are attributed to their source editions. Images are credited where they appear.</p>
+
+  </section>
+
+</article>
+
+</Base>
+
+<style>
+.about-page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 4rem 1.5rem 6rem;
+}
+.about-header {
+  margin-bottom: 3rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2rem;
+}
+.about-header h1 {
+  font-size: clamp(1.8rem, 4vw, 2.4rem);
+  color: var(--ink);
+  margin: 0;
+}
+.about-body h2 {
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 2.5rem 0 0.75rem;
+}
+.about-body p, .about-body li {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--ink-muted);
+}
+.about-body ul {
+  padding-left: 1.5rem;
+}
+.about-body li {
+  margin-bottom: 0.4rem;
+}
+.about-body strong {
+  color: var(--ink);
+}
+.about-body a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.about-body a:hover {
+  text-decoration: underline;
+}
+.about-legal {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  font-size: 0.8rem !important;
+  color: var(--ink-faint, #666) !important;
+}
+</style>
