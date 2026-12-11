@@ -321,6 +321,9 @@ const allTopics = [
 .card-name { font-size: 1.15rem; color: var(--ink); line-height: 1.2; }
 .card-tagline { font-size: 0.85rem; color: var(--body); line-height: 1.4; margin-top: 0.1rem; }
 .card-badge { display: inline-block; margin-top: 0.5rem; padding: 0.2rem 0.5rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-radius: 3px; align-self: flex-start; }
+.topic-card.is-read { opacity: 0.5; }
+.topic-card.is-read:hover { opacity: 1; }
+.card-read-badge { display: inline-block; margin-top: 0.5rem; padding: 0.2rem 0.5rem; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 3px; }
 
 .read-bar { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5rem; padding: 0.65rem 1rem; margin-bottom: 3rem; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; font-size: 0.8rem; }
 .read-label { color: var(--muted); font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; }
@@ -640,7 +643,6 @@ const statsEl = document.getElementById('explore-stats');
 const totalAll = cards.length;
 
 function matches(card) {
-  if (readSet.has(card.dataset.id)) return false;
   if (state.search && !card.dataset.name.includes(state.search) && !card.dataset.tagline.includes(state.search)) return false;
   if (state.collection !== 'all' && card.dataset.collection !== state.collection) return false;
   if (state.types.size > 0 && !state.types.has(card.dataset.type)) return false;
@@ -650,7 +652,24 @@ function matches(card) {
 
 function render() {
   let visible = 0;
-  cards.forEach(card => { const show = matches(card); card.hidden = !show; if (show) visible++; });
+  cards.forEach(card => {
+    const show = matches(card);
+    card.hidden = !show;
+    if (show) {
+      visible++;
+      const isRead = readSet.has(card.dataset.id);
+      card.classList.toggle('is-read', isRead);
+      let badge = card.querySelector('.card-read-badge');
+      if (isRead && !badge) {
+        badge = document.createElement('span');
+        badge.className = 'card-read-badge';
+        badge.textContent = 'Read';
+        card.appendChild(badge);
+      } else if (!isRead && badge) {
+        badge.remove();
+      }
+    }
+  });
   sections.forEach(section => { section.hidden = section.querySelectorAll('.topic-card:not([hidden])').length === 0; });
 
   let noResults = document.getElementById('no-results');
@@ -659,25 +678,13 @@ function render() {
 
   const readCount = readSet.size;
   if (statsEl) {
-    statsEl.textContent = readCount > 0
-      ? (state.search ? `${visible} match "${state.search}" · ${readCount} read` : `${visible} unread · ${readCount} read`)
-      : (state.search ? `${visible} of ${totalAll} topics match "${state.search}"` : `${visible} topics`);
+    statsEl.textContent = state.search
+      ? `${visible} of ${totalAll} topics match "${state.search}"`
+      : readCount > 0 ? `${totalAll} topics · ${readCount} read` : `${totalAll} topics`;
   }
 
   const readBar = document.getElementById('read-bar');
-  const readChips = document.getElementById('read-chips');
-  if (readBar && readChips) {
-    readBar.hidden = readCount === 0;
-    if (readCount > 0) {
-      readChips.innerHTML = '';
-      cards.filter(c => readSet.has(c.dataset.id)).forEach(c => {
-        const a = document.createElement('a');
-        a.href = c.href; a.className = 'read-chip';
-        a.textContent = c.querySelector('.card-name')?.textContent ?? '';
-        readChips.appendChild(a);
-      });
-    }
-  }
+  if (readBar) readBar.hidden = true;
 
   document.querySelectorAll('[data-filter="collection"]').forEach(chip => {
     const val = chip.dataset.value;
