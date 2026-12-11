@@ -49,6 +49,13 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 
+  <!-- ── Kicker ───────────────────────────────────────────────────────────── -->
+  <section class="kicker-section">
+    <div class="shell">
+      <p class="kicker-text serif">Western education covers Greece, Rome, the Renaissance. It has a gap. This is it.</p>
+    </div>
+  </section>
+
   <!-- ── Living language ──────────────────────────────────────────────────── -->
   <section class="living-section">
     <div class="shell">
@@ -397,6 +404,19 @@ if (input) {
   white-space: nowrap;
 }
 .resume-link:hover { text-decoration: underline; }
+
+/* ── Kicker ─────────────────────────────────────────────────────────── */
+.kicker-section {
+  padding-block: 4rem;
+  border-top: 1px solid var(--line);
+}
+.kicker-text {
+  font-size: clamp(1.4rem, 1.1rem + 1.2vw, 2.2rem);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.4;
+  max-width: 36rem;
+}
 
 /* ── Living language ───────────────────────────────────────────────── */
 .living-section {
