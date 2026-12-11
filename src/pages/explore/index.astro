@@ -806,11 +806,13 @@ async function initBubbles() {
       .attr('fill-opacity', 0.88);
 
     nodeEl.append('text')
-      .text(d => d.name.length > 15 ? d.name.slice(0, 14) + '…' : d.name)
-      .attr('text-anchor', 'middle').attr('dominant-baseline', 'middle')
-      .attr('fill', '#fff')
-      .attr('font-size', d => d.r > 36 ? 11 : 9)
+      .text(d => d.name.length > 16 ? d.name.slice(0, 15) + '…' : d.name)
+      .attr('text-anchor', 'middle')
+      .attr('y', d => d.r + 12)
+      .attr('fill', 'rgba(255,255,255,0.82)')
+      .attr('font-size', d => d.r > 36 ? 11 : 9.5)
       .attr('font-family', 'Inter,sans-serif')
+      .attr('font-weight', d => d.r > 36 ? '500' : '400')
       .attr('pointer-events', 'none');
 
     // Highlight on click
@@ -860,12 +862,12 @@ async function initBubbles() {
     });
     svg.on('click', () => highlight(null));
 
-    // Force simulation
+    // Force simulation — tighter parameters so graph fits in one view
     const sim = d3.forceSimulation(nodes)
-      .force('link',      d3.forceLink(links).id(d => d.id).distance(90).strength(0.35))
-      .force('charge',    d3.forceManyBody().strength(-320))
-      .force('center',    d3.forceCenter(W / 2, H / 2).strength(0.06))
-      .force('collision', d3.forceCollide(d => d.r + 10).strength(0.85));
+      .force('link',      d3.forceLink(links).id(d => d.id).distance(55).strength(0.6))
+      .force('charge',    d3.forceManyBody().strength(-120).distanceMax(250))
+      .force('center',    d3.forceCenter(W / 2, H / 2).strength(0.25))
+      .force('collision', d3.forceCollide(d => d.r + 8).strength(0.9));
 
     sim.on('tick', () => {
       linkEl
@@ -874,10 +876,23 @@ async function initBubbles() {
       nodeEl.attr('transform', d => `translate(${d.x},${d.y})`);
     });
 
-    // Initial hint
+    // Zoom to fit after simulation settles
     const hint = document.getElementById('constel-hint');
     if (hint) hint.textContent = 'Loading graph…';
     sim.on('end', () => {
+      const pad = 60;
+      const minX = d3.min(nodes, d => d.x - d.r - pad);
+      const maxX = d3.max(nodes, d => d.x + d.r + pad);
+      const minY = d3.min(nodes, d => d.y - d.r - 20 - pad);
+      const maxY = d3.max(nodes, d => d.y + d.r + 20 + pad);
+      const gW = maxX - minX, gH = maxY - minY;
+      const svgW = svgEl.clientWidth || 900;
+      const svgH = 620;
+      const sc = Math.min(svgW / gW, svgH / gH, 1.2);
+      const tx = (svgW - gW * sc) / 2 - minX * sc;
+      const ty = (svgH - gH * sc) / 2 - minY * sc;
+      svg.transition().duration(600)
+        .call(zoomBeh.transform, d3.zoomIdentity.translate(tx, ty).scale(sc));
       if (hint) hint.textContent = 'Click any topic to explore its connections · drag to pan · scroll to zoom';
     });
 
