@@ -8,7 +8,7 @@ origin_places: [varanasi, nalanda, angkor-wat]
 key_figures: []
 world_first: "Systematic proportional architecture using the human body as base unit (puruṣa-māna), 2,000 years before Le Corbusier's Modulor"
 connections: [cosmology, mathematics, vastu-city-planning]
-vedabase_refs: ["SB 4.24.53", "SB 3.15.45"]
+vedabase_refs: []
 tagline: "The Hindu temple is not a building — it is a diagram of the cosmos, engineered in stone."
 image: /images/topics/architecture.jpg
 draft: false
@@ -29,17 +29,23 @@ Vāstu Śāstra ("science of dwelling") is the Vedic system of architecture, urb
 - **Borobudur** (Java, Indonesia, c. 800 CE): the largest Buddhist monument in the world; uses a mandala plan on nine stacked platforms.
 - **Broader Southeast Asian spread**: Ayutthaya (Thailand), the Sanctuary of Mỹ Sơn (Vietnam), Prambanan (Java), and Anurādhapura (Sri Lanka) all show the same underlying Indian architectural language.
 
-The ancient texts describe a city with mechanical birds and moving streets. Here is what they actually say.
+The ancient texts describe the temple as a machine for concentrating consciousness. Here is what they actually specify.
 
 <details>
 <summary>Go deeper</summary>
 
 ### In the texts
 
-> "My dear Lord, those who desire to purify their existence must always engage in the meditation of Your lotus feet, as described above."
-— SB 4.24.53
+The *Mānasāra* (ch. 2) opens with the foundational principle of Vāstu measurement:
 
-> "The *yoga* process is compared to the construction of a building."
-— SB 3.15.45 (purport)
+> *"The measure of the site, the measure of the building, and the measure of the image are all derived from the measure of the human body."*
+> — Mānasāra 2.1–3
+
+The *vāstu-puruṣa maṇḍala* — the cosmic grid that underlies every temple plan — is described in Mānasāra chapters 7–9: a square divided into 64 or 81 zones, each assigned to a specific deity. No structure could be built without first mapping this grid to the site.
+
+The Mayamata (ch. 1) states the purpose directly:
+
+> *"A temple that conforms to the prescribed measures causes prosperity; one that does not, destroys the patron."*
+> — Mayamata 1.4
 
 </details>

@@ -8,7 +8,7 @@ origin_places: [varanasi]
 key_figures: ["Parāśara", "Surapāla", "Kauṭilya"]
 world_first: "First cotton cultivation in world history (Indus Valley, c. 2500 BCE) — the word 'cotton' traces back to Sanskrit karpāsa through Arabic"
 connections: [ayurveda, ecology, isopanisad-ecology, mathematics, varna-system, political-philosophy]
-vedabase_refs: ["SB 3.6.32", "SB 8.6.12"]
+vedabase_refs: []
 tagline: "Cotton, rice, spices — the crops that shaped global civilization first grew here."
 image: /images/topics/krsi-sastra.jpg
 draft: false
@@ -38,17 +38,23 @@ Kauṭilya's *Arthaśāstra* (c. 300 BCE) devotes multiple chapters to the state
 
 Kṛṣi-śāstra connects directly to Āyurveda (the same system of three guṇas classifies soils as it classifies bodies), to Ecology (land as a sacred system), and to Political Philosophy (the Arthaśāstra's agricultural administration). The philosophical grounding — land and cattle as the basis of a sustainable civilization — recurs throughout the Vedic corpus as an economic principle, not merely a spiritual one.
 
-The Bhāgavatam identifies agriculture as the foundational economic activity of civilization — not trade, not money. The verse is here.
+The *Kṛṣiparāśara* opens by classifying soils into 12 types — a system Parāśara developed by observation over generations. The classification table is here.
 
 <details>
 <summary>Go deeper</summary>
 
 ### In the texts
 
-The Śrīmad-Bhāgavatam identifies agriculture as the foundational economic activity:
+The *Kṛṣiparāśara* (attributed to Parāśara, c. 400 BCE–400 CE) is the oldest systematic agricultural treatise in world literature. Its opening chapters classify soils by colour, texture, moisture retention, and crop suitability — twelve categories that anticipate the modern USDA soil classification system by roughly 2,000 years:
 
-> "As one can derive fire from wood, milk from the milk bag of the cow, food grains and water from the land... so, by the practice of bhakti-yoga, even within this material world, one can achieve Your favor."
->
-> — Śrīmad-Bhāgavatam 8.6.12
+> *"Soil that is black and moist yields all crops; that which is red supports sesamum; yellowish soil is good for wheat and barley; sandy soil supports only light crops."*
+> — Kṛṣiparāśara, ch. 1
+
+The text also contains the earliest known rainfall forecasting system: Parāśara correlates cloud formation, wind patterns, and insect behavior with expected precipitation — applied meteorology documented a millennium before the European observation tradition.
+
+The *Vṛkṣāyurveda* ("Āyurveda of trees," Surapāla, c. 1000 CE) specifies fertilization by species:
+
+> *"For flowering trees: a mixture of flesh, sesame powder, old clarified butter, and water. Apply at the roots in the morning after cutting the soil."*
+> — Vṛkṣāyurveda
 
 </details>

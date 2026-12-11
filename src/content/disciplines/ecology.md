@@ -8,7 +8,7 @@ origin_places: [varanasi, naimisharanya, badrikashrama]
 key_figures: []
 world_first: "First state-level environmental regulation (Ashoka's rock edicts, c. 250 BCE)"
 connections: [ayurveda, astronomy, consciousness]
-vedabase_refs: ["SB 10.3.15–17", "BG 7.4"]
+vedabase_refs: []
 tagline: "The Vedic system gave rivers legal personhood 3,000 years before New Zealand did it in 2017."
 image: /images/topics/ecology.jpg
 draft: false
@@ -41,11 +41,14 @@ The Vedic legal concept that rivers have personhood predates Ecuador's *Pachamam
 
 ### In the texts
 
-> "Earth, water, fire, air, ether, mind, intelligence and false ego—altogether these eight comprise My separated material energies."
-— BG 7.4
+The Atharva Veda 12.1 — the *Bhūmi Sūkta*, "Hymn to the Earth" — is the oldest ecological text in world literature. It opens:
 
-> "The mahat-tattva, the total material energy, is undivided, but because of the material modes of nature, it appears to separate into earth, water, fire, air and ether. Because of the living energy [jīva-bhūta], these separated energies combine to make the cosmic manifestation visible."
-— SB 10.3.15–17
+> *"Truth, the great and stern discipline, universal order (*ṛta*), consecration, austerity, prayer and sacrifice — these sustain the earth."*
+> — Atharva Veda 12.1.1
+
+Sixty-three verses address the earth as a living entity with rights and obligations — not a resource but a subject. The hymn names specific forest types and prohibits their destruction; it distinguishes between soil that may be disturbed and soil that may not.
+
+Kauṭilya's *Arthaśāstra* (c. 300 BCE, Book 2.17) mandates state management of forests (*araṇya*), classifying them by function: elephant forests (inviolable), timber reserves, and common forests. Cutting protected trees carried fixed penalties. This is the earliest documented legal framework for environmental protection.
 
 ### Thematic context
 

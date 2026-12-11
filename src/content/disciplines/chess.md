@@ -8,7 +8,7 @@ origin_places: [hastinapura, kurukshetra, taxila]
 key_figures: []
 world_first: "First strategy board game — ancestor of chess, xiangqi, shogi, and all East Asian variants"
 connections: [political-philosophy, mathematics]
-vedabase_refs: ["BG 1.3"]
+vedabase_refs: []
 tagline: "Every time you say 'checkmate' you are speaking Sanskrit."
 image: /images/topics/chess.jpg
 draft: false
@@ -36,12 +36,11 @@ Every chess term — checkmate, rook, pawn — traces to Sanskrit. The original 
 
 ### In the texts
 
-The Bhagavad-gītā was spoken on the battlefield of Kurukṣetra — the same battlefield the game was designed to model:
+The word *chaturanga* appears in the Mahābhārata itself — not to describe the game, but to describe an army formation: four divisions (*caturvidhā senā*) of elephants, chariots, cavalry, and infantry. The game is a miniature model of exactly that structure.
 
-> "O my teacher, behold the great army of the sons of Pāṇḍu, so expertly arranged by your disciple the son of Drupada."
-— BG 1.3
+The Harshacharita of Bāṇabhaṭṭa (c. 625 CE) is the earliest dateable literary reference to the game as played on a board. The *Viśvakośa* (Sanskrit encyclopaedia) defines *caturanga-krīḍā* ("game of four divisions") and traces its structure to the same military taxonomy.
 
-The armies described in the Gītā — elephant corps, chariots, cavalry, infantry — are the exact four elements that became the pieces of chess.
+The armies arrayed at Kurukṣetra — elephant corps, chariots, cavalry, infantry — are the exact four elements that became the pieces every player moves today.
 
 ### Thematic context
 
