@@ -14,6 +14,9 @@ const articleKey = `discipline-${data.id}`;
 
 const allDisciplines = await getCollection('disciplines');
 const connected = allDisciplines.filter(d => data.connections.includes(d.data.id));
+
+const allPlaces = await getCollection('places');
+const connectedPlaces = allPlaces.filter(p => (data.origin_places ?? []).includes(p.data.id));
 ---
 
 <Base title={data.name} description={data.tagline}>
@@ -63,6 +66,20 @@ const connected = allDisciplines.filter(d => data.connections.includes(d.data.id
       <aside class="refs-aside">
         <span class="refs-label">Vedic sources</span>
         <span class="refs-list">{data.vedabase_refs.join(' · ')}</span>
+      </aside>
+    )}
+
+    {connectedPlaces.length > 0 && (
+      <aside class="connections">
+        <h2 class="connections-heading">Connected places</h2>
+        <div class="connections-grid">
+          {connectedPlaces.map(p => (
+            <a href={`/place/${p.data.id}`} class="conn-card">
+              <strong class="serif">{p.data.name}</strong>
+              <span>{p.data.tagline}</span>
+            </a>
+          ))}
+        </div>
       </aside>
     )}
 
@@ -276,6 +293,25 @@ const connected = allDisciplines.filter(d => data.connections.includes(d.data.id
 .prose :global(details > *:not(summary)) {
   padding: 1rem 1.25rem;
 }
+
+/* Angle cards — list items inside details with bold label */
+.prose :global(details ul) {
+  list-style: none;
+  padding-left: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.prose :global(details ul li) {
+  padding: 0.65rem 1rem;
+  background: var(--sunken);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 4px 4px 0;
+  margin-bottom: 0;
+  line-height: 1.6;
+  font-size: 0.95rem;
+}
+.prose :global(details ul li strong) { color: var(--accent); }
 
 /* Tables */
 .prose :global(table) {
