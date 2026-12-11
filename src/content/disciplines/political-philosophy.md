@@ -45,7 +45,7 @@ The Arthaśāstra covers espionage, economic policy, and diplomatic protocol wit
 — SB 1.16.26–30
 
 > "...it is the duty of the king to see that food grains are produced even in desert countries, what to speak of elsewhere."
-— SB 9.4.22 (purport)
+— SB 9.4.22
 
 ### Thematic context
 

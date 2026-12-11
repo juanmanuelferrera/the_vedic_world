@@ -28,7 +28,7 @@ Jaimini (c. 300–200 BCE) devoted approximately 2,700 sūtras to these question
 
 Its central contribution to epistemology: *śabda-pramāṇa* — verbal testimony as an independent and irreducible source of valid knowledge. We know many things not through direct perception or inference, but through testimony. Mīmāṃsā was the first philosophical tradition to give this a rigorous formal treatment.
 
-The Bhāgavatam confirms Jaimini alongside Gautama (Nyāya), Kaṇāda (Vaiśeṣika), Kapila (Sāṃkhya), and Patañjali (Yoga) as one of the six classical authors of philosophical systems — a recognition that cuts across the differences between schools. (*SB 1.1.7* purport; *CC Madhya 17.96* purport)
+The Bhāgavatam confirms Jaimini alongside Gautama (Nyāya), Kaṇāda (Vaiśeṣika), Kapila (Sāṃkhya), and Patañjali (Yoga) as one of the six classical authors of philosophical systems — a recognition that cuts across the differences between schools. (*SB 1.1.7*; *CC Madhya 17.96*)
 
 ## The historical record
 
@@ -68,6 +68,6 @@ Mīmāṃsā was the school that refused to need God — an entirely text-based 
 
 ### In the texts
 
-The *Caitanya-caritāmṛta* (Madhya 17.96) names the six classical schools in a conversation at Vārāṇasī — the city where Mīmāṃsā was actively debated alongside Vedānta, Nyāya, and Sāṃkhya. The *Śrīmad-Bhāgavatam* (1.1.7 purport) confirms Jaimini as one of the recognized philosophical authorities of the tradition.
+The *Caitanya-caritāmṛta* (Madhya 17.96) names the six classical schools in a conversation at Vārāṇasī — the city where Mīmāṃsā was actively debated alongside Vedānta, Nyāya, and Sāṃkhya. The *Śrīmad-Bhāgavatam* (1.1.7) records Jaimini as one of the recognized philosophical authorities of the tradition.
 
 </details>

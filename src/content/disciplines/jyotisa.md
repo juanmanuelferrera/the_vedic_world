@@ -7,7 +7,7 @@ era: "c. 1200 BCE – present"
 origin_places: [varanasi]
 key_figures: ["Parāśara", "Varāhamihira", "Āryabhaṭa"]
 world_first: "First lunar coordinate system in world astronomy (nakṣatras, c. 1200 BCE) — 27 star-mansion system predating the Babylonian zodiac by centuries"
-connections: [astronomy, mathematics, cosmology, yuga-cosmology, vedic-mathematics]
+connections: [astronomy, mathematics, cosmology]
 vedabase_refs: ["SB 10.8.5"]
 tagline: "27 lunar mansions — a star-mapping system 3,200 years old, still used by 1 billion people today."
 image: /images/topics/jyotisa.jpg
@@ -34,7 +34,7 @@ The Bṛhat Parāśara Horā Śāstra (attributed to the sage Parāśara) system
 
 Jyotiṣa sits at the intersection of mathematics (planetary calculations), cosmology (the great time cycles), and oral tradition (the Vedāṅgas as memorized auxiliary sciences). The same mathematical infrastructure — place-value notation, trigonometry, algorithms for computing planetary positions — underlies both predictive astrology and the astronomical calculations of Āryabhaṭa.
 
-The Bhāgavatam describes astrological knowledge as a method for understanding cause across lifetimes — not just positions of planets. The verse is here.
+The Bhāgavatam describes astrological knowledge as a method for understanding cause across lifetimes — not just positions of planets.
 
 <details>
 <summary>Go deeper</summary>

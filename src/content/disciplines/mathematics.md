@@ -38,7 +38,7 @@ Zero is not obvious — the Greek and Roman worlds had no concept of it. Here is
 > "By human calculation, a thousand ages taken together is the duration of Brahmā's one day. And such also is the duration of his night."
 — BG 8.17
 
-The purport elaborates: *Satya-yuga* = 1,728,000 years; *Tretā-yuga* = 1,296,000 years; *Dvāpara-yuga* = 864,000 years; *Kali-yuga* = 432,000 years. One full cycle = 4,320,000 years. One day of Brahmā = 1,000 such cycles = 4.32 billion years.
+*Satya-yuga* = 1,728,000 years; *Tretā-yuga* = 1,296,000 years; *Dvāpara-yuga* = 864,000 years; *Kali-yuga* = 432,000 years. One full cycle = 4,320,000 years. One day of Brahmā = 1,000 such cycles = 4.32 billion years.
 
 ### Thematic context
 

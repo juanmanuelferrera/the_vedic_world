@@ -45,7 +45,7 @@ The original varṇa system assigned roles by demonstrated quality, not by birth
 — BG 4.13
 
 > "The intelligent class of men, technically called brāhmaṇas due to their being situated in the mode of goodness. Next is the administrative class, technically called the kṣatriyas due to their being situated in the mode of passion."
-— BG 4.13 (purport)
+— BG 4.13
 
 ### Thematic context
 

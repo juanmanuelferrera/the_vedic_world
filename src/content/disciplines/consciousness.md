@@ -27,7 +27,7 @@ Thousands of years before William James described a "stream of consciousness" or
 - **BG 3.42**: The Bhagavad-gītā maps the faculties in hierarchical order — senses, mind, intelligence, self — and uses this map to explain how the senses override judgment and how to reverse that process. This is a cognitive science of agency.
 - **Yoga Sūtras of Patañjali** (c. 200 CE): 196 aphorisms that constitute a complete psychology of attention — how the mind moves, what stops it, what results from stopping it. Translated into 40+ languages; more editions than most Western psychological texts.
 
-The Bhagavad-gītā's statement about the nature of consciousness predates Descartes by 1,800 years. The original verse is here.
+The Bhagavad-gītā's statement about the nature of consciousness predates Descartes by 1,800 years.
 
 <details>
 <summary>Go deeper</summary>

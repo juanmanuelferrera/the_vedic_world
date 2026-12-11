@@ -47,7 +47,7 @@ Suśruta performed rhinoplasty 2,500 years before it appeared in Europe. The sou
 — SB 6.8.18
 
 > "The heavenly physicians like the Aśvinī-kumāras could give youthful life even to one who was advanced in age. Indeed, great yogīs, with their mystic powers, can even bring a dead body back to life if the structure of the body is in order."
-— SB 9.3.11 (purport)
+— SB 9.3.11
 
 ### Thematic context
 

@@ -8,7 +8,7 @@ origin_places: [taxila, varanasi, nalanda]
 key_figures: [panini]
 world_first: "First fully analyzed and codified language grammar (Pāṇini's Aṣṭādhyāyī, c. 500 BCE); oldest continuously used language in its family"
 connections: [grammar, oral-tradition, education, logic]
-vedabase_refs: ["CC Ādi 7.133", "SB 3.12.47"]
+vedabase_refs: ["CC Ādi 16.31-32", "SB 3.12.47"]
 tagline: "Yoga, karma, avatar, guru, jungle, sugar, pepper, cash — all Sanskrit. The language is already in your vocabulary."
 image: /images/topics/sanskrit-etymology.jpg
 draft: false
@@ -49,6 +49,6 @@ Sanskrit is the only ancient language with a formal grammar. The text that descr
 ### In the texts
 
 > "Although Pāṇini composed the *Aṣṭādhyāyī*, Śrī Kṛṣṇa Caitanya Mahāprabhu explained the ātmārāma verse in eighteen ways, like a lion breaking open an elephant's head."
-— CC Ādi 16.31-32 (paraphrase)
+— CC Ādi 16.31-32
 
 </details>

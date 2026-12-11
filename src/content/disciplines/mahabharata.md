@@ -41,7 +41,7 @@ The Mahābhārata is seven times the size of the Iliad and the Odyssey combined.
 — BG 1.1
 
 > "Simply by hearing this Mahābhārata, one can attain the supreme destination that is achieved by performing all Vedic rituals."
-— SB 1.9.5 (purport reference)
+— SB 1.9.5
 
 ### Thematic context
 

@@ -34,7 +34,7 @@ The parallel with Frege (1879) and Russell (1905) — who faced exactly the same
 
 ### Gautama's foundation (c. 150 CE)
 
-The *Nyāya Sūtra* establishes the framework: four *pramāṇas* (valid knowledge sources — perception, inference, comparison, testimony), the five-part syllogism, and systematic analysis of fallacies. The Bhāgavatam (SB 1.1.7 purport) and the Caitanya-caritāmṛta (CC Madhya 17.96 purport) both name Gautama as one of the six classical philosophical authorities of the Vedic tradition.
+The *Nyāya Sūtra* establishes the framework: four *pramāṇas* (valid knowledge sources — perception, inference, comparison, testimony), the five-part syllogism, and systematic analysis of fallacies. The Bhāgavatam (SB 1.1.7) and the Caitanya-caritāmṛta (CC Madhya 17.96) both name Gautama as one of the six classical philosophical authorities of the Vedic tradition.
 
 ### Gaṅgeśa's *Tattvacintāmaṇi* (c. 1300 CE)
 
@@ -61,6 +61,6 @@ In 15th-century Vārāṇasī, Navya-Nyāya logic was the dominant academic disc
 
 ### In the texts
 
-The *Caitanya-caritāmṛta* (Madhya 17.96) describes a conversation at Vārāṇasī where the city is dominated by discussion of the six philosophical systems — Nyāya among them. The *Śrīmad-Bhāgavatam* (1.1.7 purport) names Gautama as one of the founding philosophical authorities. Nāvya-nyāya is the culmination of that tradition: the most technically refined expression of the Nyāya school's thousand-year project of making inference rigorous.
+The *Caitanya-caritāmṛta* (Madhya 17.96) describes a conversation at Vārāṇasī where the city is dominated by discussion of the six philosophical systems — Nyāya among them. The *Śrīmad-Bhāgavatam* (1.1.7) names Gautama as one of the founding philosophical authorities. Nāvya-nyāya is the culmination of that tradition: the most technically refined expression of the Nyāya school's thousand-year project of making inference rigorous.
 
 </details>

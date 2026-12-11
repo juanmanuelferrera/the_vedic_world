@@ -46,7 +46,7 @@ The *Śrīmad-Bhāgavatam* (3.11.5) describes the same progression:
 
 > "Two atoms make one double atom, and three double atoms make one hexatom. This hexatom is visible in the sunshine which enters through the holes of a window screen."
 
-The purport of SB 3.11.1 states explicitly: "The atomic description of the *Śrīmad-Bhāgavatam* is almost the same as the modern science of atomism, and this is further described in the **Paramāṇu-vāda of Kaṇāda**."
+SB 3.11.1 states: "The atomic description of the *Śrīmad-Bhāgavatam* is almost the same as the modern science of atomism, and this is further described in the **Paramāṇu-vāda of Kaṇāda**."
 
 ## The historical record
 
