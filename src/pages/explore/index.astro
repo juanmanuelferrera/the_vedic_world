@@ -337,7 +337,8 @@ const allTopics = [
 .bubble-stage {
   position: relative;
   min-height: 600px;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
 }
 
 .bubble {
@@ -501,7 +502,8 @@ function activateMode(mode) {
     btn.classList.toggle('active', btn.dataset.mode === mode);
     btn.setAttribute('aria-pressed', String(btn.dataset.mode === mode));
   });
-  if (mode === 'bubbles') initBubbles();
+  // Wait one frame so the browser renders the now-visible container before measuring
+  if (mode === 'bubbles') requestAnimationFrame(() => requestAnimationFrame(() => initBubbles()));
   if (mode === 'journey') renderJourneyActive();
 }
 
@@ -614,10 +616,19 @@ let bubblesInit = false;
 let activeBubbleFilter = 'all';
 
 function initBubbles() {
-  if (bubblesInit) { layoutBubbles(); return; }
-  bubblesInit = true;
   const stage = document.getElementById('bubble-stage');
   if (!stage) return;
+
+  if (bubblesInit) { layoutBubbles(); return; }
+  bubblesInit = true;
+
+  // If stage has no width yet, wait for it
+  if (stage.clientWidth < 10) {
+    const ro = new ResizeObserver(entries => {
+      if (entries[0].contentRect.width > 10) { ro.disconnect(); layoutBubbles(); }
+    });
+    ro.observe(stage);
+  }
 
   allTopics.forEach((topic, i) => {
     const a = document.createElement('a');
