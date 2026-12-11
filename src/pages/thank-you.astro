@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Thank you — The Vedic World" description="Thank you for supporting The Vedic World.">
+  <div class="ty-wrap shell">
+    <h1 class="serif ty-title">Thank you.</h1>
+    <p class="ty-text">Your support keeps this archive independent and ad-free. It means more than you might think.</p>
+    <a href="/explore" class="ty-btn">Continue exploring →</a>
+  </div>
+</Base>
+
+<script>
+  localStorage.setItem('vw_supporter', '1');
+</script>
+
+<style>
+.ty-wrap {
+  padding-block: 6rem 8rem;
+  text-align: center;
+  max-width: 36rem;
+  margin: 0 auto;
+}
+.ty-title {
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--ink);
+  margin-bottom: 1.25rem;
+}
+.ty-text {
+  font-size: 1.1rem;
+  color: var(--muted);
+  line-height: 1.65;
+  margin-bottom: 2rem;
+}
+.ty-btn {
+  display: inline-block;
+  background: var(--accent);
+  color: #0d0c0a;
+  font-weight: 600;
+  padding: 0.65rem 1.5rem;
+  border-radius: 3px;
+  text-decoration: none;
+}
+.ty-btn:hover { opacity: 0.88; }
+</style>

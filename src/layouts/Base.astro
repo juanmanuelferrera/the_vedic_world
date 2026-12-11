@@ -91,8 +91,34 @@ const switchLabel = t(lang, 'lang.switch');
     </div>
   </footer>
 
+  <div id="support-bar" hidden>
+    <p class="sb-text">No ads. No institution behind this. If it was worth your time, it cost more than that to build.</p>
+    <a id="sb-link" href="https://buy.stripe.com/test_6oUfZh2l69PC6Imcln5EY00" class="sb-btn" target="_blank" rel="noopener">Support with $3 →</a>
+    <button id="sb-close" class="sb-close" aria-label="Dismiss">Not now</button>
+  </div>
+
 </body>
 </html>
+
+<script>
+  (function () {
+    if (localStorage.getItem('vw_supporter') === '1') return;
+    if (localStorage.getItem('vw_support_seen') === '1') return;
+    const read = JSON.parse(localStorage.getItem('vw_read') || '[]');
+    if (read.length < 5) return;
+
+    const bar = document.getElementById('support-bar');
+    if (!bar) return;
+    bar.hidden = false;
+
+    function dismiss() {
+      localStorage.setItem('vw_support_seen', '1');
+      bar.hidden = true;
+    }
+    document.getElementById('sb-close')?.addEventListener('click', dismiss);
+    document.getElementById('sb-link')?.addEventListener('click', dismiss);
+  })();
+</script>
 
 <style>
 .skip-link {
@@ -195,6 +221,54 @@ const switchLabel = t(lang, 'lang.switch');
   transition: color 120ms, border-color 120ms;
 }
 .jb-end:hover { color: #e55; border-color: #e55; }
+
+#support-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 200;
+  background: #1a1814;
+  border-top: 1px solid var(--line);
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+#support-bar[hidden] { display: none; }
+.sb-text {
+  flex: 1;
+  min-width: 16rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.5;
+}
+.sb-text em { color: var(--ink); font-style: normal; }
+.sb-btn {
+  flex-shrink: 0;
+  background: var(--accent);
+  color: #0d0c0a;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.5rem 1.1rem;
+  border-radius: 3px;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.sb-btn:hover { opacity: 0.88; }
+.sb-close {
+  flex-shrink: 0;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  white-space: nowrap;
+}
+.sb-close:hover { color: var(--ink); }
 </style>
 
 <script>
