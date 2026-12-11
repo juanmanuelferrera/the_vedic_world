@@ -51,59 +51,51 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 
-  <!-- ── Guided entry ─────────────────────────────────────────────────── -->
-  <section class="gateway">
+  <!-- ── Search ───────────────────────────────────────────────────────── -->
+  <section class="search-section">
     <div class="shell">
-      <p class="gateway-q">Where do you want to start?</p>
-      <div class="gateway-grid">
-        <a href="/discipline/chess" class="gateway-card">
-          <span class="gw-label">Words you use every day</span>
-          <span class="gw-desc">Checkmate. Zero. Yoga. Loot. Every one traces to Sanskrit.</span>
-          <span class="gw-arrow">→</span>
-        </a>
-        <a href="/discipline/ayurveda" class="gateway-card">
-          <span class="gw-label">Medicine before chemistry</span>
-          <span class="gw-desc">5,000 years of documented pharmacology — still prescribed today.</span>
-          <span class="gw-arrow">→</span>
-        </a>
-        <a href="/discipline/sulbasutras" class="gateway-card">
-          <span class="gw-label">The math that got there first</span>
-          <span class="gw-desc">The Pythagorean theorem, written down 500 years before Pythagoras.</span>
-          <span class="gw-arrow">→</span>
-        </a>
-        <a href="/place/varanasi" class="gateway-card">
-          <span class="gw-label">The oldest city still alive</span>
-          <span class="gw-desc">Varanasi has been continuously inhabited longer than any city on Earth.</span>
-          <span class="gw-arrow">→</span>
-        </a>
+      <p class="search-label">Ask anything about Vedic civilization</p>
+      <div class="search-box-wrap">
+        <input
+          id="vw-search"
+          class="search-input"
+          type="search"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="What did ancient India know about astronomy?"
+          aria-label="Search the Vedic World"
+        />
+        <span class="search-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+            <circle cx="8.5" cy="8.5" r="5.75" stroke="currentColor" stroke-width="1.5"/>
+            <path d="M13.5 13.5L18 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
       </div>
+      <div id="search-results" class="search-results" aria-live="polite" aria-atomic="true"></div>
     </div>
   </section>
 
 </Base>
 
 <script>
-// ── Resume from last visited chapter ────────────────────────────────
+import { create, insertMultiple, search } from '@orama/orama';
+
+// ── Resume banner ────────────────────────────────────────────────────
 const CHAPTERS: Array<{ href: string; label: string }> = [
   { href: '/words', label: 'You Already Know It' },
   { href: '/map',   label: 'The Map' },
   { href: '/sonic', label: 'The Living Memory' },
   { href: '/story', label: 'The Story' },
 ];
-
 function getRead(): string[] {
-  try { return JSON.parse(localStorage.getItem('vw_read') || '[]'); }
-  catch { return []; }
+  try { return JSON.parse(localStorage.getItem('vw_read') || '[]'); } catch { return []; }
 }
-
 const read = getRead();
-
 if (read.length > 0) {
-  // Find the furthest chapter visited
   const lastIdx = CHAPTERS.reduce((max, ch, i) => read.includes(ch.href) ? i : max, -1);
   if (lastIdx >= 0) {
     const last = CHAPTERS[lastIdx];
-    // Suggest next chapter if there is one, else the last one
     const next = CHAPTERS[lastIdx + 1] ?? last;
     const banner = document.getElementById('resume-banner');
     const label  = document.getElementById('resume-chapter');
@@ -112,11 +104,78 @@ if (read.length > 0) {
       label.textContent = lastIdx + 1 < CHAPTERS.length ? next.label : last.label;
       link.href = next.href;
       link.textContent = lastIdx + 1 < CHAPTERS.length
-        ? `Continue: ${next.label} →`
-        : `Re-read: ${last.label} →`;
+        ? `Continue: ${next.label} →` : `Re-read: ${last.label} →`;
       banner.classList.add('show');
     }
   }
+}
+
+// ── Orama search ─────────────────────────────────────────────────────
+let db: Awaited<ReturnType<typeof create>> | null = null;
+
+const COLLECTION_LABELS: Record<string, string> = {
+  discipline: 'Discipline',
+  place: 'Place',
+  person: 'Person',
+  dialogue: 'Dialogue',
+};
+
+async function initDB() {
+  if (db) return db;
+  const docs = await fetch('/search-index.json').then(r => r.json());
+  db = await create({
+    schema: {
+      id:         'string',
+      collection: 'string',
+      name:       'string',
+      tagline:    'string',
+      body:       'string',
+      url:        'string',
+      image:      'string',
+    } as const,
+  });
+  await insertMultiple(db, docs);
+  return db;
+}
+
+function renderResults(hits: any[]) {
+  const container = document.getElementById('search-results');
+  if (!container) return;
+  if (!hits.length) {
+    container.innerHTML = '<p class="sr-empty">No results — try a different question.</p>';
+    return;
+  }
+  container.innerHTML = hits.map(({ document: doc }: any) => `
+    <a href="${doc.url}" class="sr-card">
+      ${doc.image ? `<img class="sr-img" src="${doc.image}" alt="" loading="lazy">` : '<div class="sr-img sr-img--empty"></div>'}
+      <div class="sr-body">
+        <span class="sr-badge sr-badge--${doc.collection}">${COLLECTION_LABELS[doc.collection] ?? doc.collection}</span>
+        <span class="sr-name">${doc.name}</span>
+        <span class="sr-tagline">${doc.tagline}</span>
+      </div>
+    </a>
+  `).join('');
+}
+
+const input = document.getElementById('vw-search') as HTMLInputElement | null;
+if (input) {
+  let timer: ReturnType<typeof setTimeout>;
+  input.addEventListener('input', () => {
+    clearTimeout(timer);
+    const q = input.value.trim();
+    const container = document.getElementById('search-results');
+    if (!q) { if (container) container.innerHTML = ''; return; }
+    timer = setTimeout(async () => {
+      const index = await initDB();
+      const result = await search(index, {
+        term: q,
+        properties: ['name', 'tagline', 'body'],
+        boost:      { name: 4, tagline: 2.5, body: 1 },
+        limit: 9,
+      });
+      renderResults(result.hits);
+    }, 220);
+  });
 }
 </script>
 
@@ -202,70 +261,137 @@ if (read.length > 0) {
   .stats-grid { grid-template-columns: 1fr; }
 }
 
-/* ── Guided entry ───────────────────────────────────────────────────────── */
-.gateway {
-  padding-block: 3.5rem 4rem;
+/* ── Search section ─────────────────────────────────────────────────────── */
+.search-section {
+  padding-block: 3rem 4rem;
   border-top: 1px solid var(--line);
 }
-.gateway-q {
+
+.search-label {
   font-family: var(--font-sans);
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.25rem;
 }
-.gateway-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.gateway-card {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: 0.5rem;
-  padding: 1.5rem 1.75rem;
-  text-decoration: none;
-  border-right: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  transition: background 150ms;
-  position: relative;
-}
-.gateway-card:nth-child(2n) { border-right: none; }
-.gateway-card:nth-child(3),
-.gateway-card:nth-child(4) { border-bottom: none; }
-.gateway-card:hover { background: var(--surface); }
-.gateway-card:hover .gw-label { color: var(--accent); }
-.gateway-card:hover .gw-arrow { color: var(--accent); transform: translateX(4px); }
 
-.gw-label {
+.search-box-wrap {
+  position: relative;
+  max-width: 52rem;
+}
+
+.search-input {
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 0.9rem 3rem 0.9rem 1.1rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 150ms, box-shadow 150ms;
+  -webkit-appearance: none;
+}
+.search-input::placeholder { color: var(--muted); }
+.search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(200,146,58,0.12);
+}
+.search-input::-webkit-search-cancel-button { -webkit-appearance: none; }
+
+.search-icon {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--muted);
+  pointer-events: none;
+  display: flex;
+}
+
+/* ── Results ─────────────────────────────────────────────────────────────── */
+.search-results {
+  margin-top: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.sr-empty {
+  grid-column: 1 / -1;
+  color: var(--muted);
+  font-size: 0.9rem;
+  padding: 0.5rem 0;
+}
+
+.sr-card {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: border-color 150ms, background 150ms;
+}
+.sr-card:hover {
+  border-color: var(--accent);
+  background: var(--surface);
+}
+
+.sr-img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  display: block;
+}
+.sr-img--empty {
+  background: var(--surface);
+  height: 120px;
+}
+
+.sr-body {
+  padding: 0.75rem 0.9rem 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  flex: 1;
+}
+
+.sr-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.15rem 0.4rem;
+  border-radius: 3px;
+  width: fit-content;
+}
+.sr-badge--discipline { background: rgba(200,146,58,0.15); color: var(--accent); }
+.sr-badge--place      { background: rgba(100,160,200,0.15); color: #7ab0d4; }
+.sr-badge--person     { background: rgba(160,200,100,0.15); color: #96c464; }
+.sr-badge--dialogue   { background: rgba(200,100,160,0.15); color: #d478aa; }
+
+.sr-name {
   font-family: var(--font-serif);
-  font-size: 1.1rem;
+  font-size: 1rem;
   color: var(--ink);
   line-height: 1.25;
-  transition: color 150ms;
 }
-.gw-desc {
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
+.sr-tagline {
+  font-size: 0.78rem;
   color: var(--body);
-  line-height: 1.55;
-}
-.gw-arrow {
-  font-size: 1rem;
-  color: var(--muted);
-  align-self: end;
-  transition: color 150ms, transform 150ms;
-  display: inline-block;
+  line-height: 1.45;
 }
 
-@media (max-width: 40rem) {
-  .gateway-grid { grid-template-columns: 1fr; }
-  .gateway-card { border-right: none; }
-  .gateway-card:last-child { border-bottom: none; }
+@media (max-width: 56rem) {
+  .search-results { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 36rem) {
+  .search-results { grid-template-columns: 1fr; }
 }
 
 /* ── Secondary button ───────────────────────────────────────────────────── */

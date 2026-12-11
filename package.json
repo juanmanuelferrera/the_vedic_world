@@ -13,6 +13,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@orama/orama": "^3.1.18",
     "astro": "^7.4.14",
     "d3": "^7.9.2",
     "maplibre-gl": "^6.21.0",
