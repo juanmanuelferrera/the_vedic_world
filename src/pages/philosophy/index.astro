@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import questions from '../../data/philosophy-questions.json';
+import perspectives from '../../data/philosophy-perspectives.json';
 
 const sections = ['Metaphysics', 'Epistemology', 'Mind', 'Ethics', 'Aesthetics', 'Science', 'Political', 'Religion', 'Comparative'];
 const bySection: Record<string, typeof questions> = {};
@@ -8,6 +9,19 @@ for (const q of questions) {
   if (!bySection[q.section]) bySection[q.section] = [];
   bySection[q.section].push(q);
 }
+
+// Which traditions each question has (vaishnava = all)
+const persp = perspectives as Record<string, { advaita?: string; visistadvaita?: string; dvaita?: string }>;
+function traditionsFor(id: string): string {
+  const p = persp[id];
+  const t = ['vaishnava'];
+  if (p?.advaita) t.push('advaita');
+  if (p?.visistadvaita) t.push('visistadvaita');
+  if (p?.dvaita) t.push('dvaita');
+  return t.join(' ');
+}
+
+const multiCount = Object.keys(persp).length;
 ---
 
 <Base title="Philosophy — The Vedic World" description="114 fundamental questions answered across four Vedic philosophical traditions: Vaiṣṇava, Advaita, Viśiṣṭādvaita, and Dvaita.">
@@ -20,36 +34,47 @@ for (const q of questions) {
     <header class="phil-header">
       <h1 class="serif">Fundamental Questions — Four Perspectives</h1>
       <p class="phil-sub">
-        Vedic philosophy is not a single school. The same {questions.length} questions — on existence,
-        consciousness, causation, liberation — have been answered, debated, and refined across four
-        major Vedāntic traditions for over a thousand years. Select any question to read how
-        Vaiṣṇava, Advaita, Viśiṣṭādvaita, and Dvaita thinkers each address it.
+        Vedic philosophy is not a single school. The same {questions.length} questions have been
+        answered across four major Vedāntic traditions for over a thousand years.
+        Filter by tradition, or select any question to read all four perspectives.
       </p>
-      <div class="phil-traditions">
-        <span class="trad-chip trad-vaishnava">Vaiṣṇava · Gauḍīya</span>
-        <span class="trad-chip trad-advaita">Advaita · Śaṅkara</span>
-        <span class="trad-chip trad-visistadvaita">Viśiṣṭādvaita · Rāmānuja</span>
-        <span class="trad-chip trad-dvaita">Dvaita · Madhva</span>
+
+      <div class="phil-filter-bar" role="group" aria-label="Filter by tradition">
+        <button class="trad-chip trad-vaishnava trad-active" data-trad="vaishnava">
+          Vaiṣṇava <span class="chip-count">{questions.length}</span>
+        </button>
+        <button class="trad-chip trad-advaita" data-trad="advaita">
+          Advaita · Śaṅkara <span class="chip-count">{multiCount}</span>
+        </button>
+        <button class="trad-chip trad-visistadvaita" data-trad="visistadvaita">
+          Viśiṣṭādvaita · Rāmānuja <span class="chip-count">{multiCount}</span>
+        </button>
+        <button class="trad-chip trad-dvaita" data-trad="dvaita">
+          Dvaita · Madhva <span class="chip-count">{multiCount}</span>
+        </button>
       </div>
+
       <a class="phil-source-link" href="https://philosophy.vedabase.cc" target="_blank" rel="noopener">
-        Read the full Vaiṣṇava philosophy site →
+        Full Vaiṣṇava philosophy site →
       </a>
     </header>
 
-    {sections.filter(s => bySection[s]).map(section => (
-      <section class="phil-section" id={section.toLowerCase()}>
-        <h2 class="phil-section-title serif">{section}</h2>
-        <ol class="phil-list">
-          {bySection[section].map((q, i) => (
-            <li>
-              <a class="phil-q-link" href={`/philosophy/${q.id}`}>
-                {q.q}
-              </a>
-            </li>
-          ))}
-        </ol>
-      </section>
-    ))}
+    <div id="phil-questions">
+      {sections.filter(s => bySection[s]).map(section => (
+        <section class="phil-section" id={section.toLowerCase()}>
+          <h2 class="phil-section-title serif">{section}</h2>
+          <ol class="phil-list">
+            {bySection[section].map((q) => (
+              <li data-traditions={traditionsFor(q.id)}>
+                <a class="phil-q-link" href={`/philosophy/${q.id}`}>
+                  {q.q}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
   </div>
 </Base>
 
@@ -65,32 +90,53 @@ for (const q of questions) {
 
 .phil-header { margin-bottom: 3rem; }
 .phil-header h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin-bottom: 0.6rem; }
-.phil-sub { color: var(--muted); font-size: 1rem; line-height: 1.6; max-width: 600px; margin-bottom: 1rem; }
+.phil-sub { color: var(--muted); font-size: 1rem; line-height: 1.6; max-width: 600px; margin-bottom: 1.25rem; }
 
-.phil-traditions {
+/* Filter bar */
+.phil-filter-bar {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
   margin-bottom: 1rem;
 }
 .trad-chip {
-  display: inline-block;
-  padding: 0.3rem 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
   border-radius: 999px;
   font-size: 0.75rem;
   font-family: var(--font-sans);
   font-weight: 500;
   letter-spacing: 0.02em;
   border: 1px solid;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 160ms, background 160ms;
+  background: transparent;
 }
-.trad-vaishnava   { color: #c8923a; border-color: rgba(200,146,58,0.4); background: rgba(200,146,58,0.08); }
-.trad-advaita     { color: #4a9fd4; border-color: rgba(30,92,130,0.4);  background: rgba(30,92,130,0.08); }
-.trad-visistadvaita { color: #4caf74; border-color: rgba(30,92,56,0.4); background: rgba(30,92,56,0.08); }
-.trad-dvaita      { color: #a07ac8; border-color: rgba(74,45,106,0.4);  background: rgba(74,45,106,0.08); }
+.trad-chip:hover { opacity: 0.85; }
+.trad-chip.trad-active { opacity: 1; }
+
+.chip-count {
+  font-size: 0.65rem;
+  opacity: 0.7;
+  font-weight: 400;
+}
+
+.trad-vaishnava   { color: #c8923a; border-color: rgba(200,146,58,0.4); }
+.trad-advaita     { color: #4a9fd4; border-color: rgba(30,92,130,0.4); }
+.trad-visistadvaita { color: #4caf74; border-color: rgba(30,92,56,0.4); }
+.trad-dvaita      { color: #a07ac8; border-color: rgba(74,45,106,0.4); }
+
+.trad-vaishnava.trad-active   { background: rgba(200,146,58,0.1); }
+.trad-advaita.trad-active     { background: rgba(30,92,130,0.12); }
+.trad-visistadvaita.trad-active { background: rgba(30,92,56,0.12); }
+.trad-dvaita.trad-active      { background: rgba(74,45,106,0.12); }
 
 .phil-source-link {
   display: inline-block;
-  margin-top: 0.75rem;
+  margin-top: 0.5rem;
   font-size: 0.85rem;
   color: var(--accent);
   text-decoration: none;
@@ -100,6 +146,7 @@ for (const q of questions) {
 }
 .phil-source-link:hover { border-color: var(--accent); }
 
+/* Questions list */
 .phil-section { margin-bottom: 2.5rem; }
 .phil-section-title {
   font-size: 1rem;
@@ -111,6 +158,7 @@ for (const q of questions) {
   border-bottom: 1px solid var(--line);
   padding-bottom: 0.5rem;
 }
+.phil-section.is-empty { display: none; }
 
 .phil-list {
   list-style: none;
@@ -120,6 +168,8 @@ for (const q of questions) {
   flex-direction: column;
   gap: 0.1rem;
 }
+.phil-list li { transition: opacity 160ms; }
+.phil-list li[hidden] { display: none; }
 
 .phil-q-link {
   display: block;
@@ -136,3 +186,28 @@ for (const q of questions) {
   color: var(--accent);
 }
 </style>
+
+<script>
+const chips = document.querySelectorAll<HTMLButtonElement>('.trad-chip[data-trad]');
+const items = document.querySelectorAll<HTMLLIElement>('#phil-questions li[data-traditions]');
+const sections = document.querySelectorAll<HTMLElement>('#phil-questions .phil-section');
+
+function filter(trad: string) {
+  chips.forEach(c => c.classList.toggle('trad-active', c.dataset.trad === trad));
+
+  items.forEach(li => {
+    const show = li.dataset.traditions?.split(' ').includes(trad) ?? false;
+    li.hidden = !show;
+  });
+
+  // hide empty sections
+  sections.forEach(sec => {
+    const visible = [...sec.querySelectorAll('li')].some(li => !li.hidden);
+    sec.classList.toggle('is-empty', !visible);
+  });
+}
+
+chips.forEach(chip => {
+  chip.addEventListener('click', () => filter(chip.dataset.trad!));
+});
+</script>
