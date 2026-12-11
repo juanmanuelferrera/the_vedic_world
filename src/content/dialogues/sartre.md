@@ -8,6 +8,7 @@ vedic_concept: The soul's constitutional freedom and the anxiety of its misuse
 connections: [kierkegaard, nietzsche]
 tagline: Condemned to be free — Sartre's radical freedom and the Vedic account of what it is for
 image: /images/topics/sartre.jpg
+image_position: center top
 draft: false
 ---
 

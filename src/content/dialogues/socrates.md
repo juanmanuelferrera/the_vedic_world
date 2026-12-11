@@ -8,6 +8,7 @@ vedic_concept: ātmā and the path of jñāna
 connections: [plato, aristotle]
 tagline: The examined life and the immortal self — how Athens and the Vedas asked the same question
 image: /images/topics/socrates.jpg
+image_position: center top
 draft: false
 ---
 

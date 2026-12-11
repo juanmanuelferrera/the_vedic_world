@@ -8,6 +8,7 @@ vedic_concept: The Arthaśāstra tradition and the limits of amoral statecraft
 connections: [thomas-hobbes]
 tagline: Power without dharma — why Machiavelli's prince and the Arthaśāstra lead to opposite conclusions
 image: /images/topics/machiavelli.jpg
+image_position: center top
 draft: false
 ---
 

@@ -8,6 +8,7 @@ vedic_concept: The individuality of the jīva and the divine will (icchā-śakti
 connections: [thomas-aquinas]
 tagline: The will behind the cosmos — Scotus's God of freedom and the Vedic power of divine desire
 image: /images/topics/duns-scotus.jpg
+image_position: center top
 draft: false
 ---
 

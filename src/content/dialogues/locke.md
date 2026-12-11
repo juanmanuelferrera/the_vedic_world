@@ -8,6 +8,7 @@ vedic_concept: The soul's pre-existing knowledge and the dharmic basis of govern
 connections: [thomas-hobbes, hume, berkeley]
 tagline: The blank slate and born rights — Locke's tabula rasa against the soul that knows
 image: /images/topics/locke.jpg
+image_position: center top
 draft: false
 ---
 

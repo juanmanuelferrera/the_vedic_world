@@ -8,6 +8,7 @@ vedic_concept: The limits of reason and the faculty of direct experience (anubha
 connections: [descartes, kierkegaard]
 tagline: The heart has reasons — Pascal's wager and the Vedic path beyond argument
 image: /images/topics/pascal.jpg
+image_position: center top
 draft: false
 ---
 

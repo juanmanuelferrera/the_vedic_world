@@ -8,6 +8,7 @@ vedic_concept: The Varieties of Spiritual Experience and the pragmatic test of s
 connections: [dewey, bergson]
 tagline: The varieties of religious experience — the psychologist who took mysticism seriously
 image: /images/topics/william-james.jpg
+image_position: center top
 draft: false
 ---
 

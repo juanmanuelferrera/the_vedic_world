@@ -8,6 +8,7 @@ vedic_concept: The subjective reality of the self and the leap that the Vedas de
 connections: [hegel, pascal, sartre]
 tagline: Subjectivity is truth — the existentialist cry and the Vedic tradition that answers it with a method
 image: /images/topics/kierkegaard.jpg
+image_position: center top
 draft: false
 ---
 

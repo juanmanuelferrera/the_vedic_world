@@ -8,6 +8,7 @@ vedic_concept: Desire (kāma) as bondage and the path of renunciation
 connections: [kant, hegel, nietzsche]
 tagline: The will and its denial — the Western philosopher who read the Upaniṣads and arrived home
 image: /images/topics/schopenhauer.jpg
+image_position: center top
 draft: false
 ---
 

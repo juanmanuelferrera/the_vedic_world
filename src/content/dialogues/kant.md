@@ -8,6 +8,7 @@ vedic_concept: The veil of the senses and the difference between phenomenon and 
 connections: [hume, fichte, hegel]
 tagline: Things in themselves — Kant's unreachable noumenon and the Vedic path that reaches it
 image: /images/topics/kant.jpg
+image_position: center top
 draft: false
 ---
 

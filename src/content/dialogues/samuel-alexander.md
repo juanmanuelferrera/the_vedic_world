@@ -8,6 +8,7 @@ vedic_concept: The hierarchy of existence and the absolute as already complete
 connections: [bergson, darwin]
 tagline: Space-Time and deity — Alexander's emergent God and why the absolute cannot be an arrival
 image: /images/topics/samuel-alexander.jpg
+image_position: center top
 draft: false
 ---
 

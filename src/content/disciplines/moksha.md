@@ -15,6 +15,7 @@ vedabase_refs: ["BG 18.55", "BG 2.72", "SB 1.2.6"]
 tagline: "Every school of Vedic philosophy disagrees on what liberation is. All of them agree it is the point."
 draft: false
 image: /images/topics/moksha.jpg
+image_position: center top
 ---
 
 # Mokṣa — Liberation and Its Contested Nature

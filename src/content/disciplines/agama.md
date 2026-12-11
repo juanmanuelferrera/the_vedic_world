@@ -11,6 +11,7 @@ connections: [architecture, vastu-city-planning, cosmology, mathematics, natyasa
 vedabase_refs: []
 tagline: "The temple as a map of the cosmos — a building science that encoded the structure of reality in stone."
 image: /images/topics/agama.jpg
+image_position: center top
 draft: false
 ---
 

@@ -8,6 +8,7 @@ vedic_concept: The limits of the positivist method and the nature of genuine soc
 connections: [mill, marx]
 tagline: The religion of Humanity — Comte's secular church and the social order that dharma describes
 image: /images/topics/comte.jpg
+image_position: center top
 draft: false
 ---
 

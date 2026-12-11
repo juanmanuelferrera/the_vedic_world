@@ -8,6 +8,7 @@ vedic_concept: The misidentification of the material will as the self and the ac
 connections: [schopenhauer, hegel]
 tagline: God is dead, long live the will to power — Nietzsche's revolt and the consciousness he was looking for
 image: /images/topics/nietzsche.jpg
+image_position: center top
 draft: false
 ---
 

@@ -8,6 +8,7 @@ vedic_concept: The ego, the pure self (ātmā), and the confusion between them
 connections: [kant, hegel, schopenhauer]
 tagline: The absolute I — Fichte's infinite self and why the Vedas distinguish the ego from the ātmā
 image: /images/topics/fichte.jpg
+image_position: center top
 draft: false
 ---
 

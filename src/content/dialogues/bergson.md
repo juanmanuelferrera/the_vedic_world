@@ -8,6 +8,7 @@ vedic_concept: Time (kāla), creative evolution, and the intuition that surpasse
 connections: [samuel-alexander, william-james]
 tagline: Duration and the living flux — Bergson's intuition and the Vedic inner faculty that knows time from inside
 image: /images/topics/bergson.jpg
+image_position: center top
 draft: false
 ---
 

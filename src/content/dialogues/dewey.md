@@ -8,6 +8,7 @@ vedic_concept: Education as cultivation of the whole person (brahmacarya) and it
 connections: [william-james, mill]
 tagline: Learning by doing — Dewey's education for democracy and the Vedic education for liberation
 image: /images/topics/dewey.jpg
+image_position: center top
 draft: false
 ---
 

@@ -11,6 +11,7 @@ connections: [chicago-vivekananda, calcutta-jones, frankfurt-schopenhauer]
 vedabase_refs: ["BG 3.19"]
 tagline: "The founding document of American literature was written at a pond, with a Sanskrit text as morning reading."
 image: /images/topics/concord-emerson.jpg
+image_position: center top
 draft: false
 ---
 

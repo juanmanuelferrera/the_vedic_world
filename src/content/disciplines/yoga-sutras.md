@@ -21,6 +21,7 @@ vedabase_refs:
   - "BG 6.2"
 tagline: "196 rules for the mind — the manual that 300 million practitioners still follow."
 image: /images/topics/yoga-sutras.jpg
+image_position: center top
 draft: false
 ---
 

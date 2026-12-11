@@ -8,6 +8,7 @@ vedic_concept: The Brahman and the world of māyā
 connections: [socrates, aristotle, plotinus]
 tagline: The cave and the light — Plato's world of shadows mirrors the Vedic understanding of illusion
 image: /images/topics/plato.jpg
+image_position: center top
 draft: false
 ---
 

@@ -8,6 +8,7 @@ vedic_concept: The monad, the jīva, and the best of all possible worlds
 connections: [spinoza, descartes]
 tagline: Monads and souls — why Leibniz's windowless units map onto the Vedic living entity
 image: /images/topics/leibniz.jpg
+image_position: center top
 draft: false
 ---
 

@@ -11,6 +11,7 @@ connections: [concord-emerson, oxford-muller, varanasi]
 vedabase_refs: []
 tagline: "On September 11, 1893, a monk said four words — and 7,000 people stood up."
 image: /images/topics/chicago-vivekananda.jpg
+image_position: center top
 draft: false
 ---
 

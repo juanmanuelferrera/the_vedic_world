@@ -8,6 +8,7 @@ vedic_concept: The consciousness-matter distinction and the limits of methodic d
 connections: [francis-bacon, spinoza, pascal]
 tagline: I think therefore I am — Descartes found the self but lost the world
 image: /images/topics/descartes.jpg
+image_position: center top
 draft: false
 ---
 

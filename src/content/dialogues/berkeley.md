@@ -8,6 +8,7 @@ vedic_concept: The primacy of consciousness over matter — a Vedic convergence
 connections: [locke, hume, descartes]
 tagline: Esse est percipi — to be is to be perceived, the Western philosopher who almost said it first
 image: /images/topics/berkeley.jpg
+image_position: center top
 draft: false
 ---
 

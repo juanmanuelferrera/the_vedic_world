@@ -8,6 +8,7 @@ vedic_concept: The limits of empirical knowledge and the place of pramāṇa
 connections: [descartes, thomas-hobbes]
 tagline: Knowledge is power — Bacon's program and the Vedic science of valid knowing
 image: /images/topics/francis-bacon.jpg
+image_position: center top
 draft: false
 ---
 

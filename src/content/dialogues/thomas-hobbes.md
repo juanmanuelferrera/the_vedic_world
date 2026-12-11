@@ -8,6 +8,7 @@ vedic_concept: Dharma as the alternative to the Hobbesian state of nature
 connections: [machiavelli, locke]
 tagline: The war of all against all — why Hobbes's diagnosis and the Vedic prescription diverge at root
 image: /images/topics/thomas-hobbes.jpg
+image_position: center top
 draft: false
 ---
 

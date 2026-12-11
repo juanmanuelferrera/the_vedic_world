@@ -10,6 +10,7 @@ connections: ["vedic-ecology", "vedic-botany"]
 vedabase_refs: []
 tagline: "The world's first treatise on statecraft, economics, and military strategy — 15 books, 5,300 aphorisms, attributed to Kauṭilya, c. 321 BCE."
 image: /images/topics/arthashastra-text.jpg
+image_position: center top
 draft: false
 ---
 

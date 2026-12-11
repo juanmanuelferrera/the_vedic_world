@@ -8,6 +8,7 @@ vedic_concept: The Vedic theory of cosmic time (kāla) and the limits of immanen
 connections: [kant, fichte, marx]
 tagline: Spirit unfolding in history — Hegel's absolute and the God who is already complete
 image: /images/topics/hegel.jpg
+image_position: center top
 draft: false
 ---
 

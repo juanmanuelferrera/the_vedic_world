@@ -11,6 +11,7 @@ connections: [oxford-muller, frankfurt-schopenhauer, concord-emerson, varanasi]
 vedabase_refs: []
 tagline: "One speech by a British judge in Calcutta launched comparative linguistics — and told Europe its languages came from India."
 image: /images/topics/calcutta-jones.jpg
+image_position: center top
 draft: false
 ---
 

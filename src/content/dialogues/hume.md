@@ -8,6 +8,7 @@ vedic_concept: The nature of the self beyond the bundle of perceptions
 connections: [locke, berkeley, kant]
 tagline: The self dissolved into a bundle of perceptions — Hume's problem and the Vedic answer
 image: /images/topics/hume.jpg
+image_position: center top
 draft: false
 ---
 

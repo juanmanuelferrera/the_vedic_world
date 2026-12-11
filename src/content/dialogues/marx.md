@@ -8,6 +8,7 @@ vedic_concept: The primacy of consciousness over matter — the reversal of Marx
 connections: [hegel, comte]
 tagline: Matter determines consciousness — Marx inverted Hegel and the Vedas put the picture upright
 image: /images/topics/marx.jpg
+image_position: center top
 draft: false
 ---
 

@@ -8,6 +8,7 @@ vedic_concept: The Five Causes and the primacy of Being (sat)
 connections: [aristotle, augustine, duns-scotus]
 tagline: Five ways to God — the medieval synthesis and the Vedic answer it was reaching for
 image: /images/topics/thomas-aquinas.jpg
+image_position: center top
 draft: false
 ---
 

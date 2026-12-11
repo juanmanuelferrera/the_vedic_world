@@ -11,6 +11,7 @@ connections: [chess, education, oral-tradition]
 vedabase_refs: ["SB 1.16.26–30", "SB 9.4.22"]
 tagline: "Kauṭilya's Arthaśāstra: 5,300 sentences on governance, economics, military strategy, and law — the earliest comprehensive statement of political realism."
 image: /images/topics/political-philosophy.jpg
+image_position: center top
 draft: false
 ---
 

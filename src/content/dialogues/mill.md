@@ -8,6 +8,7 @@ vedic_concept: The limits of consequentialist ethics and the dharmic framework
 connections: [comte, locke]
 tagline: The greatest happiness — why pleasure calculus falls short of dharma
 image: /images/topics/mill.jpg
+image_position: center top
 draft: false
 ---
 

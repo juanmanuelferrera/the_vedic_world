@@ -8,6 +8,7 @@ vedic_concept: The hierarchy of species and the soul's journey through forms
 connections: [huxley, samuel-alexander]
 tagline: Descent with modification — the theory that explains bodies but not what inhabits them
 image: /images/topics/darwin.jpg
+image_position: center top
 draft: false
 ---
 

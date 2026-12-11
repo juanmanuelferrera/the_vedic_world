@@ -8,6 +8,7 @@ vedic_concept: Brahman as the ground of all existence and the distinction of spi
 connections: [descartes, leibniz]
 tagline: God or Nature — Spinoza's monism and where the Vedic tradition draws the decisive line
 image: /images/topics/spinoza.jpg
+image_position: center top
 draft: false
 ---
 

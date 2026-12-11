@@ -8,6 +8,7 @@ vedic_concept: The limits of scientific method and the coin Huxley himself named
 connections: [darwin]
 tagline: Darwin's bulldog and the agnostic who invented the word — why honest uncertainty points further than science allows
 image: /images/topics/huxley.jpg
+image_position: center top
 draft: false
 ---
 

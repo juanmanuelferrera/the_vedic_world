@@ -20,6 +20,7 @@ connections:
 vedabase_refs: []
 tagline: "The Mahābhārata codified the ethics of combat — forbidden targets, rules of engagement, obligations toward fallen enemies — a systematic war doctrine compiled before 400 CE."
 image: /images/topics/dhanurveda.jpg
+image_position: center top
 draft: false
 ---
 
