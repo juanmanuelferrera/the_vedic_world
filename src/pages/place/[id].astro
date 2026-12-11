@@ -401,6 +401,29 @@ const connPlaces      = allPlaces.filter(p => data.connections.includes(p.data.i
   font-weight: 500;
   letter-spacing: 0.03em;
 }
+
+/* Level 4 — reference data: compact, technical, clearly not editorial */
+.prose :global(details.ref-data) {
+  margin-top: 1rem;
+  border-color: var(--line);
+  opacity: 0.75;
+}
+.prose :global(details.ref-data > summary) {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: var(--sunken);
+}
+.prose :global(details.ref-data > summary::after) {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.prose :global(details.ref-data[open]) { opacity: 1; }
+.prose :global(details.ref-data > *:not(summary)) {
+  font-size: 0.85rem;
+}
 </style>
 
 <script>
