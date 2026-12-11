@@ -13,6 +13,7 @@ tagline: "Do-Re-Mi came from India. The seven notes of every music school in the
 image: /images/topics/music.jpg
 audio: https://upload.wikimedia.org/wikipedia/commons/a/a8/Rag_Bahar_-_NCERT.opus
 draft: false
+audio_credit: "Rāg Bahār — NCERT, CC BY 3.0, via Wikimedia Commons"
 ---
 
 # Vedic Music — Sāma Veda & the Seven Notes

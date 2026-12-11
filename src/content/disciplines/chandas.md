@@ -13,6 +13,7 @@ tagline: "Binary numbers, Pascal's triangle, and Fibonacci — all discovered in
 image: /images/topics/chandas.jpg
 audio: https://upload.wikimedia.org/wikipedia/commons/1/1a/%E0%A4%AC%E0%A5%83%E0%A4%B9%E0%A4%A4%E0%A5%8D_%E0%A4%B8%E0%A4%BE%E0%A4%AE_Brihat_sama.ogg
 draft: false
+audio_credit: "Bṛhat Sāma — Puranastudy, CC BY-SA 4.0, via Wikimedia Commons"
 ---
 
 # Chandas — Binary Numbers in Vedic Verse

@@ -77,6 +77,7 @@ const connectedPlaces = allPlaces.filter(p => (data.origin_places ?? []).include
         </audio>
       </div>
     )}
+    {data.audio && data.audio_credit && <p class="audio-credit">{data.audio_credit}</p>}
 
     <div class="topic-body prose" id="prose-body">
       <Content />
@@ -491,6 +492,13 @@ const connectedPlaces = allPlaces.filter(p => (data.origin_places ?? []).include
   text-transform: uppercase;
   white-space: nowrap;
   flex-shrink: 0;
+}
+.audio-credit {
+  margin: -1rem 0 1.5rem;
+  max-width: 72ch;
+  font-size: 0.72rem;
+  font-family: var(--font-sans);
+  color: var(--muted);
 }
 .audio-player {
   flex: 1;

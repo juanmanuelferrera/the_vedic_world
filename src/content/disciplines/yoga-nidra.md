@@ -11,6 +11,8 @@ vedabase_refs: []
 tagline: "Conscious sleep — documented in the Upaniṣads, now used by the U.S. Army for PTSD treatment."
 image: /images/topics/yoga-nidra.jpg
 draft: false
+audio: https://archive.org/download/YogaNidra/YogaNidra.mp3
+audio_credit: "Yoga Nidra — narrated by Tim Rowe, CC BY-NC-ND 3.0, via Internet Archive"
 ---
 
 # Yoga Nidrā — The Science of Conscious Sleep

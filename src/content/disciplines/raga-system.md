@@ -13,6 +13,7 @@ tagline: "Indian music is not played by ear. It is a science of consciousness."
 image: /images/topics/raga-system.jpg
 audio: https://upload.wikimedia.org/wikipedia/commons/b/b7/Rag_Jaunpuri_-_NCERT.opus
 draft: false
+audio_credit: "Rāg Jaunpuri — NCERT, CC BY 3.0, via Wikimedia Commons"
 ---
 
 # Rāga System — Music as Emotional Science

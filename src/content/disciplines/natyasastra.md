@@ -13,6 +13,8 @@ tagline: "Aristotle's Poetics in one hand, 6,000 verses in the other — and the
 image_caption: "Bharatanāṭyam — the living tradition of the Nāṭyaśāstra, performed without interruption for 2,000 years."
 image: "/images/topics/natyasastra.jpg"
 draft: false
+audio: https://upload.wikimedia.org/wikipedia/commons/4/46/Bharatanatyam_Performance_at_Khajuraho_2026_%E2%80%93_Part_1.ogg
+audio_credit: "Bharatanāṭyam performance, Khajuraho 2026 — Sachin Patel 78, CC BY-SA 4.0, via Wikimedia Commons"
 ---
 
 # Nāṭyaśāstra — The Complete Theory of Performance

@@ -12,6 +12,8 @@ vedabase_refs: []
 tagline: "A 2,400-year-old grammar that computer scientists are still reverse-engineering."
 image: /images/topics/paninian-linguistics.jpg
 draft: false
+audio: https://archive.org/download/swaminimataji4444_gmail/%E0%A4%85%E0%A4%B7%E0%A5%8D%E0%A4%9F%E0%A4%BE%E0%A4%A7%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%AF%E0%A5%80%20%E0%A5%A7.%E0%A5%A7%20.mp3
+audio_credit: "Aṣṭādhyāyī 1.1, sūtra-pāṭha recitation — Swami Amrutananda Saraswati, public domain, via Internet Archive"
 ---
 
 # Pāṇinian Linguistics — The Grammar That Anticipated the Computer
