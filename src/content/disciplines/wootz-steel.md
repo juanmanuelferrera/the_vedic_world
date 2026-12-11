@@ -11,6 +11,7 @@ connections: ["cotton-textile"]
 vedabase_refs: []
 tagline: "Damascus steel was Indian. Europe spent centuries trying to reverse-engineer it."
 image: /images/topics/wootz-steel.jpg
+image_position: center 40%
 draft: false
 ---
 
