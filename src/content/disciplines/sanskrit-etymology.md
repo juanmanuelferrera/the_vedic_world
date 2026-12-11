@@ -67,7 +67,7 @@ Comparative linguists have documented approximately 200–300 direct Sanskrit bo
 
 The practical implication: a Sanskrit student reading an English dictionary with etymological notes will recognize roots on nearly every page.
 
-For complete root documentation: the <a href="https://www.sanskrit-lexicon.uni-koeln.de/monier/">Monier-Williams Sanskrit Dictionary</a> (University of Cologne Digital Sanskrit Lexicon) covers every Sanskrit root with its derivatives and cross-language cognates — the standard reference for Sanskrit etymology.
+For complete root documentation: the <a href="https://www.sanskrit-lexicon.uni-koeln.de/monier/">Monier-Williams Sanskrit Dictionary</a> (University of Cologne Digital Sanskrit Lexicon) covers every Sanskrit root with its derivatives and cross-language cognates — the standard reference for Sanskrit etymology. For the root list specifically (the *Dhātupāṭha* — the traditional inventory of ~2,000 Sanskrit verbal roots with their meanings): <a href="https://spokensanskrit.org/index.php?tran_input=&direct=se&script=hk&link=yes&mode=3">Spoken Sanskrit Dhātu Index</a>.
 
 <details>
 <summary>Go deeper</summary>
