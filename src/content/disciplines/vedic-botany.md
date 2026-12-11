@@ -8,7 +8,7 @@ origin_places: []
 key_figures: ["Parāśara"]
 connections: ["ayurveda", "vedic-ecology", "jagadish-bose"]
 vedabase_refs: []
-tagline: "They had a name for plant consciousness 2,400 years before Jagadish Chandra Bose measured it."
+tagline: "A systematic science of plants: classification, soil management, grafting, and plant physiology — documented in Parāśara's Vṛkṣāyurveda from c. 400 BCE."
 image: /images/topics/vedic-botany.jpg
 draft: false
 ---

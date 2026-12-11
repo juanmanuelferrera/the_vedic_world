@@ -9,7 +9,7 @@ key_figures: ["Kaṇāda", "Praśastapāda", "Udayana"]
 world_first: "First systematic atomic theory in world history (Kaṇāda, c. 600 BCE) — matter as indivisible paramāṇu, 2,400 years before Dalton"
 connections: [logic, mathematics, consciousness, cosmology]
 vedabase_refs: ["SB 3.11.1", "SB 3.11.5"]
-tagline: "Atomic theory — 2,400 years before Dalton, embedded in a complete philosophy of matter."
+tagline: "Kaṇāda's Vaiśeṣika: a complete philosophy of matter — atoms, substance, quality, motion, and causation — the earliest systematic atomic theory in the archaeological record."
 image: /images/topics/vaisesika.jpg
 draft: false
 ---

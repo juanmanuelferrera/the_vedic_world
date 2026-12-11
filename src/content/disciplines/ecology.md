@@ -9,7 +9,7 @@ key_figures: []
 world_first: "First state-level environmental regulation (Ashoka's rock edicts, c. 250 BCE)"
 connections: [ayurveda, astronomy, consciousness]
 vedabase_refs: []
-tagline: "The Vedic system gave rivers legal personhood 3,000 years before New Zealand did it in 2017."
+tagline: "The Vedic legal and philosophical tradition recognized rivers, forests, and animals as holding intrinsic rights — the earliest documented framework of environmental personhood."
 image: /images/topics/ecology.jpg
 draft: false
 ---

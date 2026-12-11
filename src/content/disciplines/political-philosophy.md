@@ -9,7 +9,7 @@ key_figures: [canakya]
 world_first: "First comprehensive political treatise in world history (Arthaśāstra, c. 321 BCE)"
 connections: [chess, education, oral-tradition]
 vedabase_refs: ["SB 1.16.26–30", "SB 9.4.22"]
-tagline: "1,500 years before Machiavelli — and more comprehensive by any measure."
+tagline: "Kauṭilya's Arthaśāstra: 5,300 sentences on governance, economics, military strategy, and law — the earliest comprehensive statement of political realism."
 image: /images/topics/political-philosophy.jpg
 draft: false
 ---

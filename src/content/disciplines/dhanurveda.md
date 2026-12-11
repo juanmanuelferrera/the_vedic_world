@@ -18,7 +18,7 @@ connections:
   - yoga
   - varna-system
 vedabase_refs: []
-tagline: "War as a science: the Vedic military tradition that codified the ethics of combat 3,000 years before the Geneva Convention."
+tagline: "The Mahābhārata codified the ethics of combat — forbidden targets, rules of engagement, obligations toward fallen enemies — a systematic war doctrine compiled before 400 CE."
 image: /images/topics/dhanurveda.jpg
 draft: false
 ---

@@ -9,7 +9,7 @@ key_figures: []
 world_first: "Infinite series expansions and calculus — 300 years before Newton and Leibniz"
 connections: [mathematics, astronomy, sulbasutras, chandas]
 vedabase_refs: []
-tagline: "Newton discovered calculus in 1666. Mādhava solved the same problems in 1380."
+tagline: "Between 1380 and 1530 CE, mathematicians in Kerala independently developed infinite series, power series, and the computation of π to 11 decimal places — the foundational results of calculus."
 image: /images/topics/kerala-school.jpg
 image_caption: "Kerala school lineage chart. © Wikimedia Commons"
 draft: false

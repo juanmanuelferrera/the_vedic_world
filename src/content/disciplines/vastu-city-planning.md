@@ -9,7 +9,7 @@ key_figures: []
 world_first: "First planned cities with grid layout, standardized weights and measures, and sanitation systems (Indus Valley, c. 2600 BCE)"
 connections: [architecture, cosmology, mathematics]
 vedabase_refs: ["SB 1.11.12", "SB 10.50.50"]
-tagline: "Mohenjo-daro had flush toilets and covered sewers in 2600 BCE. Rome's cloaca maxima came 2,000 years later."
+tagline: "Mohenjo-daro in 2600 BCE: grid streets, standardized bricks, covered sewers, and house toilets — the earliest documented urban sanitation system in the archaeological record."
 image: /images/topics/vastu-city-planning.jpg
 draft: false
 ---

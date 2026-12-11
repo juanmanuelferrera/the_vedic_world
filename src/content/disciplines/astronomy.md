@@ -9,7 +9,7 @@ key_figures: []
 world_first: "First calculation of Earth's axial rotation (Āryabhaṭa, 499 CE); first description of gravity as attractive force (Brahmagupta, 628 CE)"
 connections: [mathematics, cosmology, oral-tradition]
 vedabase_refs: ["BG 8.17", "SB 3.11.38", "SB 10.3.27"]
-tagline: "Āryabhaṭa knew the Earth rotated 1,000 years before Copernicus — and calculated the year to within 3 minutes."
+tagline: "A complete mathematical astronomy — heliocentric orbits, axial rotation, gravity as an attractive force, and the solar year to within 3 minutes — in Sanskrit, before 630 CE."
 image_caption: "Jantar Mantar, Jaipur, 1734 CE — stone instruments accurate to 2 seconds of arc."
 image: "/images/topics/astronomy.jpg"
 draft: false

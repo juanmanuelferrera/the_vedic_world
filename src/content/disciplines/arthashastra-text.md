@@ -8,7 +8,7 @@ origin_places: []
 key_figures: ["Kauṭilya", "Chandragupta Maurya"]
 connections: ["vedic-ecology", "vedic-botany"]
 vedabase_refs: []
-tagline: "Machiavelli came 1,800 years later. Kauṭilya did it first, and in more detail."
+tagline: "The world's first treatise on statecraft, economics, and military strategy — 15 books, 5,300 aphorisms, attributed to Kauṭilya, c. 321 BCE."
 image: /images/topics/arthashastra-text.jpg
 draft: false
 ---
