@@ -110,9 +110,7 @@ const hasAlternatives = !!(persp.advaita || persp.visistadvaita || persp.dvaita)
                 <span class="darshana-name">Advaita Vedānta</span>
                 <span class="darshana-founder">Ādi Śaṅkarācārya · non-dualism</span>
               </div>
-              <div class="phil-answer">
-                <p>{persp.advaita}</p>
-              </div>
+              <div class="phil-answer" set:html={persp.advaita} />
             </div>
           )}
 
@@ -123,9 +121,7 @@ const hasAlternatives = !!(persp.advaita || persp.visistadvaita || persp.dvaita)
                 <span class="darshana-name">Viśiṣṭādvaita</span>
                 <span class="darshana-founder">Rāmānuja · qualified non-dualism</span>
               </div>
-              <div class="phil-answer">
-                <p>{persp.visistadvaita}</p>
-              </div>
+              <div class="phil-answer" set:html={persp.visistadvaita} />
             </div>
           )}
 
@@ -136,9 +132,7 @@ const hasAlternatives = !!(persp.advaita || persp.visistadvaita || persp.dvaita)
                 <span class="darshana-name">Dvaita Vedānta</span>
                 <span class="darshana-founder">Madhvācārya · dualism</span>
               </div>
-              <div class="phil-answer">
-                <p>{persp.dvaita}</p>
-              </div>
+              <div class="phil-answer" set:html={persp.dvaita} />
             </div>
           )}
         </div>
