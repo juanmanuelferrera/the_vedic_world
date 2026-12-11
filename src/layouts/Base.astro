@@ -91,10 +91,28 @@ const switchLabel = t(lang, 'lang.switch');
     </div>
   </footer>
 
-  <div id="support-bar" hidden>
-    <p class="sb-text">No ads. No institution behind this. If it was worth your time, it cost more than that to build.</p>
-    <a id="sb-link" href="https://buy.stripe.com/00w7sK9jN4u17U5d2D8og0G" class="sb-btn" target="_blank" rel="noopener">Support with $3 →</a>
-    <button id="sb-close" class="sb-close" aria-label="Dismiss">Not now</button>
+  <div id="gm-overlay" hidden aria-modal="true" role="dialog">
+    <div id="gm-card">
+      <button id="gm-close" aria-label="Close">✕</button>
+      <div id="gm-cover">
+        <div id="gm-cover-inner">
+          <span id="gm-cover-title">The Vedic World</span>
+          <span id="gm-cover-sub">5,000 Years to Now</span>
+        </div>
+      </div>
+      <div id="gm-body">
+        <p id="gm-headline">Want to support the site — and get a beautiful PDF &amp; epub with everything on it?</p>
+        <p id="gm-desc">No ads. No institution. One person building this. The download includes every article, map notes, and sources — formatted to read offline.</p>
+        <div id="gm-formats">
+          <span class="gm-badge">PDF</span>
+          <span class="gm-badge">epub</span>
+        </div>
+        <a id="gm-buy" href="https://buy.stripe.com/00w7sK9jN4u17U5d2D8og0G" target="_blank" rel="noopener">
+          Get it · <strong>$3</strong>
+        </a>
+        <button id="gm-dismiss">Maybe later</button>
+      </div>
+    </div>
   </div>
 
 </body>
@@ -107,16 +125,19 @@ const switchLabel = t(lang, 'lang.switch');
     const read = JSON.parse(localStorage.getItem('vw_read') || '[]');
     if (read.length < 5) return;
 
-    const bar = document.getElementById('support-bar');
-    if (!bar) return;
-    bar.hidden = false;
+    const overlay = document.getElementById('gm-overlay');
+    if (!overlay) return;
+
+    setTimeout(() => { overlay.hidden = false; }, 800);
 
     function dismiss() {
       localStorage.setItem('vw_support_seen', '1');
-      bar.hidden = true;
+      overlay.hidden = true;
     }
-    document.getElementById('sb-close')?.addEventListener('click', dismiss);
-    document.getElementById('sb-link')?.addEventListener('click', dismiss);
+    document.getElementById('gm-close')?.addEventListener('click', dismiss);
+    document.getElementById('gm-dismiss')?.addEventListener('click', dismiss);
+    document.getElementById('gm-buy')?.addEventListener('click', dismiss);
+    overlay.addEventListener('click', (e) => { if (e.target === overlay) dismiss(); });
   })();
 </script>
 
@@ -222,53 +243,136 @@ const switchLabel = t(lang, 'lang.switch');
 }
 .jb-end:hover { color: #e55; border-color: #e55; }
 
-#support-bar {
+/* Gumroad-style interstitial */
+#gm-overlay {
   position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 200;
-  background: #1a1814;
-  border-top: 1px solid var(--line);
-  padding: 1rem 1.5rem;
+  inset: 0;
+  z-index: 400;
+  background: rgba(10,9,8,0.72);
+  backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
-  gap: 1.25rem;
-  flex-wrap: wrap;
+  justify-content: center;
+  padding: 1.5rem;
 }
-#support-bar[hidden] { display: none; }
-.sb-text {
-  flex: 1;
-  min-width: 16rem;
-  font-size: 0.85rem;
+#gm-overlay[hidden] { display: none; }
+#gm-card {
+  position: relative;
+  background: #1c1a17;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  width: 100%;
+  max-width: 26rem;
+  overflow: hidden;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.6);
+  animation: gm-in 220ms ease;
+}
+@keyframes gm-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to   { opacity: 1; transform: none; }
+}
+#gm-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 2;
+  background: rgba(0,0,0,0.4);
+  border: none;
+  color: #fff;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.7;
+}
+#gm-close:hover { opacity: 1; }
+#gm-cover {
+  height: 9rem;
+  background: linear-gradient(135deg, #2a1f0e 0%, #3d2a0a 50%, #1a1206 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid var(--line);
+}
+#gm-cover-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+}
+#gm-cover-title {
+  font-family: var(--text-display, Georgia, serif);
+  font-size: 1.4rem;
+  color: var(--accent, #c8923a);
+  letter-spacing: 0.03em;
+}
+#gm-cover-sub {
+  font-size: 0.75rem;
+  color: var(--muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+#gm-body {
+  padding: 1.5rem 1.75rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+#gm-headline {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--ink);
+  margin: 0;
+  line-height: 1.4;
+}
+#gm-desc {
+  font-size: 0.82rem;
   color: var(--muted);
   margin: 0;
-  line-height: 1.5;
+  line-height: 1.6;
 }
-.sb-text em { color: var(--ink); font-style: normal; }
-.sb-btn {
-  flex-shrink: 0;
-  background: var(--accent);
-  color: #0d0c0a;
-  font-size: 0.85rem;
-  font-weight: 600;
-  padding: 0.5rem 1.1rem;
+#gm-formats {
+  display: flex;
+  gap: 0.5rem;
+}
+.gm-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.55rem;
+  border: 1px solid var(--line);
   border-radius: 3px;
-  text-decoration: none;
-  white-space: nowrap;
+  color: var(--muted);
+  text-transform: uppercase;
 }
-.sb-btn:hover { opacity: 0.88; }
-.sb-close {
-  flex-shrink: 0;
+#gm-buy {
+  display: block;
+  text-align: center;
+  background: var(--accent, #c8923a);
+  color: #0d0c0a;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  text-decoration: none;
+  margin-top: 0.25rem;
+}
+#gm-buy:hover { opacity: 0.88; }
+#gm-dismiss {
   background: none;
   border: none;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   cursor: pointer;
-  padding: 0.25rem 0.5rem;
-  white-space: nowrap;
+  text-align: center;
+  padding: 0.25rem;
+  align-self: center;
 }
-.sb-close:hover { color: var(--ink); }
+#gm-dismiss:hover { color: var(--ink); }
 </style>
 
 <script>

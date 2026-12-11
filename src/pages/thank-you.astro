@@ -4,7 +4,23 @@ import Base from '../layouts/Base.astro';
 <Base title="Thank you — The Vedic World" description="Thank you for supporting The Vedic World.">
   <div class="ty-wrap shell">
     <h1 class="serif ty-title">Thank you.</h1>
-    <p class="ty-text">Your support keeps this archive independent and ad-free. It means more than you might think.</p>
+    <p class="ty-text">Your support keeps this archive independent and ad-free. Here's your download.</p>
+    <div class="ty-downloads">
+      <a href="/downloads/vedic-world.pdf" class="ty-dl-btn" download>
+        <span class="ty-dl-icon">↓</span>
+        <span>
+          <strong>PDF</strong>
+          <small>668 KB · print &amp; screen</small>
+        </span>
+      </a>
+      <a href="/downloads/vedic-world.epub" class="ty-dl-btn" download>
+        <span class="ty-dl-icon">↓</span>
+        <span>
+          <strong>epub</strong>
+          <small>309 KB · e-readers</small>
+        </span>
+      </a>
+    </div>
     <a href="/explore" class="ty-btn">Continue exploring →</a>
   </div>
 </Base>
@@ -41,4 +57,32 @@ import Base from '../layouts/Base.astro';
   text-decoration: none;
 }
 .ty-btn:hover { opacity: 0.88; }
+.ty-downloads {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 2rem;
+}
+.ty-dl-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #1c1a17;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0.9rem 1.4rem;
+  text-decoration: none;
+  color: var(--ink);
+  min-width: 11rem;
+  transition: border-color 120ms;
+}
+.ty-dl-btn:hover { border-color: var(--accent); }
+.ty-dl-icon {
+  font-size: 1.3rem;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.ty-dl-btn strong { display: block; font-size: 1rem; }
+.ty-dl-btn small { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 0.1rem; }
 </style>
