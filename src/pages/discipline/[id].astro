@@ -422,6 +422,30 @@ const connectedPlaces = allPlaces.filter(p => (data.origin_places ?? []).include
 }
 .prose :global(details.ps[open] > summary) { color: var(--ink); }
 .prose :global(details.ps > *:not(summary)) { padding: 0 0 1.25rem; }
+.prose :global(details.ps > .ps-teaser) {
+  font-size: 0.88rem;
+  color: var(--muted);
+  font-style: italic;
+  line-height: 1.5;
+  margin: -0.4rem 0 0.9rem;
+  padding-bottom: 0.9rem;
+}
+.prose :global(details.ps[open] > .ps-teaser) { display: none; }
+
+/* "Go deeper" replaced by hook quote */
+.prose :global(details summary .ps-hook) {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1rem;
+  color: var(--accent);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.prose :global(details:not(.ps) summary) {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
 </style>
 
 <script>
@@ -441,14 +465,53 @@ const connectedPlaces = allPlaces.filter(p => (data.origin_places ?? []).include
     details.appendChild(summary);
 
     // move siblings until next h2
+    const bodyNodes: Node[] = [];
     let node = h2.nextSibling;
     while (node && node.nodeName !== 'H2') {
       const next = node.nextSibling;
+      bodyNodes.push(node);
       details.appendChild(node);
       node = next;
     }
 
+    // teaser: first sentence of first paragraph, shown when closed
+    if (i > 0) {
+      const firstP = bodyNodes.find(n => (n as Element).nodeName === 'P') as HTMLElement | undefined;
+      if (firstP) {
+        const text = firstP.textContent ?? '';
+        const sentence = text.split(/(?<=[.!?])\s/)[0]?.slice(0, 120);
+        if (sentence) {
+          const teaser = document.createElement('p');
+          teaser.className = 'ps-teaser';
+          teaser.textContent = sentence + (sentence.length < text.trim().length ? '…' : '');
+          details.insertBefore(teaser, firstP);
+        }
+      }
+    }
+
     h2.replaceWith(details);
+  });
+
+  // Replace "Go deeper" summary with a teaser from inside
+  prose.querySelectorAll('details').forEach(det => {
+    const sumEl = det.querySelector('summary');
+    if (!sumEl || sumEl.textContent?.trim() !== 'Go deeper') return;
+
+    // prefer first blockquote text, fallback to first paragraph
+    const bq = det.querySelector('blockquote p');
+    const fp = det.querySelector('p');
+    const src = bq ?? fp;
+    if (!src) return;
+
+    const raw = (src.textContent ?? '').trim().replace(/\s+/g, ' ');
+    const hook = raw.slice(0, 110);
+    const truncated = hook.length < raw.length;
+
+    sumEl.textContent = '';
+    const span = document.createElement('span');
+    span.className = 'ps-hook';
+    span.textContent = '“' + hook + (truncated ? '…”' : '”');
+    sumEl.appendChild(span);
   });
 })();
 </script>
