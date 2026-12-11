@@ -67,7 +67,7 @@ Comparative linguists have documented approximately 200–300 direct Sanskrit bo
 
 The practical implication: a Sanskrit student reading an English dictionary with etymological notes will recognize roots on nearly every page.
 
-For complete root documentation: the <a href="https://www.sanskrit-lexicon.uni-koeln.de/monier/">Monier-Williams Sanskrit Dictionary</a> (University of Cologne Digital Sanskrit Lexicon) covers every Sanskrit root with its derivatives and cross-language cognates — the standard reference for Sanskrit etymology. For the root list specifically (the *Dhātupāṭha* — the traditional inventory of ~2,000 Sanskrit verbal roots with their meanings): <a href="https://spokensanskrit.org/index.php?tran_input=&direct=se&script=hk&link=yes&mode=3">Spoken Sanskrit Dhātu Index</a>.
+For complete root documentation: the <a href="https://www.sanskrit-lexicon.uni-koeln.de/monier/">Monier-Williams Sanskrit Dictionary</a> (University of Cologne Digital Sanskrit Lexicon) covers every Sanskrit root with its derivatives and cross-language cognates — the standard reference for Sanskrit etymology.
 
 <details>
 <summary>Go deeper</summary>
@@ -75,6 +75,10 @@ For complete root documentation: the <a href="https://www.sanskrit-lexicon.uni-k
 ### In the texts
 
 The Caitanya-caritāmṛta (CC Ādi 16.31-32) describes the grammatical precision with which Caitanya Mahāprabhu analyzed the *ātmārāma* verse of the Bhāgavatam — demonstrating the kind of multi-layered grammatical exposition that Sanskrit's formal structure makes possible. The verse is analyzed through eighteen distinct grammatical and semantic interpretations, each valid within Pāṇini's system.
+
+### Root index
+
+The *Dhātupāṭha* is the traditional Sanskrit inventory of ~2,000 verbal roots — the building blocks from which all Sanskrit words are formed. Each root carries a base meaning; suffixes and prefixes derive nouns, adjectives, and compound words from it. The complete index: <a href="https://spokensanskrit.org/index.php?tran_input=&direct=se&script=hk&link=yes&mode=3">Spoken Sanskrit Dhātu Index</a>.
 
 ### Cognate table
 
