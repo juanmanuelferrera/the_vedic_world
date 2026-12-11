@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 
+const sanitizeId = (s: string): string =>
+  s.toLowerCase().replace(/[\/\s]+/g, '-').replace(/-+$/g, '');
+
 const ROOTS = [
   {
     root: '√vid',
@@ -88,6 +91,22 @@ const ROOTS = [
     story: 'The Sanskrit word for a human being is manuṣya: "that which has manas." The capacity to think is what defines the species — it is built into the name. Manu, the Vedic lawgiver, is etymologically "the thinking one." The Latin and Greek branches preserved the same root — mens, menos — but assigned it only to cognition. Sanskrit made it the definition of humanity.',
   },
   {
+    root: '√bandh',
+    transliteration: 'bandh',
+    meaning: '"to bind — the root that made kinship physical"',
+    sanskrit: [
+      { word: 'bandhu',   gloss: 'kinsman, friend — "one you are bound to"' },
+      { word: 'bandhana', gloss: 'bondage, binding' },
+      { word: 'nibandha', gloss: 'bond, attachment, constraint' },
+    ],
+    cognates: [
+      { lang: 'English',   words: 'bind, bond, band, bundle' },
+      { lang: 'German',    words: 'binden' },
+      { lang: 'Old Norse', words: 'binda' },
+    ],
+    story: 'Sanskrit uses the same root for a kinsman (bandhu) and a physical chain (bandhana). A kinsman is literally "one you are bound to." The English word "band" (a group of people) preserves exactly this metaphor — a band is a binding. So does "bond." The language that described family in terms of binding and the language that describes music groups in terms of binding landed on the same word without knowing it.',
+  },
+  {
     root: '√dā',
     transliteration: 'dā',
     meaning: '"to give"',
@@ -102,6 +121,22 @@ const ROOTS = [
       { lang: 'English', words: 'donate, data, dose, donor, anecdote, pardon' },
     ],
     story: '"Data" is the plural of Latin datum — things given. The word entered English through 17th-century scientific Latin meaning "facts given to a problem." In Sanskrit, dāna — giving, charity — was one of the fundamental moral virtues, a religious practice across four millennia. The root traveled from a code of generosity to a server rack without anyone noticing.',
+  },
+  {
+    root: '√bhū',
+    transliteration: 'bhū',
+    meaning: '"to be, to become — the root that named the earth and the future"',
+    sanskrit: [
+      { word: 'bhava',  gloss: 'becoming, existence, the world of change' },
+      { word: 'bhūmi',  gloss: 'earth — "that which came to be"' },
+      { word: 'bhāva',  gloss: 'state of being, inner condition' },
+    ],
+    cognates: [
+      { lang: 'Latin',   words: 'fui (I was), futurum (the future — "that which is about to be"), fieri (to become)' },
+      { lang: 'English', words: 'be, been' },
+      { lang: 'French',  words: 'fut (was)' },
+    ],
+    story: 'Sanskrit bhūmi (Earth) and Latin futurum (the future) share one root — "to come into being." The earth is what came to be; the future is what is about to be. The civilization that named its planet "that which became" and the civilization that named tomorrow "that which will become" were pointing at the same process. One pointed down; the other pointed forward.',
   },
   {
     root: '√sthā',
@@ -133,6 +168,22 @@ const ROOTS = [
       { lang: 'English', words: 'voice, vocal, vocabulary, vocation, advocate, invoke' },
     ],
     story: 'Sanskrit personified speech as a goddess — Vāk. The Rig Veda has a hymn spoken entirely in her voice: she is older than the gods, the medium through which the universe knows itself. Latin distilled this into vox — a physical phenomenon. English inherited "vocal" and "vocabulary" from the Latin without the goddess. The word survives; what it was about is gone.',
+  },
+  {
+    root: '√śru',
+    transliteration: 'śru',
+    meaning: '"to hear — how the Vedas got their name"',
+    sanskrit: [
+      { word: 'śruti',    gloss: 'that which was heard — the revealed scriptures; the name for the Vedas' },
+      { word: 'śravaṇa',  gloss: 'hearing, the act of listening' },
+      { word: 'śravas',   gloss: 'fame, glory — what is heard about someone' },
+    ],
+    cognates: [
+      { lang: 'Greek',   words: 'kleos (κλέος — fame, glory, "what is heard about you"), kluein (to hear)' },
+      { lang: 'Latin',   words: 'cluere (to be known, to have a name)' },
+      { lang: 'English', words: 'loud (via Germanic *hlūdaz from the same root)' },
+    ],
+    story: 'The Vedas are not called "the written" or "the revealed" — they are called śruti: "that which was heard." An acoustic tradition of 3,500 years before writing fixed it. Greek took the same root and built its highest cultural value around it: kleos — what others hear about you. Sanskrit named its sacred canon after hearing; Greek named its supreme aspiration after hearing. The root is not about the ear. It is about what matters enough to be transmitted.',
   },
   {
     root: '√mri',
@@ -199,6 +250,8 @@ const ROOTS = [
     story: '"Ingredient" is Latin ingredi — to step into. "Congress" is con + gradi — stepping together. "Graduate" is to proceed step by step. The Vedic concept of saṃskāra — the rites of passage that move a person through life — has the same logic: each stage is a step, each step transforms. The difference is that Latin counted the steps; Sanskrit consecrated them.',
   },
 ];
+
+const rootIds = ROOTS.map(r => sanitizeId(r.transliteration));
 ---
 <Base title="Sanskrit Roots" description="Sanskrit root words and their cognates across European languages — the generative system behind the shared vocabulary of civilization.">
 
@@ -219,13 +272,23 @@ const ROOTS = [
           alive in English, Latin, Greek, and Spanish —
           usually without anyone noticing.
         </p>
-        <span class="hero-scroll">↓ scroll</span>
+        <span class="hero-scroll">↓ {ROOTS.length} roots</span>
       </div>
     </section>
 
+    <!-- Roots index -->
+    <nav class="roots-index" aria-label="Jump to root">
+      {ROOTS.map((root, i) => (
+        <a href={`#${rootIds[i]}`} class="roots-index-link" title={root.meaning}>{root.root}</a>
+      ))}
+    </nav>
+
+    <!-- Progress counter -->
+    <div class="roots-progress" id="roots-progress" aria-live="polite" aria-atomic="true"></div>
+
     <!-- Root scenes -->
     {ROOTS.map((root, i) => (
-      <section class="root-scene" data-index={i}>
+      <section class="root-scene" id={rootIds[i]} data-index={i}>
         <div class="scene-inner">
 
           <!-- Root — the hook -->
@@ -264,12 +327,15 @@ const ROOTS = [
           <!-- Story -->
           <p class="scene-story reveal-4">{root.story}</p>
 
+          <!-- Next root -->
+          <a class="scene-next" href={i < ROOTS.length - 1 ? `#${rootIds[i + 1]}` : '#bridge'}>next →</a>
+
         </div>
       </section>
     ))}
 
     <!-- Bridge -->
-    <section class="roots-bridge">
+    <section class="roots-bridge" id="bridge">
       <div class="bridge-inner">
         <hr class="bridge-rule" />
         <p class="bridge-thread">
@@ -362,6 +428,48 @@ const ROOTS = [
 @keyframes bob {
   0%, 100% { transform: translateY(0); opacity: 0.6; }
   50%       { transform: translateY(6px); opacity: 1; }
+}
+
+/* ── Roots index ─────────────────────────────────────────────────────── */
+.roots-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.5rem;
+  padding: 1.25rem var(--pad);
+  border-bottom: 1px solid var(--line);
+  background: var(--sunken);
+  justify-content: center;
+}
+
+.roots-index-link {
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0.3rem 0.6rem;
+  border-radius: 2px;
+  transition: color 160ms, background 160ms;
+  white-space: nowrap;
+}
+
+.roots-index-link:hover {
+  color: var(--accent);
+  background: var(--surface);
+}
+
+/* ── Progress counter ────────────────────────────────────────────────── */
+.roots-progress {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+  z-index: 10;
 }
 
 /* ── Root scenes ─────────────────────────────────────────────────────── */
@@ -519,7 +627,24 @@ const ROOTS = [
   line-height: 1.75;
   color: var(--body);
   max-width: 64ch;
-  margin: 0;
+  margin: 0 0 2rem;
+}
+
+/* ── Next-root button ────────────────────────────────────────────────── */
+.scene-next {
+  display: block;
+  text-align: right;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 160ms;
+  padding-top: 0.5rem;
+}
+
+.scene-next:hover {
+  color: var(--body);
 }
 
 /* ── Bridge ──────────────────────────────────────────────────────────── */
@@ -600,17 +725,26 @@ const ROOTS = [
 
 /* ── Mobile ──────────────────────────────────────────────────────────── */
 @media (max-width: 600px) {
+  .root-scene { min-height: 85dvh; }
   .family-item { flex-direction: column; gap: 0.25rem; }
   .family-word { min-width: unset; }
   .cognate-row { flex-direction: column; gap: 0.25rem; }
   .cognate-lang { min-width: unset; }
+  .roots-progress {
+    bottom: 1rem;
+    right: 50%;
+    transform: translateX(50%);
+  }
 }
 </style>
 
 <script>
-const scenes = document.querySelectorAll('.root-scene');
+const scenes = Array.from(document.querySelectorAll<HTMLElement>('.root-scene'));
+const totalRoots = scenes.length;
+const progressEl = document.getElementById('roots-progress');
 
-const observer = new IntersectionObserver(
+// ── Reveal on scroll ──────────────────────────────────────────────────
+const revealObserver = new IntersectionObserver(
   (entries) => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -621,5 +755,74 @@ const observer = new IntersectionObserver(
   { threshold: 0.15 }
 );
 
-scenes.forEach(scene => observer.observe(scene));
+scenes.forEach(scene => revealObserver.observe(scene));
+
+// ── Progress counter ──────────────────────────────────────────────────
+let currentSceneIndex = -1;
+
+const progressObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && progressEl) {
+        const idx = parseInt((entry.target as HTMLElement).dataset.index ?? '0', 10);
+        currentSceneIndex = idx;
+        progressEl.textContent = `Root ${idx + 1} / ${totalRoots}`;
+        progressEl.style.opacity = '1';
+      }
+    });
+  },
+  { threshold: 0.5 }
+);
+
+scenes.forEach(scene => progressObserver.observe(scene));
+
+// Hide progress counter on hero and bridge
+const hideProgressObserver = new IntersectionObserver(
+  (entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting && progressEl) {
+        progressEl.style.opacity = '0';
+      }
+    });
+  },
+  { threshold: 0.5 }
+);
+
+document.querySelectorAll('.roots-hero, .roots-bridge').forEach(el =>
+  hideProgressObserver.observe(el)
+);
+
+// ── Keyboard navigation ───────────────────────────────────────────────
+document.addEventListener('keydown', (e: KeyboardEvent) => {
+  if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+
+  const active = document.activeElement as HTMLElement | null;
+  if (active && /^(INPUT|TEXTAREA|SELECT)$/.test(active.tagName)) return;
+
+  e.preventDefault();
+
+  // Find which scene is currently most visible
+  let visibleIndex = currentSceneIndex;
+  if (visibleIndex === -1) {
+    // Fallback: find the scene closest to viewport center
+    const mid = window.innerHeight / 2;
+    let best = Infinity;
+    scenes.forEach((scene, i) => {
+      const rect = scene.getBoundingClientRect();
+      const dist = Math.abs(rect.top + rect.height / 2 - mid);
+      if (dist < best) { best = dist; visibleIndex = i; }
+    });
+  }
+
+  let targetIndex: number;
+  if (e.key === 'ArrowDown') {
+    targetIndex = Math.min(visibleIndex + 1, scenes.length - 1);
+  } else {
+    targetIndex = Math.max(visibleIndex - 1, 0);
+  }
+
+  if (targetIndex !== visibleIndex && scenes[targetIndex]) {
+    scenes[targetIndex].scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+});
 </script>
