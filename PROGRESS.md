@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: Los 4 capítulos EN VIVO + /etymology construido (commit 66aa08e, pendiente push). 12 raíces dhātu con scrollytelling: √vid, √jñā, √yuj, √div, √man, √dā, √sthā, √vac, √mri, √dhri, √an, √kram.
-Siguiente: Push + deploy de /etymology. Luego revisar en vivo y decidir si añadir más raíces o ampliar a Monier-Williams completo.
+Estado: Audit de imágenes completado + 9 artículos nuevos publicados (commit 9defb3e). Site en vivo en vedicworld.vedabase.cc.
+Siguiente: Sesión nueva — revisar site en vivo, decidir próximas disciplinas o ampliar secciones existentes.
 
 ---
 
@@ -129,3 +129,6 @@ Propuesto en sesión 2026-12-09. Tres componentes:
 - 2026-12-09: AUM removido de /words — pertenece a /sonic (The Living Memory).
 - 2026-12-09: Proyecto /roots planificado — Monier-Williams como fuente de datos.
 - 2026-12-10: /etymology construido — 12 raíces dhātu, mismo patrón scrollytelling que /words. Pendiente push.
+- 2026-12-12: Audit de imágenes portrait→landscape completado. 66 iniciales → 32 restantes (todos con image_position: center top). ~34 reemplazadas.
+- 2026-12-12: Artículo kavya.md creado (kāvya, rasa, alaṃkāra, dhvani, Kālidāsa). Img: manuscrito hoja de palma Abhijñānaśākuntalam Nepal s.XII (1280×372).
+- 2026-12-12: 8 artículos de personas añadidos: adi-shankara, abhinavagupta, agastya, rupa-gosvami, yogananda, sankaradeva, tyagaraja, bhaktisiddhanta. Todos con foto landscape.
