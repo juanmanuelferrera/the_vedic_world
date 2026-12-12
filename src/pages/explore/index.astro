@@ -956,11 +956,16 @@ function startJourney(url) {
 
 document.getElementById('journey-random')?.addEventListener('click', () => {
   if (!allTopics.length) return;
-  const random = allTopics[Math.floor(Math.random() * allTopics.length)];
-  if (!random?.url) return;
+  // Start from a hub: top 25% most-connected, excluding questions
+  const hubs = [...allTopics]
+    .filter(t => t.collection !== 'questions')
+    .sort((a, b) => (b.connections?.length || 0) - (a.connections?.length || 0));
+  const pool = hubs.slice(0, Math.max(1, Math.floor(hubs.length * 0.25)));
+  const start = pool[Math.floor(Math.random() * pool.length)];
+  if (!start?.url) return;
   try { localStorage.setItem('vw_topics_cache', JSON.stringify(allTopics)); } catch {}
   try { localStorage.setItem(JOURNEY_KEY, JSON.stringify({ path: [], startedAt: Date.now() })); } catch {}
-  window.location.href = random.url;
+  window.location.href = start.url;
 });
 
 const journeySelect = document.getElementById('journey-select');

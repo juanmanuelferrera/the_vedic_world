@@ -18,6 +18,7 @@ export const GET: APIRoute = async () => {
       body: (e.body ?? '').slice(0, 1200),
       url: `/discipline/${e.data.id}`,
       image: e.data.image ?? '',
+      connCount: (e.data.connections ?? []).length,
     })),
     ...places.filter(e => !e.data.draft).map(e => ({
       id: `place/${e.data.id}`,
@@ -27,6 +28,7 @@ export const GET: APIRoute = async () => {
       body: (e.body ?? '').slice(0, 1200),
       url: `/place/${e.data.id}`,
       image: e.data.image ?? '',
+      connCount: (e.data.connections ?? []).length,
     })),
     ...people.filter(e => !e.data.draft).map(e => ({
       id: `person/${e.data.id}`,
@@ -36,6 +38,7 @@ export const GET: APIRoute = async () => {
       body: (e.body ?? '').slice(0, 1200),
       url: `/person/${e.data.id}`,
       image: e.data.image ?? '',
+      connCount: (e.data.connections ?? []).length,
     })),
     ...dialogues.filter(e => !e.data.draft).map(e => ({
       id: `dialogue/${e.data.id}`,
@@ -45,6 +48,7 @@ export const GET: APIRoute = async () => {
       body: (e.body ?? '').slice(0, 1200),
       url: `/dialogue/${e.data.id}`,
       image: e.data.image ?? '',
+      connCount: (e.data.connections ?? []).length,
     })),
   ];
 

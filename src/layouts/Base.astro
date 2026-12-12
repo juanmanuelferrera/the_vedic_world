@@ -372,7 +372,8 @@ const switchLabel = t(lang, 'lang.switch');
         id: t.id.replace('/', '-'),
         url: t.url,
         name: t.name,
-        collection: t.collection + 's'
+        collection: t.collection + 's',
+        connCount: t.connCount || 0,
       }));
       try { localStorage.setItem(TOPICS_KEY, JSON.stringify(topics)); } catch {}
     } catch {}
@@ -411,11 +412,13 @@ const switchLabel = t(lang, 'lang.switch');
       if (t && !journey.path.includes(t.url)) { nextTopic = t; break; }
     }
 
-    // Fallback: random unvisited topic in same collection
+    // Fallback: most-connected unvisited topic (any collection, not random)
+    // connCount from search-index; connections.length when cached from Explore
     if (!nextTopic && topics.length > 0) {
-      const col = currentUrl.split('/')[1]; // discipline, place, person, dialogue
-      const unvisited = topics.filter(t => t.collection === col + 's' && !journey.path.includes(t.url));
-      if (unvisited.length > 0) nextTopic = unvisited[Math.floor(Math.random() * Math.min(5, unvisited.length))];
+      const unvisited = topics
+        .filter(t => !journey.path.includes(t.url) && t.collection !== 'questions')
+        .sort((a, b) => ((b.connCount || (b.connections || []).length) - (a.connCount || (a.connections || []).length)));
+      if (unvisited.length > 0) nextTopic = unvisited[0];
     }
 
     const nextBtn = document.getElementById('jb-next');
