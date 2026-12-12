@@ -675,7 +675,7 @@ function render() {
       ? `${visible} of ${totalAll} topics match "${state.search}"`
       : readCount > 0 ? `${totalAll} topics · ${readCount} read` : `${totalAll} topics`;
   }
-  const resetBtn = document.getElementById('read-reset') as HTMLButtonElement | null;
+  const resetBtn = document.getElementById('read-reset');
   if (resetBtn) resetBtn.hidden = readCount === 0;
 
   const readBar = document.getElementById('read-bar');
@@ -716,7 +716,7 @@ document.getElementById('filters')?.addEventListener('click', e => {
   }
   render();
   // Scroll to first visible section so the filter effect is obvious
-  const firstVisible = document.querySelector('.topic-section:not([hidden])') as HTMLElement | null;
+  const firstVisible = document.querySelector('.topic-section:not([hidden])');
   if (firstVisible) firstVisible.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 document.getElementById('read-reset')?.addEventListener('click', () => {
