@@ -1,5 +1,5 @@
 ---
-id: citrakavya
+id: citra-kavya
 name: Citrakāvya
 transliteration: Citrakāvya
 type: art
