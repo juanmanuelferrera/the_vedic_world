@@ -5,7 +5,7 @@ transliteration: Yogānanda
 type: transmission-site
 era: "1920 onwards"
 coordinates: [-118.2437, 34.0522]
-region: usa
+region: west
 disciplines:
   - consciousness
   - yoga

@@ -5,7 +5,7 @@ transliteration: Laṅkā
 type: epic-city
 era: "Rāmāyaṇa period"
 coordinates: [80.7718, 7.8731]
-region: sri-lanka
+region: india
 disciplines:
   - political-philosophy
   - architecture
