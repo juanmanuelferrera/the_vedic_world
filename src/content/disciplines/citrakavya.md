@@ -6,7 +6,6 @@ type: art
 era: "c. 300 BCE – present"
 origin_places: []
 key_figures: ["Māgha", "Daṇḍin", "Bhāmaha", "Bhāravi"]
-world_first: "First systematic taxonomy of constrained and bidirectional verse — including poetry that reads identically in four directions simultaneously — documented in Daṇḍin's Kāvyādarśa (c. 7th century CE), twelve centuries before Western concrete poetry"
 connections: [kavya, chandas, grammar, mathematics]
 vedabase_refs: []
 tagline: "Sanskrit poems that read in four directions at once — and the mathematical phonology that made it possible."
