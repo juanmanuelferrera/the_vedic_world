@@ -43,7 +43,9 @@ The 14 *Śiva Sūtras* at the head of the *Aṣṭādhyāyī* are not rules — 
 
 ### Pāṇini and computer science
 
-The Backus-Naur Form (BNF) — the notation used to define the syntax of programming languages since the 1960s, including C, Python, and HTML — was developed by John Backus and Peter Naur independently in 1959–1963. Its structure (production rules, recursion, terminals and non-terminals) is formally identical to Pāṇini's notation. Peter Naur later acknowledged the parallel. The inference: the most common tool in computer language design is, structurally, a reinvention of a 2,400-year-old Sanskrit grammar notation.
+The Backus-Naur Form (BNF) — the notation used to define the syntax of programming languages since the 1960s, including C, Python, and HTML — was developed by John Backus and Peter Naur independently in 1959–1963, without documented knowledge of Pāṇini. Its structure (production rules, recursion, terminals and non-terminals) is formally identical to Pāṇini's notation. Peter Ingerman, in 1967, proposed renaming it "Pāṇini–Backus Form" precisely to acknowledge that Pāṇini had arrived there first — not to claim Backus had copied him.
+
+The route from Pāṇini to programming languages is less direct but more traceable: Leonard Bloomfield, founder of American structural linguistics, studied Sanskrit and worked explicitly with Pāṇinian grammar; his structural framework shaped the linguistic tradition in which Noam Chomsky developed his generative grammar in the 1950s. The Chomsky hierarchy — regular, context-free, and context-sensitive grammars — is the theoretical foundation on which compiler design and programming language parsers are built to this day. The connection, then, is real: not Pāṇini → Backus, but Pāṇini → Bloomfield → Chomsky → programming language theory.
 
 ### What Pāṇini did not invent
 
