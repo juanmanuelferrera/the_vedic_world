@@ -9,8 +9,8 @@ key_figures: ["Māgha", "Daṇḍin", "Bhāmaha", "Bhāravi"]
 connections: [kavya, chandas, grammar, mathematics]
 vedabase_refs: []
 tagline: "Sanskrit poems that read in four directions at once — and the mathematical phonology that made it possible."
-image: /images/topics/citrakavya.jpg
-image_caption: "A padmabandha (lotus-pattern) verse from a palm-leaf manuscript — the same syllables, arranged in a grid, form both the poem and the shape."
+image: /images/topics/citra-kavya.png
+image_caption: "Chakrabandha (wheel-pattern) verse from Māgha's Śiśupālavadha — the verse reads in four directions; bold letters spell the author's name. Shreevatsa, CC BY 3.0."
 draft: false
 ---
 

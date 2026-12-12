@@ -715,6 +715,9 @@ document.getElementById('filters')?.addEventListener('click', e => {
     document.querySelectorAll('[data-filter="collection"]').forEach(c => c.classList.toggle('active', c.dataset.value === chip.dataset.value));
   }
   render();
+  // Scroll to first visible section so the filter effect is obvious
+  const firstVisible = document.querySelector('.topic-section:not([hidden])') as HTMLElement | null;
+  if (firstVisible) firstVisible.scrollIntoView({ behavior: 'smooth', block: 'start' });
 });
 document.getElementById('read-reset')?.addEventListener('click', () => {
   readSet.clear();
