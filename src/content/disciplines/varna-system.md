@@ -6,7 +6,6 @@ type: social-system
 era: "c. 3000 BCE – present"
 origin_places: [kurukshetra, taxila, varanasi]
 key_figures: [canakya]
-world_first: "First merit-based social stratification system — by quality and work, not birth (Bhagavad-gītā 4.13)"
 connections: [political-philosophy, education, karma, mahabharata]
 vedabase_refs: ["BG 4.13", "SB 7.11.35", "SB 1.2.13"]
 tagline: "The Bhagavad-gītā says the four social divisions are by quality and work. That's not the caste system — it's the opposite."

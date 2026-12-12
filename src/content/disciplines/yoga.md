@@ -6,7 +6,6 @@ type: philosophy
 era: "c. 500 BCE – present"
 origin_places: [kurukshetra, badrikashrama, varanasi]
 key_figures: []
-world_first: "Oldest systematic framework for consciousness investigation (Yoga Sūtras, c. 150 BCE)"
 connections: [consciousness, oral-tradition, grammar]
 vedabase_refs: ["BG 6.47", "BG 4.1", "SB 7.15.28"]
 tagline: "300 million practitioners — almost none know what yoga actually is."

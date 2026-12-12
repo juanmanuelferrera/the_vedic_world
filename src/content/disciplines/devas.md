@@ -6,7 +6,6 @@ type: cosmology
 era: "c. 1500 BCE – present"
 origin_places: [varanasi, naimisharanya]
 key_figures: []
-world_first: "First cosmological framework to describe natural forces as conscious administrators rather than arbitrary powers — 33 principal devas documented in the Ṛg Veda with astronomical, meteorological, and metaphysical correspondences"
 connections: [cosmology, samkhya-cosmology, vedanta, jyotisa]
 vedabase_refs: ["SB 2.6.1", "BG 10.21"]
 tagline: "The Vedic cosmos has 33 principal administrators — not gods to appease, but cosmic principles to understand."

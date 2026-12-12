@@ -12,7 +12,6 @@ key_figures:
   - "Ādi Śaṅkarācārya"
   - "Rāmānuja"
   - "Madhvācārya"
-world_first: "Oldest systematic inquiry into the nature of consciousness and the self (Upaniṣads, c. 800 BCE) — 108 texts posing and mapping the question 'what is the self?' before Greek philosophy began"
 connections:
   - samkhya
   - yoga-sutras

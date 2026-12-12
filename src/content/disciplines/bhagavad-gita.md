@@ -6,7 +6,6 @@ type: philosophy
 era: "c. 500 BCE – present"
 origin_places: [kurukshetra]
 key_figures: []
-world_first: "First systematic exposition of three distinct paths to liberation (jñāna, bhakti, karma yoga) unified in a single text — 700 verses, 18 chapters — the most widely read Vedic scripture worldwide"
 connections: [vedanta, samkhya, yoga, mahabharata, yoga-sutras]
 vedabase_refs: ["BG 2.20", "BG 3.9", "BG 18.66"]
 tagline: "700 verses. 18 chapters. Three paths to liberation. The most translated Indian text in history."

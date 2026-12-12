@@ -6,7 +6,6 @@ type: language
 era: "c. 1500 BCE – present (documented); oral tradition older"
 origin_places: [taxila, varanasi, nalanda]
 key_figures: [panini]
-world_first: "First fully analyzed and codified language grammar (Pāṇini's Aṣṭādhyāyī, c. 500 BCE); oldest continuously used language in its family"
 connections: [grammar, oral-tradition, education, logic]
 vedabase_refs: ["CC Ādi 16.31-32", "SB 3.12.47"]
 tagline: "Yoga, karma, avatar, jungle, sugar, loot, thug — the language you speak every day is older than you think."

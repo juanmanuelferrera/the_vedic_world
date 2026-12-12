@@ -9,7 +9,6 @@ key_figures:
   - "Ādi Śaṅkarācārya"
   - "Rāmānuja"
   - "Madhvācārya"
-world_first: "First philosophical tradition to systematically map liberation from cyclic existence across multiple competing schools — Advaita, Viśiṣṭādvaita, Dvaita — each with distinct metaphysical proofs"
 connections: [vedanta, samkhya, yoga, samsara, karma]
 vedabase_refs: ["BG 18.55", "BG 2.72", "SB 1.2.6"]
 tagline: "Every school of Vedic philosophy disagrees on what liberation is. All of them agree it is the point."

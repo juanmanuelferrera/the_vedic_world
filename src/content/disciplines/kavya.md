@@ -6,7 +6,6 @@ type: art
 era: "c. 500 BCE – present"
 origin_places: []
 key_figures: ["Kālidāsa", "Vālmīki", "Vyāsa", "Bhāravi", "Māgha", "Ānandavardhana"]
-world_first: "First systematic theory of literary suggestion (dhvani) in world history (Ānandavardhana, 9th century CE) — a model of meaning that anticipates structural linguistics and reader-response theory by a millennium"
 connections: [natyasastra, chandas, grammar, rasa-sastra]
 vedabase_refs: []
 tagline: "Sanskrit has a word for the kind of meaning a poem can carry that a logical proposition cannot."

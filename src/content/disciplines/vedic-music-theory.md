@@ -6,7 +6,6 @@ type: art
 era: "c. 1200 BCE – present"
 origin_places: []
 key_figures: []
-world_first: "The oldest surviving musical tradition in the world — 3,000 years of unbroken oral transmission with notation intact"
 connections: []
 vedabase_refs: []
 tagline: "The oldest music still being sung — notation, melody, and performance intact from 1200 BCE."

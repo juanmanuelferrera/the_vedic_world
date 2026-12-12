@@ -10,7 +10,6 @@ key_figures:
   - "Kapila Muni"
   - "Īśvarakṛṣṇa"
   - "Vācaspatimiśra"
-world_first: "First systematic distinction between consciousness and matter in world philosophy (Kapila, c. 700 BCE) — the observer/observed divide that quantum physics would rediscover 2,600 years later"
 connections:
   - yoga
   - consciousness

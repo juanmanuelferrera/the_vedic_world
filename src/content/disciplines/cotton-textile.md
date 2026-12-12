@@ -6,7 +6,6 @@ type: science
 era: "c. 3000 BCE – present"
 origin_places: ["mohenjo-daro"]
 key_figures: []
-world_first: "Cotton cultivation and spinning — documented at Mohenjo-daro 5,000 years ago"
 connections: ["mohenjo-daro", "wootz-steel"]
 vedabase_refs: []
 tagline: "Cotton is Indian. The shirt you are wearing has a 5,000-year-old origin story."

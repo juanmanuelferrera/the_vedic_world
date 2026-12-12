@@ -6,7 +6,6 @@ type: art
 era: "c. 1000 BCE – present"
 origin_places: [varanasi, naimisharanya]
 key_figures: []
-world_first: "Oldest documented system of musical notation (Sāma Veda, before 1000 BCE)"
 connections: [oral-tradition, grammar, cosmology]
 vedabase_refs: ["SB 6.5.22", "SB 1.6.32", "BG 10.35", "SB 3.12.47"]
 tagline: "The seven notes of every music school in the world — sa-ri-ga-ma and do-re-mi — both trace to the Sāma Veda."

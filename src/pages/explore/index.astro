@@ -68,9 +68,6 @@ const allTopics = [
           <button class="filter-chip" data-filter="collection" data-value="questions">
             Philosophy <span class="chip-count"></span>
           </button>
-          <button class="wf-toggle" id="wf-toggle" data-filter="worldfirst" data-value="true">
-            ★ World Firsts <span class="chip-count" id="wf-count"></span>
-          </button>
         </div>
       </div>
 
@@ -88,11 +85,10 @@ const allTopics = [
         <h2 class="section-heading">Disciplines</h2>
         <div class="topic-grid">
           {disciplines.map(d => (
-            <a href={`/discipline/${d.data.id}`} class="topic-card" data-id={`discipline-${d.data.id}`} data-name={d.data.name.toLowerCase()} data-tagline={d.data.tagline.toLowerCase()} data-collection="disciplines" data-type={d.data.type} data-worldfirst={d.data.world_first ? 'true' : undefined}>
+            <a href={`/discipline/${d.data.id}`} class="topic-card" data-id={`discipline-${d.data.id}`} data-name={d.data.name.toLowerCase()} data-tagline={d.data.tagline.toLowerCase()} data-collection="disciplines" data-type={d.data.type}>
               <span class="card-type">{d.data.type}</span>
               <strong class="card-name serif">{d.data.name}</strong>
               <span class="card-tagline">{d.data.tagline}</span>
-              {d.data.world_first && <span class="card-badge">★ World first</span>}
             </a>
           ))}
         </div>
@@ -289,14 +285,6 @@ const allTopics = [
 .type-select option { background: #1a1810; color: var(--ink); }
 .type-select.has-value { border-color: var(--accent); color: var(--ink); }
 
-.wf-toggle {
-  display: inline-flex; align-items: center; gap: 0.3rem; background: none;
-  border: 1px solid var(--line); border-radius: 6px; color: var(--muted);
-  font-size: 0.82rem; font-family: var(--font-sans); padding: 0.4rem 0.75rem;
-  cursor: pointer; transition: border-color 120ms, color 120ms, background 120ms; white-space: nowrap;
-}
-.wf-toggle:hover { border-color: var(--accent); color: var(--accent); }
-.wf-toggle.active { background: var(--accent); border-color: var(--accent); color: #0d0c0a; font-weight: 600; }
 .chip-count { font-size: 0.68rem; opacity: 0.6; font-weight: 400; }
 
 .explore-statsbar { display: flex; align-items: center; gap: 1.25rem; margin-top: 1rem; margin-bottom: 1.5rem; }
@@ -641,7 +629,7 @@ if (location.hash === '#dialogues' || location.hash === '#places' || location.ha
 
 // ── BROWSE mode ────────────────────────────────────────────────────────────
 const readSet = getRead();
-const state = { search: '', collection: 'all', types: new Set(), worldFirst: false };
+const state = { search: '', collection: 'all', types: new Set() };
 const cards = Array.from(document.querySelectorAll('.topic-card'));
 const sections = document.querySelectorAll('.topic-section');
 const searchInput = document.getElementById('topic-search');
@@ -652,7 +640,6 @@ function matches(card) {
   if (state.search && !card.dataset.name.includes(state.search) && !card.dataset.tagline.includes(state.search)) return false;
   if (state.collection !== 'all' && card.dataset.collection !== state.collection) return false;
   if (state.types.size > 0 && !state.types.has(card.dataset.type)) return false;
-  if (state.worldFirst && card.dataset.worldfirst !== 'true') return false;
   return true;
 }
 
@@ -713,23 +700,18 @@ function buildTypeFilters() {
       sel.appendChild(opt);
     });
   }
-  const wfCount = cards.filter(c => c.dataset.worldfirst === 'true').length;
-  const wfCountEl = document.getElementById('wf-count');
-  if (wfCountEl) wfCountEl.textContent = String(wfCount);
 }
 
 searchInput?.addEventListener('input', () => { state.search = searchInput.value.toLowerCase().trim(); render(); });
 document.getElementById('type-select')?.addEventListener('change', e => { state.types.clear(); if (e.target.value) state.types.add(e.target.value); e.target.classList.toggle('has-value', !!e.target.value); render(); });
-document.getElementById('wf-toggle')?.addEventListener('click', () => { state.worldFirst = !state.worldFirst; document.getElementById('wf-toggle')?.classList.toggle('active', state.worldFirst); render(); });
 document.getElementById('filters')?.addEventListener('click', e => {
   const chip = e.target.closest('.filter-chip');
   if (!chip) return;
   if (chip.dataset.filter === 'collection') {
     state.collection = chip.dataset.value;
-    state.types.clear(); state.worldFirst = false;
+    state.types.clear();
     const sel = document.getElementById('type-select');
     if (sel) { sel.value = ''; sel.classList.remove('has-value'); }
-    document.getElementById('wf-toggle')?.classList.remove('active');
     document.querySelectorAll('[data-filter="collection"]').forEach(c => c.classList.toggle('active', c.dataset.value === chip.dataset.value));
   }
   render();

@@ -6,7 +6,6 @@ type: philosophy
 era: "c. 1500 BCE – present"
 origin_places: [varanasi, naimisharanya]
 key_figures: []
-world_first: "First systematic theory of rebirth with karma as causal mechanism — documented in the Upaniṣads c. 800 BCE, over a millennium before analogous doctrines appear in the Pythagorean school"
 connections: [karma, vedanta, cosmology, samkhya-cosmology]
 vedabase_refs: ["BG 15.7", "SB 11.9.17"]
 tagline: "The wheel of birth and death: Vedic civilization mapped it in 800 BCE. Pythagoras borrowed the outline 300 years later."

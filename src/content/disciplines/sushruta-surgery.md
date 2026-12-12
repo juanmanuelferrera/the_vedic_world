@@ -6,7 +6,6 @@ type: science
 era: "c. 6th century BCE"
 origin_places: ["varanasi"]
 key_figures: ["Suśruta"]
-world_first: "Plastic surgery, cataract surgery, and 125 documented surgical instruments — the oldest surgical textbook"
 connections: ["ayurveda", "kalaripayattu"]
 vedabase_refs: []
 tagline: "Rhinoplasty was invented in India. The technique used today is still called the 'Indian method'."

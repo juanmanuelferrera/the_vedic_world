@@ -6,7 +6,6 @@ type: science
 era: "c. 3000 BCE – 15th century CE"
 origin_places: []
 key_figures: []
-world_first: "The most architecturally elaborate water management system in the ancient world — no equivalent exists elsewhere"
 connections: [vastu-city-planning, ecology, krsi-sastra]
 vedabase_refs: []
 tagline: "They built staircases down to the water table. No other civilization thought to do this."

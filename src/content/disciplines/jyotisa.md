@@ -6,7 +6,6 @@ type: science
 era: "c. 1200 BCE – present"
 origin_places: [varanasi]
 key_figures: ["Parāśara", "Varāhamihira", "Āryabhaṭa"]
-world_first: "First lunar coordinate system in world astronomy (nakṣatras, c. 1200 BCE) — 27 star-mansion system predating the Babylonian zodiac by centuries"
 connections: [astronomy, mathematics, cosmology]
 vedabase_refs: ["SB 10.8.5"]
 tagline: "27 lunar mansions — a star-mapping system 3,200 years old, still used by 1 billion people today."

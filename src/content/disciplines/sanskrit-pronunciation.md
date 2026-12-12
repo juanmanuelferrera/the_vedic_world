@@ -6,7 +6,6 @@ type: language
 era: "c. 800 BCE – present"
 origin_places: [varanasi, taxila]
 key_figures: [panini]
-world_first: ""
 connections: [grammar, oral-tradition, chandas]
 vedabase_refs: []
 tagline: "Sanskrit classifies every sound by where it is produced in the body — five zones from throat to lips, mapped with anatomical precision."

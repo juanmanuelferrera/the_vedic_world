@@ -6,7 +6,6 @@ type: philosophy
 era: "c. 300 BCE – present"
 origin_places: [varanasi, nalanda]
 key_figures: ["Jaimini", "Bhartṛhari", "Kumārila Bhaṭṭa"]
-world_first: "First systematic philosophy of language and textual interpretation (Jaimini, c. 300 BCE) — the Sphoṭa theory anticipates modern semantics and hermeneutics by 1,400 years"
 connections: [grammar, logic, oral-tradition, sanskrit-etymology, consciousness]
 vedabase_refs: ["CC Madhya 17.96", "SB 1.1.7"]
 tagline: "How do you know what a text means? Jaimini asked the question 2,300 years ago — and built a formal system to answer it."

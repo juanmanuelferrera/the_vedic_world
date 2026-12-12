@@ -2,7 +2,7 @@
 id: chitrakoot
 name: Chitrakoot
 transliteration: Citrakūṭa
-type: epic-site
+type: sacred-city
 era: "Rāmāyaṇa period"
 coordinates: [80.8584, 25.1898]
 region: india

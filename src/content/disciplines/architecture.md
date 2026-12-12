@@ -6,7 +6,6 @@ type: science
 era: "c. 1000 BCE – present"
 origin_places: [varanasi, nalanda, angkor-wat]
 key_figures: []
-world_first: "Systematic proportional architecture using the human body as base unit (puruṣa-māna), approximately 1,400 years before Le Corbusier's Modulor"
 connections: [cosmology, mathematics, vastu-city-planning]
 vedabase_refs: []
 tagline: "The Hindu temple is not a building — it is a diagram of the cosmos, engineered in stone."

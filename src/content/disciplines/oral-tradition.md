@@ -6,7 +6,6 @@ type: social-system
 era: "c. 1500 BCE – present"
 origin_places: [naimisharanya, badrikashrama]
 key_figures: []
-world_first: "Largest body of text maintained with zero phonemic variation for 3,000 years — without writing"
 connections: [grammar, music, consciousness]
 vedabase_refs: ["BG 4.2"]
 tagline: "The Ṛg Veda was transmitted for 3,000 years without writing — with zero phonemic variation. That is an engineering problem, and they solved it."

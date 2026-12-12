@@ -6,7 +6,6 @@ type: language
 era: "c. 1200 BCE – present"
 origin_places: [varanasi, taxila, naimisharanya]
 key_figures: [panini]
-world_first: ""
 connections: [grammar, oral-tradition, sanskrit-pronunciation, chandas]
 vedabase_refs: []
 tagline: "The science of correct sound — Vedic phonetics as a formal discipline, one of the six Vedāṅgas."

@@ -6,7 +6,6 @@ type: science
 era: "c. 1st century BCE – present"
 origin_places: []
 key_figures: []
-world_first: "The world's most comprehensive body of sacred architecture specifications — temple as a precisely calibrated instrument"
 connections: [agama, architecture, vastu-city-planning, mathematics]
 vedabase_refs: []
 tagline: "Every South Indian temple is a machine. The Āgamas are the engineering manual."

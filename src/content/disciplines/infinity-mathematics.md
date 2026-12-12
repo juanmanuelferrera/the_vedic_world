@@ -6,7 +6,6 @@ type: mathematics
 era: "c. 4th century BCE – 10th century CE"
 origin_places: []
 key_figures: ["Brahmagupta", "Bhāskara II"]
-world_first: "Infinity as an operational mathematical concept — first in Jain mathematics, centuries before Cantor"
 connections: ["decimal-system", "binary-numbers", "kerala-school"]
 vedabase_refs: []
 tagline: "Georg Cantor invented the mathematics of infinity in 1874. India was using it 2,000 years earlier."

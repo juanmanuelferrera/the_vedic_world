@@ -8,7 +8,6 @@ origin_places: [varanasi, naimisharanya, badrikashrama]
 key_figures:
   - "Ādi Śaṅkarācārya"
   - "Bādarāyaṇa"
-world_first: "Oldest systematic investigation of consciousness in world history — 108 texts posing the question 'what is the self?' with technical precision, 2,500 years before neuroscience framed the same question"
 connections: [vedanta, oral-tradition, grammar, samkhya]
 vedabase_refs: ["Iso 1", "SB 1.1.1"]
 tagline: "108 texts. One question. What is the self? The Upaniṣads posed it in 800 BCE. Philosophy has not answered it since."

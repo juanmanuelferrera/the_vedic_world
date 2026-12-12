@@ -10,7 +10,6 @@ key_figures:
   - "Patañjali"
   - "Vyāsa"
   - "Vācaspatimiśra"
-world_first: "First systematic manual of consciousness science (Patañjali, c. 400 BCE) — 196 sūtras mapping mental states from distraction to liberation, still the basis of modern meditation research"
 connections:
   - yoga
   - samkhya

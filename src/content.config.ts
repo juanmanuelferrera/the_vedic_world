@@ -14,8 +14,11 @@ const places = defineCollection({
       'battlefield',
       'capital',
       'transmission-point',
+      'transmission-site',
       'archaeological',
       'ashrama',
+      'epic-site',
+      'epic-city',
     ]),
     era:              z.string(),
     coordinates:      z.tuple([z.number(), z.number()]).optional(), // [lng, lat]

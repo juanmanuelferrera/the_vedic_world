@@ -6,7 +6,6 @@ type: science
 era: "c. 1500 BCE – 1500 CE"
 origin_places: [taxila, nalanda, badrikashrama, kurukshetra]
 key_figures: []
-world_first: "First calculation of Earth's axial rotation (Āryabhaṭa, 499 CE); first description of gravity as attractive force (Brahmagupta, 628 CE)"
 connections: [mathematics, cosmology, oral-tradition]
 vedabase_refs: ["BG 8.17", "SB 3.11.38", "SB 10.3.27"]
 tagline: "A complete mathematical astronomy — heliocentric orbits, axial rotation, gravity as an attractive force, and the solar year to within 3 minutes — in Sanskrit, before 630 CE."

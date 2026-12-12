@@ -6,7 +6,6 @@ type: social-system
 era: "c. 6th century CE"
 origin_places: [hastinapura, kurukshetra, taxila]
 key_figures: []
-world_first: "First strategy board game — ancestor of chess, xiangqi, shogi, and all East Asian variants"
 connections: [political-philosophy, mathematics]
 vedabase_refs: []
 tagline: "Every time you say 'checkmate' you are speaking Sanskrit."

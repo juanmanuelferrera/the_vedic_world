@@ -6,7 +6,6 @@ type: art
 era: "c. 200 BCE – 200 CE (text); tradition continues to present"
 origin_places: []
 key_figures: ["Bharata Muni", "Abhinavagupta"]
-world_first: "First complete theory of performing arts in world history (Bharata Muni, c. 200 BCE) — 36 chapters covering drama, music, dance, stagecraft and audience psychology, 2,000 years before modern performance theory"
 connections: [music, grammar, consciousness, oral-tradition]
 vedabase_refs: []
 tagline: "Aristotle's Poetics in one hand, 6,000 verses in the other — and the 6,000 came first."

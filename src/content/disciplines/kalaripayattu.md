@@ -6,7 +6,6 @@ type: science
 era: "c. 3rd century BCE – present"
 origin_places: ["kerala"]
 key_figures: []
-world_first: "The oldest documented martial art — probable ancestor of East Asian martial traditions"
 connections: ["ayurveda", "sushruta-surgery"]
 vedabase_refs: []
 tagline: "Every martial art has a grandfather. This is it."

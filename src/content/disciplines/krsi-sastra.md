@@ -6,7 +6,6 @@ type: science
 era: "c. 7000 BCE – present"
 origin_places: [varanasi]
 key_figures: ["Parāśara", "Surapāla", "Kauṭilya"]
-world_first: "First cotton cultivation in world history (Indus Valley, c. 2500 BCE) — the word 'cotton' traces back to Sanskrit karpāsa through Arabic"
 connections: [ayurveda, ecology, mathematics, varna-system, political-philosophy]
 vedabase_refs: []
 tagline: "Cotton, rice, spices — the crops that shaped global civilization first grew here."

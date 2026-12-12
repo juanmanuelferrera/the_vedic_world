@@ -6,7 +6,6 @@ type: language
 era: "c. 3rd century BCE"
 origin_places: []
 key_figures: []
-world_first: "Most translated book in history after the Bible — 50+ languages in the first millennium CE"
 connections: [grammar, oral-tradition, political-philosophy]
 vedabase_refs: []
 tagline: "Aesop didn't write those fables. He inherited them."

@@ -6,7 +6,6 @@ type: social-system
 era: "c. 321 BCE"
 origin_places: [taxila, hastinapura, ayodhya]
 key_figures: [canakya]
-world_first: "First comprehensive political treatise in world history (Arthaśāstra, c. 321 BCE)"
 connections: [chess, education, oral-tradition]
 vedabase_refs: ["SB 1.16.26–30", "SB 9.4.22"]
 tagline: "Kauṭilya's Arthaśāstra: 5,300 sentences on governance, economics, military strategy, and law — the earliest comprehensive statement of political realism."

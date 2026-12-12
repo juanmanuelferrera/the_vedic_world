@@ -6,7 +6,6 @@ type: philosophy
 era: "c. 800 BCE – present"
 origin_places: [kurukshetra, varanasi, naimisharanya]
 key_figures: []
-world_first: "First systematic causal theory of action — 500 BCE, 2,200 years before Newton's third law"
 connections: [yoga, consciousness, oral-tradition]
 vedabase_refs: ["BG 3.9", "BG 4.17", "BG 3.5"]
 tagline: "Newton's third law: 1687. Karma: 800 BCE. Same principle — different scope."
