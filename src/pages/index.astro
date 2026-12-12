@@ -144,7 +144,7 @@ function renderResults(hits: any[]) {
   }
   container.innerHTML = hits.map(({ document: doc }: any) => `
     <a href="${doc.url}" class="sr-card">
-      ${doc.image ? `<img class="sr-img" src="${doc.image}" alt="" loading="lazy">` : '<div class="sr-img sr-img--empty"></div>'}
+      ${doc.image ? `<img class="sr-img" src="${doc.image}" alt="" loading="lazy" style="width:100%;height:52px;object-fit:cover;display:block;">` : ''}
       <div class="sr-body">
         <span class="sr-badge sr-badge--${doc.collection}">${COLLECTION_LABELS[doc.collection] ?? doc.collection}</span>
         <span class="sr-name">${doc.name}</span>
