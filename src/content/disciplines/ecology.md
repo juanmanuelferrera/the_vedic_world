@@ -66,7 +66,7 @@ Atharva Veda 12.1 (*Bhūmi Sūkta*), verses 11–12:
 
 > "Your hills, O Earth, your snowy mountain peaks, your forests, O Earth, be kind to us."
 
-Aśoka's 5th Rock Edict (c. 243 BCE, Girnār inscription):
+Aśoka's 5th Pillar Edict (c. 243 BCE):
 
 > "Parrots, mynahs, the aruna goose, geese, nandimukhas, gelatas, bats, queen ants, terrapins, boneless fish, vedareyakas, gangapuputakas, sankiya fish, tortoises, porcupines, squirrels, deer, bulls, wild asses, wild pigeons, domestic pigeons, and all four-footed creatures that are neither useful nor edible — these shall not be slaughtered."
 

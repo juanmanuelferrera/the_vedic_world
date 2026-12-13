@@ -389,6 +389,8 @@ def build_tex(data):
         parts.append(part_latex(sec))
         for fm, body, slug in entries:
             parts.append(entry_latex(sec, fm, body, slug))
+    parts.append(ABOUT_AUTHOR)
+    parts.append(BACKCOVER)
     parts.append("\\end{document}\n")
     return "\n".join(parts)
 
@@ -411,6 +413,9 @@ PREAMBLE = r"""
   BoldFont=*-SemiBold, Numbers=Lining]
 \newfontfamily\devafont{Devanagari MT}[Script=Devanagari, Scale=0.95]
 \newcommand{\tracked}[1]{{\addfontfeatures{LetterSpace=12}#1}}
+\newfontfamily\lodfont{Avenir Next}
+\newcommand{\lodmark}[1]{{\lodfont\fontsize{#1}{#1}\selectfont\bfseries light\hspace{0.04em}{\mdseries\itshape\scalebox{0.82}{of}}\hspace{0.04em}dharma}}
+\newcommand{\lodpub}[1]{{\lodfont\fontsize{#1}{#1}\selectfont\addfontfeatures{LetterSpace=30}PUBLISHING}}
 \usepackage{newunicodechar}
 \newunicodechar{ℵ}{\ensuremath{\aleph}}
 \newunicodechar{─}{—}
@@ -559,7 +564,7 @@ PREAMBLE = r"""
 \usepackage{xurl}
 \usepackage[unicode,hidelinks,bookmarksopen,bookmarksopenlevel=0,
   pdftitle={The Vedic World — An Encyclopaedia of Vedic Civilisation},
-  pdfauthor={vedicworld.vedabase.cc},
+  pdfauthor={Jagannatha Mishra Dasa},
   pdfsubject={Vedic civilisation as a system of knowledge}]{hyperref}
 
 \begin{document}
@@ -589,12 +594,12 @@ PREAMBLE = r"""
   \end{scope}
   \draw[gold,line width=1.2pt] (C) circle (45.6mm);
   \draw[gold,line width=0.35pt] (C) circle (47.8mm);
-  \node[text=cream] at ([yshift=-199mm]T)
-    {\small\addfontfeatures{LetterSpace=18}FIVE THOUSAND YEARS TO NOW};
-  \node[text=goldlight] at ([yshift=-208mm]T)
-    {\scriptsize\itshape Science · Philosophy · Medicine · Mathematics · Language · Art};
-  \node[text=gold] at ([yshift=-219mm]T)
-    {\scriptsize\addfontfeatures{LetterSpace=10}vedicworld.vedabase.cc};
+  \node[text=cream] at ([yshift=-196mm]T)
+    {\displayfont\fontsize{13}{13}\selectfont\addfontfeatures{LetterSpace=22}JAGANNATHA MISHRA DASA};
+  \node[text=goldlight] at ([yshift=-205mm]T)
+    {\scriptsize\addfontfeatures{LetterSpace=18}FIVE THOUSAND YEARS TO NOW};
+  \node[text=cream,inner sep=0] at ([yshift=-217mm]T) {\lodmark{10}};
+  \node[text=goldlight,inner sep=0] at ([yshift=-221.5mm]T) {\lodpub{3.6}};
 \end{tikzpicture}
 \clearpage
 
@@ -610,9 +615,12 @@ PREAMBLE = r"""
 {\color{gold}\rule[0.55ex]{3em}{0.4pt}\enspace$\blacklozenge$\enspace\rule[0.55ex]{3em}{0.4pt}}\par\vspace{6mm}
 {\Large\itshape An Encyclopaedia of Vedic Civilisation}\par\vspace{3mm}
 {\normalsize\scshape\tracked{five thousand years to now}}\par
+\vspace{22mm}
+{\large\addfontfeatures{LetterSpace=14}JAGANNATHA MISHRA DASA}\par
 \vfill
-{\small\color{muted}Disciplines \,·\, Sacred Geography \,·\, Scholars \,·\, Dialogues}\par\vspace{4mm}
-{\footnotesize\color{gold}\tracked{vedicworld.vedabase.cc}}\par\vspace{10mm}
+{\small\color{muted}Disciplines \,·\, Sacred Geography \,·\, Scholars \,·\, Dialogues}\par\vspace{9mm}
+{\color{vedic}\lodmark{11}}\par\vspace{1.2mm}
+{\color{muted}\lodpub{4}}\par\vspace{10mm}
 \end{center}
 \clearpage
 
@@ -631,7 +639,12 @@ Cover: stone wheel of the Sun Temple, Koṇārk, Odisha, 13th century CE.
 Photograph by Subhrajyoti07, Wikimedia Commons, CC BY-SA 4.0.
 Article images are reproduced from Wikimedia Commons and other public sources as credited on the website.
 
-Typeset in EB Garamond with XeLaTeX.\par}
+Typeset in EB Garamond with XeLaTeX.
+
+\medskip
+© BUILDYEAR Jagannatha Mishra Dasa. All rights reserved.
+
+Published by Light of Dharma Publishing \,·\, www.lightofdharma.com\par}
 \clearpage
 
 %% ── Contents ──────────────────────────────────────────────────────────────
@@ -648,9 +661,120 @@ Typeset in EB Garamond with XeLaTeX.\par}
 """
 
 
+# ── Author, publisher, back cover ──────────────────────────────────────────
+
+AUTHOR_BIO = ("Jagannatha Mishra Dasa has studied the Sanskrit texts and the branches of "
+              "Vedic knowledge intensively since 1981, in centres of learning around the world. "
+              "His main work has been to deepen and convey the Dharma-śāstras and the many "
+              "disciplines of Vedic wisdom, and to apply them for practical purposes in the "
+              "modern world. The Vedic World grew out of that work.")
+
+ABOUT_AUTHOR = r"""
+%% ── About the author ──────────────────────────────────────────────────────
+\clearpage\thispagestyle{empty}\markboth{}{}
+\vspace*{24mm}
+\begin{center}
+{\small\color{gold}\scshape\tracked{the vedic world}}\par\vspace{3mm}
+{\displayfont\fontsize{24}{28}\selectfont\color{vedic}About the Author}\par\vspace{3mm}
+{\color{gold}\rule[0.55ex]{3em}{0.4pt}\enspace$\blacklozenge$\enspace\rule[0.55ex]{3em}{0.4pt}}\par\vspace{12mm}
+\begin{tikzpicture}
+  \clip (0,0) rectangle (50mm,50mm);
+  \node[anchor=south west,inner sep=0] at (0,0) {\includegraphics[width=50mm]{AUTHORIMG}};
+\end{tikzpicture}\par\vspace{10mm}
+\begin{minipage}{112mm}\setlength{\parindent}{0pt}\fontsize{11.5}{16}\selectfont
+AUTHORBIO\end{minipage}\par
+\vfill
+{\color{vedic}\lodmark{14}}\par\vspace{1.4mm}
+{\color{muted}\lodpub{4.6}}\par\vspace{3mm}
+{\footnotesize\color{muted}www.lightofdharma.com}\par\vspace{8mm}
+\end{center}
+"""
+
+LOGO_TEX = r"""\documentclass[border=2pt]{standalone}
+\usepackage{fontspec,graphicx,xcolor}
+\definecolor{vedic}{HTML}{7A2E12}
+\newfontfamily\lodfont{Avenir Next}
+\begin{document}\color{vedic}\begin{tabular}{@{}c@{}}
+{\lodfont\fontsize{40}{40}\selectfont\bfseries light\hspace{0.04em}{\mdseries\itshape\scalebox{0.82}{of}}\hspace{0.04em}dharma}\\[2pt]
+{\lodfont\fontsize{15}{15}\selectfont\addfontfeatures{LetterSpace=30}\color{black!55}PUBLISHING}
+\end{tabular}\end{document}
+"""
+
+
+def make_logo():
+    (OUT / "lodlogo.tex").write_text(LOGO_TEX, encoding="utf-8")
+    subprocess.run(["xelatex", "-interaction=nonstopmode", "lodlogo.tex"], cwd=OUT, capture_output=True)
+    subprocess.run(["pdftoppm", "-r", "150", "-png", "-singlefile", "lodlogo.pdf", "lodlogo"], cwd=OUT)
+    return "lodlogo.png"
+
+
+def epub_front_md():
+    import datetime
+    year = datetime.date.today().year
+    return (
+        "\n# The Vedic World {.unnumbered .unlisted}\n\n"
+        "::: {.credits}\n*An Encyclopaedia of Vedic Civilisation*\n\n"
+        "**Jagannatha Mishra Dasa**\n:::\n\n"
+        "![](lodlogo.png){.publogo width=45%}\n\n"
+        f"::: {{.colophon}}\n© {year} Jagannatha Mishra Dasa. All rights reserved.\n\n"
+        "Published by Light of Dharma Publishing · www.lightofdharma.com\n\n"
+        "Cover: stone wheel of the Sun Temple, Koṇārk, Odisha, 13th century CE. "
+        "Photograph by Subhrajyoti07, Wikimedia Commons, CC BY-SA 4.0.\n:::\n")
+
+
+def epub_about_md():
+    return ("\n# About the Author {.unnumbered}\n\n![](author.jpg){.authorpic width=55%}\n\n"
+            + AUTHOR_BIO.replace("The Vedic World", "*The Vedic World*")
+            + "\n\n![](lodlogo.png){.publogo width=40%}\n\n"
+            "::: {.colophon}\nwww.lightofdharma.com\n:::\n")
+
+
 # ── EPUB ───────────────────────────────────────────────────────────────────
 
+BACKCOVER = r"""
+%% ── Back cover ────────────────────────────────────────────────────────────
+\cleardoubleevenemptypage
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \coordinate (T) at (current page.north);
+  \shade[inner color=coverbg2,outer color=coverbg] (current page.south west) rectangle (current page.north east);
+  \node[anchor=north,inner sep=0,text=cream] at ([yshift=-18mm]T) {\parbox{132mm}{%
+    \setlength{\parindent}{0pt}\setlength{\parskip}{7pt}\fontsize{13.2}{17.6}\selectfont
+    For five thousand years, one civilisation declined to separate science from consciousness.
+    Its grammarians produced a complete generative description of a language some
+    2,500 years before modern linguistics. Its physicians treated surgery, pharmacology
+    and the mind as a single field. Its astronomers, architects and musicians worked
+    from the same picture of an ordered universe.
+
+    \textit{The Vedic World} gathers 169 illustrated entries --- disciplines of knowledge,
+    sacred geography, scholars and teachers, and the tradition's long dialogue with the
+    West --- into a single reference. Each entry rests on an archaeological finding, a
+    primary text quoted with its reference, or a documented linguistic record.
+
+    This is an encyclopaedia for readers with no prior background.}};
+  \draw[cream!45!coverbg2,line width=0.4pt] ([shift={(-66mm,-129mm)}]T) -- ([shift={(66mm,-129mm)}]T);
+  \begin{scope}
+    \clip ([shift={(-66mm,-137mm)}]T) rectangle ([shift={(-30mm,-173mm)}]T);
+    \node[anchor=north west,inner sep=0] at ([shift={(-66mm,-137mm)}]T)
+      {\includegraphics[width=36mm]{AUTHORIMG}};
+  \end{scope}
+  \node[anchor=north west,inner sep=0,text=cream] at ([shift={(-25mm,-136.2mm)}]T) {\parbox{91mm}{%
+    \setlength{\parindent}{0pt}\fontsize{11.4}{15.2}\selectfont
+    AUTHORBIO}};
+  \node[anchor=south west,inner sep=0,text=white] at ([shift={(19mm,24mm)}]current page.south west) {\lodmark{19}};
+  \node[anchor=south west,inner sep=0,text=cream] at ([shift={(19.4mm,19.6mm)}]current page.south west) {\lodpub{4.6}};
+  \node[anchor=south west,inner sep=0,text=cream] at ([shift={(19mm,11mm)}]current page.south west)
+    {\fontsize{11.5}{12}\selectfont www.lightofdharma.com};
+  \node[anchor=south east,inner sep=0,text=cream!70!coverbg2] at ([shift={(-19mm,11mm)}]current page.south east)
+    {\footnotesize\addfontfeatures{LetterSpace=10}vedicworld.vedabase.cc};
+\end{tikzpicture}
+"""
+
 EPUB_CSS = """
+.credits { text-align: center; font-size: 1.2em; margin: 2em 0; }
+.colophon { text-align: center; font-size: 0.8em; color: #6b5f55; margin-top: 2em; }
+img.publogo, img.authorpic { display: block; margin: 1.5em auto; }
+figure:has(img.publogo), figure:has(img.authorpic) { text-align: center; }
 body { font-family: "EB Garamond", Garamond, Georgia, serif; line-height: 1.5; color: #2a2420; }
 h1 { color: #6E2C10; font-weight: 500; text-align: center; margin-top: 2em; letter-spacing: 0.04em; }
 h1 .partnum { display: block; font-size: 0.55em; color: #A8823A; letter-spacing: 0.3em; text-transform: uppercase; }
@@ -725,10 +849,14 @@ if __name__ == "__main__":
 
     cover = REPO / "assets" / "book" / "cover-wheel.jpg"
     shutil.copy(cover, OUT / "cover-wheel.jpg")
+    shutil.copy(REPO / "assets" / "book" / "author.jpg", OUT / "author.jpg")
 
     texsrc = build_tex(data)
     texsrc = texsrc.replace("COVERIMG", str(OUT / "cover-wheel.jpg"))
     texsrc = texsrc.replace("BUILDDATE", datetime.date.today().strftime("%B %Y"))
+    texsrc = texsrc.replace("BUILDYEAR", str(datetime.date.today().year))
+    texsrc = texsrc.replace("AUTHORIMG", str(OUT / "author.jpg"))
+    texsrc = texsrc.replace("AUTHORBIO", AUTHOR_BIO.replace("The Vedic World", r"\textit{The Vedic World}"))
     (OUT / "vedic-world.tex").write_text(texsrc, encoding="utf-8")
     print("tex written")
 
@@ -747,12 +875,14 @@ if __name__ == "__main__":
         if (OUT / "vedic-world.pdf").exists():
             subprocess.run(["pdftoppm", "-r", "160", "-f", "1", "-l", "1", "-jpeg", "-singlefile",
                             "vedic-world.pdf", "cover"], cwd=OUT)
-        (OUT / "epub.md").write_text(epub_md(data), encoding="utf-8")
+        make_logo()
+        (OUT / "epub.md").write_text(epub_front_md() + epub_md(data) + epub_about_md(), encoding="utf-8")
         meta = OUT / "epub-meta.yaml"
         meta.write_text(
             "title:\n- type: main\n  text: The Vedic World\n- type: subtitle\n"
             "  text: An Encyclopaedia of Vedic Civilisation\n"
-            "creator: vedicworld.vedabase.cc\nlang: en\n"
+            "creator: Jagannatha Mishra Dasa\npublisher: Light of Dharma Publishing\n"
+            f"rights: © {datetime.date.today().year} Jagannatha Mishra Dasa\nlang: en\n"
             "description: The Vedic tradition as a holistic system of knowledge — five thousand years to now.\n",
             encoding="utf-8")
         args = ["pandoc", "epub.md", "--metadata-file=epub-meta.yaml", "-f", "markdown-fancy_lists",
