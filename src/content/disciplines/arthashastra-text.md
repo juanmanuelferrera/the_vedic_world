@@ -6,7 +6,7 @@ type: philosophy
 era: "c. 3rd century BCE"
 origin_places: []
 key_figures: ["Kauṭilya", "Chandragupta Maurya"]
-connections: ["vedic-ecology", "vedic-botany"]
+connections: ["ecology", "vedic-botany"]
 vedabase_refs: []
 tagline: "The world's first treatise on statecraft, economics, and military strategy — 15 books, 5,300 aphorisms, attributed to Kauṭilya, c. 321 BCE."
 image: /images/topics/arthashastra-text.jpg

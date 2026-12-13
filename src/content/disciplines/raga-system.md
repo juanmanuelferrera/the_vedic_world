@@ -6,7 +6,7 @@ type: art
 era: "c. 2nd century BCE – present"
 origin_places: []
 key_figures: ["Bharata Muni", "Śārṅgadeva"]
-connections: ["natyasastra", "vedic-ecology"]
+connections: ["natyasastra", "ecology"]
 vedabase_refs: []
 tagline: "Indian music is not played by ear. It is a science of consciousness."
 image: /images/topics/raga-system.jpg

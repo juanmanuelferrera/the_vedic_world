@@ -6,7 +6,7 @@ type: science
 era: "c. 4th century BCE – present"
 origin_places: []
 key_figures: ["Parāśara"]
-connections: ["ayurveda", "vedic-ecology", "jagadish-bose"]
+connections: ["ayurveda", "ecology", "jagadish-bose"]
 vedabase_refs: []
 tagline: "A systematic science of plants: classification, soil management, grafting, and plant physiology — documented in Parāśara's Vṛkṣāyurveda from c. 400 BCE."
 image: /images/topics/vedic-botany.jpg

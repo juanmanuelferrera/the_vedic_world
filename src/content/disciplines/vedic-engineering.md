@@ -7,7 +7,7 @@ era: "c. 3000 BCE – 1200 CE"
 origin_places: [mohenjo-daro, dwaraka, varanasi]
 key_figures: []
 world_first: "Kallanai Dam (Grand Anicut), Tamil Nadu, c. 2nd century CE — the oldest water-diversion dam still in operational use"
-connections: [vastu-city-planning, vedic-ecology, mathematics, krsi-sastra]
+connections: [vastu-city-planning, ecology, mathematics, krsi-sastra]
 vedabase_refs: []
 tagline: "The Grand Anicut dam has been diverting the Kaveri river for 1,800 years — and it still works."
 image: /images/topics/vedic-engineering.jpg
