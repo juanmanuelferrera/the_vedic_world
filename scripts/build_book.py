@@ -328,25 +328,24 @@ def entry_latex(sec, fm, body, slug):
     cap = f"\\entrycaption{{{md_inline_to_tex(caption)}}}" if caption else ""
 
     img = prep_image(fm.get("image"))
+    head.append("\\entrysep")
     if img and img[1] / img[2] >= 1.2:
-        pic, H = clip_image_tex(img[0], img[1], img[2], TW, 0.40 * TW, vpos(fm.get("image_position")))
-        head.append(f"\\needspace{{{H + 62:.0f}mm}}")
+        nat = TW * img[2] / img[1]
+        head.append(f"\\fitbanner{{{nat:.2f}}}{{{0.40 * TW:.2f}}}")
         head.append(f"\\entrystart{{{tex(name)}}}")
-        head += [label, title, sub, meta, "\\par\\vspace{3mm}\\noindent " + pic, cap, tag, q]
-    elif img:
-        PW = 0.34 * TW
-        pic, H = clip_image_tex(img[0], img[1], img[2], PW, 1.30 * PW, vpos(fm.get("image_position")))
-        head.append(f"\\needspace{{{H + 18:.0f}mm}}")
-        head.append(f"\\entrystart{{{tex(name)}}}")
-        head.append(
-            "\\noindent\\begin{minipage}[b]{" f"{PW:.2f}mm" "}\n" + pic + "\n" + cap + "\\end{minipage}%\n"
-            "\\hfill\\begin{minipage}[b]{" f"{TW - PW - 6:.2f}mm" "}\\raggedright\n"
-            + "\n".join(x for x in (label, title, sub, meta, tag, q) if x) +
-            "\n\\end{minipage}\\par")
+        head += [label, title, sub, meta]
+        head.append(f"\\banner{{{img[0]}}}{{{nat:.2f}}}{{{vpos(fm.get('image_position')):.2f}}}{{{cap}}}")
     else:
-        head.append("\\needspace{60mm}")
+        head.append("\\needspace{48mm}")
         head.append(f"\\entrystart{{{tex(name)}}}")
-        head += [label, title, sub, meta, tag, q]
+        head += [label, title, sub, meta]
+    if img and img[1] / img[2] >= 1.2:
+        pass
+    elif img:
+        CW = (TW - 6) / 2
+        pic, H = clip_image_tex(img[0], img[1], img[2], CW, 1.15 * CW, vpos(fm.get("image_position")))
+        latex = f"\\entryportrait{{{pic}}}{{{cap}}}\n" + latex
+    head += [tag, q]
 
     head = "\n".join(x for x in head if x)
     out = f"{head}\n\\begin{{multicols}}{{2}}\n{latex.strip()}\n\\end{{multicols}}\n\\entryend\n"
@@ -479,23 +478,49 @@ PREAMBLE = r"""
   \noindent{\color{gold}\rule{\linewidth}{0.3pt}}\par\vspace{6pt}}
 \newcommand{\entryquestion}[2]{\noindent{\small{\scshape\color{gold}question}\enspace\itshape #1}\par
   \ifx\relax#2\relax\else\noindent{\small{\scshape\color{gold}vedic parallel}\enspace\itshape #2}\par\fi\vspace{6pt}}
-\newcommand{\entrysection}[1]{\par\addvspace{7pt}\needspace{3\baselineskip}%
+\newcommand{\entrysection}[1]{\par\addvspace{7pt}%
   {\raggedright\hyphenpenalty=10000\noindent\color{vedic}\scshape\addfontfeatures{LetterSpace=5}\MakeLowercase{#1}\par}\nobreak\vspace{2pt}\nobreak}
 \newcommand{\entrysubsection}[1]{\par\addvspace{4pt}\noindent{\bfseries\itshape #1}\par\nobreak}
 \newcommand{\figcaption}[1]{\par\vspace{2pt}{\centering\scriptsize\itshape\color{muted}#1\par}}
-\newcommand{\textspanel}[1]{\par\vspace{4pt}\noindent{\color{gold}\rule{\linewidth}{0.6pt}}\par\vspace{3pt}%
+\newcommand{\textspanel}[1]{\par\needspace{30mm}\vspace{4pt}\noindent{\color{gold}\rule{\linewidth}{0.6pt}}\par\vspace{3pt}%
   {\centering\footnotesize\color{vedic}\scshape\tracked{\MakeLowercase{#1}}\par}\vspace{1pt}}
-\newcommand{\textspanelend}{\par\vspace{1pt}\noindent{\color{gold}\rule{\linewidth}{0.3pt}}\par}
-\newcommand{\entryend}{\par\nopagebreak[4]\vspace{8pt}\nopagebreak[4]{\centering\color{gold}%
-  \rule[0.55ex]{2.2em}{0.4pt}\enspace\raisebox{0.1ex}{\scriptsize$\blacklozenge$}\enspace\rule[0.55ex]{2.2em}{0.4pt}\par}\vspace{12pt}}
+\newcommand{\textspanelend}{\par\nopagebreak[4]\vspace{1pt}\nopagebreak[4]\noindent{\color{gold}\rule{\linewidth}{0.3pt}}\par}
+\newcommand{\entryend}{\par\vspace{6pt}}
+\newcommand{\entrysep}{\par\ifdim\pagetotal>20pt\vspace{2pt}{\centering\color{gold}%
+  \rule[0.55ex]{2.2em}{0.4pt}\enspace\raisebox{0.1ex}{\scriptsize$\blacklozenge$}\enspace\rule[0.55ex]{2.2em}{0.4pt}\par}\vspace{12pt}\fi}
 \usepackage{amssymb}
 \setlength{\parindent}{1em}
 \setlength{\parskip}{0pt}
 \raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\brokenpenalty=5000
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\textfraction}{0.07}
+\setlength{\textfloatsep}{8pt plus 2pt minus 2pt}
+\setlength{\intextsep}{6pt plus 2pt minus 2pt}
+\usepackage{flafter}
+\newlength{\bannerH}\newlength{\bannerY}\newif\ifbannerinline
+\newcommand{\fitbanner}[2]{\par\needspace{48mm}%
+  \bannerH=\pagegoal \advance\bannerH by -\pagetotal \advance\bannerH by -62mm
+  \ifdim\bannerH>#2mm \bannerH=#2mm\fi
+  \ifdim\bannerH>#1mm \bannerH=#1mm\fi
+  \ifdim\bannerH<32mm \bannerinlinefalse \bannerH=#2mm \ifdim\bannerH>#1mm \bannerH=#1mm\fi
+  \else \bannerinlinetrue\fi}
+\newcommand{\bannerpic}[3]{%
+  \bannerY=#2mm \advance\bannerY by -\bannerH \bannerY=#3\bannerY \advance\bannerY by \bannerH
+  \noindent\begin{tikzpicture}
+    \clip (0,0) rectangle (\linewidth,\bannerH);
+    \node[anchor=north west,inner sep=0] at (0,\bannerY) {\includegraphics[width=\linewidth]{#1}};
+  \end{tikzpicture}}
+\newcommand{\banner}[4]{%
+  \ifbannerinline \par\vspace{3mm}\bannerpic{#1}{#2}{#3}\par #4%
+  \else \begin{figure}[t]\bannerpic{#1}{#2}{#3}\par #4\end{figure}\fi}
+\newcommand{\entryportrait}[2]{\par\noindent #1\par #2\par\vspace{6pt}}
 
 %% Part pages ----------------------------------------------------------------
 \newcommand{\partpage}[6]{%
-  \clearpage\thispagestyle{empty}\markboth{}{}%
+  \cleardoubleemptypage\thispagestyle{empty}\markboth{}{}%
   \phantomsection\addcontentsline{toc}{part}{\protect\makebox[2.2em][l]{#1}#2}%
   \begin{tikzpicture}[remember picture,overlay]
     \begin{scope}
