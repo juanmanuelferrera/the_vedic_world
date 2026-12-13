@@ -521,7 +521,7 @@ PREAMBLE = r"""
 %% Part pages ----------------------------------------------------------------
 \newcommand{\partpage}[6]{%
   \cleardoubleemptypage\thispagestyle{empty}\markboth{}{}%
-  \phantomsection\addcontentsline{toc}{part}{\protect\makebox[2.2em][l]{#1}#2}%
+  \phantomsection\addcontentsline{toc}{part}{\texorpdfstring{\protect\makebox[2.2em][l]{#1}}{#1 · }#2}%
   \begin{tikzpicture}[remember picture,overlay]
     \begin{scope}
       \clip (current page.north west) rectangle ([yshift=-#6]current page.north east);
