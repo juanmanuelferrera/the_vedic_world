@@ -21,7 +21,7 @@
   /* Text */
   --ink:           #e8e0d0;   /* warm white */
   --body:          #c0b49e;
-  --muted:         #7a7060;
+  --muted:         #8b7f6d;   /* 4.99:1 on canvas, 4.76:1 on surface (WCAG AA) */
 
   /* Accent — saffron. Used ONLY for: active nav, primary CTA, focus ring, links. */
   --accent:        #c8923a;
@@ -442,4 +442,10 @@ a { color: var(--accent); text-decoration: none; }
 
 @keyframes rise {
   from { opacity: 0; transform: translateY(12px); }
+}
+
+/* Visible only to screen readers and search engines */
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
 }

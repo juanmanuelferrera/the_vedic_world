@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: bloques A (404, sitemap, enlaces, cifras) y B (libro PDF/EPUB rehecho por el workflow) en vivo; 176 artículos.
-Siguiente: sesión nueva → bloque C (móvil, rendimiento, accesibilidad, SEO, navegadores), luego D (artículos con citas verbatim). Pendiente de decidir: borrar rama ci/book y public/downloads/vedic-world.md.
+Estado: A y B en vivo; C (auditoría técnica + arreglos) hecho en local, pendiente de push; 176 artículos.
+Siguiente: push de C y comprobar Lighthouse en vivo; luego D (revisión de artículos con citas verbatim) en sesión nueva.
 
 ---
 
@@ -219,3 +219,28 @@ Prioridad del usuario: que el libro se rehaga solo al insertar artículos nuevos
 - Pendiente para F (ya existía): en «Sources» del libro, las URL largas se salen del margen derecho (p. ej. p. 123, Svastika).
 - ✅ En vivo (run 49266695425, 14-dic): 404 real, sitemap, robots, PDF 18,5 MB y EPUB 17,2 MB servidos desde el build de CI,
   thank-you «18 MB · 358 illustrated pages», About 29 puntos / 176 artículos, botón ES oculto en diálogos. Comprobado con caché anulada.
+
+### Bloque C (14-dic) — hecho en local
+Medición sobre el sitio en vivo antes de arreglar:
+- Lighthouse, 9 páginas: escritorio perf 99–100, SEO 100, accesibilidad 91–96. Móvil: perf 71–100 (Kant 71, LCP 5,6 s; Yoga 81).
+  Buenas prácticas 77 en todas, por el script antibots de Cloudflare (`/cdn-cgi/challenge-platform`): se quita en el panel de
+  Cloudflare (Bot Fight Mode / JS detections), no en el código.
+- Navegadores (Playwright: Chromium, Firefox, WebKit; móvil 390 px y escritorio; 16 páginas = 96 cargas): 0 errores JS,
+  0 peticiones fallidas, 0 desbordes horizontales. Solo fallaban los h1.
+Arreglos:
+- Contraste: --muted #7a7060 → #8b7f6d (4,99:1); la pista de scroll de Story/Words ya no parpadea a 60 % de opacidad.
+- h1: el «# Nombre — …» del cuerpo se quita en la web (`src/components/ArticleBody.astro`; el libro lo sigue usando);
+  h1 oculto para lectores de pantalla en Explore y Map; el h1 del modo Journey pasa a h2. Ahora: 1 h1 por página.
+- Imagen principal en móvil: el texto ya no tapa el pie de foto (grid en vez de capa absoluta).
+- Panel del mapa: `inert` mientras está cerrado (aria-hidden-focus); probado en los 3 motores.
+- SEO: canonical en todas, hreflang EN/ES en los pares, og:image por defecto (`public/images/og-default.jpg`, rueda de Konark),
+  og:image también en las páginas ES, twitter:card grande, JSON-LD (Article / WebSite) en 317 páginas.
+- /es/: la página meta-refresh se sustituye por 301 en `_redirects`.
+- Imágenes: `scripts/optimize-images.mjs` en el workflow (después del libro): 60,4 → 30,2 MB, kant.jpg 665 → 103 KB; sin pérdida visible.
+- fetchpriority=high en la imagen principal. Test nuevo: cada punto del mapa tiene artículo (12 tests).
+- `astro check`: 48 errores, los mismos que antes.
+Pendiente (no hecho):
+- Google Fonts bloquea el render (autoalojar las fuentes mejoraría el LCP móvil).
+- 39 descripciones de más de 160 caracteres (Google las corta).
+- Las páginas ES de artículos no muestran la imagen principal.
+- Para D: el pie de foto de Yoga habla del sello de Paśupati y la foto es de gente haciendo yoga hoy; revisar pies de foto en todos.

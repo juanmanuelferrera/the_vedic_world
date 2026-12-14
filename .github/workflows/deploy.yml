@@ -84,6 +84,10 @@ jobs:
           retention-days: 3
 
       # ── Site ──────────────────────────────────────────────────────────────
+      # After the book, so the book is made from the original images.
+      - name: Recompress images for the web
+        run: node scripts/optimize-images.mjs
+
       - name: Build
         run: npm run build
 

@@ -1,0 +1,8 @@
+---
+// Article bodies open with "# Name — Subtitle". The page template already shows
+// the name as the page's h1, so on the site that first heading is dropped.
+// The book (scripts/build_book.py) reads the .md files itself and still uses it.
+const html = await Astro.slots.render('default');
+const body = html.replace(/^\s*<h1\b[^>]*>[\s\S]*?<\/h1>/, '');
+---
+<Fragment set:html={body} />

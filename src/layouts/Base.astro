@@ -26,6 +26,20 @@ const switchUrl = lang === 'en'
   ? (HAS_ES.test(path) ? `/es${path}` : null)
   : (path.replace(/^\/es/, '') || '/');
 const switchLabel = t(lang, 'lang.switch');
+
+// SEO: canonical URL, English/Spanish alternates where both exist, share image, structured data.
+const SITE = 'https://vedicworld.vedabase.cc';
+const enPath = lang === 'es' ? (path.replace(/^\/es/, '') || '/') : path;
+const hasPair = enPath !== '/' && HAS_ES.test(enPath);
+const canonical = `${SITE}${path}`;
+const shareImage = `${SITE}${ogImage ?? '/images/og-default.jpg'}`;
+const jsonLd = path === '/'
+  ? { '@context': 'https://schema.org', '@type': 'WebSite', name: 'The Vedic World', url: `${SITE}/`, description }
+  : ogImage
+    ? { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, image: shareImage,
+        inLanguage: lang, url: canonical, mainEntityOfPage: canonical,
+        publisher: { '@type': 'Organization', name: 'Light of Dharma Publishing' } }
+    : null;
 ---
 <!DOCTYPE html>
 <html lang={lang}>
@@ -39,11 +53,17 @@ const switchLabel = t(lang, 'lang.switch');
   <meta property="og:title" content={ogTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={ogUrl} />
-  {ogImage && <meta property="og:image" content={`https://vedicworld.vedabase.cc${ogImage}`} />}
-  <meta name="twitter:card" content={ogImage ? "summary_large_image" : "summary"} />
+  <meta property="og:image" content={shareImage} />
+  <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
+  <link rel="canonical" href={canonical} />
+  {hasPair && <link rel="alternate" hreflang="en" href={`${SITE}${enPath}`} />}
+  {hasPair && <link rel="alternate" hreflang="es" href={`${SITE}/es${enPath}`} />}
+  {hasPair && <link rel="alternate" hreflang="x-default" href={`${SITE}${enPath}`} />}
+  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={ogTitle} />
   <meta name="twitter:description" content={description} />
-  {ogImage && <meta name="twitter:image" content={`https://vedicworld.vedabase.cc${ogImage}`} />}
+  <meta name="twitter:image" content={shareImage} />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="/styles/global.css" />

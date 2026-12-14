@@ -32,7 +32,7 @@ const articleKey = `dialogue-${data.id}`;
     <header class="topic-header">
       {data.image && (
         <div class="portrait-wrap">
-          <img class="portrait-img" src={data.image} alt={data.name} loading="eager" />
+          <img class="portrait-img" src={data.image} alt={data.name} loading="eager" fetchpriority="high" />
         </div>
       )}
       <span class="topic-meta">{data.tradition} · {data.dates}</span>

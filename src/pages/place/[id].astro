@@ -1,5 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
+import ArticleBody from '../../components/ArticleBody.astro';
 import Base from '../../layouts/Base.astro';
 
 export async function getStaticPaths() {
@@ -38,7 +39,7 @@ const connPlaces      = allPlaces.filter(p => data.connections.includes(p.data.i
 
     {data.image ? (
       <figure class="topic-hero topic-hero--image">
-        <img src={data.image} alt={data.image_caption || data.name} loading="eager" style={data.image_position ? `object-position: ${data.image_position}` : undefined} />
+        <img src={data.image} alt={data.image_caption || data.name} loading="eager" fetchpriority="high" style={data.image_position ? `object-position: ${data.image_position}` : undefined} />
         <div class="topic-hero-overlay">
           <header class="topic-header">
             <span class="topic-meta">{data.type.replace(/-/g, ' ')} · {data.era} · {data.region}</span>
@@ -57,7 +58,7 @@ const connPlaces      = allPlaces.filter(p => data.connections.includes(p.data.i
     )}
 
     <div class="topic-body prose" id="prose-body">
-      <Content />
+      <ArticleBody><Content /></ArticleBody>
     </div>
 
     {data.vedabase_refs.length > 0 && (
@@ -113,17 +114,19 @@ const connPlaces      = allPlaces.filter(p => data.connections.includes(p.data.i
 .topic-hero--image {
   position: relative;
   margin-bottom: 2rem;
+  display: grid; /* image and overlay share one cell, so a long title grows the image instead of covering the caption */
 }
 .topic-hero--image img {
   width: 100%;
-  height: clamp(320px, 50vw, 560px);
+  grid-area: 1 / 1;
+  height: 100%;
+  min-height: clamp(320px, 50vw, 560px);
   object-fit: cover;
   object-position: center top;
   display: block;
 }
 .topic-hero-overlay {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
   background: linear-gradient(to bottom,
     rgba(13,12,10,0.1) 0%,
     rgba(13,12,10,0.15) 40%,
