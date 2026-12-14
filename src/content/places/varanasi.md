@@ -7,7 +7,7 @@ era: "c. 3000 BCE – present"
 coordinates: [82.97, 25.32]
 region: india
 disciplines: [ayurveda, music, grammar, logic]
-people: []
+people: [caitanya]
 connections:
   - kurukshetra
   - mathura

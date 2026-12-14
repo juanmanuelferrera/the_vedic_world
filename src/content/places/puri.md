@@ -12,7 +12,7 @@ disciplines:
   - oral-tradition
   - citra-sastra
   - agama
-people: []
+people: [caitanya]
 connections:
   - varanasi
   - mathura
