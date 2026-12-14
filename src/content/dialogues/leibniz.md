@@ -5,7 +5,7 @@ dates: "1646–1716 CE"
 tradition: Early Modern Rationalism
 central_question: What is the ultimate nature of reality, and why does anything exist rather than nothing?
 vedic_concept: The monad, the jīva, and the best of all possible worlds
-connections: [spinoza, descartes]
+connections: [spinoza, descartes, vaisesika, vedanta]
 tagline: Monads and souls — why Leibniz's windowless units map onto the Vedic living entity
 image: /images/topics/leibniz.jpg
 image_position: center top

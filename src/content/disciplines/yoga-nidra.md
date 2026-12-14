@@ -6,7 +6,7 @@ type: science
 era: "c. 1st–4th century CE – present"
 origin_places: []
 key_figures: []
-connections: []
+connections: [yoga, upanishads, om, consciousness]
 vedabase_refs: []
 tagline: "Conscious sleep — documented in the Upaniṣads, now used by the U.S. Army for PTSD treatment."
 image: /images/topics/yoga-nidra.jpg

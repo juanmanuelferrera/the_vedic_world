@@ -5,7 +5,7 @@ dates: "1859–1952 CE"
 tradition: American Pragmatism
 central_question: Should philosophy serve the transformation of social experience, and can education liberate human potential?
 vedic_concept: Education as cultivation of the whole person (brahmacarya) and its transcendent goal
-connections: [william-james, mill]
+connections: [william-james, mill, education]
 tagline: Learning by doing — Dewey's education for democracy and the Vedic education for liberation
 image: /images/topics/dewey.jpg
 image_position: center top

@@ -10,12 +10,7 @@ key_figures:
   - "Kapila Muni"
   - "Īśvarakṛṣṇa"
   - "Vācaspatimiśra"
-connections:
-  - yoga
-  - consciousness
-  - cosmology
-  - vaisesika
-  - vedic-mathematics
+connections: [yoga, consciousness, cosmology, vaisesika, mathematics]
 vedabase_refs:
   - "SB 3.26.1"
   - "SB 3.24.37"

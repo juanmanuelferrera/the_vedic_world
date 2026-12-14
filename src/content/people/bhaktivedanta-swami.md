@@ -7,7 +7,7 @@ also_known_as:
   - "Srila Prabhupada"
   - "Abhay Charanaravinda De"
 places: [nyc-prabhupada]
-disciplines: [oral-tradition, parampara, bhakti-yoga]
+disciplines: [oral-tradition, bhagavad-gita]
 works:
   - "Bhagavad-gītā As It Is (1968)"
   - "Śrīmad-Bhāgavatam (18 vols, 1962–1977)"

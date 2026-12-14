@@ -7,7 +7,7 @@ era: "c. 3100 BCE (traditional); compiled c. 400 BCE – 400 CE"
 origin_places: [kurukshetra, hastinapura, varanasi, naimisharanya]
 key_figures: []
 world_first: "Largest literary work in human history (100,000 verses); contains the Bhagavad-gītā, the most translated Indian text"
-connections: [political-philosophy, karma, consciousness, oral-tradition, mahabharata]
+connections: [political-philosophy, karma, consciousness, oral-tradition]
 vedabase_refs: ["BG 1.1", "SB 1.9.5", "CC Ādi 2.86"]
 tagline: "The Mahābhārata is not an epic poem. It is an encyclopedia of Vedic civilization — 100,000 verses covering law, philosophy, cosmology, medicine, and statecraft."
 image: /images/topics/mahabharata.jpg

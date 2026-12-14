@@ -5,7 +5,7 @@ dates: "1818–1883 CE"
 tradition: German Philosophy / Political Economy
 central_question: Does material economic reality determine consciousness, and can labor emancipate humanity?
 vedic_concept: The primacy of consciousness over matter — the reversal of Marx's inversion
-connections: [hegel, comte]
+connections: [hegel, comte, consciousness, samkhya]
 tagline: Matter determines consciousness — Marx inverted Hegel and the Vedas put the picture upright
 image: /images/topics/marx.jpg
 image_position: center top

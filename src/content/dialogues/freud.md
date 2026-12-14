@@ -5,7 +5,7 @@ dates: "1856–1939 CE"
 tradition: Psychology / Psychoanalysis
 central_question: Is the unconscious the actual determinant of human behavior, and can religion be explained as wish-fulfillment?
 vedic_concept: The layers of the mind and the authentic source of spiritual experience
-connections: [jung, nietzsche]
+connections: [jung, nietzsche, consciousness, yoga-sutras]
 tagline: The unconscious and its contents — Freud mapped the basement but missed the sky
 image: /images/topics/freud.jpg
 image_position: center top

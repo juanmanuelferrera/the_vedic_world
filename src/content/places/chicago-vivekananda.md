@@ -5,7 +5,7 @@ type: transmission-point
 era: "1893 CE"
 coordinates: [-87.63, 41.88]
 region: west
-disciplines: [yoga, consciousness, philosophy]
+disciplines: [yoga, consciousness, vedanta]
 people: [vivekananda]
 connections: [concord-emerson, oxford-muller, varanasi]
 vedabase_refs: []

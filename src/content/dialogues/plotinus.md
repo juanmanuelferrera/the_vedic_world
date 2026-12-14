@@ -5,7 +5,7 @@ dates: "204–270 CE"
 tradition: Neoplatonism
 central_question: How does multiplicity emerge from perfect unity, and how does the soul return to the One?
 vedic_concept: Emanation from Brahman and the return to source
-connections: [plato, origen, augustine]
+connections: [plato, origen, augustine, vedanta, upanishads]
 tagline: The One and the Many — Plotinus mapped the soul's return to its source centuries before it became Christian theology
 image: /images/topics/plotinus.jpg
 image_position: center top

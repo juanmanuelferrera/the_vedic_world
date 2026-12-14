@@ -5,7 +5,7 @@ dates: "1859–1938 CE"
 tradition: British Emergent Philosophy
 central_question: Does the cosmos evolve toward higher levels of being, with deity as its highest emergent quality?
 vedic_concept: The hierarchy of existence and the absolute as already complete
-connections: [bergson, darwin]
+connections: [bergson, darwin, upanishads, cosmology]
 tagline: Space-Time and deity — Alexander's emergent God and why the absolute cannot be an arrival
 image: /images/topics/samuel-alexander.jpg
 image_position: center top

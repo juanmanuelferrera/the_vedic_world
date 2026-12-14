@@ -6,11 +6,12 @@ type: archaeological
 era: "c. 950–1150 CE"
 coordinates: [79.92, 24.85]
 region: india
-disciplines: []
+disciplines: [agama-architecture, natyasastra]
 people: []
 tagline: "The temples that embarrassed the Victorians — and what they actually encode."
 image: /images/topics/khajuraho.jpg
 draft: false
+connections: [konark]
 ---
 
 # Khajurāho — The Architecture of Desire

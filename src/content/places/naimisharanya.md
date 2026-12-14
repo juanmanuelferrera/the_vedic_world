@@ -6,10 +6,7 @@ type: sacred-city
 era: "c. 3100 BCE (traditional assembly); pre-recorded history"
 coordinates: [80.52, 26.92]
 region: india
-disciplines:
-  - oral-tradition
-  - cosmology
-  - philosophy
+disciplines: [oral-tradition, cosmology]
 people: []
 connections:
   - varanasi

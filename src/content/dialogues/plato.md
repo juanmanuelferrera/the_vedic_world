@@ -5,7 +5,7 @@ dates: "428–348 BCE"
 tradition: Greek Philosophy
 central_question: Is there a realm of perfect, eternal Forms behind the imperfect world of appearances?
 vedic_concept: The Brahman and the world of māyā
-connections: [socrates, aristotle, plotinus]
+connections: [socrates, aristotle, plotinus, vedanta, upanishads]
 tagline: The cave and the light — Plato's world of shadows mirrors the Vedic understanding of illusion
 image: /images/topics/plato.jpg
 image_position: center top

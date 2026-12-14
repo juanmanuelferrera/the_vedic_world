@@ -5,7 +5,7 @@ dates: "1632–1677 CE"
 tradition: Early Modern Rationalism
 central_question: Is God identical with nature, and is freedom possible in a world of strict necessity?
 vedic_concept: Brahman as the ground of all existence and the distinction of spirit from matter
-connections: [descartes, leibniz]
+connections: [descartes, leibniz, vedanta, samkhya]
 tagline: God or Nature — Spinoza's monism and where the Vedic tradition draws the decisive line
 image: /images/topics/spinoza.jpg
 image_position: center top

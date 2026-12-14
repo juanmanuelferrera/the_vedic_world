@@ -5,7 +5,7 @@ dates: "1859–1941 CE"
 tradition: French Philosophy
 central_question: Is reality a continuous creative flux rather than a collection of static things, and can intellect grasp it?
 vedic_concept: Time (kāla), creative evolution, and the intuition that surpasses intellect
-connections: [samuel-alexander, william-james]
+connections: [samuel-alexander, william-james, cosmology, consciousness]
 tagline: Duration and the living flux — Bergson's intuition and the Vedic inner faculty that knows time from inside
 image: /images/topics/bergson.jpg
 image_position: center top

@@ -5,7 +5,7 @@ dates: "1596–1650 CE"
 tradition: Early Modern Philosophy
 central_question: What can be known with certainty, and what is the relationship between mind and body?
 vedic_concept: The consciousness-matter distinction and the limits of methodic doubt
-connections: [francis-bacon, spinoza, pascal]
+connections: [francis-bacon, spinoza, pascal, samkhya, consciousness]
 tagline: I think therefore I am — Descartes found the self but lost the world
 image: /images/topics/descartes.jpg
 image_position: center top

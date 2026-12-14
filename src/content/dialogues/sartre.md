@@ -5,7 +5,7 @@ dates: "1905–1980 CE"
 tradition: French Existentialism
 central_question: If existence precedes essence and there is no God, is radical freedom a burden or a liberation?
 vedic_concept: The soul's constitutional freedom and the anxiety of its misuse
-connections: [kierkegaard, nietzsche]
+connections: [kierkegaard, nietzsche, karma, bhagavad-gita]
 tagline: Condemned to be free — Sartre's radical freedom and the Vedic account of what it is for
 image: /images/topics/sartre.jpg
 image_position: center top

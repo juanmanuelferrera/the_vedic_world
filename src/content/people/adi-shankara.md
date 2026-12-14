@@ -3,9 +3,7 @@ id: adi-shankara
 name: Ādi Śaṅkara
 transliteration: Ādi Śaṅkarācārya
 dates: "c. 788–820 CE"
-also_known_as:
-  - "Ādi Śaṅkarācārya"
-  - "Śaṅkara Bhagavatpāda"
+also_known_as: [Ādi Śaṅkarācārya, Śaṅkara Bhagavatpāda, Śaṅkarācārya]
 places: []
 disciplines: [vedanta, consciousness, grammar]
 works:

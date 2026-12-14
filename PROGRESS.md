@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: 6 artículos nuevos publicados en local (svastika, haveli-sangit, om, namaste, panchanga, tulasi), libro 175 entradas / 352 pp con logo real de Light of Dharma; contador de portada dinámico.
-Siguiente: push (pendiente de OK); decidir logo en el footer de la web.
+Estado: Journey rehecho — grafo con todas las relaciones (+ retroenlaces y key_figures por nombre), 0 aislados, 36/36 diálogos con puente védico; sin push.
+Siguiente: push (pendiente de OK); revisar la tabla de puentes de los diálogos; reconstruir el libro si se quiere reflejar las conexiones nuevas.
 
 ---
 
@@ -151,3 +151,11 @@ Cada artículo se documenta con fuentes independientes (arqueología, texto prim
 | tulasi | Ocimum tenuiflorum, botánica y Āyurveda | publicado (revisado: citas verbatim comprobadas en escaneos) |
 
 Revisión: citas comprobadas contra Griffith (Wikisource), Hume y Telang (archive.org), Burgess y Kuppanna Sastry (archive.org), Bhishagratna (wisdomlib). Quitado lo no verificable (fecha MW 1948, Wu Zetian, cita Jamison-Brereton de 2ª mano).
+
+## Journey (14-dic-2026)
+
+Antes: solo leía `connections`; 2/420 enlaces cruzaban secciones; 42 callejones; 65 artículos inalcanzables; salto de emergencia al tema más enlazado.
+Ahora (`src/lib/topic-graph.ts`, `/journey-graph.json`, `public/js/journey.js`): todas las relaciones + retroenlaces; key_figures resueltos por nombre;
+1440 enlaces, 722 entre secciones, 0 aislados, 0 callejones, 0 inalcanzables; salto de emergencia = tema más ligado a lo ya leído; caché por build.
+Datos: 4 ids rotos + autoenlace + ids rotos en people/places (parampara, philosophy, vedic-astronomy…); 10 aislados conectados; Āyurveda; entradas a los 6 nuevos;
+diálogos puenteados según `vedic_concept`. Tests: `node --test tests/*.test.js` (10/10). Verificado en Chrome headless (EN, ES, diálogo).

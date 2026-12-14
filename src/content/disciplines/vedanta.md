@@ -12,14 +12,7 @@ key_figures:
   - "Ādi Śaṅkarācārya"
   - "Rāmānuja"
   - "Madhvācārya"
-connections:
-  - samkhya
-  - yoga-sutras
-  - consciousness
-  - oral-tradition
-  - parampara
-  - cosmology
-  - grammar
+connections: [samkhya, yoga-sutras, consciousness, oral-tradition, cosmology, grammar]
 vedabase_refs:
   - "Iso 1"
   - "SB 1.1.1"

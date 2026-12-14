@@ -5,7 +5,7 @@ dates: "1809–1882 CE"
 tradition: Natural Science / Evolutionary Philosophy
 central_question: Does the diversity of life arise through natural selection from common descent, without design?
 vedic_concept: The hierarchy of species and the soul's journey through forms
-connections: [huxley, samuel-alexander]
+connections: [huxley, samuel-alexander, samsara, karma]
 tagline: Descent with modification — the theory that explains bodies but not what inhabits them
 image: /images/topics/darwin.jpg
 image_position: center top

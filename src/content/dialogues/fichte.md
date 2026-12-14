@@ -5,7 +5,7 @@ dates: "1762–1814 CE"
 tradition: German Idealism
 central_question: Is the absolute self the ground of all reality, and is freedom the highest expression of that self?
 vedic_concept: The ego, the pure self (ātmā), and the confusion between them
-connections: [kant, hegel, schopenhauer]
+connections: [kant, hegel, schopenhauer, vedanta, consciousness]
 tagline: The absolute I — Fichte's infinite self and why the Vedas distinguish the ego from the ātmā
 image: /images/topics/fichte.jpg
 image_position: center top

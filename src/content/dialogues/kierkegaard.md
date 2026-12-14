@@ -5,7 +5,7 @@ dates: "1813–1855 CE"
 tradition: Danish Existentialism
 central_question: Can a system of philosophy capture subjective existence, and what is the nature of faith?
 vedic_concept: The subjective reality of the self and the leap that the Vedas describe as a practice
-connections: [hegel, pascal, sartre]
+connections: [hegel, pascal, sartre, yoga, bhagavad-gita]
 tagline: Subjectivity is truth — the existentialist cry and the Vedic tradition that answers it with a method
 image: /images/topics/kierkegaard.jpg
 image_position: center top

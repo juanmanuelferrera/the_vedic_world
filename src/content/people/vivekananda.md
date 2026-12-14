@@ -7,7 +7,7 @@ also_known_as:
   - "Narendra Nath Datta"
   - "Swami Vivekananda"
 places: [calcutta-jones, chicago-vivekananda]
-disciplines: [vedanta, yoga, consciousness, oral-tradition, parampara]
+disciplines: [vedanta, yoga, consciousness, oral-tradition]
 works:
   - "Raja Yoga (1896)"
   - "Jnana Yoga (1899)"

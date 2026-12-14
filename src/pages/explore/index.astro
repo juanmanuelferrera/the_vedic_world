@@ -583,6 +583,7 @@ const allTopics = [
 const READ_KEY    = 'vw_read';
 const MODE_KEY    = 'vw_explore_mode';
 const JOURNEY_KEY = 'vw_journey';
+try { localStorage.removeItem('vw_topics_cache'); } catch {} // superseded by vw_graph
 
 function getRead() {
   try { return new Set(JSON.parse(localStorage.getItem(READ_KEY) || '[]')); } catch { return new Set(); }
@@ -935,7 +936,8 @@ function renderJourneyActive() {
     if (visited) {
       visited.innerHTML = '';
       journey.path.forEach(topicId => {
-        const topic = allTopics.find(t => t.id === topicId);
+        // journey.path holds page URLs (e.g. /discipline/om)
+        const topic = allTopics.find(t => t.url === topicId);
         if (!topic) return;
         const a = document.createElement('a');
         a.href = topic.url; a.className = 'ja-chip'; a.textContent = topic.name;
@@ -948,8 +950,6 @@ function renderJourneyActive() {
 }
 
 function startJourney(url) {
-  // Cache full topic list so journey bar can resolve connections by ID
-  try { localStorage.setItem('vw_topics_cache', JSON.stringify(allTopics)); } catch {}
   const journey = { path: [], startedAt: Date.now() };
   saveJourney(journey);
   location.href = url;
@@ -964,7 +964,6 @@ document.getElementById('journey-random')?.addEventListener('click', () => {
   const pool = hubs.slice(0, Math.max(1, Math.floor(hubs.length * 0.25)));
   const start = pool[Math.floor(Math.random() * pool.length)];
   if (!start?.url) return;
-  try { localStorage.setItem('vw_topics_cache', JSON.stringify(allTopics)); } catch {}
   try { localStorage.setItem(JOURNEY_KEY, JSON.stringify({ path: [], startedAt: Date.now() })); } catch {}
   window.location.href = start.url;
 });

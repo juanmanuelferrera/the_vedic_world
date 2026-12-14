@@ -7,7 +7,7 @@ also_known_as:
   - "Friedrich Max Müller"
   - "Max Müller of Oxford"
 places: [oxford-muller]
-disciplines: [oral-tradition, grammar, sanskrit-etymology, vedanta, parampara]
+disciplines: [oral-tradition, grammar, sanskrit-etymology, vedanta]
 works:
   - "Sacred Books of the East (50 vols, 1879–1910)"
   - "Rig-Veda Samhita (6 vols, 1849–1875)"

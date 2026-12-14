@@ -6,11 +6,12 @@ type: sacred-city
 era: "c. 300 BCE – present"
 coordinates: [79.42, 13.63]
 region: india
-disciplines: []
+disciplines: [agama, agama-architecture]
 people: []
 tagline: "The most visited sacred site on Earth — more pilgrims per year than the Vatican, Mecca, and Jerusalem combined."
 image: /images/topics/tirupati.jpg
 draft: false
+connections: [madurai, thanjavur]
 ---
 
 # Tirupati — The World's Busiest Pilgrimage

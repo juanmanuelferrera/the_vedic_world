@@ -6,11 +6,12 @@ type: archaeological
 era: "c. 7th–8th century CE"
 coordinates: [80.19, 12.62]
 region: india
-disciplines: []
+disciplines: [agama-architecture, mahabharata]
 people: []
 tagline: "Stone cut from a living mountain — the largest open-air rock sculpture complex in the world."
 image: /images/topics/mahabalipuram.jpg
 draft: false
+connections: [thanjavur, ellora]
 ---
 
 # Māmallapuram — Where Stone Becomes Ocean

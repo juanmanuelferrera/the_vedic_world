@@ -5,7 +5,7 @@ dates: "1711–1776 CE"
 tradition: British Empiricism
 central_question: Can reason or experience establish the existence of the self, causation, or God?
 vedic_concept: The nature of the self beyond the bundle of perceptions
-connections: [locke, berkeley, kant]
+connections: [locke, berkeley, kant, consciousness, logic]
 tagline: The self dissolved into a bundle of perceptions — Hume's problem and the Vedic answer
 image: /images/topics/hume.jpg
 image_position: center top

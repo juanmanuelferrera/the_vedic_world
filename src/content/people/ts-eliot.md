@@ -6,7 +6,7 @@ dates: "1888–1965"
 also_known_as:
   - "Thomas Stearns Eliot"
 places: []
-disciplines: []
+disciplines: [upanishads, bhagavad-gita, sanskrit-etymology]
 works:
   - "The Waste Land (1922)"
   - "Four Quartets (1943)"

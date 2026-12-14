@@ -6,14 +6,7 @@ type: university
 era: "5th century CE – 1193 CE (800 years)"
 coordinates: [85.44, 25.14]
 region: india
-disciplines:
-  - ayurveda
-  - astronomy
-  - mathematics
-  - grammar
-  - logic
-  - philosophy
-  - education
+disciplines: [ayurveda, astronomy, mathematics, grammar, logic, education]
 people: []
 connections:
   - taxila

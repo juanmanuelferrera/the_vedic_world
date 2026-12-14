@@ -6,10 +6,7 @@ type: ashrama
 era: "pre-recorded history – present"
 coordinates: [79.49, 30.75]
 region: india
-disciplines:
-  - philosophy
-  - cosmology
-  - oral-tradition
+disciplines: [cosmology, oral-tradition]
 people: []
 connections:
   - ramesvaram

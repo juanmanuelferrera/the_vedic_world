@@ -5,7 +5,7 @@ dates: "1632–1704 CE"
 tradition: British Empiricism
 central_question: Does the mind begin as a blank slate, and what are the natural rights that government must protect?
 vedic_concept: The soul's pre-existing knowledge and the dharmic basis of governance
-connections: [thomas-hobbes, hume, berkeley]
+connections: [thomas-hobbes, hume, berkeley, political-philosophy, samsara]
 tagline: The blank slate and born rights — Locke's tabula rasa against the soul that knows
 image: /images/topics/locke.jpg
 image_position: center top

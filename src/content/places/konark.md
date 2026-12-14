@@ -6,11 +6,12 @@ type: archaeological
 era: "c. 13th century CE"
 coordinates: [86.09, 19.89]
 region: india
-disciplines: ["vedic-astronomy"]
+disciplines: [astronomy, jyotisa, agama-architecture]
 people: []
 tagline: "A temple built as a stone calendar. The measurements encode the solar year."
 image: /images/topics/konark.jpg
 draft: false
+connections: [puri, khajuraho]
 ---
 
 # Konark — The Sun Temple as Working Instrument

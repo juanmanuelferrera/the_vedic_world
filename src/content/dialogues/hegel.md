@@ -5,7 +5,7 @@ dates: "1770–1831 CE"
 tradition: German Idealism
 central_question: Does history have a direction, and is the absolute Spirit realizing itself through the dialectical movement of time?
 vedic_concept: The Vedic theory of cosmic time (kāla) and the limits of immanent teleology
-connections: [kant, fichte, marx]
+connections: [kant, fichte, marx, cosmology]
 tagline: Spirit unfolding in history — Hegel's absolute and the God who is already complete
 image: /images/topics/hegel.jpg
 image_position: center top

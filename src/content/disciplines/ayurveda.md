@@ -5,8 +5,8 @@ transliteration: Āyurveda
 type: science
 era: "c. 600 BCE – present"
 origin_places: [varanasi, taxila, nalanda]
-key_figures: []
-connections: [mathematics, astronomy, ecology]
+key_figures: [Caraka, Suśruta]
+connections: [ecology, sushruta-surgery, rasa-sastra, vedic-botany, tulasi]
 vedabase_refs: ["SB 9.17.4", "SB 1.3.17", "SB 6.8.18", "SB 9.3.11"]
 tagline: "1,120 diseases classified, 700 medicinal plants documented, and a complete surgical manual — the Āyurvedic corpus is the most comprehensive medical knowledge system of the ancient world."
 image: /images/topics/ayurveda.jpg

@@ -5,7 +5,7 @@ dates: "1806–1873 CE"
 tradition: British Utilitarianism
 central_question: Can the greatest happiness of the greatest number serve as the foundation of morality and justice?
 vedic_concept: The limits of consequentialist ethics and the dharmic framework
-connections: [comte, locke]
+connections: [comte, locke, karma, political-philosophy]
 tagline: The greatest happiness — why pleasure calculus falls short of dharma
 image: /images/topics/mill.jpg
 image_position: center top

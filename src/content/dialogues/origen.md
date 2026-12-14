@@ -5,7 +5,7 @@ dates: "184–253 CE"
 tradition: Early Christian Philosophy
 central_question: Are souls pre-existent, and does all creation move toward final restoration?
 vedic_concept: The pre-existence of the soul and universal return (apokatastasis)
-connections: [plotinus, augustine]
+connections: [plotinus, augustine, samsara, moksha]
 tagline: Souls before birth, universal return — the early Church's most Vedic theologian
 image: /images/topics/origen.jpg
 image_position: center top

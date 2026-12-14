@@ -6,7 +6,7 @@ type: philosophy
 era: "c. 1500 BCE – present"
 origin_places: [varanasi, naimisharanya]
 key_figures: []
-connections: [karma, vedanta, cosmology, samkhya-cosmology]
+connections: [karma, vedanta, cosmology, samkhya]
 vedabase_refs: ["BG 15.7", "SB 11.9.17"]
 tagline: "The wheel of birth and death: Vedic civilization mapped it in 800 BCE. Pythagoras borrowed the outline 300 years later."
 draft: false

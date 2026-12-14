@@ -5,7 +5,7 @@ dates: "354–430 CE"
 tradition: Christian Philosophy
 central_question: What is the relationship between human will, divine grace, and the restless heart seeking its source?
 vedic_concept: The jīva's constitutional longing for its origin in the absolute
-connections: [origen, plotinus, thomas-aquinas]
+connections: [origen, plotinus, thomas-aquinas, vedanta, moksha]
 tagline: "\"Our heart is restless until it rests in Thee\" — Augustine's hunger for the absolute"
 image: /images/topics/augustine.jpg
 image_position: center top

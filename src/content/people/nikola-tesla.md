@@ -5,7 +5,7 @@ transliteration: ""
 dates: "1856–1943"
 also_known_as: []
 places: []
-disciplines: []
+disciplines: [vedanta, cosmology]
 works:
   - "My Inventions (1919)"
   - "The Problem of Increasing Human Energy (1900)"

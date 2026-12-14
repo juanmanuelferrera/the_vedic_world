@@ -8,7 +8,7 @@ origin_places: [varanasi, naimisharanya, badrikashrama]
 key_figures:
   - "Ādi Śaṅkarācārya"
   - "Bādarāyaṇa"
-connections: [vedanta, oral-tradition, grammar, samkhya]
+connections: [vedanta, oral-tradition, grammar, samkhya, om]
 vedabase_refs: ["Iso 1", "SB 1.1.1"]
 tagline: "108 texts. One question. What is the self? The Upaniṣads posed it in 800 BCE. Philosophy has not answered it since."
 draft: false

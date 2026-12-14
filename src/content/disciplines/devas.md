@@ -6,7 +6,7 @@ type: cosmology
 era: "c. 1500 BCE – present"
 origin_places: [varanasi, naimisharanya]
 key_figures: []
-connections: [cosmology, samkhya-cosmology, vedanta, jyotisa]
+connections: [cosmology, samkhya, vedanta, jyotisa]
 vedabase_refs: ["SB 2.6.1", "BG 10.21"]
 tagline: "The Vedic cosmos has 33 principal administrators — not gods to appease, but cosmic principles to understand."
 image: /images/topics/devas.jpg

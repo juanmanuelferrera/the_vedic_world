@@ -4,7 +4,7 @@ name: Kalaripayattu
 transliteration: Kalaripayaṭṭu
 type: science
 era: "c. 3rd century BCE – present"
-origin_places: ["kerala"]
+origin_places: []
 key_figures: []
 connections: ["ayurveda", "sushruta-surgery"]
 vedabase_refs: []

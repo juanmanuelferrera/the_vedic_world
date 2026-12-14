@@ -5,7 +5,7 @@ transliteration: Āryabhaṭa
 dates: "476–550 CE"
 also_known_as: ["Āryabhaṭa I"]
 places: [varanasi]
-disciplines: [mathematics, astronomy, vedic-mathematics, chandas]
+disciplines: [mathematics, astronomy, chandas]
 works: ["Āryabhaṭīya (499 CE)", "Āryabhaṭa-siddhānta (lost)"]
 vedabase_refs: []
 tagline: "At 23, he calculated the circumference of the Earth to within 107 kilometres — in 499 CE."

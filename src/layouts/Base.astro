@@ -1,5 +1,6 @@
 ---
 import { t, type Lang } from '../lib/i18n';
+import { BUILD_ID } from '../lib/topic-graph';
 
 interface Props {
   title: string;
@@ -76,7 +77,7 @@ const switchLabel = t(lang, 'lang.switch');
   </main>
 
   <!-- Journey footer — shown on article pages when a journey is active -->
-  <div class="journey-bar" id="journey-bar" hidden>
+  <div class="journey-bar" id="journey-bar" data-build={BUILD_ID} hidden>
     <div class="jb-inner shell">
       <span class="jb-label">Journey</span>
       <span class="jb-count" id="jb-count"></span>
@@ -84,6 +85,7 @@ const switchLabel = t(lang, 'lang.switch');
       <button class="jb-end" id="jb-end">End</button>
     </div>
   </div>
+  <script is:inline src="/js/journey.js"></script>
 
   <footer class="site-footer">
     <div class="shell">
@@ -343,8 +345,8 @@ const switchLabel = t(lang, 'lang.switch');
   header?.addEventListener('focusin', () => header.removeAttribute('data-hidden'));
 
   // ── Journey bar ────────────────────────────────────────────────────────
-  const JOURNEY_KEY  = 'vw_journey';
-  const TOPICS_KEY   = 'vw_topics_cache';
+  const JOURNEY_KEY = 'vw_journey';
+  const GRAPH_KEY   = 'vw_graph';
 
   function getJourney() {
     try { return JSON.parse(localStorage.getItem(JOURNEY_KEY) || 'null'); } catch { return null; }
@@ -352,88 +354,53 @@ const switchLabel = t(lang, 'lang.switch');
   function saveJourney(j) {
     try { localStorage.setItem(JOURNEY_KEY, JSON.stringify(j)); } catch {}
   }
-  function getTopics() {
-    try { return JSON.parse(localStorage.getItem(TOPICS_KEY) || '[]'); } catch { return []; }
-  }
 
-  function resolveConnection(connId, topics) {
-    return topics.find(t =>
-      t.id === `discipline-${connId}` ||
-      t.id === `place-${connId}` ||
-      t.id === `person-${connId}` ||
-      t.id === `dialogue-${connId}`
-    ) || null;
-  }
-
-  async function getOrFetchTopics() {
-    let topics = getTopics();
-    if (topics.length > 0) return topics;
+  // Full topic graph (all relation fields + backlinks), cached per build
+  async function loadGraph(build) {
     try {
-      const data = await fetch('/search-index.json').then(r => r.json());
-      // search-index uses id:"discipline/ayurveda", collection:"discipline" (singular)
-      // normalize to id:"discipline-ayurveda", collection:"disciplines"
-      topics = data.map(t => ({
-        id: t.id.replace('/', '-'),
-        url: t.url,
-        name: t.name,
-        collection: t.collection + 's',
-        connCount: t.connCount || 0,
-      }));
-      try { localStorage.setItem(TOPICS_KEY, JSON.stringify(topics)); } catch {}
+      const cached = JSON.parse(localStorage.getItem(GRAPH_KEY) || 'null');
+      if (cached && cached.build === build) return cached.topics;
     } catch {}
-    return topics;
+    try {
+      const data = await fetch(`/journey-graph.json?b=${build}`).then(r => r.json());
+      try { localStorage.setItem(GRAPH_KEY, JSON.stringify(data)); } catch {}
+      return data.topics;
+    } catch { return []; }
   }
 
   async function initJourneyBar() {
     const journey = getJourney();
     const bar = document.getElementById('journey-bar');
-    if (!bar) return;
+    if (!bar || !journey) return;
+    if (/^\/(es\/)?explore/.test(location.pathname)) return;
 
-    const isExplorePage = location.pathname.startsWith('/explore');
-    if (!journey || isExplorePage) return;
-
-    // Record current page
-    const currentUrl = location.pathname.replace(/\/$/, '');
+    // Spanish pages share the English graph: /es/discipline/x -> /discipline/x
+    const isEs = location.pathname.startsWith('/es/');
+    const currentUrl = location.pathname.replace(/^\/es(?=\/)/, '').replace(/\/$/, '') || '/';
+    journey.path = journey.path || [];
     if (!journey.path.includes(currentUrl)) {
       journey.path.push(currentUrl);
       saveJourney(journey);
     }
 
     bar.hidden = false;
-
     const countEl = document.getElementById('jb-count');
     if (countEl) countEl.textContent = `${journey.path.length} visited`;
 
-    // Load topics (from cache or search-index.json)
-    const topics = await getOrFetchTopics();
-    const meta = document.getElementById('vw-meta');
-    const connections = JSON.parse(meta?.dataset.connections || '[]');
-
-    // Find next: first unvisited connection
-    let nextTopic = null;
-    for (const connId of connections) {
-      const t = resolveConnection(connId, topics);
-      if (t && !journey.path.includes(t.url)) { nextTopic = t; break; }
-    }
-
-    // Fallback: most-connected unvisited topic (any collection, not random)
-    // connCount from search-index; connections.length when cached from Explore
-    if (!nextTopic && topics.length > 0) {
-      const unvisited = topics
-        .filter(t => !journey.path.includes(t.url) && t.collection !== 'questions')
-        .sort((a, b) => ((b.connCount || (b.connections || []).length) - (a.connCount || (a.connections || []).length)));
-      if (unvisited.length > 0) nextTopic = unvisited[0];
-    }
+    const api = window.vwJourney;
+    const graph = api ? api.graphFromJSON(await loadGraph(bar.dataset.build || '')) : new Map();
+    const next = api ? api.nextTopic(graph, currentUrl, journey.path) : null;
+    const node = next && graph.get(next.url);
 
     const nextBtn = document.getElementById('jb-next');
-    if (nextBtn) {
-      if (nextTopic) {
-        nextBtn.href = nextTopic.url;
-        nextBtn.textContent = `Next: ${nextTopic.name} →`;
-      } else {
-        nextBtn.href = '/explore';
-        nextBtn.textContent = 'Explore more →';
-      }
+    if (!nextBtn) return;
+    if (node) {
+      // Dialogues exist only in English
+      nextBtn.href = isEs && node.collection !== 'dialogue' ? `/es${node.url}` : node.url;
+      nextBtn.textContent = `Next: ${node.name} →`;
+    } else {
+      nextBtn.href = isEs ? '/es/explore' : '/explore';
+      nextBtn.textContent = 'Explore more →';
     }
   }
 

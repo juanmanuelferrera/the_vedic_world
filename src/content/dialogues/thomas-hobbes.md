@@ -5,7 +5,7 @@ dates: "1588–1679 CE"
 tradition: Early Modern Philosophy
 central_question: Is the natural condition of humanity a war of all against all, requiring absolute sovereign power?
 vedic_concept: Dharma as the alternative to the Hobbesian state of nature
-connections: [machiavelli, locke]
+connections: [machiavelli, locke, political-philosophy, arthashastra-text]
 tagline: The war of all against all — why Hobbes's diagnosis and the Vedic prescription diverge at root
 image: /images/topics/thomas-hobbes.jpg
 image_position: center top

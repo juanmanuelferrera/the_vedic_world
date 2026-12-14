@@ -6,10 +6,7 @@ type: archaeological
 era: "c. 2600–1900 BCE"
 coordinates: [68.14, 27.33]
 region: india
-disciplines:
-  - vastu-city-planning
-  - metallurgy
-  - ecology
+disciplines: [vastu-city-planning, metallurgy, ecology, svastika]
 people: []
 tagline: "Built before the pyramids. Abandoned before Rome was founded. Still not fully explained."
 image: /images/topics/mohenjo-daro.jpg

@@ -5,7 +5,7 @@ dates: "1788–1860 CE"
 tradition: German Philosophy
 central_question: Is the will to live the fundamental force of the universe, and can it be overcome?
 vedic_concept: Desire (kāma) as bondage and the path of renunciation
-connections: [kant, hegel, nietzsche]
+connections: [kant, hegel, nietzsche, upanishads, moksha, frankfurt-schopenhauer]
 tagline: The will and its denial — the Western philosopher who read the Upaniṣads and arrived home
 image: /images/topics/schopenhauer.jpg
 image_position: center top

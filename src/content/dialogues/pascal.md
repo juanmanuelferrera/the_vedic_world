@@ -5,7 +5,7 @@ dates: "1623–1662 CE"
 tradition: Early Modern Philosophy
 central_question: Can reason resolve the question of God, or is faith the only honest response to human finitude?
 vedic_concept: The limits of reason and the faculty of direct experience (anubhava)
-connections: [descartes, kierkegaard]
+connections: [descartes, kierkegaard, logic, vedanta]
 tagline: The heart has reasons — Pascal's wager and the Vedic path beyond argument
 image: /images/topics/pascal.jpg
 image_position: center top

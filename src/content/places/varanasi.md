@@ -6,12 +6,7 @@ type: sacred-city
 era: "c. 3000 BCE – present"
 coordinates: [82.97, 25.32]
 region: india
-disciplines:
-  - ayurveda
-  - music
-  - grammar
-  - philosophy
-  - logic
+disciplines: [ayurveda, music, grammar, logic]
 people: []
 connections:
   - kurukshetra

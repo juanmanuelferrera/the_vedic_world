@@ -5,7 +5,7 @@ dates: "1724–1804 CE"
 tradition: German Idealism
 central_question: What are the limits of human reason, and what can we know of things as they truly are?
 vedic_concept: The veil of the senses and the difference between phenomenon and noumenon
-connections: [hume, fichte, hegel]
+connections: [hume, fichte, hegel, vedanta, consciousness]
 tagline: Things in themselves — Kant's unreachable noumenon and the Vedic path that reaches it
 image: /images/topics/kant.jpg
 image_position: center top

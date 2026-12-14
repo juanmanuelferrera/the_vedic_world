@@ -5,7 +5,7 @@ dates: "1825–1895 CE"
 tradition: Evolutionary Philosophy / Agnosticism
 central_question: Can science answer questions about the ultimate nature of reality and consciousness?
 vedic_concept: The limits of scientific method and the coin Huxley himself named
-connections: [darwin]
+connections: [darwin, logic]
 tagline: Darwin's bulldog and the agnostic who invented the word — why honest uncertainty points further than science allows
 image: /images/topics/huxley.jpg
 image_position: center top

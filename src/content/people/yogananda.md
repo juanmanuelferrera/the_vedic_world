@@ -7,7 +7,7 @@ also_known_as:
   - "Mukunda Lal Ghosh"
   - "Paramahansa Yogananda"
 places: []
-disciplines: [yoga, consciousness, meditation]
+disciplines: [yoga, consciousness]
 works:
   - "Autobiography of a Yogi (1946)"
   - "The Science of Religion (1920)"

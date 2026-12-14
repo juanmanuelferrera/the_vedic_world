@@ -6,11 +6,12 @@ type: archaeological
 era: "c. 6th–11th century CE"
 coordinates: [75.18, 20.03]
 region: india
-disciplines: []
+disciplines: [agama-architecture, mahabharata]
 people: []
 tagline: "Thirty-four temples carved out of solid rock — Hindu, Buddhist, and Jain — built side by side over 500 years."
 image: /images/topics/ellora.jpg
 draft: false
+connections: [mahabalipuram]
 ---
 
 # Ellora — The Mountain Hollowed Out

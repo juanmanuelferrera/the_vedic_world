@@ -5,7 +5,7 @@ transliteration: ""
 dates: "1887–1961"
 also_known_as: []
 places: []
-disciplines: []
+disciplines: [upanishads, vedanta, consciousness]
 works:
   - "What Is Life? (1944)"
   - "My View of the World (1961)"

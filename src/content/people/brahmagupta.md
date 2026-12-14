@@ -5,7 +5,7 @@ transliteration: Brahmagupta
 dates: "598–668 CE"
 also_known_as: ["Brahmagupta of Bhillamāla", "Brahmagupta of Ujjain"]
 places: []
-disciplines: [mathematics, astronomy, vedic-mathematics]
+disciplines: [mathematics, astronomy]
 works: ["Brāhmasphuṭasiddhānta (628 CE)", "Khaṇḍakhādyaka (665 CE)"]
 vedabase_refs: []
 tagline: "He wrote the rules for zero — and negative numbers — in 628 CE. The world's arithmetic changed."

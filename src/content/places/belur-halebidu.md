@@ -6,11 +6,12 @@ type: archaeological
 era: "c. 12th–13th century CE"
 coordinates: [75.87, 13.17]
 region: india
-disciplines: []
+disciplines: [agama-architecture]
 people: []
 tagline: "Stone carved to the fineness of ivory — the peak of the Hoysala style."
 image: /images/topics/belur-halebidu.jpg
 draft: false
+connections: [hampi, mysore]
 ---
 
 # Belūr & Halebīḍu — Where Stone Learned to Breathe

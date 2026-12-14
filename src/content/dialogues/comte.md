@@ -5,7 +5,7 @@ dates: "1798–1857 CE"
 tradition: French Positivism
 central_question: Can sociology become a science, and should religion be replaced by the worship of Humanity?
 vedic_concept: The limits of the positivist method and the nature of genuine social order
-connections: [mill, marx]
+connections: [mill, marx, logic, varna-system]
 tagline: The religion of Humanity — Comte's secular church and the social order that dharma describes
 image: /images/topics/comte.jpg
 image_position: center top

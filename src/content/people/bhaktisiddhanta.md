@@ -8,7 +8,7 @@ also_known_as:
   - "Bhaktisiddhanta Sarasvati Thakur"
   - "Prabhupāda (before Bhaktivedanta Swami used the title)"
 places: []
-disciplines: [vedanta, parampara, oral-tradition]
+disciplines: [vedanta, oral-tradition]
 works:
   - "Brahma-saṃhitā (translation and commentary)"
   - "Śrī Caitanya Bhāgavata (commentary)"

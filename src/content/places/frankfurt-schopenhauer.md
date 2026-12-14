@@ -5,7 +5,7 @@ type: transmission-point
 era: "1813–1860 CE"
 coordinates: [8.68, 50.11]
 region: west
-disciplines: [consciousness, philosophy]
+disciplines: [consciousness, upanishads]
 people: []
 connections: [calcutta-jones, oxford-muller, concord-emerson]
 vedabase_refs: []
