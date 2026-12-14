@@ -577,6 +577,7 @@ const allTopics = [
 .ja-end:hover { color: #e55; border-color: #e55; }
 </style>
 
+<script is:inline src="/js/fuzzy.js"></script>
 <script define:vars={{ allTopics }}>
 // ── Helpers ────────────────────────────────────────────────────────────────
 const READ_KEY    = 'vw_read';
@@ -637,7 +638,7 @@ const statsEl = document.getElementById('explore-stats');
 const totalAll = cards.length;
 
 function matches(card) {
-  if (state.search && !card.dataset.name.includes(state.search) && !card.dataset.tagline.includes(state.search)) return false;
+  if (state.search && !(window.vwFuzzy.score(state.search, card.dataset.name + ' ' + card.dataset.tagline) > 0)) return false;
   if (state.collection !== 'all' && card.dataset.collection !== state.collection) return false;
   if (state.types.size > 0 && !state.types.has(card.dataset.type)) return false;
   return true;

@@ -247,6 +247,7 @@ const total = places.length + disciplines.length + people.length;
 }
 </style>
 
+<script is:inline src="/js/fuzzy.js"></script>
 <script>
 const noResultsText = 'No se encontraron temas.';
 
@@ -270,7 +271,7 @@ function matches(card: HTMLElement): boolean {
   const type = card.dataset.type ?? '';
   const isWorldFirst = card.dataset.worldfirst === 'true';
 
-  if (state.search && !name.includes(state.search) && !tagline.includes(state.search)) return false;
+  if (state.search && !((window as any).vwFuzzy.score(state.search, name + ' ' + tagline) > 0)) return false;
   if (state.collection !== 'all' && collection !== state.collection) return false;
   if (state.types.size > 0 && !state.types.has(type)) return false;
   if (state.worldFirst && !isWorldFirst) return false;

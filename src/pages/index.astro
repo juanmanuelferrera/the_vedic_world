@@ -86,8 +86,8 @@ import Base from '../layouts/Base.astro';
 
 </Base>
 
+<script is:inline src="/js/fuzzy.js"></script>
 <script>
-import { create, insertMultiple, search } from '@orama/orama';
 
 // ── Resume banner — only shown if a journey is active ────────────────
 (function () {
@@ -107,8 +107,8 @@ import { create, insertMultiple, search } from '@orama/orama';
   } catch {}
 })();
 
-// ── Orama search ─────────────────────────────────────────────────────
-let db: Awaited<ReturnType<typeof create>> | null = null;
+// ── Fuzzy search (diacritics and Sanskrit spellings folded, typos tolerated) ──
+let docs: any[] | null = null;
 
 const COLLECTION_LABELS: Record<string, string> = {
   discipline: 'Discipline',
@@ -117,22 +117,18 @@ const COLLECTION_LABELS: Record<string, string> = {
   dialogue: 'Dialogue',
 };
 
-async function initDB() {
-  if (db) return db;
-  const docs = await fetch('/search-index.json').then(r => r.json());
-  db = await create({
-    schema: {
-      id:         'string',
-      collection: 'string',
-      name:       'string',
-      tagline:    'string',
-      body:       'string',
-      url:        'string',
-      image:      'string',
-    } as const,
-  });
-  await insertMultiple(db, docs);
-  return db;
+async function loadDocs() {
+  if (!docs) docs = await fetch('/search-index.json').then(r => r.json());
+  return docs!;
+}
+
+function searchDocs(all: any[], q: string, limit: number) {
+  const { score } = (window as any).vwFuzzy;
+  return all
+    .map(doc => ({ document: doc, s: 4 * score(q, doc.name) + 2.5 * score(q, doc.tagline) + score(q, doc.body) }))
+    .filter(h => h.s > 0)
+    .sort((a, b) => b.s - a.s)
+    .slice(0, limit);
 }
 
 function renderResults(hits: any[]) {
@@ -163,14 +159,7 @@ if (input) {
     const container = document.getElementById('search-results');
     if (!q) { if (container) container.innerHTML = ''; return; }
     timer = setTimeout(async () => {
-      const index = await initDB();
-      const result = await search(index, {
-        term: q,
-        properties: ['name', 'tagline', 'body'],
-        boost:      { name: 4, tagline: 2.5, body: 1 },
-        limit: 9,
-      });
-      renderResults(result.hits);
+      renderResults(searchDocs(await loadDocs(), q, 9));
     }, 220);
   });
 }
