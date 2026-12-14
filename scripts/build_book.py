@@ -570,32 +570,37 @@ PREAMBLE = r"""
 \thispagestyle{empty}
 \begin{tikzpicture}[remember picture,overlay]
   \coordinate (T) at (current page.north);
-  \coordinate (C) at ([yshift=-136mm]current page.north);
+  \coordinate (C) at ([yshift=-138mm]current page.north);
   \shade[inner color=coverbg2,outer color=coverbg]
     (current page.south west) rectangle (current page.north east);
+  % double frame with small lozenges at the inner corners
   \draw[gold,line width=0.9pt]
     ([shift={(8mm,8mm)}]current page.south west) rectangle ([shift={(-8mm,-8mm)}]current page.north east);
   \draw[gold,line width=0.3pt]
-    ([shift={(10mm,10mm)}]current page.south west) rectangle ([shift={(-10mm,-10mm)}]current page.north east);
-  \node[text=goldlight] at ([yshift=-30mm]T)
-    {\displayfont\fontsize{13}{13}\selectfont\addfontfeatures{LetterSpace=40}THE};
-  \node[text=goldlight] at ([yshift=-45mm]T)
-    {\displayfont\fontsize{38}{40}\selectfont\addfontfeatures{LetterSpace=14}VEDIC WORLD};
+    ([shift={(10.5mm,10.5mm)}]current page.south west) rectangle ([shift={(-10.5mm,-10.5mm)}]current page.north east);
+  \foreach \anc/\dx/\dy in {south west/10.5/10.5,south east/-10.5/10.5,north west/10.5/-10.5,north east/-10.5/-10.5}{
+    \fill[gold] ([shift={(\dx mm,\dy mm)}]current page.\anc) +(0,1.6mm) -- +(1.6mm,0) -- +(0,-1.6mm) -- +(-1.6mm,0) -- cycle;
+  }
+  % title block, sized to stay legible as an e-book thumbnail
+  \node[text=goldlight] at ([yshift=-31mm]T)
+    {\displayfont\fontsize{17}{17}\selectfont\addfontfeatures{LetterSpace=40}THE};
+  \node[text=goldlight] at ([yshift=-44mm]T)
+    {\displayfont\fontsize{47}{49}\selectfont\addfontfeatures{LetterSpace=8}VEDIC WORLD};
   \node[text=gold] at ([yshift=-58mm]T)
-    {\rule[0.55ex]{22mm}{0.5pt}\enspace$\blacklozenge$\enspace\rule[0.55ex]{22mm}{0.5pt}};
-  \node[text=cream] at ([yshift=-68mm]T)
-    {\fontsize{15}{18}\selectfont\itshape An Encyclopaedia of Vedic Civilisation};
+    {\rule[0.55ex]{24mm}{0.5pt}\enspace$\blacklozenge$\enspace\rule[0.55ex]{24mm}{0.5pt}};
+  \node[text=cream] at ([yshift=-67.5mm]T)
+    {\fontsize{16}{19}\selectfont\itshape An Encyclopaedia of Vedic Civilisation};
+  \node[text=goldlight] at ([yshift=-76mm]T)
+    {\fontsize{8.5}{9}\selectfont\addfontfeatures{LetterSpace=22}FIVE THOUSAND YEARS TO NOW};
+  % the Koṇārk wheel as photographed, cut to its own rim
   \begin{scope}
-    \clip (C) circle (45mm);
-    \node[inner sep=0] at (C) {\includegraphics[width=90mm]{COVERIMG}};
+    \clip (C) circle (44mm);
+    \node[inner sep=0] at (C) {\includegraphics[width=88mm]{COVERIMG}};
   \end{scope}
-  \draw[gold,line width=1.2pt] (C) circle (45.6mm);
-  \draw[gold,line width=0.35pt] (C) circle (47.8mm);
-  \node[text=cream] at ([yshift=-196mm]T)
-    {\displayfont\fontsize{13}{13}\selectfont\addfontfeatures{LetterSpace=22}JAGANNATHA MISHRA DASA};
-  \node[text=goldlight] at ([yshift=-205mm]T)
-    {\scriptsize\addfontfeatures{LetterSpace=18}FIVE THOUSAND YEARS TO NOW};
-  \node[inner sep=0] at ([yshift=-218.5mm]T) {\includegraphics[width=30mm]{LODLIGHT}};
+  % author and publisher
+  \node[text=cream] at ([yshift=-203mm]T)
+    {\displayfont\fontsize{14}{14}\selectfont\addfontfeatures{LetterSpace=22}JAGANNATHA MISHRA DASA};
+  \node[inner sep=0] at ([yshift=-220mm]T) {\includegraphics[width=30mm]{LODLIGHT}};
 \end{tikzpicture}
 \clearpage
 
@@ -719,7 +724,11 @@ BACKCOVER = r"""
 \begin{tikzpicture}[remember picture,overlay]
   \coordinate (T) at (current page.north);
   \shade[inner color=coverbg2,outer color=coverbg] (current page.south west) rectangle (current page.north east);
-  \node[anchor=north,inner sep=0,text=cream] at ([yshift=-18mm]T) {\parbox{132mm}{%
+  \draw[gold,line width=0.9pt]
+    ([shift={(8mm,8mm)}]current page.south west) rectangle ([shift={(-8mm,-8mm)}]current page.north east);
+  \draw[gold,line width=0.3pt]
+    ([shift={(10.5mm,10.5mm)}]current page.south west) rectangle ([shift={(-10.5mm,-10.5mm)}]current page.north east);
+  \node[anchor=north,inner sep=0,text=cream] at ([yshift=-20mm]T) {\parbox{132mm}{%
     \setlength{\parindent}{0pt}\setlength{\parskip}{7pt}\fontsize{13.2}{17.6}\selectfont
     For five thousand years, one civilisation declined to separate science from consciousness.
     Its grammarians produced a complete generative description of a language some
@@ -733,7 +742,8 @@ BACKCOVER = r"""
     primary text quoted with its reference, or a documented linguistic record.
 
     This is an encyclopaedia for readers with no prior background.}};
-  \draw[cream!45!coverbg2,line width=0.4pt] ([shift={(-66mm,-129mm)}]T) -- ([shift={(66mm,-129mm)}]T);
+  \node[text=gold] at ([yshift=-129mm]T)
+    {\rule[0.55ex]{24mm}{0.5pt}\enspace$\blacklozenge$\enspace\rule[0.55ex]{24mm}{0.5pt}};
   \begin{scope}
     \clip ([shift={(-66mm,-137mm)}]T) rectangle ([shift={(-30mm,-173mm)}]T);
     \node[anchor=north west,inner sep=0] at ([shift={(-66mm,-137mm)}]T)
@@ -828,7 +838,7 @@ if __name__ == "__main__":
     print("entries:", sum(len(e) for _, e in data))
 
     cover = REPO / "assets" / "book" / "cover-wheel.jpg"
-    shutil.copy(cover, OUT / "cover-wheel.jpg")
+    shutil.copy(cover, OUT / "cover-wheel.jpg")  # the photograph as it is
     shutil.copy(REPO / "assets" / "book" / "author.jpg", OUT / "author.jpg")
 
     texsrc = build_tex(data)
@@ -856,7 +866,7 @@ if __name__ == "__main__":
         (OUT / "epub.css").write_text(EPUB_CSS, encoding="utf-8")
         cover_png = OUT / "cover.jpg"
         if (OUT / "vedic-world.pdf").exists():
-            subprocess.run(["pdftoppm", "-r", "160", "-f", "1", "-l", "1", "-jpeg", "-singlefile",
+            subprocess.run(["pdftoppm", "-r", "240", "-f", "1", "-l", "1", "-jpeg", "-jpegopt", "quality=90", "-singlefile",
                             "vedic-world.pdf", "cover"], cwd=OUT)
         make_logo()
         (OUT / "epub.md").write_text(epub_front_md() + epub_md(data) + epub_about_md(), encoding="utf-8")
