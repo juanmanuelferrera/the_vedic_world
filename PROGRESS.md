@@ -2,7 +2,7 @@
 *5,000 Years to Now*
 
 Estado: auditoría de producción planificada (bloques A–F); 176 artículos en vivo (nuevo: Caitanya Mahāprabhu en People); Journey rehecho; cubierta nueva del libro (rueda de Konark sin virado); libro 176 entradas / 358 pp desplegado.
-Siguiente: bloque B — libro en CI (fuentes en repo, job con caché, tamaños en thank-you automáticos).
+Siguiente: probar el workflow en la rama ci/book (sin deploy) y revisar el PDF que genera; luego push a main.
 
 ---
 
@@ -203,3 +203,14 @@ Prioridad del usuario: que el libro se rehaga solo al insertar artículos nuevos
 - Workflow: `npm test` antes del build. Tests 10/10.
 - Pendiente para C: `astro check` da 48 errores ya existentes (38 en scripts de map.astro, 6 en Base), los mismos antes y después.
 - Pendiente para D: Story dice «a door to 100 more etymologies»; /etymology tiene 15 raíces.
+
+### Bloque B (14-dic) — hecho en local, falta probarlo en CI
+- Fuentes en `assets/fonts/` (EB Garamond de TeX Live + Noto Serif Devanagari, ambas OFL, licencias incluidas).
+- `build_book.py`: fuentes del repo; sale con error si fallan xelatex o pandoc, o si un archivo pasa de 24 MiB;
+  `--install` escribe `public/downloads/book.json` (páginas, tamaños, entradas). Local: 1 min 19 s, 176 entradas, 358 pp.
+- PDF y EPUB fuera de git (.gitignore); los genera el workflow, con caché por hash de contenido, imágenes, script, assets y fuentes.
+- thank-you lee tamaños y páginas de book.json («19 MB · 358 illustrated pages»).
+- check-site exige PDF, EPUB y book.json (probado: falla sin book.json).
+- Ramas `ci/*`: todo el workflow sin deploy y con el libro como artefacto descargable.
+- Aviso: los 10 diagramas SVG piden Georgia/sans-serif; en Ubuntu salen en DejaVu. Comparar en el PDF de CI.
+- `public/downloads/vedic-world.md` (11-dic) sigue en git, desactualizado y sin enlaces: decidir si se borra.

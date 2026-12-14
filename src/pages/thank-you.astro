@@ -1,7 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
+import { readFileSync, existsSync } from 'node:fs';
+
+// Written by scripts/build_book.py --install, which runs before the site build in CI.
+const metaPath = 'public/downloads/book.json';
+const book = existsSync(metaPath) ? JSON.parse(readFileSync(metaPath, 'utf8')) : null;
+const mb = (bytes?: number) => (bytes ? `${Math.round(bytes / 1e6)} MB · ` : '');
 ---
-<Base title="Thank you — The Vedic World" description="Thank you for supporting The Vedic World.">
+<Base title="Thank you" description="Thank you for supporting The Vedic World.">
   <div class="ty-wrap shell">
     <h1 class="serif ty-title">Thank you.</h1>
     <p class="ty-text">Your support keeps this archive independent and ad-free. Here's your download.</p>
@@ -10,14 +16,14 @@ import Base from '../layouts/Base.astro';
         <span class="ty-dl-icon">↓</span>
         <span>
           <strong>PDF</strong>
-          <small>18 MB · 358 illustrated pages</small>
+          <small>{mb(book?.pdf_bytes)}{book ? `${book.pages} illustrated pages` : 'illustrated edition'}</small>
         </span>
       </a>
       <a href="/downloads/vedic-world.epub" class="ty-dl-btn" download>
         <span class="ty-dl-icon">↓</span>
         <span>
           <strong>epub</strong>
-          <small>16 MB · e-readers</small>
+          <small>{mb(book?.epub_bytes)}e-readers</small>
         </span>
       </a>
     </div>

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Checks the built site in dist/: every internal link must reach a page or file,
-// and a 404 page and a sitemap must exist. Run after `astro build`; exits 1 on failure.
+// and a 404 page, a sitemap and the book downloads (PDF, EPUB, book.json) must exist.
 // Usage: node scripts/check-site.mjs [distDir]
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
@@ -45,10 +45,15 @@ const problems = [];
 for (const [href, from] of broken) problems.push(`broken link ${href}  (in ${from.length} page(s), e.g. ${from[0]})`);
 if (!files.has('/404.html')) problems.push('missing /404.html');
 if (![...files].some(f => /^\/sitemap(-index)?\.xml$/.test(f))) problems.push('missing sitemap');
+// The book is built by scripts/build_book.py --install before the site build.
+for (const f of ['/downloads/vedic-world.pdf', '/downloads/vedic-world.epub', '/downloads/book.json']) {
+  if (!files.has(f)) problems.push(`missing ${f}`);
+  else if (f !== '/downloads/book.json' && statSync(join(dist, f)).size < 1e6) problems.push(`${f} is under 1 MB`);
+}
 
 if (problems.length) {
   console.error(problems.join('\n'));
   console.error(`\n${problems.length} problem(s) in ${dist}/`);
   process.exit(1);
 }
-console.log(`site check OK: ${files.size} files, no broken internal links, 404 and sitemap present`);
+console.log(`site check OK: ${files.size} files, no broken internal links; 404, sitemap and book present`);

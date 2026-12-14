@@ -1,12 +1,20 @@
 name: Deploy to Cloudflare Pages
 
+# Every push to main: tests, the book (PDF + EPUB) when its inputs changed,
+# the site, a check of the built site, then the deploy.
+# Branches named ci/* run everything except the deploy, to try changes safely.
 on:
   push:
-    branches: [main]
+    branches: [main, 'ci/**']
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       contents: read
       deployments: write
@@ -25,13 +33,65 @@ jobs:
       - name: Test
         run: npm test
 
+      # ── Book ──────────────────────────────────────────────────────────────
+      # The book is rebuilt only when something it is made from changes:
+      # articles, images, the build script, cover/author assets or fonts.
+      - name: Restore book from cache
+        id: book
+        uses: actions/cache/restore@v4
+        with:
+          path: public/downloads/
+          key: book-v1-${{ hashFiles('src/content/**', 'public/images/**', 'scripts/build_book.py', 'assets/book/**', 'assets/fonts/**') }}
+
+      - name: Install book toolchain (TeX Live, pandoc, rsvg, poppler)
+        if: steps.book.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q --no-install-recommends \
+            texlive-xetex texlive-latex-recommended texlive-latex-extra \
+            texlive-pictures texlive-fonts-recommended lmodern \
+            librsvg2-bin poppler-utils
+          wget -q https://github.com/jgm/pandoc/releases/download/3.9/pandoc-3.9-1-amd64.deb
+          sudo dpkg -i pandoc-3.9-1-amd64.deb
+
+      - uses: actions/setup-python@v5
+        if: steps.book.outputs.cache-hit != 'true'
+        with:
+          python-version: '3.12'
+
+      - name: Build book
+        if: steps.book.outputs.cache-hit != 'true'
+        run: |
+          pip install -q pyyaml pillow
+          python scripts/build_book.py --install
+
+      - name: Save book to cache
+        if: steps.book.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: public/downloads/
+          key: ${{ steps.book.outputs.cache-primary-key }}
+
+      - name: Upload book (for checking a ci/* run)
+        if: github.ref != 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: book
+          path: |
+            public/downloads/vedic-world.pdf
+            public/downloads/vedic-world.epub
+            public/downloads/book.json
+          retention-days: 3
+
+      # ── Site ──────────────────────────────────────────────────────────────
       - name: Build
         run: npm run build
 
-      - name: Check built site (links, 404, sitemap)
+      - name: Check built site (links, 404, sitemap, downloads)
         run: npm run check:site
 
       - name: Deploy to Cloudflare Pages
+        if: github.ref == 'refs/heads/main'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CF_API_TOKEN }}

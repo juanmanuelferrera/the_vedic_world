@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
 """The Vedic World — encyclopedia PDF (XeLaTeX) + EPUB builder.
 
-Needs: pandoc, xelatex (TeX Live), rsvg-convert, pdftoppm; Python: pyyaml, pillow.
+Needs: pandoc, xelatex (TeX Live), rsvg-convert, pdftoppm, pdfinfo; Python: pyyaml, pillow.
+Fonts come from assets/fonts/ (EB Garamond, Noto Serif Devanagari), so the book is the same on a Mac and in CI.
+Exits 1 if the PDF or EPUB fails, or if a file is too big for Cloudflare Pages (25 MiB).
 Usage: python3 scripts/build_book.py [--no-pdf] [--no-epub] [--install]
-Output goes to build/book/; --install copies the PDF and EPUB into public/downloads/.
+Output goes to build/book/; --install copies the PDF and EPUB into public/downloads/
+and writes public/downloads/book.json (pages, sizes, entries) for the download page.
 """
 
 import re, subprocess, sys, shutil, yaml
@@ -405,13 +408,13 @@ PREAMBLE = r"""
 %% Fonts ---------------------------------------------------------------------
 \usepackage{fontspec}
 \setmainfont{EBGaramond}[
-  Extension=.otf, UprightFont=*-Regular, ItalicFont=*-Italic,
+  Path=FONTDIR/, Extension=.otf, UprightFont=*-Regular, ItalicFont=*-Italic,
   BoldFont=*-SemiBold, BoldItalicFont=*-SemiBoldItalic,
   Numbers=OldStyle]
 \newfontfamily\displayfont{EBGaramond}[
-  Extension=.otf, UprightFont=*-Medium, ItalicFont=*-MediumItalic,
+  Path=FONTDIR/, Extension=.otf, UprightFont=*-Medium, ItalicFont=*-MediumItalic,
   BoldFont=*-SemiBold, Numbers=Lining]
-\newfontfamily\devafont{Devanagari MT}[Script=Devanagari, Scale=0.95]
+\newfontfamily\devafont{NotoSerifDevanagari}[Path=FONTDIR/, Extension=.ttf, UprightFont=*-Regular, BoldFont=*-Bold, Script=Devanagari, Scale=0.9]
 \newcommand{\tracked}[1]{{\addfontfeatures{LetterSpace=12}#1}}
 \usepackage{newunicodechar}
 \newunicodechar{ℵ}{\ensuremath{\aleph}}
@@ -842,6 +845,7 @@ if __name__ == "__main__":
     shutil.copy(REPO / "assets" / "book" / "author.jpg", OUT / "author.jpg")
 
     texsrc = build_tex(data)
+    texsrc = texsrc.replace("FONTDIR", str(REPO / "assets" / "fonts"))
     texsrc = texsrc.replace("COVERIMG", str(OUT / "cover-wheel.jpg"))
     texsrc = texsrc.replace("BUILDDATE", datetime.date.today().strftime("%B %Y"))
     texsrc = texsrc.replace("BUILDYEAR", str(datetime.date.today().year))
@@ -860,7 +864,7 @@ if __name__ == "__main__":
             print(f"xelatex pass {i+1}: rc={r.returncode}")
             if r.returncode != 0:
                 print(r.stdout[-3000:])
-                break
+                sys.exit("PDF failed: xelatex error (log above)")
 
     if "--no-epub" not in sys.argv:
         (OUT / "epub.css").write_text(EPUB_CSS, encoding="utf-8")
@@ -885,8 +889,22 @@ if __name__ == "__main__":
             args.insert(-2, f"--epub-cover-image={cover_png.name}")
         r = subprocess.run(args, cwd=OUT, capture_output=True, text=True)
         print("epub rc", r.returncode, r.stderr[-1500:])
+        if r.returncode != 0:
+            sys.exit("EPUB failed: pandoc error (above)")
 
     if "--install" in sys.argv:
-        for f in ("vedic-world.pdf", "vedic-world.epub"):
-            shutil.copy(OUT / f, REPO / "public" / "downloads" / f)
-        print("installed into public/downloads/")
+        import json
+        limit = 24 * 1024 * 1024  # Cloudflare Pages refuses files over 25 MiB
+        dl = REPO / "public" / "downloads"
+        dl.mkdir(parents=True, exist_ok=True)
+        meta = {"entries": sum(len(e) for _, e in data), "built": datetime.date.today().isoformat()}
+        for f, key in (("vedic-world.pdf", "pdf_bytes"), ("vedic-world.epub", "epub_bytes")):
+            size = (OUT / f).stat().st_size
+            if size > limit:
+                sys.exit(f"{f} is {size / 2**20:.1f} MiB: over the 24 MiB limit for Cloudflare Pages")
+            shutil.copy(OUT / f, dl / f)
+            meta[key] = size
+        info = subprocess.run(["pdfinfo", str(OUT / "vedic-world.pdf")], capture_output=True, text=True).stdout
+        meta["pages"] = int(re.search(r"^Pages:\s+(\d+)", info, re.M).group(1))
+        (dl / "book.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+        print("installed into public/downloads/:", meta)
