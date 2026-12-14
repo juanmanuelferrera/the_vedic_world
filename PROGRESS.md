@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: A y B en vivo; C (auditoría técnica + arreglos) hecho en local, pendiente de push; 176 artículos.
-Siguiente: push de C y comprobar Lighthouse en vivo; luego D (revisión de artículos con citas verbatim) en sesión nueva.
+Estado: A, B y C en vivo (14-dic); Lighthouse tras C: accesibilidad 96–100, SEO 100, escritorio 94–100, móvil 90–99; 176 artículos.
+Siguiente: D (revisión de los 176 artículos con citas verbatim y pies de foto) en sesión nueva.
 
 ---
 
@@ -220,7 +220,7 @@ Prioridad del usuario: que el libro se rehaga solo al insertar artículos nuevos
 - ✅ En vivo (run 49266695425, 14-dic): 404 real, sitemap, robots, PDF 18,5 MB y EPUB 17,2 MB servidos desde el build de CI,
   thank-you «18 MB · 358 illustrated pages», About 29 puntos / 176 artículos, botón ES oculto en diálogos. Comprobado con caché anulada.
 
-### Bloque C (14-dic) — hecho en local
+### Bloque C (14-dic) ✅ en vivo
 Medición sobre el sitio en vivo antes de arreglar:
 - Lighthouse, 9 páginas: escritorio perf 99–100, SEO 100, accesibilidad 91–96. Móvil: perf 71–100 (Kant 71, LCP 5,6 s; Yoga 81).
   Buenas prácticas 77 en todas, por el script antibots de Cloudflare (`/cdn-cgi/challenge-platform`): se quita en el panel de
@@ -244,3 +244,11 @@ Pendiente (no hecho):
 - 39 descripciones de más de 160 caracteres (Google las corta).
 - Las páginas ES de artículos no muestran la imagen principal.
 - Para D: el pie de foto de Yoga habla del sello de Paśupati y la foto es de gente haciendo yoga hoy; revisar pies de foto en todos.
+- ✅ En vivo (run 49276816039, 14-dic). Comprobado con caché anulada: /es/ da 301 a /es/explore/; Yoga con canonical,
+  hreflang en/es/x-default, og:image, JSON-LD y 1 h1; kant.jpg servido a 103 KB con fetchpriority=high; og-default.jpg 200;
+  vedic-world.md 404; --muted #8b7f6d.
+- Lighthouse en vivo después de C, las mismas 9 páginas (antes → después):
+  accesibilidad 91–96 → 100 en todas menos Explore (96, igual que antes) y /es/ (66 → 96); SEO 100 en todas (/es/ móvil 58 → 100);
+  Kant móvil 71 → 94 (LCP 5,6 → 1,9 s); buenas prácticas 77 → 78–79 (el resto es el script de Cloudflare).
+  Yoga móvil dio 75 en la tanda, pero en 3 pasadas más da 92 (TBT 260 ms, LCP 2,4 s): era ruido de la medición.
+- Pendiente para F: Explore tiene 6 fallos de contraste (color-contrast).

@@ -89,6 +89,6 @@ histórico o cultural. Si no existe ese ángulo → no incluir.
 - Layout y nav: `src/layouts/Base.astro`
 
 ## Current Work
-- Rama `main`: auditoría «lista para producción». A (404, sitemap, enlaces) y B (libro PDF/EPUB rehecho por el workflow) en vivo; C (accesibilidad, SEO, móvil, imágenes) commiteado en local, **sin push** (3 commits por delante de origin).
-- Siguiente: pedir permiso para push de C y pasar Lighthouse en vivo; después D (revisión de los 176 artículos con citas verbatim y pies de foto).
+- Rama `main`: auditoría «lista para producción». A, B y C en vivo (14-dic), con Lighthouse comprobado después de C.
+- Siguiente: D (revisión de los 176 artículos con citas verbatim y pies de foto), en sesión nueva.
 - Detalle: `PROGRESS.md`, sección «Lista para producción».
