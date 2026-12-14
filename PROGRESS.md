@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: auditoría de producción planificada (bloques A–F); 176 artículos en vivo (nuevo: Caitanya Mahāprabhu en People); Journey rehecho; cubierta nueva del libro (rueda de Konark sin virado); libro 176 entradas / 358 pp desplegado.
-Siguiente: push a main (pedir permiso); luego bloques C–F en sesión nueva.
+Estado: bloques A (404, sitemap, enlaces, cifras) y B (libro PDF/EPUB rehecho por el workflow) en vivo; 176 artículos.
+Siguiente: sesión nueva → bloque C (móvil, rendimiento, accesibilidad, SEO, navegadores), luego D (artículos con citas verbatim). Pendiente de decidir: borrar rama ci/book y public/downloads/vedic-world.md.
 
 ---
 
@@ -217,3 +217,5 @@ Prioridad del usuario: que el libro se rehaga solo al insertar artículos nuevos
 - ✅ Probado en CI (rama ci/book, run 49264058735): toolchain 57 s, libro 45 s, 176 entradas, 358 pp, check OK, deploy omitido.
   PDF de CI frente al local: solo 8 páginas difieren (los diagramas, en DejaVu); el devanāgarī sale bien en Noto.
 - Pendiente para F (ya existía): en «Sources» del libro, las URL largas se salen del margen derecho (p. ej. p. 123, Svastika).
+- ✅ En vivo (run 49266695425, 14-dic): 404 real, sitemap, robots, PDF 18,5 MB y EPUB 17,2 MB servidos desde el build de CI,
+  thank-you «18 MB · 358 illustrated pages», About 29 puntos / 176 artículos, botón ES oculto en diálogos. Comprobado con caché anulada.
