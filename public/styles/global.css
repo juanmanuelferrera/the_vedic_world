@@ -205,6 +205,9 @@ a { color: var(--accent); text-decoration: none; }
 
 .site-footer a { color: var(--muted); text-decoration: none; }
 .site-footer a:hover { color: var(--ink); }
+.site-footer .footer-publisher { display: inline-flex; align-items: center; gap: 0.6rem; }
+.site-footer .footer-publisher img { height: 20px; width: auto; opacity: 0.85; transition: opacity 0.2s; }
+.site-footer .footer-publisher:hover img { opacity: 1; }
 
 /* ── Buttons ────────────────────────────────────────────────────────────── */
 
