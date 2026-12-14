@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: Journey rehecho — grafo con todas las relaciones (+ retroenlaces y key_figures por nombre), 0 aislados, 36/36 diálogos con puente védico; sin push.
-Siguiente: push (pendiente de OK); revisar la tabla de puentes de los diálogos; reconstruir el libro si se quiere reflejar las conexiones nuevas.
+Estado: 176 artículos en vivo (nuevo: Caitanya Mahāprabhu en People); Journey rehecho; cubierta nueva del libro (rueda de Konark sin virado); libro 176 entradas / 358 pp desplegado.
+Siguiente: nada pendiente; opcional: revisar la tabla de puentes de los diálogos (D del Journey).
 
 ---
 
