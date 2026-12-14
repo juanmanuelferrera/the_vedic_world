@@ -5,7 +5,7 @@ dates: "1875–1961 CE"
 tradition: Analytical Psychology
 central_question: Does the collective unconscious contain universal patterns that express humanity's deepest spiritual needs?
 vedic_concept: The archetypes, the universal symbols, and the actual structure of the cosmos they point toward
-connections: [freud, schopenhauer, cosmology, devas]
+connections: [freud, schopenhauer, cosmology, devas, consciousness]
 tagline: The archetypes of the unconscious — Jung found the maps and the Vedas show what they're maps of
 image: /images/topics/jung.jpg
 image_position: center top

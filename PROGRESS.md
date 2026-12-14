@@ -2,7 +2,7 @@
 *5,000 Years to Now*
 
 Estado: 176 artículos en vivo (nuevo: Caitanya Mahāprabhu en People); Journey rehecho; cubierta nueva del libro (rueda de Konark sin virado); libro 176 entradas / 358 pp desplegado.
-Siguiente: nada pendiente; opcional: revisar la tabla de puentes de los diálogos (D del Journey).
+Siguiente: nada pendiente.
 
 ---
 
@@ -159,3 +159,9 @@ Ahora (`src/lib/topic-graph.ts`, `/journey-graph.json`, `public/js/journey.js`):
 1440 enlaces, 722 entre secciones, 0 aislados, 0 callejones, 0 inalcanzables; salto de emergencia = tema más ligado a lo ya leído; caché por build.
 Datos: 4 ids rotos + autoenlace + ids rotos en people/places (parampara, philosophy, vedic-astronomy…); 10 aislados conectados; Āyurveda; entradas a los 6 nuevos;
 diálogos puenteados según `vedic_concept`. Tests: `node --test tests/*.test.js` (10/10). Verificado en Chrome headless (EN, ES, diálogo).
+
+### Puentes de los diálogos revisados (14-dic-2026)
+Tabla de los 36 diálogos: concepto védico → puentes; los 20 ids de destino existen y encajan. Añadidos 12 enlaces a artículos que ya nombran al filósofo en su texto:
+leibniz → binary-numbers, kerala-school · pascal → chandas · schopenhauer → max-muller, concord-emerson · william-james → chicago-vivekananda, yoga-sutras ·
+aristotle → logic, natyasastra · jung → consciousness · nietzsche, freud → frankfurt-schopenhauer. Descartados: menciones de pasada, falsos positivos (R. E. Hume, UC Berkeley).
+Verificado: tests 10/10, build 442 páginas, grafo 176 nodos, 738 enlaces únicos (379 entre secciones), 0 aislados, 0 inalcanzables; los 12 presentes en ambos sentidos.

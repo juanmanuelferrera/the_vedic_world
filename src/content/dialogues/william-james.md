@@ -5,7 +5,7 @@ dates: "1842–1910 CE"
 tradition: American Pragmatism / Psychology
 central_question: Are religious experiences genuine contacts with a wider reality, and should beliefs be judged by their practical consequences?
 vedic_concept: The Varieties of Spiritual Experience and the pragmatic test of spiritual practice
-connections: [dewey, bergson, yoga, consciousness]
+connections: [dewey, bergson, yoga, consciousness, chicago-vivekananda, yoga-sutras]
 tagline: The varieties of religious experience — the psychologist who took mysticism seriously
 image: /images/topics/william-james.jpg
 image_position: center top

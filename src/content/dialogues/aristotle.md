@@ -5,7 +5,7 @@ dates: "384–322 BCE"
 tradition: Greek Philosophy
 central_question: What is the nature of substance, causation, and the unmoved mover behind all motion?
 vedic_concept: The Brahman as the ultimate efficient and final cause
-connections: [plato, thomas-aquinas, vedanta]
+connections: [plato, thomas-aquinas, vedanta, logic, natyasastra]
 tagline: The unmoved mover and the ultimate cause — Aristotle's god at the edge of motion
 image: /images/topics/aristotle.jpg
 image_position: center top

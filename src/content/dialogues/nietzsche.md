@@ -5,7 +5,7 @@ dates: "1844–1900 CE"
 tradition: German Philosophy
 central_question: If God is dead and values have no transcendent grounding, can humanity create new values?
 vedic_concept: The misidentification of the material will as the self and the actual source of vitality
-connections: [schopenhauer, hegel, bhagavad-gita, consciousness]
+connections: [schopenhauer, hegel, bhagavad-gita, consciousness, frankfurt-schopenhauer]
 tagline: God is dead, long live the will to power — Nietzsche's revolt and the consciousness he was looking for
 image: /images/topics/nietzsche.jpg
 image_position: center top
