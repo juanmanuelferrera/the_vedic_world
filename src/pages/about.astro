@@ -1,5 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
+import { articleCount } from '../lib/counts';
+import { POINTS } from '../data/map-points';
+
+const articles = await articleCount();
 ---
 <Base title="About" description="About The Vedic World — a cultural publication on Vedic civilization as a system of knowledge.">
 
@@ -25,8 +29,8 @@ import Base from '../layouts/Base.astro';
     <p>The tone is journalistic. This publication reports what the civilization says about itself and what archaeology and linguistics confirm.</p>
 
     <h2>How to explore</h2>
-    <p><strong>The Map</strong> is the entry point — 17 cities and sites across the subcontinent, each with an editorial panel explaining what happened there and why it matters. Start there if you want geography as context.</p>
-    <p><strong>Explore</strong> is the library — 150+ articles across disciplines, people, places, and philosophical questions. Use the filters to browse by subject, or search by keyword. Articles you have read are marked; you can pick up where you left off.</p>
+    <p><strong>The Map</strong> is the entry point — {POINTS.length} cities and sites, from the epic capitals of the subcontinent to the places where the tradition reached the West, each with an editorial panel explaining what happened there and why it matters. Start there if you want geography as context.</p>
+    <p><strong>Explore</strong> is the library — {articles} articles across disciplines, people, places, and philosophical questions. Use the filters to browse by subject, or search by keyword. Articles you have read are marked; you can pick up where you left off.</p>
     <p><strong>Dialogues</strong> are the depth layer — structured questions that place Vedic philosophy in conversation with Western thought: Plato, Kant, Hume, Schopenhauer. No prior knowledge required.</p>
     <p>Each article stands alone. There is no required sequence — follow what interests you.</p>
 

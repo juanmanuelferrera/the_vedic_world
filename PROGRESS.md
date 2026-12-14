@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: 176 artículos en vivo (nuevo: Caitanya Mahāprabhu en People); Journey rehecho; cubierta nueva del libro (rueda de Konark sin virado); libro 176 entradas / 358 pp desplegado.
-Siguiente: nada pendiente.
+Estado: auditoría de producción planificada (bloques A–F); 176 artículos en vivo (nuevo: Caitanya Mahāprabhu en People); Journey rehecho; cubierta nueva del libro (rueda de Konark sin virado); libro 176 entradas / 358 pp desplegado.
+Siguiente: bloque B — libro en CI (fuentes en repo, job con caché, tamaños en thank-you automáticos).
 
 ---
 
@@ -165,3 +165,41 @@ Tabla de los 36 diálogos: concepto védico → puentes; los 20 ids de destino e
 leibniz → binary-numbers, kerala-school · pascal → chandas · schopenhauer → max-muller, concord-emerson · william-james → chicago-vivekananda, yoga-sutras ·
 aristotle → logic, natyasastra · jung → consciousness · nietzsche, freud → frankfurt-schopenhauer. Descartados: menciones de pasada, falsos positivos (R. E. Hume, UC Berkeley).
 Verificado: tests 10/10, build 442 páginas, grafo 176 nodos, 738 enlaces únicos (379 entre secciones), 0 aislados, 0 inalcanzables; los 12 presentes en ambos sentidos.
+
+## Lista para producción (plan, 14-dic-2026)
+
+Encargo: dejar la web lista para añadir artículos sin trabajo manual, con PDF y EPUB rehechos por el workflow,
+y auditar móvil, rendimiento, accesibilidad, sitemap, SEO, navegadores y artículos.
+
+Hallazgos de partida:
+- No hay 404: toda URL inexistente devuelve 200 con la portada (soft 404).
+- El botón ES lleva a rutas /es/… inexistentes en diálogos, filosofía, about, words, map, sonic, story, etymology (157 enlaces).
+- Enlace roto `samkhya-cosmology` en `src/pages/philosophy/[id].astro:20`.
+- About: «150+ articles» y «17 cities» escritos a mano.
+- No hay sitemap.
+- Libro: `scripts/build_book.py` solo corre en local (Mac). En CI faltan TeX Live, pandoc 3, rsvg y poppler,
+  y la fuente Devanagari MT (de macOS, sin licencia para redistribuir). Además, PDF y EPUB (18,8 y 17,2 MB)
+  se suben a git en cada reconstrucción (.git ya pesa 346 MB). Cloudflare Pages limita cada archivo a 25 MiB.
+- `public/downloads/vedic-world.md` lleva sin actualizarse desde el 11-dic y nada lo enlaza.
+
+Bloques:
+- A. Arreglos: 404, botón ES, enlace roto, cifras de About calculadas, sitemap.
+- B. Libro en CI: fuentes en el repo, job que reconstruye PDF y EPUB (caché por hash del contenido), aviso si un archivo pasa de 24 MB.
+- C. Auditoría técnica: Lighthouse móvil y escritorio (rendimiento, accesibilidad, SEO), metaetiquetas, Chrome, Firefox y WebKit.
+- D. Revisión de artículos: comprobaciones automáticas + revisión editorial por lotes (solo informe, sin tocar texto).
+- E. Guía «cómo añadir un artículo» (en README).
+- F. Arreglar lo que salga en C y D, tras aprobación.
+
+Decisiones (14-dic): Noto Serif Devanagari en local y en CI · PDF/EPUB fuera de git, generados en CI con caché por hash ·
+revisión de artículos con citas verbatim (varias sesiones) · A y B en esta sesión; C–F en sesiones nuevas.
+Prioridad del usuario: que el libro se rehaga solo al insertar artículos nuevos.
+
+### Bloque A ✅ (14-dic)
+- `scripts/check-site.mjs` (`npm run check:site`), paso del workflow tras el build: falla con enlaces internos rotos, sin 404 o sin sitemap.
+  Sobre el build anterior: 160 problemas (158 enlaces, 404, sitemap). Ahora: OK, 664 archivos.
+- 404.astro · botón ES solo donde hay versión española (/, explore, discipline, person, place) · `samkhya-cosmology` quitado.
+- Puntos del mapa en `src/data/map-points.ts`; About y Story cuentan solos (29 puntos, no 17) · artículos: `src/lib/counts.ts` (176).
+- Sitemap (@astrojs/sitemap, 441 URLs, sin thank-you ni 404) + robots.txt.
+- Workflow: `npm test` antes del build. Tests 10/10.
+- Pendiente para C: `astro check` da 48 errores ya existentes (38 en scripts de map.astro, 6 en Base), los mismos antes y después.
+- Pendiente para D: Story dice «a door to 100 more etymologies»; /etymology tiene 15 raíces.

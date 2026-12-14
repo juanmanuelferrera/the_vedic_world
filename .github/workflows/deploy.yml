@@ -22,8 +22,14 @@ jobs:
       - name: Install dependencies
         run: npm install
 
+      - name: Test
+        run: npm test
+
       - name: Build
         run: npm run build
+
+      - name: Check built site (links, 404, sitemap)
+        run: npm run check:site
 
       - name: Deploy to Cloudflare Pages
         uses: cloudflare/wrangler-action@v3

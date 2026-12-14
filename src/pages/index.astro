@@ -1,12 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import { getCollection } from 'astro:content';
+import { articleCount } from '../lib/counts';
 
-// Published articles (drafts excluded), counted at build time
-const published = async (c: 'places' | 'disciplines' | 'people' | 'dialogues') =>
-  (await getCollection(c)).filter(e => !e.data.draft).length;
-const topicCount = (await published('places')) + (await published('disciplines'))
-  + (await published('people')) + (await published('dialogues'));
+const topicCount = await articleCount();
 ---
 <Base title="Home">
 

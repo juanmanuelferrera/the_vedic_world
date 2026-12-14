@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { POINTS } from '../data/map-points';
 ---
 <Base
   title="The Story"
@@ -318,7 +319,7 @@ import Base from '../layouts/Base.astro';
         is still here.
       </p>
       <p class="bridge-turn">
-        The map has 17 points. Each one has more to say.
+        The map has {POINTS.length} points. Each one has more to say.
         The words page has a door to 100 more etymologies.
         The oral tradition is still being transmitted, right now,
         in the same language it was composed in.

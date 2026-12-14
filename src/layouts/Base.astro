@@ -20,8 +20,10 @@ const nav = [
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
 
+// Only these sections have a Spanish version (src/pages/es/); elsewhere the switch is hidden.
+const HAS_ES = /^\/(explore|discipline|person|place)(\/|$)|^\/$/;
 const switchUrl = lang === 'en'
-  ? `/es${path}`
+  ? (HAS_ES.test(path) ? `/es${path}` : null)
   : (path.replace(/^\/es/, '') || '/');
 const switchLabel = t(lang, 'lang.switch');
 ---
@@ -67,7 +69,7 @@ const switchLabel = t(lang, 'lang.switch');
             <span class="nav-dot" aria-hidden="true"></span>
           </a>
         ))}
-        <a href={switchUrl} class="lang-switch" aria-label={`Switch to ${switchLabel}`}>{switchLabel}</a>
+        {switchUrl && <a href={switchUrl} class="lang-switch" aria-label={`Switch to ${switchLabel}`}>{switchLabel}</a>}
       </nav>
     </div>
   </header>

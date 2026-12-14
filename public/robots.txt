@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /thank-you/
+
+Sitemap: https://vedicworld.vedabase.cc/sitemap-index.xml
