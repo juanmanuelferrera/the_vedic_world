@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: A, B y C en vivo (14-dic); Lighthouse tras C: accesibilidad 96–100, SEO 100, escritorio 94–100, móvil 90–99; 176 artículos.
-Siguiente: D (revisión de los 176 artículos con citas verbatim y pies de foto) en sesión nueva.
+Estado: A, B y C en vivo (14-dic); D parte 1 (citas automáticas) hecha; Lighthouse tras C: accesibilidad 96–100, SEO 100, escritorio 94–100, móvil 90–99; 176 artículos.
+Siguiente: D, parte 2 — decidir dónde guardar el informe de citas y el script; luego revisión manual de las 99 citas con fuente fuera del corpus o sin atribución, y de los pies de foto.
 
 ---
 
@@ -252,3 +252,18 @@ Pendiente (no hecho):
   Kant móvil 71 → 94 (LCP 5,6 → 1,9 s); buenas prácticas 77 → 78–79 (el resto es el script de Cloudflare).
   Yoga móvil dio 75 en la tanda, pero en 3 pasadas más da 92 (TBT 260 ms, LCP 2,4 s): era ruido de la medición.
 - Pendiente para F: Explore tiene 6 fallos de contraste (color-contrast).
+
+### Bloque D (14-dic) — parte 1: comprobación automática de citas
+- Script `check_quotes.py`: cada cita en bloque (`>`) de los 176 artículos se compara con `~/git_projects/vedabase-original`
+  (BG, SB, CC, Kṛṣṇa Book; caché JSONL de 20 401 archivos, porque el disco tarda 10 min en leerlos). Normaliza diacríticos
+  (ṃ→ṁ), puntuación y Markdown; trocea cada cita por líneas, cursivas, « / » y elipsis.
+- 206 citas: OK 77 · PARTIAL 14 · NOT_FOUND 14 · NO_FILE 2 · EXTERNAL 31 · fuera del corpus 12 · sin atribución 56
+  (24 de ellas localizadas en el corpus).
+- Hallazgos graves: logic.md:67 y panini.md:39 citan como CC Ādi 16.31–32 un texto que no está en ningún libro del corpus;
+  SB 10.50.50 (vastu-city-planning) y SB 11.3.21 (education) no existen en la primera edición; referencias cambiadas:
+  consciousness.md:51 (BG 2.20 → es 2.23), karma.md:48 (BG 4.17 → es 4.16). Los diálogos traducen el sánscrito con paráfrasis
+  propias (aristotle, jung, plato, socrates, sartre…), no con la traducción de la primera edición.
+- Prabhupāda aparece por nombre en 7 artículos, siempre como figura histórica (permitido). Ningún «PIE».
+- Pies de foto: 138 de 176 artículos sin `image_caption` (diálogos 36/36, disciplinas 53/70, personas 17/30, lugares 32/40).
+- Informe y script en el scratchpad de la sesión (se pierde al reiniciar): pendiente de decidir si van al repo.
+- Límite: la Īśopaniṣad y las demás Upaniṣads no están en el caché; «OK» de una cita sin atribución solo dice que el texto existe en el corpus.
