@@ -1,5 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+
+// Published articles (drafts excluded), counted at build time
+const published = async (c: 'places' | 'disciplines' | 'people' | 'dialogues') =>
+  (await getCollection(c)).filter(e => !e.data.draft).length;
+const topicCount = (await published('places')) + (await published('disciplines'))
+  + (await published('people')) + (await published('dialogues'));
 ---
 <Base title="Home">
 
@@ -36,7 +43,7 @@ import Base from '../layouts/Base.astro';
 
         <!-- CTA buttons -->
         <div class="hero-cta-row">
-          <a href="/explore" class="cta-primary">Explore 149 topics →</a>
+          <a href="/explore" class="cta-primary">Explore {topicCount} topics →</a>
           <a href="/map" class="cta-secondary">◎ The Map</a>
         </div>
 

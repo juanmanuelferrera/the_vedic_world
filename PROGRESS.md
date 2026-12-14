@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: Audit de imágenes completado + 9 artículos nuevos publicados (commit 9defb3e). Site en vivo en vedicworld.vedabase.cc.
-Siguiente: Sesión nueva — revisar site en vivo, decidir próximas disciplinas o ampliar secciones existentes.
+Estado: 6 artículos nuevos publicados en local (svastika, haveli-sangit, om, namaste, panchanga, tulasi), libro 175 entradas / 352 pp con logo real de Light of Dharma; contador de portada dinámico.
+Siguiente: push (pendiente de OK); decidir logo en el footer de la web.
 
 ---
 
@@ -132,3 +132,22 @@ Propuesto en sesión 2026-12-09. Tres componentes:
 - 2026-12-12: Audit de imágenes portrait→landscape completado. 66 iniciales → 32 restantes (todos con image_position: center top). ~34 reemplazadas.
 - 2026-12-12: Artículo kavya.md creado (kāvya, rasa, alaṃkāra, dhvani, Kālidāsa). Img: manuscrito hoja de palma Abhijñānaśākuntalam Nepal s.XII (1280×372).
 - 2026-12-12: 8 artículos de personas añadidos: adi-shankara, abhinavagupta, agastya, rupa-gosvami, yogananda, sankaradeva, tyagaraja, bhaktisiddhanta. Todos con foto landscape.
+
+
+---
+
+## Bloque 2026-12-14 — 6 artículos a partir de *Why Do We…?* (H. Shah)
+
+El libro (Pushṭi-mārga, iVaishnav, ©) NO se usa como fuente: solo como lista de temas.
+Cada artículo se documenta con fuentes independientes (arqueología, texto primario verbatim, registro lingüístico).
+
+| id | tema | estado |
+|----|------|--------|
+| svastika | símbolo, etimología, Indo, viaje a Occidente | publicado (revisado: citas verbatim comprobadas en escaneos) |
+| haveli-sangit | música dhrupad de templo, rāga por hora y estación | publicado (revisado: citas verbatim comprobadas en escaneos) |
+| om | praṇava, Māṇḍūkya Upaniṣad | publicado (revisado: citas verbatim comprobadas en escaneos) |
+| namaste | namaḥ te, añjali | publicado (revisado: citas verbatim comprobadas en escaneos) |
+| panchanga | calendario lunisolar, tithi, ekādaśī | publicado (revisado: citas verbatim comprobadas en escaneos) |
+| tulasi | Ocimum tenuiflorum, botánica y Āyurveda | publicado (revisado: citas verbatim comprobadas en escaneos) |
+
+Revisión: citas comprobadas contra Griffith (Wikisource), Hume y Telang (archive.org), Burgess y Kuppanna Sastry (archive.org), Bhishagratna (wisdomlib). Quitado lo no verificable (fecha MW 1948, Wu Zetian, cita Jamison-Brereton de 2ª mano).

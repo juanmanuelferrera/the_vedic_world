@@ -413,9 +413,6 @@ PREAMBLE = r"""
   BoldFont=*-SemiBold, Numbers=Lining]
 \newfontfamily\devafont{Devanagari MT}[Script=Devanagari, Scale=0.95]
 \newcommand{\tracked}[1]{{\addfontfeatures{LetterSpace=12}#1}}
-\newfontfamily\lodfont{Avenir Next}
-\newcommand{\lodmark}[1]{{\lodfont\fontsize{#1}{#1}\selectfont\bfseries light\hspace{0.04em}{\mdseries\itshape\scalebox{0.82}{of}}\hspace{0.04em}dharma}}
-\newcommand{\lodpub}[1]{{\lodfont\fontsize{#1}{#1}\selectfont\addfontfeatures{LetterSpace=30}PUBLISHING}}
 \usepackage{newunicodechar}
 \newunicodechar{ℵ}{\ensuremath{\aleph}}
 \newunicodechar{─}{—}
@@ -598,8 +595,7 @@ PREAMBLE = r"""
     {\displayfont\fontsize{13}{13}\selectfont\addfontfeatures{LetterSpace=22}JAGANNATHA MISHRA DASA};
   \node[text=goldlight] at ([yshift=-205mm]T)
     {\scriptsize\addfontfeatures{LetterSpace=18}FIVE THOUSAND YEARS TO NOW};
-  \node[text=cream,inner sep=0] at ([yshift=-217mm]T) {\lodmark{10}};
-  \node[text=goldlight,inner sep=0] at ([yshift=-221.5mm]T) {\lodpub{3.6}};
+  \node[inner sep=0] at ([yshift=-218.5mm]T) {\includegraphics[width=30mm]{LODLIGHT}};
 \end{tikzpicture}
 \clearpage
 
@@ -619,8 +615,7 @@ PREAMBLE = r"""
 {\large\addfontfeatures{LetterSpace=14}JAGANNATHA MISHRA DASA}\par
 \vfill
 {\small\color{muted}Disciplines \,·\, Sacred Geography \,·\, Scholars \,·\, Dialogues}\par\vspace{9mm}
-{\color{vedic}\lodmark{11}}\par\vspace{1.2mm}
-{\color{muted}\lodpub{4}}\par\vspace{10mm}
+\includegraphics[width=34mm]{LODDARK}\par\vspace{10mm}
 \end{center}
 \clearpage
 
@@ -684,27 +679,13 @@ ABOUT_AUTHOR = r"""
 \begin{minipage}{112mm}\setlength{\parindent}{0pt}\fontsize{11.5}{16}\selectfont
 AUTHORBIO\end{minipage}\par
 \vfill
-{\color{vedic}\lodmark{14}}\par\vspace{1.4mm}
-{\color{muted}\lodpub{4.6}}\par\vspace{3mm}
+\includegraphics[width=42mm]{LODDARK}\par\vspace{3mm}
 {\footnotesize\color{muted}www.lightofdharma.com}\par\vspace{8mm}
 \end{center}
 """
 
-LOGO_TEX = r"""\documentclass[border=2pt]{standalone}
-\usepackage{fontspec,graphicx,xcolor}
-\definecolor{vedic}{HTML}{7A2E12}
-\newfontfamily\lodfont{Avenir Next}
-\begin{document}\color{vedic}\begin{tabular}{@{}c@{}}
-{\lodfont\fontsize{40}{40}\selectfont\bfseries light\hspace{0.04em}{\mdseries\itshape\scalebox{0.82}{of}}\hspace{0.04em}dharma}\\[2pt]
-{\lodfont\fontsize{15}{15}\selectfont\addfontfeatures{LetterSpace=30}\color{black!55}PUBLISHING}
-\end{tabular}\end{document}
-"""
-
-
 def make_logo():
-    (OUT / "lodlogo.tex").write_text(LOGO_TEX, encoding="utf-8")
-    subprocess.run(["xelatex", "-interaction=nonstopmode", "lodlogo.tex"], cwd=OUT, capture_output=True)
-    subprocess.run(["pdftoppm", "-r", "150", "-png", "-singlefile", "lodlogo.pdf", "lodlogo"], cwd=OUT)
+    shutil.copy(REPO / "assets" / "book" / "lod-logo-dark.png", OUT / "lodlogo.png")
     return "lodlogo.png"
 
 
@@ -746,7 +727,7 @@ BACKCOVER = r"""
     and the mind as a single field. Its astronomers, architects and musicians worked
     from the same picture of an ordered universe.
 
-    \textit{The Vedic World} gathers 169 illustrated entries --- disciplines of knowledge,
+    \textit{The Vedic World} gathers NENTRIES illustrated entries --- disciplines of knowledge,
     sacred geography, scholars and teachers, and the tradition's long dialogue with the
     West --- into a single reference. Each entry rests on an archaeological finding, a
     primary text quoted with its reference, or a documented linguistic record.
@@ -761,8 +742,7 @@ BACKCOVER = r"""
   \node[anchor=north west,inner sep=0,text=cream] at ([shift={(-25mm,-136.2mm)}]T) {\parbox{91mm}{%
     \setlength{\parindent}{0pt}\fontsize{11.4}{15.2}\selectfont
     AUTHORBIO}};
-  \node[anchor=south west,inner sep=0,text=white] at ([shift={(19mm,24mm)}]current page.south west) {\lodmark{19}};
-  \node[anchor=south west,inner sep=0,text=cream] at ([shift={(19.4mm,19.6mm)}]current page.south west) {\lodpub{4.6}};
+  \node[anchor=south west,inner sep=0] at ([shift={(19mm,19.5mm)}]current page.south west) {\includegraphics[width=52mm]{LODLIGHT}};
   \node[anchor=south west,inner sep=0,text=cream] at ([shift={(19mm,11mm)}]current page.south west)
     {\fontsize{11.5}{12}\selectfont www.lightofdharma.com};
   \node[anchor=south east,inner sep=0,text=cream!70!coverbg2] at ([shift={(-19mm,11mm)}]current page.south east)
@@ -855,7 +835,10 @@ if __name__ == "__main__":
     texsrc = texsrc.replace("COVERIMG", str(OUT / "cover-wheel.jpg"))
     texsrc = texsrc.replace("BUILDDATE", datetime.date.today().strftime("%B %Y"))
     texsrc = texsrc.replace("BUILDYEAR", str(datetime.date.today().year))
+    texsrc = texsrc.replace("NENTRIES", str(sum(len(e) for _, e in data)))
     texsrc = texsrc.replace("AUTHORIMG", str(OUT / "author.jpg"))
+    texsrc = texsrc.replace("LODLIGHT", str(REPO / "assets" / "book" / "lod-logo-light.png"))
+    texsrc = texsrc.replace("LODDARK", str(REPO / "assets" / "book" / "lod-logo-dark.png"))
     texsrc = texsrc.replace("AUTHORBIO", AUTHOR_BIO.replace("The Vedic World", r"\textit{The Vedic World}"))
     (OUT / "vedic-world.tex").write_text(texsrc, encoding="utf-8")
     print("tex written")
