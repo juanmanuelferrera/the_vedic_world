@@ -2,7 +2,7 @@
 *5,000 Years to Now*
 
 Estado: auditoría de producción planificada (bloques A–F); 176 artículos en vivo (nuevo: Caitanya Mahāprabhu en People); Journey rehecho; cubierta nueva del libro (rueda de Konark sin virado); libro 176 entradas / 358 pp desplegado.
-Siguiente: probar el workflow en la rama ci/book (sin deploy) y revisar el PDF que genera; luego push a main.
+Siguiente: push a main (pedir permiso); luego bloques C–F en sesión nueva.
 
 ---
 
@@ -214,3 +214,6 @@ Prioridad del usuario: que el libro se rehaga solo al insertar artículos nuevos
 - Ramas `ci/*`: todo el workflow sin deploy y con el libro como artefacto descargable.
 - Aviso: los 10 diagramas SVG piden Georgia/sans-serif; en Ubuntu salen en DejaVu. Comparar en el PDF de CI.
 - `public/downloads/vedic-world.md` (11-dic) sigue en git, desactualizado y sin enlaces: decidir si se borra.
+- ✅ Probado en CI (rama ci/book, run 49264058735): toolchain 57 s, libro 45 s, 176 entradas, 358 pp, check OK, deploy omitido.
+  PDF de CI frente al local: solo 8 páginas difieren (los diagramas, en DejaVu); el devanāgarī sale bien en Noto.
+- Pendiente para F (ya existía): en «Sources» del libro, las URL largas se salen del margen derecho (p. ej. p. 123, Svastika).
