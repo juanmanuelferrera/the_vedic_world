@@ -68,8 +68,8 @@ Swami Vivekananda's lectures at the Parliament of World's Religions (Chicago, 18
 
 ### In the texts
 
-> *brahma-bhūtaḥ prasannātmā na śocati na kāṅkṣati samaḥ sarveṣu bhūteṣu mad-bhaktiṃ labhate parām*
-> "One who is thus transcendentally situated at once realizes the Supreme Brahman and becomes fully joyful. He never laments or desires to have anything. He is equally disposed toward every living entity. In this state he attains pure devotional service."
+> *brahma-bhūtaḥ prasannātmā na śocati na kāṅkṣati samaḥ sarveṣu bhūteṣu mad-bhaktiṁ labhate parām*
+> "One who is thus transcendentally situated at once realizes the Supreme Brahman. He never laments nor desires to have anything; he is equally disposed to every living entity. In that state he attains pure devotional service unto Me."
 — BG 18.54
 
 > *eṣā brāhmī sthitiḥ pārtha naināṃ prāpya vimuhyati sthitvāsyām anta-kāle 'pi brahma-nirvāṇam ṛcchati*

@@ -24,9 +24,11 @@ Hegel's intuition that reality has a direction and purpose — that history is n
 
 The *Śrīmad-Bhāgavatam* (3.26.17) describes time as a form of the absolute:
 
-> *kāla ātmā-vibhūtiḥ*
+> *prakṛter guṇa-sāmyasya nirviśeṣasya mānavi ceṣṭā yataḥ sa bhagavān kāla ity upalakṣitaḥ*
 >
-> *Time is the self-manifestation of the Supreme.*
+> *My dear mother, O daughter of Svāyambhuva Manu, the time factor, as I have explained, is the Supreme Personality of Godhead, from whom the creation begins as a result of the agitation of the neutral, unmanifested nature.*
+>
+> — Śrīmad-Bhāgavatam 3.26.17
 
 Both Hegel and the Vedas hold that the movement of time serves a cosmic purpose. Where they diverge is crucial.
 
@@ -36,9 +38,9 @@ For Hegel, the absolute *becomes* what it is through the historical process. Spi
 
 The Vedic tradition holds the reverse: the absolute (*Bhagavān*) is eternally complete, fully self-conscious, never in need of completion through history. What history expresses is not the absolute's self-realization but the opportunity for individual souls to realize their own nature. The absolute is not becoming; it is — and from that fullness, it allows the drama of history to unfold.
 
-> *pūrṇam adaḥ pūrṇam idaṁ pūrṇāt pūrṇam udacyate pūrṇasya pūrṇam ādāya pūrṇam evāvaśiṣyate*
+> *oṁ pūrṇam adaḥ pūrṇam idaṁ pūrṇāt pūrṇam udacyate pūrṇasya pūrṇam ādāya pūrṇam evāvaśiṣyate*
 >
-> *The Personality of Godhead is perfect and complete. Because He is completely perfect, all emanations from Him, such as this phenomenal world, are perfectly equipped. Whatever is produced of the complete whole is also complete in itself. Because He is the complete whole, even though so many complete units emanate from Him, He remains the complete balance.*
+> *The Personality of Godhead is perfect and complete. And because He is completely perfect, all emanations from Him, such as this phenomenal world, are perfectly equipped as a complete whole. Whatever is produced of the Complete Whole is also complete by itself. And because He is the Complete Whole, even though so many complete units emanate from Him, He remains the complete balance.*
 >
 > — Īśopaniṣad, Invocation
 

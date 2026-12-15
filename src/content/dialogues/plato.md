@@ -26,7 +26,7 @@ The *Māṇḍūkya Upaniṣad* and the *Bhagavad-gītā* both establish that wh
 
 > *avyaktādīni bhūtāni vyakta-madhyāni bhārata avyakta-nidhanāny eva tatra kā paridevanā*
 >
-> *All created beings are unmanifest in their beginnings, manifest in their interim state, and unmanifest again when they are annihilated. So what need is there for lamentation?*
+> *All created beings are unmanifest in their beginning, manifest in their interim state, and unmanifest again when they are annihilated. So what need is there for lamentation?*
 >
 > — Bhagavad-gītā 2.28
 

@@ -12,7 +12,7 @@ works:
   - "~475,000 kīrtanas (c. 1,000 survive)"
   - "Mayamalavagowla graded system"
 vedabase_refs: []
-tagline: "He gave away a merchant's fortune, sat by a river in Hampi, and reorganized the grammar of an entire musical tradition — which every Carnatic musician still learns first."
+tagline: "He gave away a merchant's fortune in Hampi and reorganized Carnatic music's teaching grammar — still the first lessons every student learns."
 image: "/images/topics/purandara-dasa.jpg"
 draft: false
 ---

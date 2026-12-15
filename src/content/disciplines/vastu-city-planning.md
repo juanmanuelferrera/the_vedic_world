@@ -9,7 +9,7 @@ key_figures: []
 world_first: "First planned cities with grid layout, standardized weights and measures, and sanitation systems (Indus Valley, c. 2600 BCE)"
 connections: [architecture, cosmology, mathematics]
 vedabase_refs: ["SB 1.11.12", "SB 10.50.50"]
-tagline: "Mohenjo-daro in 2600 BCE: grid streets, standardized bricks, covered sewers, and house toilets — the earliest documented urban sanitation system in the archaeological record."
+tagline: "Mohenjo-daro, c. 2600 BCE: grid streets, standardized bricks, covered sewers, and house toilets — the oldest known urban sanitation system."
 image: /images/topics/vastu-city-planning.jpg
 draft: false
 ---
@@ -105,7 +105,7 @@ The four cardinal corners encode practical knowledge about the Indian subcontine
 
 - **Mohenjo-daro** (c. 2600–1900 BCE): population estimated 20,000–40,000; streets laid on a north-south/east-west grid; covered sewers running under every street; individual house toilets connecting to civic drains; Great Bath (11.9 × 7 m, 2.4 m deep) using kiln-fired bricks sealed with bitumen. No comparable sanitation infrastructure existed in Europe until Rome's *cloaca maxima* (c. 600 BCE).
 - **Standardized bricks**: Indus Valley sites from Sindh to Gujarat all used bricks in a 1:2:4 ratio (height:width:length). This standardization across a 1 million km² area implies centralized planning or strong cultural consensus.
-- **Dvārakā** (described in the *Bhāgavatam*): SB 1.11.12 describes the city as having streets marked off and arranged with great care; the description includes gardens, watercourses, and spaces allocated for different activities. SB 10.50.50 describes 900,000 palatial houses.
+- **Dvārakā** (described in the *Bhāgavatam* and *Kṛṣṇa Book*): SB 1.11.12–14 describes the city's orchards, gardens, reservoirs, highways, and cleansed public spaces. *Kṛṣṇa Book*, Chapter 68 describes 900,000 palatial houses of marble.
 - **Angkor Wat** (12th century CE): the entire capital city of Angkor (c. 1,000 km² at its peak) was planned on the same *vāstu-puruṣa maṇḍala* grid that underlies Hindu temple architecture. The hydraulic system (reservoirs, canals) sustained a population of 750,000–1,000,000 — the largest pre-industrial city in the world.
 - **Jaipur** (1727 CE): the city of Jaipur (Rajasthan) was planned by Vidyādhar Bhattācārya following Vāstu Śāstra principles — a grid of nine blocks based on the *nava-grahas* (nine planets). It is the clearest historical example of Vāstu city planning applied at urban scale in modern times.
 
@@ -116,10 +116,13 @@ The primary sources and deeper context for this topic are below.
 
 ### In the texts
 
-> "The city of Dvārakā was full of the opulences of all seasons. There were hermitages, orchards, gardens, parks, and reservoirs of water filled with lotus flowers. The highways, lanes, crossings, and market places were all thoroughly cleansed."
+> "The city of Dvārakā Purī was filled with the opulences of all seasons. There were hermitages, orchards, flower gardens, parks and reservoirs of water breeding lotus flowers all over."
 — SB 1.11.12
 
-> "The city of Dvārakā was adorned with 900,000 great palaces built of first-class marble with floors bedecked with precious jewels."
-— SB 10.50.50
+> "The highways, subways, lanes, markets and public meeting places were all thoroughly cleansed and then moistened with scented water."
+— SB 1.11.14
+
+> "In the city there were as many as 900,000 great palaces built of first-class marble with gates and doors made of silver. The posts of the houses and palaces were bedecked with jewels such as touchstone, sapphires and emeralds, and the floors gave off a beautiful luster."
+— Kṛṣṇa Book, Chapter 68
 
 </details>

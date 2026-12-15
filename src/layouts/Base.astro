@@ -7,8 +7,9 @@ interface Props {
   description?: string;
   lang?: Lang;
   ogImage?: string;
+  noindex?: boolean;
 }
-const { title, description = 'The oldest living civilization. 5,000 years to now.', lang = 'en', ogImage } = Astro.props;
+const { title, description = 'The oldest living civilization. 5,000 years to now.', lang = 'en', ogImage, noindex = false } = Astro.props;
 const ogTitle = title === 'Home' ? 'The Vedic World — 5,000 Years to Now' : `${title} — The Vedic World`;
 const ogUrl = `https://vedicworld.vedabase.cc${Astro.url.pathname}`;
 
@@ -55,17 +56,15 @@ const jsonLd = path === '/'
   <meta property="og:url" content={ogUrl} />
   <meta property="og:image" content={shareImage} />
   <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
-  <link rel="canonical" href={canonical} />
+  {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
   {hasPair && <link rel="alternate" hreflang="en" href={`${SITE}${enPath}`} />}
   {hasPair && <link rel="alternate" hreflang="es" href={`${SITE}/es${enPath}`} />}
   {hasPair && <link rel="alternate" hreflang="x-default" href={`${SITE}${enPath}`} />}
-  {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  {!noindex && jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={ogTitle} />
   <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={shareImage} />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="/styles/global.css" />
 </head>
 <body>

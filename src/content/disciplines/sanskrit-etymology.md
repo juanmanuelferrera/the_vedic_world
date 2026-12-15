@@ -25,7 +25,7 @@ William Jones, in his 1786 Third Anniversary Discourse to the Asiatic Society of
 
 Sanskrit reached English through five distinct historical pathways, each leaving a different layer of vocabulary.
 
-**Via Greek and Latin** — the oldest layer, invisible because it looks like ordinary English. When you say "three," you are using the Sanskrit *tri*. "New" is *nava*. "Night" is *nakta*. "Mother" is *mātā*, "father" is *pitā*, "brother" is *bhrātā*. These words entered English through Proto-Germanic, which shares roots with Sanskrit through the same ancient language family. They are not borrowings — they are cousins, descended in parallel for thousands of years.
+**Via Greek and Latin** — the oldest layer, invisible because it looks like ordinary English. When you say "three," you are using the Sanskrit *tri*. "New" is *nava*. "Night" is *nakta*. "Mother" is *mātā*, "father" is *pitā*, "brother" is *bhrātā*. These words entered English through European branches of the same ancient language family that shares roots with Sanskrit. They are not borrowings — they are cousins, descended in parallel for thousands of years.
 
 **Via Arabic** — the medieval trade route. Sanskrit *śarkarā* (granulated sugar) became Arabic *sukkar*, then Old French *zucre*, then English "sugar." Sanskrit *khaṇḍa* (a piece, a sugar crystal) became Arabic *qandī*, then English "candy." Sanskrit *śūnya* (empty, void — the mathematical zero) became Arabic *ṣifr*, then Italian *zefiro*, then English "zero" and "cipher." Arab scholars translated Indian mathematical texts between the 8th and 10th centuries CE; the vocabulary traveled with the concepts.
 
@@ -73,7 +73,7 @@ For complete root documentation: the <a href="https://www.sanskrit-lexicon.uni-k
 
 ### In the texts
 
-The Caitanya-caritāmṛta (CC Ādi 16.31-32) describes the grammatical precision with which Caitanya Mahāprabhu analyzed the *ātmārāma* verse of the Bhāgavatam — demonstrating the kind of multi-layered grammatical exposition that Sanskrit's formal structure makes possible. The verse is analyzed through eighteen distinct grammatical and semantic interpretations, each valid within Pāṇini's system.
+The Caitanya-caritāmṛta (CC Madhya 6.195 and Madhya 24) describes the grammatical precision with which Caitanya Mahāprabhu analyzed the *ātmārāma* verse of the Bhāgavatam — demonstrating the kind of multi-layered grammatical exposition that Sanskrit's formal structure makes possible. The verse is analyzed in eighteen ways before Sārvabhauma Bhaṭṭācārya and sixty-one ways before Sanātana Gosvāmī, each valid within Sanskrit grammatical rules.
 
 ### Root index
 
@@ -83,17 +83,17 @@ The *Dhātupāṭha* is the traditional Sanskrit inventory of ~2,000 verbal root
 
 The same root, descended in parallel for thousands of years:
 
-| Sanskrit | English | Latin | Greek | Shared root |
+| Sanskrit | English | Latin | Greek | Meaning |
 |---|---|---|---|---|
-| *tri* | three | *tres* | *treis* | \*trei- (three) |
-| *nava* | new | *novus* | *neos* | \*new- (new) |
-| *nakta* | night | *nox/noctis* | *nyx* | \*nekwt- (night) |
-| *mātā* | mother | *mater* | *mētēr* | \*méh₂tēr (mother) |
-| *pitā* | father | *pater* | *patēr* | \*ph₂tḗr (father) |
-| *bhrātā* | brother | *frater* | *phrātēr* | \*bʰréh₂tēr (brother) |
-| *yuj* | yoke | *jugum* | *zygon* | \*yugóm (yoke) |
-| *deva* | divine | *deus* | *theos* | \*deywós (sky-god) |
-| *nāman* | name | *nomen* | *onoma* | \*h₁nómn̥ (name) |
-| *śvan* | hound | *canis* | *kyōn* | \*ḱwṓ (dog) |
+| *tri* | three | *tres* | *treis* | three |
+| *nava* | new | *novus* | *neos* | new |
+| *nakta* | night | *nox/noctis* | *nyx* | night |
+| *mātā* | mother | *mater* | *mētēr* | mother |
+| *pitā* | father | *pater* | *patēr* | father |
+| *bhrātā* | brother | *frater* | *phrātēr* | brother |
+| *yuj* | yoke | *jugum* | *zygon* | yoke |
+| *deva* | divine | *deus* | *theos* | divine |
+| *nāman* | name | *nomen* | *onoma* | name |
+| *śvan* | hound | *canis* | *kyōn* | dog |
 
 </details>

@@ -29,16 +29,31 @@ const tagline = data.tagline_es ?? data.tagline;
       <span>{t(lang, 'section.disciplines')}</span>
     </nav>
 
-    <header class="topic-header">
-      <span class="topic-meta">{data.type} · {data.era}</span>
-      <h1 class="topic-title serif">{data.name}</h1>
-      <p class="topic-tagline">{tagline}</p>
-      {data.world_first && (
-        <div class="world-first">
-          <strong>{t(lang, 'article.world_first')}:</strong> {data.world_first}
+    {data.image ? (
+      <figure class="topic-hero topic-hero--image">
+        <img src={data.image} alt={data.image_caption || data.name} loading="eager" fetchpriority="high" style={data.image_position ? `object-position: ${data.image_position}` : undefined} />
+        <div class="topic-hero-overlay">
+          <header class="topic-header">
+            <span class="topic-meta">{data.type} · {data.era}</span>
+            <h1 class="topic-title serif">{data.name}</h1>
+            <p class="topic-tagline">{tagline}</p>
+          </header>
         </div>
-      )}
-    </header>
+        {data.image_caption && <figcaption>{data.image_caption}</figcaption>}
+      </figure>
+    ) : (
+      <header class="topic-header">
+        <span class="topic-meta">{data.type} · {data.era}</span>
+        <h1 class="topic-title serif">{data.name}</h1>
+        <p class="topic-tagline">{tagline}</p>
+      </header>
+    )}
+
+    {data.world_first && (
+      <div class="world-first">
+        <strong>{t(lang, 'article.world_first')}:</strong> {data.world_first}
+      </div>
+    )}
 
     <div class="topic-body prose">
       <ArticleBody><Content /></ArticleBody>
@@ -72,6 +87,52 @@ const tagline = data.tagline_es ?? data.tagline;
 .topic-article {
   padding-block: 2.5rem 5rem;
   max-width: calc(68rem + 2 * var(--gutter));
+}
+
+.topic-hero {
+  margin: 0 0 2.5rem;
+  border-radius: 4px;
+  overflow: hidden;
+}
+.topic-hero--image {
+  position: relative;
+  margin-bottom: 2rem;
+  display: grid;
+}
+.topic-hero--image img {
+  width: 100%;
+  grid-area: 1 / 1;
+  height: 100%;
+  min-height: clamp(320px, 50vw, 560px);
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+.topic-hero-overlay {
+  grid-area: 1 / 1;
+  background: linear-gradient(to bottom,
+    rgba(13,12,10,0.1) 0%,
+    rgba(13,12,10,0.15) 40%,
+    rgba(13,12,10,0.80) 72%,
+    rgba(13,12,10,0.96) 100%
+  );
+  display: flex;
+  align-items: flex-end;
+}
+.topic-hero-overlay .topic-header {
+  padding: 2rem 2.5rem;
+  margin: 0;
+}
+.topic-hero-overlay .topic-meta { color: rgba(255,255,255,0.6); }
+.topic-hero-overlay .topic-title { color: #fff; }
+.topic-hero-overlay .topic-tagline { color: rgba(255,255,255,0.82); }
+.topic-hero figcaption {
+  font-size: 0.72rem;
+  color: var(--muted);
+  padding: 0.4rem 0.75rem;
+  background: var(--sunken);
+  border-top: 1px solid var(--line);
+  text-align: right;
 }
 
 .breadcrumb {
@@ -111,13 +172,14 @@ const tagline = data.tagline_es ?? data.tagline;
 }
 
 .world-first {
-  margin-top: 1.25rem;
+  margin: 0 0 2rem;
   padding: 0.75rem 1rem;
   background: var(--accent-soft);
   border-left: 3px solid var(--accent);
   border-radius: 0 4px 4px 0;
   font-size: 0.9rem;
   color: var(--body);
+  max-width: 72ch;
 }
 .world-first strong { color: var(--accent); }
 

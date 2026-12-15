@@ -15,7 +15,7 @@ works:
   - "Nāmghara (congregational prayer hall — institution)"
   - "Guṇamālā, Ādi-daśama, Kālikā-purāṇa (translations)"
 vedabase_refs: []
-tagline: "He invented a musical form, a theatrical genre, a dance tradition, and a congregational institution — in a single lifetime, in a single region, working in his native language."
+tagline: "He created a musical form, theatre genre, dance tradition, and monastic institution in one lifetime, working in his native Assamese."
 image: /images/topics/sankaradeva.jpg
 image_caption: "Śaṅkara-nagar, Cooch Behar — a site in the region where Śaṅkaradeva spent his later years, establishing the Satra monastic institutions that survive today."
 draft: false

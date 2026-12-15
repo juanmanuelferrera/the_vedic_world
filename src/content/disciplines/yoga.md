@@ -9,7 +9,7 @@ key_figures: []
 connections: [consciousness, oral-tradition, grammar]
 vedabase_refs: ["BG 6.47", "BG 4.1", "SB 7.15.28"]
 tagline: "300 million practitioners — almost none know what yoga actually is."
-image_caption: "The Paśupati seal, Mohenjo-daro, c. 2500 BCE — the oldest known image of a meditating figure."
+image_caption: "Group outdoor āsana practice in India — modern postural yoga represents one limb of the classical eight-limbed system."
 image: "/images/topics/yoga.jpg"
 draft: false
 ---

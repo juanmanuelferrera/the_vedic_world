@@ -8,7 +8,7 @@ origin_places: [ujjain]
 key_figures: ["Lagadha", "Meghnad Saha"]
 connections: [jyotisa, astronomy, cosmology, mathematics]
 vedabase_refs: []
-tagline: "A day defined by an angle, not a clock: each of the 30 tithis in a lunar month ends when the Moon has gained another 12° on the Sun — a rule already written down in the Sūrya Siddhānta and still used to date festivals across South Asia."
+tagline: "A day defined by an angle: each of the 30 lunar tithis ends when the Moon gains 12° on the Sun — written in the Sūrya Siddhānta and still used today."
 image: /images/topics/panchanga.jpg
 image_caption: "Cover of a printed Maithili Pañcāṅga, 2019–2020 edition (Vikrama Saṃvat 2076–77), published in Patna. Photo: RedSaurb, CC BY-SA 4.0, Wikimedia Commons."
 draft: false

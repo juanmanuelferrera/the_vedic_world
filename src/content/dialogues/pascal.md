@@ -26,7 +26,9 @@ Pascal's recognition that the heart (*le cœur*) has a cognitive function that r
 
 The *Śrīmad-Bhāgavatam* (11.19.17) identifies the purified mind (*citta-śuddhi*) as the instrument for direct spiritual perception:
 
-> *jñānaṁ ca mayi sannyastaṁ bhaktir apy anpāyinī*
+> *jñānaṁ ca mayi sannyastaṁ bhaktir apy anapāyinī*
+>
+> — Śrīmad-Bhāgavatam 11.19.17
 
 The process of *bhakti* — devotional practice — purifies the heart as a cognitive instrument, making it capable of a form of perception that philosophical argument cannot achieve. This is not irrationalism; it is a claim about the existence of a cognitive faculty that reason alone cannot access.
 

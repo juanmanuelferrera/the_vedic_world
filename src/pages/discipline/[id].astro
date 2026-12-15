@@ -52,12 +52,13 @@ const connectedPlaces = allPlaces.filter(p => (data.origin_places ?? []).include
         <span class="topic-meta">{data.type} · {data.era}</span>
         <h1 class="topic-title serif">{data.name}</h1>
         <p class="topic-tagline">{data.tagline}</p>
-      {data.world_first && (
-        <div class="world-first">
-          <strong>First in world history:</strong> {data.world_first}
-        </div>
-      )}
-    </header>
+      </header>
+    )}
+
+    {data.world_first && (
+      <div class="world-first">
+        <strong>First in world history:</strong> {data.world_first}
+      </div>
     )}
 
     {data.audio && (
@@ -212,13 +213,14 @@ const connectedPlaces = allPlaces.filter(p => (data.origin_places ?? []).include
 }
 
 .world-first {
-  margin-top: 1.25rem;
+  margin: 0 0 2rem;
   padding: 0.75rem 1rem;
   background: var(--accent-soft);
   border-left: 3px solid var(--accent);
   border-radius: 0 4px 4px 0;
   font-size: 0.9rem;
   color: var(--body);
+  max-width: 72ch;
 }
 .world-first strong { color: var(--accent); }
 

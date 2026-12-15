@@ -15,7 +15,7 @@ works:
 vedabase_refs: []
 tagline: "In 32 years, he read every text, refuted every rival school, and left the entire Vedic philosophical tradition organized into a form it still holds."
 image: /images/topics/adi-shankara.jpg
-image_caption: "Śṛṅgerī Śāradā Pīṭha, Karnataka — the southern monastery founded by Ādi Śaṅkara, one of four maṭhas he established across India."
+image_caption: "Painting of Ādi Śaṅkara teaching his four principal disciples by a river — the lineage from which the four regional maṭhas descend."
 draft: false
 ---
 

@@ -34,9 +34,11 @@ But Freud's argument is not that people's *experiences* of the divine are reduci
 
 The *Bhagavad-gītā* (7.14-15) distinguishes between those who surrender to the absolute through genuine inquiry and those who cannot — not because the absolute is absent but because *māyā* prevents the perception.
 
-> *mām eva ye prapadyante māyām etāṁ taranti te*
+> *daivī hy eṣā guṇa-mayī mama māyā duratyayā mām eva ye prapadyante māyām etāṁ taranti te*
 >
-> *Those who surrender unto Me can easily cross beyond this illusion.*
+> *This divine energy of Mine, consisting of the three modes of material nature, is difficult to overcome. But those who have surrendered unto Me can easily cross beyond it.*
+>
+> — Bhagavad-gītā 7.14
 
 The question is not whether God is a projection but whether the perception of the absolute, properly achieved, is genuinely in contact with something real. That question Freud's method cannot answer.
 

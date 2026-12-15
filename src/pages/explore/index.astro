@@ -286,7 +286,8 @@ const allTopics = [
 .type-select option { background: #1a1810; color: var(--ink); }
 .type-select.has-value { border-color: var(--accent); color: var(--ink); }
 
-.chip-count { font-size: 0.68rem; opacity: 0.6; font-weight: 400; }
+.chip-count { font-size: 0.68rem; color: var(--muted); font-weight: 400; }
+.filter-row:first-child .filter-chip.active .chip-count { color: var(--accent); }
 
 .explore-statsbar { display: flex; align-items: center; gap: 1.25rem; margin-top: 1rem; margin-bottom: 1.5rem; }
 .explore-stats { color: var(--muted); font-size: 0.85rem; }
@@ -316,7 +317,7 @@ const allTopics = [
 .card-tagline { font-size: 0.85rem; color: var(--body); line-height: 1.4; margin-top: 0.1rem; }
 .card-badge { display: inline-block; margin-top: 0.5rem; padding: 0.2rem 0.5rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-radius: 3px; align-self: flex-start; }
 .topic-card { position: relative; overflow: hidden; }
-.topic-card.is-read { opacity: 0.5; }
+.topic-card.is-read { opacity: 0.78; }
 .topic-card.is-read:hover { opacity: 1; }
 .card-read-badge { position: absolute; top: 0.85rem; right: -1.5rem; width: 4.8rem; text-align: center; padding: 0.15rem 0; font-size: 0.72rem; color: var(--muted); background: var(--surface); border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong); transform: rotate(45deg); pointer-events: none; }
 
@@ -345,7 +346,7 @@ const allTopics = [
   bottom: 1rem;
   left: 50%;
   transform: translateX(-50%);
-  color: rgba(255,255,255,0.35);
+  color: var(--muted);
   font-size: 0.75rem;
   font-family: var(--font-sans);
   letter-spacing: 0.03em;
@@ -531,7 +532,7 @@ const allTopics = [
 }
 .jr-sub {
   font-size: 0.7rem;
-  color: rgba(200,146,58,0.55);
+  color: var(--accent);
   font-family: var(--font-sans);
   letter-spacing: 0.06em;
   text-transform: uppercase;

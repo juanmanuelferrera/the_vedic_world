@@ -16,7 +16,7 @@ works:
   - "Upadeśāmṛta"
   - "Nāṭaka-candrikā"
 vedabase_refs: []
-tagline: "He took the Sanskrit technical vocabulary of literary aesthetics — rasa, vibhāva, anubhāva — and applied it, with the same rigor, to map the landscape of devotional experience."
+tagline: "He took the Sanskrit vocabulary of literary aesthetics — rasa, vibhāva, anubhāva — and mapped devotional experience with the same rigor."
 image: /images/topics/rupa-gosvami.jpg
 image_caption: "Kusum Sarovar, Govardhan — a site associated with the Six Gosvāmīs, where Rūpa Gosvāmī composed portions of his major works in Vṛndāvana."
 draft: false

@@ -24,9 +24,9 @@ James's empirical approach to religious experience resonates with the Vedic trad
 
 The Vedic tradition systematizes what James catalogued: the *Yoga-sūtras* of Patañjali describe the progressive states of meditative absorption (*samādhi*), their characteristics, and the knowledge they yield. What James called "mystical states" are described in the Vedic tradition not as rare, involuntary gifts but as the predictable outcome of a specified practice.
 
-> *dhyānena ātmani paśyanti kecid ātmānam ātmanā anye sāṅkhyena yogena karma-yogena cāpare*
+> *dhyānenātmani paśyanti kecid ātmānam ātmanā anye sāṅkhyena yogena karma-yogena cāpare*
 >
-> *Some perceive the ātmā within themselves through meditation, some through the cultivation of knowledge, and others through working without fruitive desires.*
+> *That Supersoul is perceived by some through meditation, by some through the cultivation of knowledge, and by others through working without fruitive desire.*
 >
 > — Bhagavad-gītā 13.25
 

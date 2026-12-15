@@ -15,7 +15,7 @@ works:
   - "Asiatic Researches (founded 1784)"
 vedabase_refs: []
 tagline: "In 1786, he proved that Sanskrit, Greek and Latin share a common ancestor — and founded comparative linguistics with one paragraph."
-image_caption: "Sir William Jones (1746–1794), founder of comparative linguistics."
+image_caption: "Memorial obelisk at the tomb of Sir William Jones (1746–1794), South Park Street Cemetery, Kolkata."
 image: "/images/topics/william-jones.jpg"
 image_position: center bottom
 draft: false

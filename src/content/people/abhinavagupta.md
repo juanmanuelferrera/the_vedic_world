@@ -16,7 +16,7 @@ works:
 vedabase_refs: []
 tagline: "One mind. Philosopher, aesthetician, mystic, musician, poet, logician, dramatist — and the definitive interpreter of everything he touched."
 image: /images/topics/abhinavagupta.jpg
-image_caption: "Shiva-Pārvati stone carving in the Kashmir Shaivite tradition — the metaphysical framework that Abhinavagupta systematized in the Tantrāloka."
+image_caption: "Modern painting depicting Abhinavagupta (c. 950–1016 CE) in meditation with a vīṇā and rudrākṣa beads."
 draft: false
 ---
 

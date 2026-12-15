@@ -26,7 +26,7 @@ The *Bhagavad-gītā* describes the Supreme as simultaneously the material cause
 
 > *ahaṁ sarvasya prabhavo mattaḥ sarvaṁ pravartate iti matvā bhajante māṁ budhā bhāva-samanvitāḥ*
 >
-> *I am the source of all spiritual and material worlds. Everything emanates from Me. The wise who perfectly know this engage in My devotional service and worship Me with all their hearts.*
+> *I am the source of all spiritual and material worlds. Everything emanates from Me. The wise who know this perfectly engage in My devotional service and worship Me with all their hearts.*
 >
 > — Bhagavad-gītā 10.8
 

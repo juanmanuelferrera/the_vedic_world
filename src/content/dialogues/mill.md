@@ -30,9 +30,11 @@ The utilitarian calculus treats pleasure and pain as the ultimate currency of et
 
 The *Bhagavad-gītā* (3.35) states:
 
-> *śreyān sva-dharmo viguṇaḥ para-dharmāt sv-anuṣṭhitāt*
+> *śreyān sva-dharmo viguṇaḥ para-dharmāt sv-anuṣṭhitāt sva-dharme nidhanaṁ śreyaḥ para-dharmo bhayāvahaḥ*
 >
-> *It is better to discharge one's prescribed duties, even though faultily, than another's duties perfectly.*
+> *It is far better to discharge one's prescribed duties, even though they may be faulty, than another's duties. Destruction in the course of performing one's own duty is better than engaging in another's duties, for to follow another's path is dangerous.*
+>
+> — Bhagavad-gītā 3.35
 
 Right action is not primarily about maximizing a sum but about acting appropriately to one's nature and station. These can coincide with utilitarian prescriptions but can also conflict — the warrior who fights righteously is not calculating pleasure outcomes; the student who practices austerity accepts present discomfort for a goal that cannot be measured in pleasure units.
 

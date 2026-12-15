@@ -26,7 +26,9 @@ The *Bhagavad-gītā* (4.34) describes the complete educational transaction:
 
 > *tad viddhi praṇipātena paripraśnena sevayā upadekṣyanti te jñānaṁ jñāninas tattva-darśinaḥ*
 >
-> *Just try to learn the truth by approaching a spiritual master. Inquire from him submissively and render service unto him. The self-realized souls can impart knowledge unto you because they have seen the truth.*
+> *Just try to learn the truth by approaching a spiritual master. Inquire from him submissively and render service unto him. The self-realized soul can impart knowledge unto you because he has seen the truth.*
+>
+> — Bhagavad-gītā 4.34
 
 The three elements — approaching (*praṇipāta*), questioning (*paripraśna*), and service (*sevā*) — are an integrated educational method. Dewey's "learning by doing" is the service component; the submissive approach and genuine questioning complete the picture.
 

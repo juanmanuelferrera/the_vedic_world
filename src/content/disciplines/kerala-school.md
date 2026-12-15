@@ -9,9 +9,9 @@ key_figures: []
 world_first: "Infinite series expansions and calculus — 300 years before Newton and Leibniz"
 connections: [mathematics, astronomy, sulbasutras, chandas]
 vedabase_refs: []
-tagline: "Between 1380 and 1530 CE, mathematicians in Kerala independently developed infinite series, power series, and the computation of π to 11 decimal places — the foundational results of calculus."
+tagline: "Between 1380 and 1530 CE, Kerala mathematicians discovered infinite series, power series, and π to 11 decimal places — centuries before European calculus."
 image: /images/topics/kerala-school.jpg
-image_caption: "Kerala school lineage chart. © Wikimedia Commons"
+image_caption: "Traditional Kerala temple architecture in the region where Mādhava's Sangamagrāma school flourished (14th–16th century CE). © Wikimedia Commons"
 draft: false
 ---
 

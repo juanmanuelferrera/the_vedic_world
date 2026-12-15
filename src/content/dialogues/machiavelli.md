@@ -32,7 +32,9 @@ The *Bhagavad-gītā* (3.21) adds a structural point Machiavelli never considere
 
 > *yad yad ācarati śreṣṭhas tat tad evetaro janaḥ sa yat pramāṇaṁ kurute lokas tad anuvartate*
 >
-> *Whatever action a great man performs, common men follow in his footsteps. And whatever standards he sets by exemplary acts, all the world pursues.*
+> *Whatever action is performed by a great man, common men follow in his footsteps. And whatever standards he sets by exemplary acts, all the world pursues.*
+>
+> — Bhagavad-gītā 3.21
 
 Leadership is not merely a technical problem of power management. It is a problem of *modeling* — the ruler's behavior sets the template for the entire civilization. A prince who operates purely by cunning and force creates a culture of cunning and force. Machiavelli's model is internally self-defeating at the civilizational scale.
 

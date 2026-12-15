@@ -28,7 +28,9 @@ The *Bhagavad-gītā* (9.8) affirms this:
 
 > *prakṛtiṁ svām avaṣṭabhya visṛjāmi punaḥ punaḥ bhūta-grāmam imaṁ kṛtsnam avaśaṁ prakṛter vaśāt*
 >
-> *The whole cosmic order is under Me. Under My will it is automatically manifested again and again, and under My will it is annihilated at the end.*
+> *The whole cosmic order is under Me. By My will it is manifested again and again, and by My will it is annihilated at the end.*
+>
+> — Bhagavad-gītā 9.8
 
 The world arises not from logical necessity but from divine will — a free act of the absolute.
 

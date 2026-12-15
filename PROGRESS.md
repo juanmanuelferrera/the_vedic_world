@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: A, B y C en vivo; D (informe en `plan/block-d-audit.md` + `scripts/check_quotes.py`) y E (`README.md`) completados (15-dic); 176 artículos.
-Siguiente: Bloque F — arreglos técnicos y editoriales de C y D (contraste `/explore`, URLs en «Sources» del libro, `world_first`, páginas `/es/`, descripciones >160 car., fuentes autoalojadas, citas rotas/1972 y 8 pies de foto).
+Estado: A–F completados en local (15-dic): D/E archivados + arreglos técnicos, accesibilidad, SEO, libro, citas y 8 pies de foto aplicados y verificados (`npm test` 12/12, `check:site` 672 archivos, PDF 358 pp. sin desbordes de URLs).
+Siguiente: comprobar el despliegue en vivo tras el push de `main` (Lighthouse en `/explore`, `Sources` del PDF de CI, páginas `/es/` y `world_first`); pendientes opcionales a largo plazo: 138 `image_caption` faltantes, `Cantos 11–12` / citas externas, `/roots` dataset y limpieza menor (`places.ts`, `astro check`).
 
 ---
 
@@ -283,3 +283,18 @@ Pendiente (no hecho):
 ### Bloque E (15-dic) — Guía «cómo añadir un artículo» y actualización de `README.md` ✅
 - Guardados `scripts/check_quotes.py` y `plan/block-d-audit.md` en el repo.
 - Actualizado `README.md` con cifras reales (`70` disciplinas, `40` lugares, `30` personas, `36` diálogos, `114` preguntas de filosofía, `29` puntos de mapa, Astro 7) y añadida la sección **Adding an Article** (esquema `src/content.config.ts`, límite de `tagline`, imagen original + `image_caption`, verificación verbatim contra `vedabase-original`, `src/data/map-points.ts`, `npm test` / `check:site` y reconstrucción automática del libro en CI).
+
+### Bloque F (15-dic) — Arreglos técnicos y editoriales de C y D ✅
+- **Accesibilidad y contraste:** `.chip-count`, `.topic-card.is-read`, `.constel-hint-overlay` y `.jr-sub` en `src/pages/explore/index.astro` ajustados (sin `opacity: 0.6` ni transparencias bajas); `.about-legal` en `src/pages/about.astro` pasa a `var(--muted)`.
+- **Plantillas y SEO:**
+  - `src/pages/discipline/[id].astro`: `world_first` movido fuera del condicional sin imagen para que se muestre en las 70 disciplinas.
+  - `src/pages/es/{discipline,person,place}/[id].astro`: añadida la imagen principal con superposición y `<figcaption>` igual que en EN.
+  - Fuentes autoalojadas (`EB Garamond` e `Inter` latin + latin-ext en `public/fonts/*.woff2`, `@font-face` en `public/styles/global.css`), quitando la petición bloqueante a Google Fonts de `src/layouts/Base.astro`.
+  - `astro.config.mjs` excluye `/sonic/` del sitemap; `Base.astro`, `404.astro` y `thank-you.astro` añaden `<meta name="robots" content="noindex">`.
+  - Acortados a `<= 160` caracteres los 16 `tagline` largos y la descripción de `src/pages/story.astro`, más ajuste de texto en `story.astro` (`15 Sanskrit roots`) y `words.astro` (`Eleven words`, quitada referencia a `OM`).
+- **Libro (`scripts/build_book.py`):** añadido `+autolink_bare_uris` en `pandoc_latex()` para que las URLs de «Sources» se envuelvan con `\url{...}` y `xurl`. Reconstruido en local (`176` entradas, `358 pp.`, `18,8 MB` PDF / `17,2 MB` EPUB) sin desbordes de URLs en «Sources».
+- **Citas y pies de foto (Bloque D):**
+  - Corregidas citas rotas o intercambiadas en `logic.md` (`BG 10.32`), `panini.md` (`CC Ādi 16.32` + `SB 3.12.47`), `mahabharata.md` (`SB 1.4.25`), `consciousness.md` (`BG 2.23`), `karma.md` (`BG 4.16`), `vastu-city-planning.md` (`SB 1.11.12` + `1.11.14` + `Kṛṣṇa Book 68`), `vaisesika.md`, `nalanda.md`, `caitanya.md`, `education.md` (`BG 4.34`), `bhagavad-gita.md`, `moksha.md` y 18 diálogos alineados a 1972 (incluyendo `hegel.md` `SB 3.26.17` y errata `anapāyinī` en `pascal.md`).
+  - `sanskrit-etymology.md`: eliminado `Proto-Germanic` y raíces `*trei-` con asterisco; corregida la referencia a `CC Madhya 6.195` / `Madhya 24`.
+  - Corregidos los **8 pies de foto desajustados** (`yoga.md`, `kerala-school.md`, `pancatantra.md`, `tyagaraja.md`, `abhinavagupta.md`, `adi-shankara.md`, `vivekananda.md`, `william-jones.md`).
+- **Verificación local:** `npm test` (12/12), `npm run build` (442 páginas) y `npm run check:site` (672 archivos, OK) — pendiente comprobar una última vez tras editar `education.md` y verificar en vivo tras el push.

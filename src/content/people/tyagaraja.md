@@ -14,9 +14,9 @@ works:
   - "Prahlāda Bhakti Vijayam (opera)"
   - "Approximately 24,000 compositions (c. 700 survive)"
 vedabase_refs: []
-tagline: "He composed 24,000 songs. Around 700 survive. The musical system of South India — its grammar, its expressive vocabulary, its standard of excellence — was largely defined by what he left."
+tagline: "He composed 24,000 songs; some 700 survive. South India's Carnatic grammar and expressive standard were largely shaped by what he left."
 image: /images/topics/tyagaraja.jpg
-image_caption: "Sri Tyagaraya Gana Sabha, Hyderabad — one of the principal venues for Tyāgarāja's Ārādhanā festival, which gathers Carnatic musicians every January in Tiruvaiyāru."
+image_caption: "Portrait painting of Tyāgarāja (1767–1847), wearing Vaiṣṇava tilaka and holding japa beads."
 draft: false
 ---
 

@@ -8,7 +8,7 @@ origin_places: [mathura]
 key_figures: []
 connections: [raga-system, music, vedic-music-theory, natyasastra, oral-tradition]
 vedabase_refs: []
-tagline: "In the temple of Shrīnāthjī at Nathdwara, singers still follow a timetable in which the rāga changes with the hour of the day and the season of the year, in a dhrupad style that the temples' own teaching texts say they kept alive after it faded elsewhere."
+tagline: "At Nathdwara's Shrīnāthjī temple, singers change rāgas by hour and season in a dhrupad tradition preserved in temple manuals for centuries."
 image: /images/topics/haveli-sangit.jpg
 image_caption: "Dhrupad with pakhāvaj, the style from which haveli singing draws: the Gundecha Brothers in concert, Bellevue, Washington. Joe Mabel, CC BY-SA 3.0, Wikimedia Commons."
 draft: false

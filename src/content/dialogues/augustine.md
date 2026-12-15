@@ -26,7 +26,7 @@ The *Śrīmad-Bhāgavatam* (1.2.6) states the goal in precisely Augustinian term
 
 > *sa vai puṁsāṁ paro dharmo yato bhaktir adhokṣaje ahaituky apratihatā yayātmā suprasīdati*
 >
-> *The supreme occupation for all humanity is that by which one can attain loving devotional service unto the transcendent Lord. Such devotional service must be unmotivated and uninterrupted to completely satisfy the self.*
+> *The supreme occupation [dharma] for all humanity is that by which men can attain to loving devotional service unto the transcendent Lord. Such devotional service must be unmotivated and uninterrupted in order to completely satisfy the self.*
 >
 > — Śrīmad-Bhāgavatam 1.2.6
 

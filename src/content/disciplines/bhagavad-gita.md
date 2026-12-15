@@ -58,12 +58,13 @@ Translations currently number in the hundreds across dozens of languages. No oth
 
 ### In the texts
 
-> *na jāyate mriyate vā kadācit nāyaṃ bhūtvā bhavitā vā na bhūyaḥ ajo nityaḥ śāśvato 'yaṃ purāṇo na hanyate hanyamāne śarīre*
-> "The soul is never born nor dies at any time. It has not come into being, does not come into being, and will not come into being. It is unborn, eternal, ever-existing, and primeval. It is not slain when the body is slain."
+> *na jāyate mriyate vā kadācin nāyaṁ bhūtvā bhavitā vā na bhūyaḥ ajo nityaḥ śāśvato 'yaṁ purāṇo na hanyate hanyamāne śarīre*
+>
+> "For the soul there is never birth nor death. Nor, having once been, does he ever cease to be. He is unborn, eternal, ever-existing, undying and primeval. He is not slain when the body is slain."
 — BG 2.20
 
-> *yajna-arthāt karmaṇo 'nyatra loko 'yaṃ karma-bandhanaḥ*
-> "Work done as a sacrifice for Viṣṇu has to be performed; otherwise work causes bondage in this material world."
+> *yajñārthāt karmaṇo 'nyatra loko 'yaṁ karma-bandhanaḥ*
+> "Work done as a sacrifice for Viṣṇu has to be performed, otherwise work binds one to this material world."
 — BG 3.9
 
 </details>

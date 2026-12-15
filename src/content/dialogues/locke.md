@@ -27,6 +27,8 @@ The *Bhagavad-gītā* (6.43) states this explicitly:
 > *tatra taṁ buddhi-saṁyogaṁ labhate paurva-dehikam yatate ca tato bhūyaḥ saṁsiddhau kuru-nandana*
 >
 > *On taking such a birth, he again revives the divine consciousness of his previous life, and he tries to make further progress in order to achieve complete success, O son of Kuru.*
+>
+> — Bhagavad-gītā 6.43
 
 The soul does not start over; it resumes. The blank slate theory, in the Vedic analysis, is not simply wrong about epistemology — it is wrong about what a human being is. If the soul carried nothing across lives, the entire logic of karma and gradual spiritual development would collapse.
 

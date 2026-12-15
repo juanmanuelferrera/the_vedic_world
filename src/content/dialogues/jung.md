@@ -32,7 +32,7 @@ The *Bhagavad-gītā* (10.20-39) describes the absolute's presence in the most e
 
 > *aham ātmā guḍākeśa sarva-bhūtāśaya-sthitaḥ aham ādiś ca madhyaṁ ca bhūtānām anta eva ca*
 >
-> *I am the ātmā, O Arjuna, seated in the hearts of all living entities. I am the beginning, the middle, and the end of all beings.*
+> *I am the Self, O Guḍākeśa, seated in the hearts of all creatures. I am the beginning, the middle and the end of all beings.*
 >
 > — Bhagavad-gītā 10.20
 

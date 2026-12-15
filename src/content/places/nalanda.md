@@ -56,7 +56,7 @@ The question isn't just what Nālandā taught — it's how a knowledge instituti
 
 The *guru-paramparā* model that underpins both institutions is stated explicitly:
 
-> "As stated in the Vedas: *tad vijñānārthaṁ sa gurum evābhigacchet* [MU 1.2.12]... a *guru* must prove his position not only by wearing a sacred thread but by advancing knowledge in spiritual life. It is also significant that [the student] asked which family [the teacher] belonged to. There are two types of families — one according to dynasty and the other according to disciplic succession. In either way, one can be enlightened."
+> "As stated in the *Vedas: tad vijñānārthaṁ sa gurum evābhigacchet* [MU 1.2.12]. Rahūgaṇa was accepting Jaḍa Bharata as a *guru,* but a *guru* must prove his position not only by wearing a sacred thread but by advancing knowledge in spiritual life. It is also significant that Rahūgaṇa asked Jaḍa Bharata which family he belonged to. There are two types of families—one according to dynasty and the other according to disciplic succession. In either way, one can be enlightened."
 — SB 5.10.16
 
 The question of what happens to knowledge when its institutional container is destroyed is addressed in the Bhāgavatam's framing: knowledge belongs to *paramparā* (living transmission), not to buildings. Nālandā's manuscripts burned. The chanted and memorized tradition did not.

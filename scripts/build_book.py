@@ -78,7 +78,7 @@ def md_inline_to_tex(s):
 
 def pandoc_latex(md):
     r = subprocess.run(
-        ["pandoc", "-f", "markdown-auto_identifiers", "-t", "latex", "--wrap=none"],
+        ["pandoc", "-f", "markdown-auto_identifiers+autolink_bare_uris", "-t", "latex", "--wrap=none"],
         input=md, capture_output=True, text=True)
     if r.returncode != 0:
         sys.stderr.write(r.stderr)

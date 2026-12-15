@@ -8,7 +8,7 @@ places: [puri, varanasi]
 disciplines: [grammar, navya-nyaya, vedanta, music]
 works: ["Śikṣāṣṭaka (eight Sanskrit verses, the only composition attributed to him)"]
 vedabase_refs: ["CC Ādi 13.9", "CC Ādi 13.20", "CC Ādi 16.6", "CC Ādi 16.36", "CC Ādi 17.123-222", "CC Madhya 6.123-214", "CC Madhya 17.120", "CC Madhya 17.144", "CC Antya 20.21", "CC Antya 20.64"]
-tagline: "A young grammar teacher from Bengal's capital of logic closed his school, picked up a drum, and turned a philosophical argument into a procession through the streets."
+tagline: "A grammar teacher from Bengal's capital of logic closed his school, picked up a drum, and turned a philosophical movement into street procession."
 image: /images/topics/caitanya.jpg
 image_caption: "Caitanya dancing at the centre of a kīrtana, surrounded by followers with mṛdaṅga drums and karatāla cymbals; Kishangarh, Rajasthan, c. 1750. Kronos Collections, Metropolitan Museum of Art. Public domain, via Wikimedia Commons."
 image_position: center
@@ -102,6 +102,7 @@ The biography records a later formal meeting with Prakāśānanda and his studen
 For a man at the centre of so much writing, he left almost none of his own. The only composition accepted as his is the *Śikṣāṣṭaka*, eight Sanskrit verses on the chanting of the divine name and the attitude it requires. The third is the best known:
 
 > *tṛṇād api sunīcena / taror iva sahiṣṇunā / amāninā mānadena / kīrtanīyaḥ sadā hariḥ*
+> — Śikṣāṣṭaka 3, CC Antya 20.21
 
 Humility, tolerance and giving respect to others are treated as the conditions for the practice, not as its reward. Everything else that is attributed to him reached writing through others.
 
@@ -161,7 +162,7 @@ The Navadvīpa years belong with Navya-nyāya and the culture of Sanskrit gramma
 > "One who thinks himself lower than the grass, who is more tolerant than a tree, and who does not expect personal honor but is always prepared to give all respect to others can very easily always chant the holy name of the Lord."
 — Śikṣāṣṭaka 3, CC Antya 20.21
 
-> "The Lord had formerly composed these eight verses to teach people in general."
+> "The Lord had formerly composed these eight verses to teach people in general. Now He personally tasted the meaning of the verses, which are called the Śikṣāṣṭaka."
 — CC Antya 20.64
 
 ### Sources

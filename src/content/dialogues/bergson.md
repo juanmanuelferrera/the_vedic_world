@@ -24,9 +24,9 @@ Bergson's critique of the intellect as an inadequate instrument for grasping ult
 
 The faculty Bergson calls *intuition* — the ability to merge with the flow of experience rather than standing outside it — corresponds to what the Vedic tradition develops through *dhyāna* (meditation): a mode of knowing that is not subject-object but participatory.
 
-> *dhyānena ātmani paśyanti kecid ātmānam ātmanā*
+> *dhyānenātmani paśyanti kecid ātmānam ātmanā anye sāṅkhyena yogena karma-yogena cāpare*
 >
-> *Some perceive the ātmā within themselves through meditation.*
+> *That Supersoul is perceived by some through meditation, by some through the cultivation of knowledge, and by others through working without fruitive desire.*
 >
 > — Bhagavad-gītā 13.25
 

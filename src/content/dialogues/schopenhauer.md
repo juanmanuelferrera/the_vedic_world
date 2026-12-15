@@ -24,7 +24,7 @@ The convergence with the Vedic tradition is extensive. Schopenhauer's Will is st
 
 > *kāma eṣa krodha eṣa rajo-guṇa-samudbhavaḥ mahāśano mahā-pāpmā viddhy enam iha vairiṇam*
 >
-> *It is lust only, Arjuna, which is born of contact with the material mode of passion and later transformed into wrath, and which is the all-devouring sinful enemy of this world.*
+> *The Blessed Lord said: It is lust only, Arjuna, which is born of contact with the material modes of passion and later transformed into wrath, and which is the all-devouring, sinful enemy of this world.*
 >
 > — Bhagavad-gītā 3.37
 
@@ -36,9 +36,9 @@ Schopenhauer's ultimate goal — the denial of the will to live, the entry into 
 
 The Vedic tradition, particularly the Bhāgavata tradition, points beyond negation to a positive reality. The goal is not the extinction of desire but its transformation: from the restless desire that characterizes conditioned life (*kāma*) to the pure, blissful, natural desire of the liberated soul for the absolute (*prema*). The will is not to be denied but redirected.
 
-> *sarva-dharmān parityajya mām ekaṁ śaraṇaṁ vraja*
+> *sarva-dharmān parityajya mām ekaṁ śaraṇaṁ vraja ahaṁ tvāṁ sarva-pāpebhyo mokṣayiṣyāmi mā śucaḥ*
 >
-> *Abandon all varieties of religion and just surrender unto Me.*
+> *Abandon all varieties of religion and just surrender unto Me. I shall deliver you from all sinful reaction. Do not fear.*
 >
 > — Bhagavad-gītā 18.66
 

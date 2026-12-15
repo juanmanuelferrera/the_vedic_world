@@ -6,7 +6,7 @@ export default defineConfig({
   output: 'static',
   integrations: [
     sitemap({
-      filter: page => !/\/(thank-you|404)\/?$/.test(page),
+      filter: page => !/\/(thank-you|404|sonic)\/?$/.test(page),
     }),
   ],
 });

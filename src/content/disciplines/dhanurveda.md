@@ -18,7 +18,7 @@ connections:
   - yoga
   - varna-system
 vedabase_refs: []
-tagline: "The Mahābhārata codified the ethics of combat — forbidden targets, rules of engagement, obligations toward fallen enemies — a systematic war doctrine compiled before 400 CE."
+tagline: "The Mahābhārata codified combat ethics — forbidden targets, rules of engagement, care for fallen enemies — in a systematic war doctrine before 400 CE."
 image: /images/topics/dhanurveda.jpg
 image_position: center top
 draft: false

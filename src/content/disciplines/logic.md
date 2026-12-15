@@ -64,7 +64,9 @@ Between 400 and 1000 CE, the most technically sophisticated philosophical exchan
 
 ### In the texts
 
-> "Pāṇini's grammar is composed of brief sūtras, and logicians also present their logic in brief sūtras, but no one could compile a commentary on these sūtras as elaborately as Śrī Caitanya Mahāprabhu explained the ātmārāma verse."
-— CC Ādi 16.31–32
+> *sargāṇām ādir antaś ca madhyaṁ caivāham arjuna / adhyātma-vidyā vidyānāṁ vādaḥ pravadatām aham*
+>
+> "Of all creations I am the beginning and the end and also the middle, O Arjuna. Of all sciences I am the spiritual science of the Self, and among logicians I am the conclusive truth."
+— BG 10.32
 
 </details>

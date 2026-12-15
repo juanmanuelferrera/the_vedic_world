@@ -8,7 +8,7 @@ origin_places: []
 key_figures: []
 connections: [sanskrit-etymology, yoga, grammar, natyasastra, oral-tradition]
 vedabase_refs: []
-tagline: "Namaste is two Sanskrit words, namas and te, that already stand side by side in a Ṛg Veda hymn, and the hands-together gesture is carved in stone at Bharhut around 100 BCE."
+tagline: "Two Sanskrit words, namas and te, already paired in the Ṛg Veda, alongside the palms-joined gesture carved in stone at Bharhut c. 100 BCE."
 image: /images/topics/namaste.jpg
 image_caption: "Two worshippers with palms joined flank the Dharmachakra (Wheel of the Law), relief from the railing of the Bharhut stupa, c. 100 BCE. Indian Museum, Kolkata. Cropped from a photograph by G41rn8, CC BY-SA 4.0, Wikimedia Commons."
 draft: false

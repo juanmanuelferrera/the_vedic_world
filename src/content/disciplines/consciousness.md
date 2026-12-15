@@ -48,8 +48,8 @@ Descartes proposed "I think, therefore I am" in 1637 as the irreducible datum of
 
 ### In the texts
 
-> "The soul can never be cut to pieces by any weapon, nor burned by fire, nor moistened by water, nor withered by the wind."
-— BG 2.20
+> "The soul can never be cut into pieces by any weapon, nor can he be burned by fire, nor moistened by water, nor withered by the wind."
+— BG 2.23
 
 > "The working senses are superior to dull matter; mind is higher than the senses; intelligence is still higher than the mind; and he [the soul] is even higher than the intelligence."
 — BG 3.42

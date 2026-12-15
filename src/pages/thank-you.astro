@@ -7,7 +7,7 @@ const metaPath = 'public/downloads/book.json';
 const book = existsSync(metaPath) ? JSON.parse(readFileSync(metaPath, 'utf8')) : null;
 const mb = (bytes?: number) => (bytes ? `${Math.round(bytes / 1e6)} MB · ` : '');
 ---
-<Base title="Thank you" description="Thank you for supporting The Vedic World.">
+<Base title="Thank you" description="Thank you for supporting The Vedic World." noindex>
   <div class="ty-wrap shell">
     <h1 class="serif ty-title">Thank you.</h1>
     <p class="ty-text">Your support keeps this archive independent and ad-free. Here's your download.</p>

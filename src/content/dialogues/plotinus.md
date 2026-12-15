@@ -24,7 +24,7 @@ Plotinus is the Western thinker who comes closest to the Vedic understanding of 
 
 > *aham evāsam evāgre nānyad yat sad-asat param paścād ahaṁ yad etac ca yo 'vaśiṣyeta so 'smy aham*
 >
-> *Brahman existed before the creation of the universe, and I am that Brahman. There was nothing else — neither cause nor effect. After creation, I am everything, and after annihilation, only I remain.*
+> *Brahmā, it is I, the Personality of Godhead, who was existing before the creation when there was nothing but Myself. Nor was there the material nature, the cause of this creation. That which you see now is also I, the Personality of Godhead, and after annihilation what remains will also be I, the Personality of Godhead.*
 >
 > — Śrīmad-Bhāgavatam 2.9.33
 

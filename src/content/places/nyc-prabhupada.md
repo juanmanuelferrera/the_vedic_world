@@ -9,7 +9,7 @@ disciplines: [oral-tradition, music, yoga]
 people: [bhaktivedanta-swami]
 connections: [calcutta-jones, oxford-muller, concord-emerson, frankfurt-schopenhauer]
 vedabase_refs: []
-tagline: "In September 1966, a 70-year-old Indian monk sat under an elm tree in a New York park and chanted Sanskrit mantras. Within a decade, millions of people on six continents were doing the same."
+tagline: "In September 1966, a 70-year-old Indian monk chanted Sanskrit mantras under a New York park elm. Within a decade, millions worldwide joined."
 image: /images/topics/nyc-prabhupada.jpg
 draft: false
 ---

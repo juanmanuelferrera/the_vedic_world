@@ -8,7 +8,7 @@ origin_places: []
 key_figures: ["caraka", "sushruta"]
 connections: ["vedic-botany", "ayurveda", "krsi-sastra", "ecology", "architecture", "vastu-city-planning"]
 vedabase_refs: []
-tagline: "A basil planted in the courtyard of Indian homes for centuries is also a plant with 24 human clinical studies behind it — only seven of them rated high quality by the reviewers who counted."
+tagline: "Courtyard holy basil across India now has 24 human clinical trials behind it — with reviewers rating seven as high quality."
 image: /images/topics/tulasi.jpg
 image_caption: "Flowering Ocimum tenuiflorum (holy basil, tulsi), 2026. Steffen Bauer (SaatPilot), CC BY 4.0, Wikimedia Commons."
 draft: false

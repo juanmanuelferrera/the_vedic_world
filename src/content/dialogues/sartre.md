@@ -24,9 +24,9 @@ Sartre's "existence precedes essence" rests on the denial of God and the consequ
 
 The Vedic tradition holds exactly this. The *jīva* (individual soul) has a constitutional nature — *sac-cid-ānanda* (eternal, knowing, blissful) — and a constitutional relationship with the absolute. This nature is not imposed as a limitation but describes what the soul actually is. Freedom, for the Vedic tradition, is not freedom *from* one's nature but freedom *to* express one's nature fully.
 
-> *mamaivāṁśo jīva-loke jīva-bhūtaḥ sanātanaḥ*
+> *mamaivāṁśo jīva-loke jīva-bhūtaḥ sanātanaḥ manaḥ-ṣaṣṭhānīndriyāṇi prakṛti-sthāni karṣati*
 >
-> *The living entities are My eternal, fragmental parts.*
+> *The living entities in this conditioned world are My eternal, fragmental parts. Due to conditioned life, they are struggling very hard with the six senses, which include the mind.*
 >
 > — Bhagavad-gītā 15.7
 

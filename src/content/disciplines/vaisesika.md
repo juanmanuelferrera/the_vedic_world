@@ -8,7 +8,7 @@ origin_places: []
 key_figures: ["Kaṇāda", "Praśastapāda", "Udayana"]
 connections: [logic, mathematics, consciousness, cosmology]
 vedabase_refs: ["SB 3.11.1", "SB 3.11.5"]
-tagline: "Kaṇāda's Vaiśeṣika: a complete philosophy of matter — atoms, substance, quality, motion, and causation — the earliest systematic atomic theory in the archaeological record."
+tagline: "Kaṇāda's Vaiśeṣika: a systematic philosophy of matter — atoms, substance, quality, motion, and causation — centuries before Democritus."
 image: /images/topics/vaisesika.jpg
 draft: false
 ---
@@ -43,7 +43,8 @@ The 9 substances include both physical (earth, water, fire, air, ether) and non-
 
 The *Śrīmad-Bhāgavatam* (3.11.5) describes the same progression:
 
-> "Two atoms make one double atom, and three double atoms make one hexatom. This hexatom is visible in the sunshine which enters through the holes of a window screen."
+> "The division of gross time is calculated as follows: two atoms make one double atom, and three double atoms make one hexatom. This hexatom is visible in the sunshine which enters through the holes of a window screen. One can clearly see that the hexatom goes up towards the sky."
+— SB 3.11.5
 
 SB 3.11.1 states: "The atomic description of the *Śrīmad-Bhāgavatam* is almost the same as the modern science of atomism, and this is further described in the **Paramāṇu-vāda of Kaṇāda**."
 
@@ -69,7 +70,6 @@ The Śrīmad-Bhāgavatam describes the atom as the ultimate indivisible particle
 The *Śrīmad-Bhāgavatam* 3.11.1:
 
 > "The material manifestation's ultimate particle, which is indivisible and not formed into a body, is called the atom. It exists always as an invisible identity, even after the dissolution of all forms. The material body is but a combination of such atoms, but it is misunderstood by the common man."
-
-*Śrīmad-Bhāgavatam* 3.11.1–5
+— SB 3.11.1
 
 </details>

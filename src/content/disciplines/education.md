@@ -157,7 +157,7 @@ Oxford's residential college system, established in the 12th century, operates o
 
 > *tad viddhi praṇipātena paripraśnena sevayā / upadekṣyanti te jñānaṁ jñāninas tattva-darśinaḥ*
 >
-> "Learn this by approaching a teacher, by inquiry, by service. Those who have seen the truth will impart knowledge to you."
+> "Just try to learn the truth by approaching a spiritual master. Inquire from him submissively and render service unto him. The self-realized soul can impart knowledge unto you because he has seen the truth."
 — *Bhagavad-gītā* 4.34
 
 The verse specifies three conditions for transmission: physical approach (*praṇipāta* — prostrating, coming near), questioning (*paripraśna* — persistent inquiry), and service (*sevā* — doing what the teacher requires). These are the three structural elements of the gurukula, encoded as epistemology.
