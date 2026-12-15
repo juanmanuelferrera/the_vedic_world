@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: A–F completados en local (15-dic): D/E archivados + arreglos técnicos, accesibilidad, SEO, libro, citas y 8 pies de foto aplicados y verificados (`npm test` 12/12, `check:site` 672 archivos, PDF 358 pp. sin desbordes de URLs).
-Siguiente: comprobar el despliegue en vivo tras el push de `main` (Lighthouse en `/explore`, `Sources` del PDF de CI, páginas `/es/` y `world_first`); pendientes opcionales a largo plazo: 138 `image_caption` faltantes, `Cantos 11–12` / citas externas, `/roots` dataset y limpieza menor (`places.ts`, `astro check`).
+Estado: A–F en vivo (15-dic); Lighthouse tras F (5 páginas × móvil/escritorio): accesibilidad 100 en todas (Explore 96→100), SEO 100, escritorio perf 99–100, móvil perf 86–94 (LCP 1.0–1.9 s); 176 artículos, 358 pp.
+Siguiente: bloque de producción cerrado; pendientes opcionales a futuro: 138 `image_caption` faltantes, Cantos 11–12 / citas externas, traducciones `/es/`, `/roots` dataset y limpieza menor (`places.ts`, `astro check`).
 
 ---
 
@@ -297,4 +297,8 @@ Pendiente (no hecho):
   - Corregidas citas rotas o intercambiadas en `logic.md` (`BG 10.32`), `panini.md` (`CC Ādi 16.32` + `SB 3.12.47`), `mahabharata.md` (`SB 1.4.25`), `consciousness.md` (`BG 2.23`), `karma.md` (`BG 4.16`), `vastu-city-planning.md` (`SB 1.11.12` + `1.11.14` + `Kṛṣṇa Book 68`), `vaisesika.md`, `nalanda.md`, `caitanya.md`, `education.md` (`BG 4.34`), `bhagavad-gita.md`, `moksha.md` y 18 diálogos alineados a 1972 (incluyendo `hegel.md` `SB 3.26.17` y errata `anapāyinī` en `pascal.md`).
   - `sanskrit-etymology.md`: eliminado `Proto-Germanic` y raíces `*trei-` con asterisco; corregida la referencia a `CC Madhya 6.195` / `Madhya 24`.
   - Corregidos los **8 pies de foto desajustados** (`yoga.md`, `kerala-school.md`, `pancatantra.md`, `tyagaraja.md`, `abhinavagupta.md`, `adi-shankara.md`, `vivekananda.md`, `william-jones.md`).
-- **Verificación local:** `npm test` (12/12), `npm run build` (442 páginas) y `npm run check:site` (672 archivos, OK) — pendiente comprobar una última vez tras editar `education.md` y verificar en vivo tras el push.
+- **Verificación local:** `npm test` (12/12), `npm run build` (442 páginas) y `npm run check:site` (672 archivos, OK).
+- **En vivo tras deploy `49551776587` (15-dic):** comprobado con `Cache-Control: no-cache` (`/fonts/*.woff2` 200, sin `fonts.googleapis.com`, `.world-first` en EN, hero + `<figcaption>` en `/es/`, `/sonic/` fuera del sitemap, `noindex` en `/thank-you/`, `book.json` 176 entradas / 358 pp.).
+- **Lighthouse en vivo tras F (5 páginas × móvil y escritorio):**
+  - `/` móvil `86` (`LCP 1.0 s`), escritorio `99` (`LCP 0.3 s`); `/explore/` móvil `87` (`LCP 1.3 s`), escritorio `99` (`LCP 0.4 s`); `/dialogue/kant/` móvil `93` (`LCP 1.5 s`), escritorio `100` (`LCP 0.4 s`); `/discipline/yoga/` móvil `93` (`LCP 1.9 s`), escritorio `100` (`LCP 0.5 s`); `/es/discipline/yoga/` móvil `94` (`LCP 1.9 s`), escritorio `100` (`LCP 0.5 s`).
+  - **Accesibilidad 100** en todas (Explore sube de `96 → 100` con 0 fallos), **SEO 100** en todas, **Best Practices 77** (script `/cdn-cgi/challenge-platform` de Cloudflare).
