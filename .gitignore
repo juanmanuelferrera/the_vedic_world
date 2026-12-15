@@ -8,3 +8,6 @@ build/
 public/downloads/vedic-world.pdf
 public/downloads/vedic-world.epub
 public/downloads/book.json
+
+__pycache__/
+*.pyc
