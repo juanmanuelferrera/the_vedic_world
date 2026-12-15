@@ -9,6 +9,7 @@ connections: [francis-bacon, spinoza, pascal, samkhya, consciousness]
 tagline: I think therefore I am — Descartes found the self but lost the world
 image: /images/topics/descartes.jpg
 image_position: center top
+image_caption: "Portrait of René Descartes by Frans Hals, c. 1649, Statens Museum for Kunst, Copenhagen. Public domain, Wikimedia Commons."
 draft: false
 ---
 

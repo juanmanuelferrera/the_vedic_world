@@ -21,6 +21,7 @@ vedabase_refs:
 tagline: "196 rules for the mind — the manual that 300 million practitioners still follow."
 image: /images/topics/yoga-sutras.jpg
 image_position: center top
+image_caption: "Sanskrit Devanāgarī manuscript of Vyāsa's Yogabhāṣya commentary on Patañjali's Yoga-sūtra. Ms Sarah Welch, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

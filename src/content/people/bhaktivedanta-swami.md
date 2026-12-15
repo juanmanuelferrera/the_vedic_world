@@ -15,6 +15,7 @@ works:
 vedabase_refs: []
 tagline: "He arrived in New York at 69 with $7 and a trunk of Sanskrit books. Twelve years later, 108 temples existed on six continents."
 image: "/images/topics/bhaktivedanta-swami.jpg"
+image_caption: "Puṣpa Samādhi Mandir commemorating A.C. Bhaktivedanta Swami, Māyāpur, West Bengal. Joydeep Chakraborty, CC BY-SA 3.0, Wikimedia Commons."
 draft: false
 ---
 

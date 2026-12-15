@@ -11,6 +11,7 @@ vedabase_refs: ["SB 2.6.1", "BG 10.21"]
 tagline: "The Vedic cosmos has 33 principal administrators — not gods to appease, but cosmic principles to understand."
 image: /images/topics/devas.jpg
 image_position: center center
+image_caption: "Gilt-copper sculpture of Indra, Nepal, 16th century CE, Los Angeles County Museum of Art (M.69.13.4). Public domain, Wikimedia Commons."
 draft: false
 ---
 

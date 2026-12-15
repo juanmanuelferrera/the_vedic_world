@@ -10,6 +10,7 @@ disciplines: [agama-architecture, natyasastra]
 people: []
 tagline: "The temples that embarrassed the Victorians — and what they actually encode."
 image: /images/topics/khajuraho.jpg
+image_caption: "Western group of temples at Khajuraho, Madhya Pradesh (10th–11th century CE). PLBechly, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 connections: [konark]
 ---

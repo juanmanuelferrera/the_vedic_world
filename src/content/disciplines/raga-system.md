@@ -10,6 +10,7 @@ connections: [natyasastra, ecology, haveli-sangit]
 vedabase_refs: []
 tagline: "Indian music is not played by ear. It is a science of consciousness."
 image: /images/topics/raga-system.jpg
+image_caption: "Diagram of the 72-melakarta parent scale system in Carnatic music arranged by kaṭapayādi saṅkhyā. Charlie Rem, CC BY-SA 4.0, Wikimedia Commons."
 audio: https://upload.wikimedia.org/wikipedia/commons/b/b7/Rag_Jaunpuri_-_NCERT.opus
 draft: false
 audio_credit: "Rāg Jaunpuri — NCERT, CC BY 3.0, via Wikimedia Commons"

@@ -10,7 +10,7 @@ world_first: "First written statement of the Pythagorean theorem (Baudhāyana, c
 connections: [mathematics, astronomy, chandas, architecture, vastu-city-planning]
 vedabase_refs: []
 tagline: "The Pythagorean theorem — written in India 300 years before Pythagoras, in a manual for building fire altars."
-image_caption: "A Vedic fire ritual (homa) — the Śulbasūtras prescribed the geometry for constructing the fire altar."
+image_caption: "Agnidhrīya altar hut during the Pāññāl Atirātraṁ Vedic fire ritual, Kerala, 2010 — the Śulbasūtras prescribed the altar geometry. വെള്ളെഴുത്ത് (Vellezhuthu), CC BY-SA 3.0, Wikimedia Commons."
 image: "/images/topics/sulbasutras.jpg"
 draft: false
 ---

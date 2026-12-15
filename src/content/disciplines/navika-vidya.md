@@ -12,6 +12,7 @@ vedabase_refs: []
 tagline: "'Navigation' is a Sanskrit word — and the oldest known dock in the world is in Gujarat, built 4,400 years ago."
 image: /images/topics/navika-vidya.jpg
 image_position: center top
+image_caption: "Samudra Raksa, a full-scale reconstruction of an ancient ocean-going vessel carved at 8th-century Borobudur. Gunawan Kartapranata, CC BY-SA 3.0, Wikimedia Commons."
 draft: false
 ---
 

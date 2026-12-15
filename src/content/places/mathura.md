@@ -21,6 +21,7 @@ vedabase_refs:
   - "SB 7.14.30-33"
 tagline: "Born in a prison. The founding narrative of a philosophy that spread to Japan."
 image: /images/topics/mathura.jpg
+image_caption: "Dusk at Viśrāma Ghāṭ on the Yamunā River, Mathurā, Uttar Pradesh. Umang108, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

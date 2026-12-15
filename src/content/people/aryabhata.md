@@ -11,6 +11,7 @@ vedabase_refs: []
 tagline: "At 23, he calculated the circumference of the Earth to within 107 kilometres — in 499 CE."
 image: /images/topics/aryabhata.jpg
 image_position: center bottom
+image_caption: "Modern statue of mathematician-astronomer Āryabhaṭa (476–550 CE), Bihar. Cpjha13, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

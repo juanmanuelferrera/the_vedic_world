@@ -18,7 +18,7 @@ works:
 vedabase_refs: []
 tagline: "He took the Sanskrit vocabulary of literary aesthetics — rasa, vibhāva, anubhāva — and mapped devotional experience with the same rigor."
 image: /images/topics/rupa-gosvami.jpg
-image_caption: "Kusum Sarovar, Govardhan — a site associated with the Six Gosvāmīs, where Rūpa Gosvāmī composed portions of his major works in Vṛndāvana."
+image_caption: "Kusum Sarovar, Govardhan — historic sandstone pavilion in the Vṛndāvana region where Rūpa Gosvāmī composed major works. Ekabhishek, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

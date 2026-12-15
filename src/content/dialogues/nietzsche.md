@@ -9,6 +9,7 @@ connections: [schopenhauer, hegel, bhagavad-gita, consciousness, frankfurt-schop
 tagline: God is dead, long live the will to power — Nietzsche's revolt and the consciousness he was looking for
 image: /images/topics/nietzsche.jpg
 image_position: center top
+image_caption: "Portrait photograph of Friedrich Nietzsche by Friedrich Hermann Hartmann, c. 1875. Public domain, Wikimedia Commons."
 draft: false
 ---
 

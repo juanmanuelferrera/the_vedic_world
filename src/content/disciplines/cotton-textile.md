@@ -10,6 +10,7 @@ connections: ["mohenjo-daro", "wootz-steel"]
 vedabase_refs: []
 tagline: "Cotton is Indian. The shirt you are wearing has a 5,000-year-old origin story."
 image: /images/topics/cotton-textile.jpg
+image_caption: "Flowering cotton plant (Gossypium). H2O-C, Public domain, Wikimedia Commons."
 draft: false
 ---
 

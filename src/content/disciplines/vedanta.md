@@ -19,6 +19,7 @@ vedabase_refs:
 tagline: "The oldest investigation of consciousness in human history — 108 texts, one question: what is the self?"
 image: /images/topics/vedanta.jpg
 image_position: center center
+image_caption: "Vānaprastha (forest retirement), oil painting by Niharranjan Sen Gupta. Public domain, Wikimedia Commons."
 draft: false
 ---
 

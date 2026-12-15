@@ -9,6 +9,7 @@ connections: [kant, hegel, schopenhauer, vedanta, consciousness]
 tagline: The absolute I — Fichte's infinite self and why the Vedas distinguish the ego from the ātmā
 image: /images/topics/fichte.jpg
 image_position: center top
+image_caption: "Johann Gottlieb Fichte, lithograph by Johann Friedrich Jugel after Heinrich Anton Dähling (1808). Public domain, Wikimedia Commons."
 draft: false
 ---
 

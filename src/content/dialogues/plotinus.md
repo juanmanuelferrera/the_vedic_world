@@ -9,6 +9,7 @@ connections: [plato, origen, augustine, vedanta, upanishads]
 tagline: The One and the Many — Plotinus mapped the soul's return to its source centuries before it became Christian theology
 image: /images/topics/plotinus.jpg
 image_position: center top
+image_caption: "Seven-volume Les Belles Lettres French edition of Plotinus's Enneads. Dindinouchette, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

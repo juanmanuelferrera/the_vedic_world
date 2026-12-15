@@ -10,6 +10,7 @@ connections: [agama, architecture, vastu-city-planning, mathematics]
 vedabase_refs: []
 tagline: "Every South Indian temple is a machine. The Āgamas are the engineering manual."
 image: /images/topics/agama-architecture.jpg
+image_caption: "Kandariyā Mahādeva Temple (11th century CE), Khajuraho, Madhya Pradesh. Paul Mannix, CC BY-SA 2.0, Wikimedia Commons."
 draft: false
 ---
 

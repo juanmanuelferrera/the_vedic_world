@@ -10,6 +10,7 @@ disciplines: [agama-architecture, mahabharata]
 people: []
 tagline: "Thirty-four temples carved out of solid rock — Hindu, Buddhist, and Jain — built side by side over 500 years."
 image: /images/topics/ellora.jpg
+image_caption: "Rock-cut Śiva relief in a colonnaded gallery at Kailāsa Temple (Cave 16), Ellora Caves, Maharashtra."
 draft: false
 connections: [mahabalipuram]
 ---

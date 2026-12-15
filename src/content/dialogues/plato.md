@@ -9,6 +9,7 @@ connections: [socrates, aristotle, plotinus, vedanta, upanishads]
 tagline: The cave and the light — Plato's world of shadows mirrors the Vedic understanding of illusion
 image: /images/topics/plato.jpg
 image_position: center top
+image_caption: "Marble bust of Plato, Roman copy after the c. 370 BCE bronze portrait by Silanion, Musei Capitolini, Rome. Marie-Lan Nguyen, CC BY 2.5, Wikimedia Commons."
 draft: false
 ---
 

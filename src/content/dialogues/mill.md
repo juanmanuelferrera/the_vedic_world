@@ -9,6 +9,7 @@ connections: [comte, locke, karma, political-philosophy]
 tagline: The greatest happiness — why pleasure calculus falls short of dharma
 image: /images/topics/mill.jpg
 image_position: center top
+image_caption: "Portrait photograph of British philosopher John Stuart Mill, London Stereoscopic Company. Public domain, Wikimedia Commons."
 draft: false
 ---
 

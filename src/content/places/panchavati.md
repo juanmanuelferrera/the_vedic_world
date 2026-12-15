@@ -14,6 +14,7 @@ connections:
 vedabase_refs: []
 tagline: "The forest ashram where the Rāmāyaṇa turned — and the boundary line that entered every Indian language as a proverb."
 image: /images/topics/panchavati.jpg
+image_caption: "Goda Ghat at dusk along the Godāvarī River, Pañcavaṭī, Nashik, Maharashtra. Prashant Kharote, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

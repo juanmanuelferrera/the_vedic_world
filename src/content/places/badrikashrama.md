@@ -16,6 +16,7 @@ vedabase_refs:
   - "SB 3.4.22"
 tagline: "The highest intellectual address in the Vedic world — knowledge production at 3,133 metres."
 image: /images/topics/badrikashrama.jpg
+image_caption: "Badrīnātha Temple, Chamoli district, Uttarakhand. Arpita Tripathy, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

@@ -9,6 +9,7 @@ connections: [machiavelli, locke, political-philosophy, arthashastra-text]
 tagline: The war of all against all — why Hobbes's diagnosis and the Vedic prescription diverge at root
 image: /images/topics/thomas-hobbes.jpg
 image_position: center top
+image_caption: "Portrait of Thomas Hobbes after John Michael Wright, c. 1669–1670, National Portrait Gallery, London. Public domain, Wikimedia Commons."
 draft: false
 ---
 

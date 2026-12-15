@@ -11,6 +11,7 @@ connections: [calcutta-jones, chicago-vivekananda, frankfurt-schopenhauer]
 vedabase_refs: []
 tagline: "50 volumes, 31 years, one mission: put the sacred texts of the East on every university shelf in the world."
 image: /images/topics/oxford-muller.jpg
+image_caption: "Interior of Duke Humfrey's Library, the oldest reading room of the Bodleian Library, Oxford. Diliff, CC BY-SA 3.0, Wikimedia Commons."
 draft: false
 ---
 

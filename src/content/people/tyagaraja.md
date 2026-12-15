@@ -16,7 +16,7 @@ works:
 vedabase_refs: []
 tagline: "He composed 24,000 songs; some 700 survive. South India's Carnatic grammar and expressive standard were largely shaped by what he left."
 image: /images/topics/tyagaraja.jpg
-image_caption: "Portrait painting of Tyāgarāja (1767–1847), wearing Vaiṣṇava tilaka and holding japa beads."
+image_caption: "Traditional painting of Carnatic composer Tyāgarāja (1767–1847) holding japa beads. Saraswatibai123, CC0, Wikimedia Commons."
 draft: false
 ---
 

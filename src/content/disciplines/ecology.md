@@ -11,6 +11,7 @@ connections: [ayurveda, astronomy, consciousness, vedic-botany, arthashastra-tex
 vedabase_refs: []
 tagline: "The oldest environmental ethics in the world is not Western. It is Sanskrit."
 image: /images/topics/ecology.jpg
+image_caption: "Ancient stone monoliths in the Mawphlang sacred forest grove, East Khasi Hills, Meghalaya. Arshiya Urveeja Bose, CC BY 2.0, Wikimedia Commons."
 draft: false
 ---
 

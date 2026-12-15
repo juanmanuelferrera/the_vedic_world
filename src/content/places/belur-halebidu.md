@@ -10,6 +10,7 @@ disciplines: [agama-architecture]
 people: []
 tagline: "Stone carved to the fineness of ivory — the peak of the Hoysala style."
 image: /images/topics/belur-halebidu.jpg
+image_caption: "Pierced stone lattice screen (jāli) and carved animal friezes at a Hoysala temple complex, Karnataka."
 draft: false
 connections: [hampi, mysore]
 ---

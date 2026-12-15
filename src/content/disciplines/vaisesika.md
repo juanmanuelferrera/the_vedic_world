@@ -10,6 +10,7 @@ connections: [logic, mathematics, consciousness, cosmology]
 vedabase_refs: ["SB 3.11.1", "SB 3.11.5"]
 tagline: "Kaṇāda's Vaiśeṣika: a systematic philosophy of matter — atoms, substance, quality, motion, and causation — centuries before Democritus."
 image: /images/topics/vaisesika.jpg
+image_caption: "Diagram illustrating Kaṇāda's Vaiśeṣika atomic theory (paramāṇu, dvyaṇuka and tryaṇuka). Xaetherion, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

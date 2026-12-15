@@ -9,6 +9,7 @@ connections: [hegel, pascal, sartre, yoga, bhagavad-gita]
 tagline: Subjectivity is truth — the existentialist cry and the Vedic tradition that answers it with a method
 image: /images/topics/kierkegaard.jpg
 image_position: center top
+image_caption: "Watercolour caricature of Søren Kierkegaard by P. C. Klæstrup, Royal Danish Library. Public domain, Wikimedia Commons."
 draft: false
 ---
 

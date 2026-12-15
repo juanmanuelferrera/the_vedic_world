@@ -11,6 +11,7 @@ connections: [calcutta-jones, oxford-muller, concord-emerson, frankfurt-schopenh
 vedabase_refs: []
 tagline: "In September 1966, a 70-year-old Indian monk chanted Sanskrit mantras under a New York park elm. Within a decade, millions worldwide joined."
 image: /images/topics/nyc-prabhupada.jpg
+image_caption: "Tompkins Square Park in New York's Lower East Side, site of early public kīrtana gatherings in 1966. David Shankbone, CC BY-SA 3.0, Wikimedia Commons."
 draft: false
 ---
 

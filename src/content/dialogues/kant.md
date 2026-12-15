@@ -9,6 +9,7 @@ connections: [hume, fichte, hegel, vedanta, consciousness]
 tagline: Things in themselves — Kant's unreachable noumenon and the Vedic path that reaches it
 image: /images/topics/kant.jpg
 image_position: center top
+image_caption: "Portrait of Immanuel Kant by Johann Gottlieb Becker, 1768, Schiller-Nationalmuseum, Marbach. Public domain, Wikimedia Commons."
 draft: false
 ---
 

@@ -12,6 +12,7 @@ tagline: "The wheel of birth and death: Vedic civilization mapped it in 800 BCE.
 draft: false
 image: /images/topics/samsara.jpg
 image_position: center top
+image_caption: "Ancient wall mural in the Ajanta Caves, Maharashtra. Yourusernamewillbepublic2, CC0, Wikimedia Commons."
 ---
 
 # Saṃsāra — The Architecture of Rebirth

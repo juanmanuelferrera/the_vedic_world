@@ -10,6 +10,7 @@ disciplines: ["yoga"]
 people: []
 tagline: "The city where modern yoga was born — not in the ancient texts, but in a palace gymnasium."
 image: /images/topics/mysore.jpg
+image_caption: "Façade of Mysore Palace, Karnataka. Muhammad Mahdi Karim, GFDL 1.2, Wikimedia Commons."
 draft: false
 ---
 

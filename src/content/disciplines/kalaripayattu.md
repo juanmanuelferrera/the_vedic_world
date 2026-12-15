@@ -10,6 +10,7 @@ connections: ["ayurveda", "sushruta-surgery"]
 vedabase_refs: []
 tagline: "Every martial art has a grandfather. This is it."
 image: /images/topics/kalaripayattu.jpg
+image_caption: "Two practitioners of Kalaripayattu, the classical martial tradition of Kerala. The pixelwriter2309, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

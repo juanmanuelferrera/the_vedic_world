@@ -10,6 +10,7 @@ connections: []
 vedabase_refs: []
 tagline: "The oldest music still being sung — notation, melody, and performance intact from 1200 BCE."
 image: /images/topics/vedic-music-theory.jpg
+image_caption: "Carved Nāga-vīṇā string instrument from South India. Venkatarangan Thirumalai, CC BY-SA 4.0, Wikimedia Commons."
 audio: https://upload.wikimedia.org/wikipedia/commons/b/bb/%E0%A4%B5%E0%A4%BE%E0%A4%AE%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%8D%E0%A4%AF%E0%A4%82_%E0%A4%B8%E0%A4%BE%E0%A4%AE_Vamadevyam_sama.ogg
 draft: false
 audio_credit: "Vāmadevyam Sāma — Puranastudy, CC BY-SA 4.0, via Wikimedia Commons"

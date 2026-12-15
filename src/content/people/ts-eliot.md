@@ -14,6 +14,7 @@ vedabase_refs: []
 tagline: "He studied Sanskrit at Harvard. It is in the last lines of The Waste Land."
 image: /images/topics/ts-eliot.jpg
 image_position: center bottom
+image_caption: "Commemorative floorstone for T. S. Eliot in Poets' Corner, Westminster Abbey, London. 14GTR, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

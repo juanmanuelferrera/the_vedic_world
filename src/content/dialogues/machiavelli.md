@@ -9,6 +9,7 @@ connections: [thomas-hobbes, arthashastra-text, political-philosophy, canakya]
 tagline: Power without dharma — why Machiavelli's prince and the Arthaśāstra lead to opposite conclusions
 image: /images/topics/machiavelli.jpg
 image_position: center top
+image_caption: "Portrait of Niccolò Machiavelli by Santi di Tito, Palazzo Vecchio, Florence. Public domain, Wikimedia Commons."
 draft: false
 ---
 

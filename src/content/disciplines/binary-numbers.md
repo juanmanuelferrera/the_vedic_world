@@ -11,6 +11,7 @@ connections: ["decimal-system", "kerala-school"]
 vedabase_refs: []
 tagline: "The 0 and 1 of modern computing were first described in a Sanskrit book about poetry."
 image: /images/topics/binary-numbers.jpg
+image_caption: "Pages from Jyeṣṭhadeva's Yuktibhāṣā (c. 1530 CE), Whish Collection, Royal Asiatic Society. Public domain, Wikimedia Commons."
 draft: false
 ---
 

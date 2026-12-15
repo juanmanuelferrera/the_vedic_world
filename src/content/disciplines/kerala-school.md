@@ -11,7 +11,7 @@ connections: [mathematics, astronomy, sulbasutras, chandas]
 vedabase_refs: []
 tagline: "Between 1380 and 1530 CE, Kerala mathematicians discovered infinite series, power series, and π to 11 decimal places — centuries before European calculus."
 image: /images/topics/kerala-school.jpg
-image_caption: "Traditional Kerala temple architecture in the region where Mādhava's Sangamagrāma school flourished (14th–16th century CE). © Wikimedia Commons"
+image_caption: "Traditional Kerala temple architecture at Vaḍakkunnāthan Temple, Thrissur — in the region where Mādhava's Saṅgamagrāma school flourished. Challiyan, CC BY-SA 3.0, Wikimedia Commons."
 draft: false
 ---
 

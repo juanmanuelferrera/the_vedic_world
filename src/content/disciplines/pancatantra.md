@@ -11,7 +11,7 @@ vedabase_refs: []
 tagline: "Aesop didn't write those fables. He inherited them."
 image: /images/topics/pancatantra.jpg
 image_position: center top
-image_caption: "Stone temple frieze depicting animal fables in the Pañcatantra narrative tradition. © Wikimedia Commons"
+image_caption: "Stone temple frieze depicting animal fables of the Pañcatantra at Mukteśvara Temple, Bhubaneswar. Kritzolina, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

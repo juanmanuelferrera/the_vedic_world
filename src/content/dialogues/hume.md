@@ -9,6 +9,7 @@ connections: [locke, berkeley, kant, consciousness, logic]
 tagline: The self dissolved into a bundle of perceptions — Hume's problem and the Vedic answer
 image: /images/topics/hume.jpg
 image_position: center top
+image_caption: "Portrait of Scottish philosopher David Hume by Allan Ramsay, 1766, Scottish National Portrait Gallery. Public domain, Wikimedia Commons."
 draft: false
 ---
 

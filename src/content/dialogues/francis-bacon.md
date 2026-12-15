@@ -9,6 +9,7 @@ connections: [descartes, thomas-hobbes, logic]
 tagline: Knowledge is power — Bacon's program and the Vedic science of valid knowing
 image: /images/topics/francis-bacon.jpg
 image_position: center top
+image_caption: "Portrait of Francis Bacon, workshop of Paul van Somer I. Public domain, Wikimedia Commons."
 draft: false
 ---
 

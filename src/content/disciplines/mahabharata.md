@@ -11,6 +11,7 @@ connections: [political-philosophy, karma, consciousness, oral-tradition]
 vedabase_refs: ["BG 1.1", "SB 1.9.5", "CC Ādi 2.86"]
 tagline: "The Mahābhārata is not an epic poem. It is an encyclopedia of Vedic civilization — 100,000 verses covering law, philosophy, cosmology, medicine, and statecraft."
 image: /images/topics/mahabharata.jpg
+image_caption: "Carved sandstone relief showing the battle between Arjuna and Karṇa, Hoysaleśvara Temple, Halebīḍu (12th century CE). Ms Sarah Welch, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

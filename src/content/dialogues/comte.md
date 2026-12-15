@@ -9,6 +9,7 @@ connections: [mill, marx, logic, varna-system]
 tagline: The religion of Humanity — Comte's secular church and the social order that dharma describes
 image: /images/topics/comte.jpg
 image_position: center top
+image_caption: "Half-length portrait of French philosopher Auguste Comte by Johan Hendrik Hoffmeister. Public domain, Wikimedia Commons."
 draft: false
 ---
 

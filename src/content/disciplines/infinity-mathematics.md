@@ -10,6 +10,7 @@ connections: ["decimal-system", "binary-numbers", "kerala-school"]
 vedabase_refs: []
 tagline: "Georg Cantor invented the mathematics of infinity in 1874. India was using it 2,000 years earlier."
 image: /images/topics/infinity-mathematics.jpg
+image_caption: "Typographic forms of the mathematical infinity symbol (∞). Magister Mathematicae, Public domain, Wikimedia Commons."
 draft: false
 ---
 

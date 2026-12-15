@@ -10,7 +10,7 @@ disciplines: [vastu-city-planning, metallurgy, ecology, svastika]
 people: []
 tagline: "Built before the pyramids. Abandoned before Rome was founded. Still not fully explained."
 image: /images/topics/mohenjo-daro.jpg
-image_caption: "Mohenjo-daro, Sindh. Excavated 1922. © Wikimedia Commons"
+image_caption: "Mohenjo-daro, Sindh, excavated 1922. Saqib Qayyum, CC BY-SA 3.0, Wikimedia Commons."
 draft: false
 ---
 

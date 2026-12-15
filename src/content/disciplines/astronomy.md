@@ -9,7 +9,7 @@ key_figures: []
 connections: [mathematics, cosmology, oral-tradition, panchanga]
 vedabase_refs: ["BG 8.17", "SB 3.11.38", "SB 10.3.27"]
 tagline: "Mathematical astronomy in Sanskrit before 630 CE: heliocentric orbits, axial rotation, gravity, and the solar year calculated to within 3 minutes."
-image_caption: "Jantar Mantar, Jaipur, 1734 CE — stone instruments accurate to 2 seconds of arc."
+image_caption: "Jantar Mantar, Jaipur, 1734 CE — stone instruments accurate to 2 seconds of arc. Sudipta Maulik, CC BY-SA 4.0, Wikimedia Commons."
 image: "/images/topics/astronomy.jpg"
 draft: false
 ---

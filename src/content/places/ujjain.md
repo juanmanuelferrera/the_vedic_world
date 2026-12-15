@@ -23,6 +23,7 @@ vedabase_refs:
   - "KB 44"
 tagline: "India's Greenwich — the city that defined zero longitude for 2,000 years of Vedic astronomy."
 image: /images/topics/ujjain.jpg
+image_caption: "Mahākāleśvara Temple complex, Ujjain, Madhya Pradesh. Ashverse, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

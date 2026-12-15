@@ -10,6 +10,7 @@ disciplines: [agama, agama-architecture]
 people: []
 tagline: "The most visited sacred site on Earth — more pilgrims per year than the Vatican, Mecca, and Jerusalem combined."
 image: /images/topics/tirupati.jpg
+image_caption: "Vīmana tower over the sanctum of Veṅkaṭeśvara Temple, Tirumala, Andhra Pradesh. Nikhilb239, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 connections: [madurai, thanjavur]
 ---

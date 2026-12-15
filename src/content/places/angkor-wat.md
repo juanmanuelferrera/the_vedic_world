@@ -10,7 +10,7 @@ people: []
 connections: [kurukshetra, nalanda, varanasi]
 vedabase_refs: []
 tagline: "The largest temple in the world was built to a Vedic blueprint — without a single Indian soldier."
-image_caption: "Angkor Wat from above — a stone map of Mount Meru, the largest religious structure ever built."
+image_caption: "Angkor Wat from above — a stone map of Mount Meru, Cambodia. Mark Fischer, CC BY-SA 2.0, Wikimedia Commons."
 image: "/images/topics/angkor-wat.jpg"
 draft: false
 ---

@@ -9,6 +9,7 @@ connections: [descartes, kierkegaard, logic, vedanta, chandas]
 tagline: The heart has reasons — Pascal's wager and the Vedic path beyond argument
 image: /images/topics/pascal.jpg
 image_position: center top
+image_caption: "Portrait of Blaise Pascal, c. 1690 copy after François II Quesnel and Gérard Edelinck, Palace of Versailles. Public domain, Wikimedia Commons."
 draft: false
 ---
 

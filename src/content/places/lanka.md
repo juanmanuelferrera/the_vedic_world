@@ -15,6 +15,7 @@ connections:
 vedabase_refs: []
 tagline: "An island kingdom described in precise geographical terms — and its king, the most complex antagonist in Sanskrit literature."
 image: /images/topics/lanka.jpg
+image_caption: "Brick summit ruins of Sigiriya rock fortress, Central Province, Sri Lanka. dronepicr, CC BY 2.0, Wikimedia Commons."
 draft: false
 ---
 

@@ -9,6 +9,7 @@ connections: [freud, schopenhauer, cosmology, devas, consciousness]
 tagline: The archetypes of the unconscious — Jung found the maps and the Vedas show what they're maps of
 image: /images/topics/jung.jpg
 image_position: center top
+image_caption: "Anima Jungiana stone inscription carved by Carl Gustav Jung at Bollingen Tower, Lake Zurich. YCHNN, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

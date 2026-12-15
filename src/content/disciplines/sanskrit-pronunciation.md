@@ -10,6 +10,7 @@ connections: [grammar, oral-tradition, chandas]
 vedabase_refs: []
 tagline: "Sanskrit classifies every sound by where it is produced in the body — five zones from throat to lips, mapped with anatomical precision."
 image: /images/topics/sanskrit-pronunciation.jpg
+image_caption: "Nampūtiri priests performing a traditional haviryajña fire ritual in Kerala. Srkris, Public domain, Wikimedia Commons."
 draft: false
 ---
 

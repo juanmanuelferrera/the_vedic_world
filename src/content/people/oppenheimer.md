@@ -13,7 +13,7 @@ works:
 tagline: "He learned Sanskrit to read the Bhagavad-gītā in the original. It stayed with him."
 image: /images/topics/oppenheimer.jpg
 image_position: center bottom
-image_caption: "J. Robert Oppenheimer, Los Alamos, 1944. © Wikimedia Commons / AIP"
+image_caption: "J. Robert Oppenheimer at Los Alamos, 1944. National Archives and Records Administration (NARA 558579), Public domain, Wikimedia Commons."
 draft: false
 ---
 

@@ -11,6 +11,7 @@ connections: [oral-tradition, mathematics, consciousness]
 vedabase_refs: ["CC Ādi 16.32", "SB 3.12.47"]
 tagline: "Pāṇini described a generative grammar 2,400 years before Chomsky — designed to run in the human mind."
 image: /images/topics/grammar.jpg
+image_caption: "Modern relief depiction of Sanskrit grammarian Pāṇini. Jameela P., CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

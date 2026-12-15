@@ -11,6 +11,7 @@ vedabase_refs: ["BG 3.9", "BG 4.17", "BG 3.5"]
 tagline: "Newton's third law: 1687. Karma: 800 BCE. Same principle — different scope."
 image: /images/topics/karma.jpg
 image_position: center top
+image_caption: "Sanskrit manuscript of the Bhagavad-gītā written in Grantha script. Ms Sarah Welch, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

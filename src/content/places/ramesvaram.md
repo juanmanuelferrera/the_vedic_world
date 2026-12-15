@@ -20,6 +20,7 @@ vedabase_refs:
   - "SB 9.10.32"
 tagline: "The bridge that NASA photographed and science has not yet explained."
 image: /images/topics/ramesvaram.jpg
+image_caption: "Dawn view of Rāmanāthasvāmī Temple at Rāmeśvaram, Tamil Nadu. Prasanth C7, CC0, Wikimedia Commons."
 draft: false
 ---
 

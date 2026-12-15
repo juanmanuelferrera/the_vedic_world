@@ -9,6 +9,7 @@ connections: [aristotle, augustine, duns-scotus, vedanta]
 tagline: Five ways to God — the medieval synthesis and the Vedic answer it was reaching for
 image: /images/topics/thomas-aquinas.jpg
 image_position: center top
+image_caption: "Detail of Thomas Aquinas from the Demidoff Altarpiece by Carlo Crivelli, 1476. Public domain, Wikimedia Commons."
 draft: false
 ---
 

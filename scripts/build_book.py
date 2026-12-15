@@ -640,7 +640,7 @@ Primary texts are quoted verbatim with their references.
 
 Cover: stone wheel of the Sun Temple, Koṇārk, Odisha, 13th century CE.
 Photograph by Subhrajyoti07, Wikimedia Commons, CC BY-SA 4.0.
-Article images are reproduced from Wikimedia Commons and other public sources as credited on the website.
+Article images are reproduced from Wikimedia Commons and public archives as credited beneath each image.
 
 Typeset in EB Garamond with XeLaTeX.
 

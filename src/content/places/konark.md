@@ -10,6 +10,7 @@ disciplines: [astronomy, jyotisa, agama-architecture]
 people: []
 tagline: "A temple built as a stone calendar. The measurements encode the solar year."
 image: /images/topics/konark.jpg
+image_caption: "Sun Temple at Koṇārk, Odisha (13th century CE). Subham9423, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 connections: [puri, khajuraho]
 ---

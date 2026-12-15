@@ -10,6 +10,7 @@ works: ["Līlāvatī (1150 CE)", "Bījagaṇita (1150 CE)", "Siddhāntaśiroma�
 tagline: "He described differential calculus in 1150 CE. Leibniz published in 1684."
 image: /images/topics/bhaskaracharya.jpg
 image_position: center top
+image_caption: "Manuscript of Bhāskarācārya II's Līlāvatī in Sanskrit and Newar script, Āśā Archives. Public domain, Wikimedia Commons."
 draft: false
 ---
 

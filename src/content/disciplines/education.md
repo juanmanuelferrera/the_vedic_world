@@ -11,6 +11,7 @@ connections: [oral-tradition, grammar, political-philosophy]
 vedabase_refs: ["BG 4.34", "SB 11.3.21"]
 tagline: "Takṣaśilā had 700 BCE. Oxford had 1096 CE. The residential college model is 1,800 years older than Oxford."
 image: /images/topics/education.jpg
+image_caption: "Students at the gurukula of Parmarth Niketan Ashram, Rishikesh. Parmarth Niketan Ashram, Public domain, Wikimedia Commons."
 draft: false
 ---
 

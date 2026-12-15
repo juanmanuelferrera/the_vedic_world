@@ -10,6 +10,7 @@ connections: [political-philosophy, mathematics]
 vedabase_refs: []
 tagline: "Every time you say 'checkmate' you are speaking Sanskrit."
 image: /images/topics/chess.jpg
+image_caption: "Carved sandalwood Indian caturaṅga chess set showing traditional pieces. Chaturaji, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

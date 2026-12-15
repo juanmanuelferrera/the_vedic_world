@@ -9,6 +9,7 @@ connections: [descartes, leibniz, vedanta, samkhya]
 tagline: God or Nature — Spinoza's monism and where the Vedic tradition draws the decisive line
 image: /images/topics/spinoza.jpg
 image_position: center top
+image_caption: "Anonymous 17th-century oil portrait of Baruch Spinoza, c. 1665, Herzog August Bibliothek, Wolfenbüttel. Public domain, Wikimedia Commons."
 draft: false
 ---
 

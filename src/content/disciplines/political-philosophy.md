@@ -11,6 +11,7 @@ vedabase_refs: ["SB 1.16.26–30", "SB 9.4.22"]
 tagline: "Kauṭilya's Arthaśāstra: 5,300 sentences on governance, economics, military strategy, and law — the earliest comprehensive statement of political realism."
 image: /images/topics/political-philosophy.jpg
 image_position: center top
+image_caption: "Mauryan mason marks preserved on a sandstone pillar fragment from Pāṭaliputra. Sudhir.rbi, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

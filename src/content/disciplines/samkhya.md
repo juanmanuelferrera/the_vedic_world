@@ -19,6 +19,7 @@ vedabase_refs:
 tagline: "25 elements of reality — the oldest systematic map of consciousness and matter in world history."
 image: /images/topics/samkhya.jpg
 image_position: center top
+image_caption: "Early 19th-century Indian painting depicting sage Kapila Muni, British Museum (1880,0.2068). Public domain, Wikimedia Commons."
 draft: false
 ---
 

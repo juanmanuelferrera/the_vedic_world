@@ -12,6 +12,7 @@ vedabase_refs: ["BG 8.17", "SB 3.11.38", "SB 10.3.27"]
 tagline: "The only ancient cosmology that reaches the same order of magnitude as modern astrophysics — 4.32 billion years per divine day."
 image: /images/topics/cosmology.jpg
 image_position: center top
+image_caption: "Cosmological maṇḍala diagram of Borobudur showing Kāmadhātu, Rūpadhātu and Arūpadhātu in Devanāgarī. Sanjeev Kumar, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

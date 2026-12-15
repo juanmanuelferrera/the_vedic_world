@@ -16,6 +16,7 @@ connections:
 vedabase_refs: []
 tagline: "Six weeks in an ashram, thirty songs, and meditation entering the global mainstream — the most photographed spiritual retreat of the 20th century."
 image: /images/topics/rishikesh-beatles.jpg
+image_caption: "Lakṣmaṇa Jhūlā suspension bridge spanning the Gaṅgā at Rishikesh, Uttarakhand. KaustubhNayyar, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

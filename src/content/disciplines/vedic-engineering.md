@@ -11,6 +11,7 @@ connections: [vastu-city-planning, ecology, mathematics, krsi-sastra]
 vedabase_refs: []
 tagline: "The Grand Anicut dam has been diverting the Kaveri river for 1,800 years — and it still works."
 image: /images/topics/vedic-engineering.jpg
+image_caption: "Grand Anicut (Kallanai) stone diversion dam across the Kāverī River, Tamil Nadu. Ashwin Kumar, CC BY-SA 2.0, Wikimedia Commons."
 draft: false
 ---
 

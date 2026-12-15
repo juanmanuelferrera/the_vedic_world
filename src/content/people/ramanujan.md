@@ -14,7 +14,7 @@ works:
 tagline: "He had no formal training. G.H. Hardy called him the most extraordinary mathematician in history."
 image: /images/topics/ramanujan.jpg
 image_position: center bottom
-image_caption: "Srinivasa Ramanujan, c. 1913. © Wikimedia Commons"
+image_caption: "Passport photograph of mathematician Srinivasa Ramanujan, c. 1913. Trinity College Library, Cambridge (Add. MS a.94.7), CC BY 4.0, Wikimedia Commons."
 draft: false
 ---
 

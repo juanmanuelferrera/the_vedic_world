@@ -11,6 +11,7 @@ vedabase_refs: ["SB 9.3.11", "SB 2.7.21"]
 tagline: "The Caraka Saṃhitā reached Europe via Avicenna's Canon of Medicine — the standard European medical textbook until the 17th century."
 image: /images/topics/caraka.jpg
 image_position: center bottom
+image_caption: "Statue of Vedic physician Caraka, Yog Peeth campus, Haridwar. Alokprasad & Balajijagadesh, CC BY-SA 3.0, Wikimedia Commons."
 draft: false
 ---
 

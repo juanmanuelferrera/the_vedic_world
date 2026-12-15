@@ -10,6 +10,7 @@ connections: [ayurveda, ecology, mathematics, varna-system, political-philosophy
 vedabase_refs: []
 tagline: "Cotton, rice, spices — the crops that shaped global civilization first grew here."
 image: /images/topics/krsi-sastra.jpg
+image_caption: "Celebration of the Pongal harvest tradition in Tamil Nadu. Saral Shots, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

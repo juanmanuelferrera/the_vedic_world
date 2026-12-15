@@ -13,6 +13,7 @@ vedabase_refs: []
 tagline: "He said the ether was what the Vedas called ākāśa. This was not metaphor."
 image: /images/topics/nikola-tesla.jpg
 image_position: center bottom
+image_caption: "Portrait photograph of inventor Nikola Tesla at age 34 by Napoleon Sarony, c. 1890. Public domain, Wikimedia Commons."
 draft: false
 ---
 

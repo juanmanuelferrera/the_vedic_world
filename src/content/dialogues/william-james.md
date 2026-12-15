@@ -9,6 +9,7 @@ connections: [dewey, bergson, yoga, consciousness, chicago-vivekananda, yoga-sut
 tagline: The varieties of religious experience — the psychologist who took mysticism seriously
 image: /images/topics/william-james.jpg
 image_position: center top
+image_caption: "Studio portrait photograph of American psychologist William James by Notman Studios, Houghton Library, Harvard. Public domain, Wikimedia Commons."
 draft: false
 ---
 

@@ -9,6 +9,7 @@ connections: [plato, aristotle, upanishads, vedanta]
 tagline: The examined life and the immortal self — how Athens and the Vedas asked the same question
 image: /images/topics/socrates.jpg
 image_position: center top
+image_caption: "Marble head of Socrates, Roman copy (1st century CE) after bronze original attributed to Lysippos, Louvre Museum. Public domain, Wikimedia Commons."
 draft: false
 ---
 

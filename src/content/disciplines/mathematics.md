@@ -11,6 +11,7 @@ connections: [astronomy, ayurveda, grammar]
 vedabase_refs: ["BG 8.17"]
 tagline: "Zero is not an absence — it is the invention that made all computing possible."
 image: /images/topics/mathematics.jpg
+image_caption: "The Bakhshali mathematical manuscript (Gandhāra, Sharada script), documenting early place-value zero. National Geographic, Public domain, Wikimedia Commons."
 draft: false
 ---
 

@@ -20,7 +20,7 @@ connections:
   - puri
 vedabase_refs: []
 tagline: "In 1500 CE, half a million people lived here — one of the largest cities on Earth, now a 4,100-hectare field of ruins."
-image_caption: "The stone chariot at Viṭṭhala Temple, Hampi, c. 15th century CE."
+image_caption: "The stone chariot at Viṭṭhala Temple, Hampi, c. 15th century CE. Ram Nagesh Thota, CC BY-SA 4.0, Wikimedia Commons."
 image: "/images/topics/hampi.jpg"
 draft: false
 ---

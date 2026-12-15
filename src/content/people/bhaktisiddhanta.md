@@ -17,7 +17,7 @@ works:
 vedabase_refs: []
 tagline: "His father rediscovered Gauḍīya Vaiṣṇavism as a living tradition. He turned it into a global institution. His disciple took it to the West."
 image: /images/topics/bhaktisiddhanta.jpg
-image_caption: "Prabhupāda-Bhaktisiddhānta meeting-site memorial, Ultadanga, Kolkata — where A.C. Bhaktivedanta Swami first met his guru in 1922."
+image_caption: "Bhaktisiddhānta meeting-site memorial, Ultadanga, Kolkata — where A.C. Bhaktivedanta Swami first met his guru in 1922. Cinosaur, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: A–F en vivo (15-dic); Lighthouse tras F (5 páginas × móvil/escritorio): accesibilidad 100 en todas (Explore 96→100), SEO 100, escritorio perf 99–100, móvil perf 86–94 (LCP 1.0–1.9 s); 176 artículos, 358 pp.
-Siguiente: bloque de producción cerrado; pendientes opcionales a futuro: 138 `image_caption` faltantes, Cantos 11–12 / citas externas, traducciones `/es/`, `/roots` dataset y limpieza menor (`places.ts`, `astro check`).
+Estado: A–G en vivo (15-dic); atribución completa en los 176 artículos (`missing_captions_total: 0`, 171 verificadas + 5 descriptivas pendientes de origen), `<figcaption>` en diálogos y colofón del libro actualizado; 176 artículos, 362 pp.
+Siguiente: bloque de atribución cerrado; pendientes opcionales a futuro: verificar origen de 5 imágenes (`belur-halebidu`, `ellora`, `kishkindha`, `purandara-dasa`, `samuel-alexander`) + revisar `concord-emerson` (casa en Methuen, MA), índice opcional de créditos al final del libro, Cantos 11–12 / citas externas, traducciones `/es/`, `/roots` dataset y limpieza menor.
 
 ---
 
@@ -302,3 +302,11 @@ Pendiente (no hecho):
 - **Lighthouse en vivo tras F (5 páginas × móvil y escritorio):**
   - `/` móvil `86` (`LCP 1.0 s`), escritorio `99` (`LCP 0.3 s`); `/explore/` móvil `87` (`LCP 1.3 s`), escritorio `99` (`LCP 0.4 s`); `/dialogue/kant/` móvil `93` (`LCP 1.5 s`), escritorio `100` (`LCP 0.4 s`); `/discipline/yoga/` móvil `93` (`LCP 1.9 s`), escritorio `100` (`LCP 0.5 s`); `/es/discipline/yoga/` móvil `94` (`LCP 1.9 s`), escritorio `100` (`LCP 0.5 s`).
   - **Accesibilidad 100** en todas (Explore sube de `96 → 100` con 0 fallos), **SEO 100** en todas, **Best Practices 77** (script `/cdn-cgi/challenge-platform` de Cloudflare).
+
+### Bloque G (15-dic) — Atribución completa de las 176 imágenes ✅
+- **Cobertura (`src/content/{disciplines,places,people,dialogues}/*.md`):** 176/176 artículos tienen `image_caption` (`missing_captions_total: 0` en `scripts/check_quotes.py`).
+- **Verificación de origen:** 167 imágenes verificadas por SHA1/pHash/EXIF/categoría contra la API de Wikimedia Commons + 4 pre-acreditadas completas (`citra-kavya`, `namaste`, `svastika`, `tulasi`) = **171/176** con autor/colección y licencia exactos.
+  - **5 imágenes sin coincidencia verificada en Commons** (llevan pie descriptivo fiel sin atribución inventada, señaladas para revisión/reemplazo opcional): `belur-halebidu.jpg`, `ellora.jpg`, `kishkindha.jpg`, `purandara-dasa.jpg` (sustituible por `Purandara_Dasa_Pitamaha_of_Carnatic_music_Indian_classical.jpg` ya en historial git `d078c58`) y `samuel-alexander.jpg` (sustituible por `SamuelAlexander.gif` ya en historial git `b53e88c`).
+  - **Correcciones sobre pies existentes:** corregidos desajustes reales detectados en inspección visual/metadatos (`kavya.md` es *Raghuvaṃśa*, no *Abhijñānaśākuntalam*; `sankaradeva.md` es Kalākṣetra de Guwahati, no Cooch Behar; `oppenheimer.md` NARA 558579 en vez de AIP; `ramanujan.md` Trinity College Cambridge CC BY 4.0) y señalado `concord-emerson.md` (foto de la histórica Emerson House en Methuen, MA).
+- **Web y Libro:** añadido `<figcaption>` en `src/pages/dialogue/[id].astro` para mostrar las atribuciones en los 36 diálogos; actualizado el colofón de `scripts/build_book.py` (*"as credited beneath each image"*).
+- **Verificación tras últimos cambios:** `check_quotes.py` (`missing_captions_total: 0`), `npm test` (`12/12`), `build_book.py --install` (`176` entradas, `362 pp.`, `18,8 MB` PDF / `17,2 MB` EPUB), `npm run build` (`442` páginas) y `npm run check:site` (`672` archivos, OK).

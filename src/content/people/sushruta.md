@@ -11,6 +11,7 @@ vedabase_refs: ["SB 2.7.21", "SB 9.3.11"]
 tagline: "Rhinoplasty described 600 BCE. British surgeons copied it in 1794 from practitioners still using Suśruta's unchanged technique."
 image: /images/topics/sushruta.jpg
 image_position: center bottom
+image_caption: "Palm-leaf manuscript folio of the Suśruta-Saṃhitā / Sahottara-Tantra, Nepal (12th–13th c. text; 18th–19th c. illustrations), LACMA (M.87.271a-g). Public domain, Wikimedia Commons."
 draft: false
 ---
 

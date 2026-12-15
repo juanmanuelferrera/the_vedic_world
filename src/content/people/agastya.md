@@ -18,7 +18,7 @@ works:
 vedabase_refs: []
 tagline: "He walked south — out of the Vedic heartland, into Tamil country — and the tradition he carried never came back. It put down roots and grew into something new."
 image: /images/topics/agastya.jpg
-image_caption: "Sage statue at Sri Sri Auniati Satra, Majuli, Assam — the river-island monastic tradition rooted in the same lineage of Vedic transmission Agastya represents."
+image_caption: "Sage statue at Sri Sri Auniati Satra, Majuli, Assam — the river-island monastic tradition rooted in the lineage of Vedic transmission Agastya represents. Adrian Scottow, CC BY-SA 2.0, Wikimedia Commons."
 draft: false
 ---
 

@@ -10,6 +10,7 @@ disciplines: ["cotton-textile"]
 people: []
 tagline: "The world's oldest known dock — built 4,400 years ago in Gujarat."
 image: /images/topics/lothal.jpg
+image_caption: "Brick-lined urban drainage channel at the Harappan port city of Lothal, Gujarat. Abhilashdvbk, CC BY-SA 3.0, Wikimedia Commons."
 draft: false
 ---
 

@@ -31,9 +31,12 @@ const articleKey = `dialogue-${data.id}`;
 
     <header class="topic-header">
       {data.image && (
-        <div class="portrait-wrap">
-          <img class="portrait-img" src={data.image} alt={data.name} loading="eager" fetchpriority="high" />
-        </div>
+        <figure class="portrait-figure">
+          <div class="portrait-wrap">
+            <img class="portrait-img" src={data.image} alt={data.name} loading="eager" fetchpriority="high" />
+          </div>
+          {data.image_caption && <figcaption class="portrait-caption">{data.image_caption}</figcaption>}
+        </figure>
       )}
       <span class="topic-meta">{data.tradition} · {data.dates}</span>
       <h1 class="topic-title serif">{data.name}</h1>
@@ -72,13 +75,22 @@ const articleKey = `dialogue-${data.id}`;
 .breadcrumb a:last-child:hover { color: var(--accent); }
 
 /* ── Portrait ────────────────────────────────────────────────────────────── */
+.portrait-figure {
+  margin: 0 0 1.75rem;
+}
 .portrait-wrap {
-  margin-bottom: 1.75rem;
   width: clamp(160px, 20vw, 220px);
   height: clamp(200px, 25vw, 280px);
   overflow: hidden;
   border-radius: 4px;
   border: 1px solid var(--line);
+}
+.portrait-caption {
+  margin-top: 0.45rem;
+  max-width: min(34rem, 100%);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  color: var(--muted);
 }
 .portrait-img {
   display: block;

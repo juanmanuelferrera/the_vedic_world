@@ -15,6 +15,7 @@ connections:
 vedabase_refs: []
 tagline: "Where the exile became a philosophical confrontation — the brother who came to ask Rāma to return, and why the refusal had to stand."
 image: /images/topics/chitrakoot.jpg
+image_caption: "Evening along Rāmghāṭ on the Mandākinī River, Citrakūṭa. Engshubham, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

@@ -14,6 +14,7 @@ connections:
 vedabase_refs: []
 tagline: "The mountain kingdom where the alliance that made the Rāmāyaṇa's resolution possible was forged — in a landscape still recognizable from the text."
 image: /images/topics/kishkindha.jpg
+image_caption: "Virūpākṣa Temple towers and surrounding granite boulders at Hampi, Karnataka."
 draft: false
 ---
 

@@ -11,6 +11,7 @@ vedabase_refs: ["SB 9.22.44", "SB 1.9.1", "CC Ādi 7.133"]
 tagline: "Max Weber: 'Compared to Chanakya's Arthashastra, Machiavelli's Prince is harmless.' 1,800 years earlier, 15 times longer."
 image: /images/topics/canakya.jpg
 image_position: center bottom
+image_caption: "Sculpture of Cāṇakya with young Candragupta Maurya, Shaheedi Park, Delhi. Pur 0 0, CC0, Wikimedia Commons."
 draft: false
 ---
 

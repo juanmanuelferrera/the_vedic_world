@@ -10,7 +10,7 @@ connections: [vastu-city-planning, ecology, krsi-sastra]
 vedabase_refs: []
 tagline: "They built staircases down to the water table. No other civilization thought to do this."
 image: /images/topics/stepwells.jpg
-image_caption: "Rāṇī kī Vāv, Patan, Gujarat. c. 1063 CE. UNESCO World Heritage Site. © Wikimedia Commons"
+image_caption: "Rāṇī kī Vāv subterranean stepwell, Patan, Gujarat, c. 1063 CE. Bernard Gagnon, CC BY-SA 3.0, Wikimedia Commons."
 draft: false
 ---
 

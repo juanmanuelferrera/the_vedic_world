@@ -9,6 +9,7 @@ connections: [kierkegaard, nietzsche, karma, bhagavad-gita]
 tagline: Condemned to be free — Sartre's radical freedom and the Vedic account of what it is for
 image: /images/topics/sartre.jpg
 image_position: center top
+image_caption: "Jean-Paul Sartre and Simone de Beauvoir in Brazil, 1960 (Fundo Correio da Manhã, Arquivo Nacional). Public domain, Wikimedia Commons."
 draft: false
 ---
 

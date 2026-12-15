@@ -11,6 +11,7 @@ vedabase_refs: []
 tagline: "He wrote the rules for zero — and negative numbers — in 628 CE. The world's arithmetic changed."
 image: /images/topics/brahmagupta.jpg
 image_position: center bottom
+image_caption: "19th-century engraving depicting an Indian astronomer, from The Hindoos (Library of Entertaining Knowledge, 1835). Public domain, Wikimedia Commons."
 draft: false
 ---
 

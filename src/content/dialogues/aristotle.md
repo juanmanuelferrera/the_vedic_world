@@ -9,6 +9,7 @@ connections: [plato, thomas-aquinas, vedanta, logic, natyasastra]
 tagline: The unmoved mover and the ultimate cause — Aristotle's god at the edge of motion
 image: /images/topics/aristotle.jpg
 image_position: center top
+image_caption: "Marble bust of Aristotle, Roman copy after a bronze original by Lysippos (c. 330 BCE), Palazzo Altemps, Rome. Public domain, Wikimedia Commons."
 draft: false
 ---
 

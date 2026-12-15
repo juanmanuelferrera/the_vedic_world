@@ -12,6 +12,7 @@ vedabase_refs: []
 tagline: "On September 11, 1893, a monk said four words — and 7,000 people stood up."
 image: /images/topics/chicago-vivekananda.jpg
 image_position: center top
+image_caption: "Swami Vivekananda with monastic disciples at Belur Math, June 1899 (Swami Niścayānanda seated in front). Public domain, Wikimedia Commons."
 draft: false
 ---
 

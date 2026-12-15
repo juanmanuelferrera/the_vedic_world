@@ -9,6 +9,7 @@ connections: [spinoza, descartes, vaisesika, vedanta, binary-numbers, kerala-sch
 tagline: Monads and souls — why Leibniz's windowless units map onto the Vedic living entity
 image: /images/topics/leibniz.jpg
 image_position: center top
+image_caption: "Portrait of Gottfried Wilhelm Leibniz by Christoph Bernhard Francke, c. 1695. Public domain, Wikimedia Commons."
 draft: false
 ---
 

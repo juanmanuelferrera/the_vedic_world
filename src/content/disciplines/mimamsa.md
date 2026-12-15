@@ -11,6 +11,7 @@ vedabase_refs: ["CC Madhya 17.96", "SB 1.1.7"]
 tagline: "How do you know what a text means? Jaimini asked the question 2,300 years ago — and built a formal system to answer it."
 image: /images/topics/mimamsa.jpg
 image_position: center top
+image_caption: "Popular print depicting Satī confronting Dakṣa over a Vedic sacrifice, British Museum (2003,1022,0.3). Public domain, Wikimedia Commons."
 draft: false
 ---
 

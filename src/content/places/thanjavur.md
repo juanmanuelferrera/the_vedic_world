@@ -10,6 +10,7 @@ disciplines: ["raga-system"]
 people: []
 tagline: "The tallest temple tower in the world when it was built — and it was built without mortar."
 image: /images/topics/thanjavur.jpg
+image_caption: "Bṛhadīśvara Temple illuminated during Mahāśivarātri, Thanjavur, Tamil Nadu. Rainer Halama, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

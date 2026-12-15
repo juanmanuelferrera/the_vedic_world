@@ -12,6 +12,7 @@ vedabase_refs: []
 tagline: "One speech by a British judge in Calcutta launched comparative linguistics — and told Europe its languages came from India."
 image: /images/topics/calcutta-jones.jpg
 image_position: center top
+image_caption: "Portrait of Sir William Jones (1746–1794) after Joshua Reynolds. Public domain, Wikimedia Commons."
 draft: false
 ---
 

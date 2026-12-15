@@ -16,6 +16,7 @@ connections:
 vedabase_refs: []
 tagline: "The capital the Pāṇḍavas built on empty land — and the humiliation within it that set the Mahābhārata in motion."
 image: /images/topics/indraprastha.jpg
+image_caption: "Ruined stone gateway of Purāṇa Qilā, traditionally linked with ancient Indraprastha, New Delhi. IshiSenpai, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

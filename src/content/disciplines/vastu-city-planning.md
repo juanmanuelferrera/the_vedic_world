@@ -11,6 +11,7 @@ connections: [architecture, cosmology, mathematics]
 vedabase_refs: ["SB 1.11.12", "SB 10.50.50"]
 tagline: "Mohenjo-daro, c. 2600 BCE: grid streets, standardized bricks, covered sewers, and house toilets — the oldest known urban sanitation system."
 image: /images/topics/vastu-city-planning.jpg
+image_caption: "Eighteenth-century manuscript page of the Mānasāra treatise on Vāstu architecture and town planning. Ms Sarah Welch, CC0, Wikimedia Commons."
 draft: false
 ---
 

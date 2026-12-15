@@ -9,6 +9,7 @@ connections: [kant, fichte, marx, cosmology]
 tagline: Spirit unfolding in history — Hegel's absolute and the God who is already complete
 image: /images/topics/hegel.jpg
 image_position: center top
+image_caption: "Portrait of Georg Wilhelm Friedrich Hegel by Jakob Schlesinger, 1831. Public domain, Wikimedia Commons."
 draft: false
 ---
 

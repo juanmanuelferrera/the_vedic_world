@@ -10,6 +10,7 @@ disciplines: [agama-architecture, mahabharata]
 people: []
 tagline: "Stone cut from a living mountain — the largest open-air rock sculpture complex in the world."
 image: /images/topics/mahabalipuram.jpg
+image_caption: "Eighth-century Shore Temple overlooking the Bay of Bengal at Māmallapuram, Tamil Nadu. Thurika, CC BY-SA 2.0, Wikimedia Commons."
 draft: false
 connections: [thanjavur, ellora]
 ---

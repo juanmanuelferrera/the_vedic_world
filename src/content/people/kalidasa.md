@@ -18,6 +18,7 @@ vedabase_refs: []
 tagline: "The Shakespeare of Sanskrit — his play moved Goethe to write one of the most famous lines in German literature."
 image: /images/topics/kalidasa.jpg
 image_position: center bottom
+image_caption: "12th-century painted palm-leaf manuscript cover depicting scenes from Kālidāsa's Śākuntala, Kathmandu Valley, Metropolitan Museum of Art. Public domain, Wikimedia Commons."
 draft: false
 ---
 

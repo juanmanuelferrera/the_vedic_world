@@ -10,6 +10,7 @@ works: ["Response in the Living and Non-Living (1902)", "Plant Response as a Mea
 tagline: "He proved that plants feel. And he invented radio before Marconi — but history forgot."
 image: /images/topics/jagadish-bose.jpg
 image_position: center bottom
+image_caption: "Physicist Jagadish Chandra Bose demonstrating early radio-wave apparatus at the University of Calcutta. J.C. Bose Birth Centenary Committee, Public domain, Wikimedia Commons."
 draft: false
 ---
 

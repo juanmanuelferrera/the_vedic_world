@@ -9,7 +9,7 @@ key_figures: []
 connections: [consciousness, oral-tradition, grammar]
 vedabase_refs: ["BG 6.47", "BG 4.1", "SB 7.15.28"]
 tagline: "300 million practitioners — almost none know what yoga actually is."
-image_caption: "Group outdoor āsana practice in India — modern postural yoga represents one limb of the classical eight-limbed system."
+image_caption: "Group outdoor Sūrya Namaskāra (Sun Salutation) practice in Katni, Madhya Pradesh. Yann, CC BY-SA 4.0, Wikimedia Commons."
 image: "/images/topics/yoga.jpg"
 draft: false
 ---

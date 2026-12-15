@@ -15,6 +15,7 @@ vedabase_refs: []
 tagline: "She founded the university that produced Nehru — and translated the Bhagavad-gītā at a time when that was a political act."
 image: /images/topics/annie-besant.jpg
 image_position: center bottom
+image_caption: "Portrait of Annie Besant (c. 1910). Bain News Service, Library of Congress, Public domain, Wikimedia Commons."
 draft: false
 ---
 

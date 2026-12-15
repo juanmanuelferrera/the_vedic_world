@@ -10,6 +10,7 @@ connections: [cosmology, mathematics, vastu-city-planning]
 vedabase_refs: []
 tagline: "The Hindu temple is not a building — it is a diagram of the cosmos, engineered in stone."
 image: /images/topics/architecture.jpg
+image_caption: "Angkor Wat temple complex, Siem Reap, Cambodia (12th century CE). Kheng Vungvuthy, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

@@ -9,6 +9,7 @@ connections: [thomas-hobbes, hume, berkeley, political-philosophy, samsara]
 tagline: The blank slate and born rights — Locke's tabula rasa against the soul that knows
 image: /images/topics/locke.jpg
 image_position: center top
+image_caption: "Portrait of John Locke by Godfrey Kneller, 1697, Hermitage Museum, St. Petersburg. Public domain, Wikimedia Commons."
 draft: false
 ---
 

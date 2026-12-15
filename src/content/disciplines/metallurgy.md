@@ -10,7 +10,7 @@ world_first: "World's most durable iron structure: the Delhi Iron Pillar (402 CE
 connections: [mathematics, architecture, vastu-city-planning, political-philosophy]
 vedabase_refs: []
 tagline: "An iron pillar standing since 402 CE — still rust-free. Modern metallurgists still can't fully explain it."
-image_caption: "Standing since 402 CE — still rust-free after 1,600 years."
+image_caption: "Delhi Iron Pillar at the Qutb complex — standing since c. 402 CE without rusting. Aiwok, CC BY-SA 3.0, Wikimedia Commons."
 image: "/images/topics/metallurgy.jpg"
 image_position: center top
 draft: false

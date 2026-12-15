@@ -9,6 +9,7 @@ connections: [samuel-alexander, william-james, cosmology, consciousness]
 tagline: Duration and the living flux — Bergson's intuition and the Vedic inner faculty that knows time from inside
 image: /images/topics/bergson.jpg
 image_position: center top
+image_caption: "French philosopher Henri Bergson (1859–1941). Henri Manuel, Public domain, Wikimedia Commons."
 draft: false
 ---
 

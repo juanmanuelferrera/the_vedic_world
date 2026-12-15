@@ -17,6 +17,7 @@ connections:
 vedabase_refs: []
 tagline: "The autobiography Steve Jobs gave away at his memorial — and the city where Yogānanda established the template for how Vedic philosophy reaches the West."
 image: /images/topics/la-yogananda.jpg
+image_caption: "Self-Realization Fellowship Lake Shrine Temple, Pacific Palisades, Los Angeles. Niranjan Arminius, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

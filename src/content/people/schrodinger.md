@@ -14,6 +14,7 @@ vedabase_refs: []
 tagline: "The physicist who invented quantum wave mechanics read the Upaniṣads every day."
 image: /images/topics/schrodinger.jpg
 image_position: center bottom
+image_caption: "Participants of the 1927 Fifth Solvay Conference on Quantum Mechanics (Erwin Schrödinger in back row). Benjamin Couprie, Public domain, Wikimedia Commons."
 draft: false
 ---
 

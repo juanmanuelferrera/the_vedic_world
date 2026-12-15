@@ -9,6 +9,7 @@ connections: [hegel, comte, consciousness, samkhya]
 tagline: Matter determines consciousness — Marx inverted Hegel and the Vedas put the picture upright
 image: /images/topics/marx.jpg
 image_position: center top
+image_caption: "Portrait photograph of Karl Marx by John Jabez Edwin Mayall, 1875. Public domain, Wikimedia Commons."
 draft: false
 ---
 

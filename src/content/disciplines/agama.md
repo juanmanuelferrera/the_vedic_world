@@ -11,6 +11,7 @@ vedabase_refs: []
 tagline: "The temple as a map of the cosmos — a building science that encoded the structure of reality in stone."
 image: /images/topics/agama.jpg
 image_position: center top
+image_caption: "Gopuram gateway of the Bṛhadīśvara Temple complex, Thanjavur, Tamil Nadu. Svmasik, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

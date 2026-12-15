@@ -11,6 +11,7 @@ vedabase_refs: []
 tagline: "A systematic science of plants: classification, soil management, grafting, and plant physiology — documented in Parāśara's Vṛkṣāyurveda from c. 400 BCE."
 image: /images/topics/vedic-botany.jpg
 image_position: center top
+image_caption: "Section from the Sūtrasthāna of the Caraka-saṃhitā, Wellcome Collection (MS L0040423). CC BY 4.0, Wikimedia Commons."
 draft: false
 ---
 

@@ -9,6 +9,7 @@ connections: [huxley, samuel-alexander, samsara, karma]
 tagline: Descent with modification — the theory that explains bodies but not what inhabits them
 image: /images/topics/darwin.jpg
 image_position: center top
+image_caption: "Photograph of naturalist Charles Darwin by Elliott & Fry, c. 1874. Public domain, Wikimedia Commons."
 draft: false
 ---
 

@@ -10,6 +10,7 @@ connections: [yoga, upanishads, om, consciousness]
 vedabase_refs: []
 tagline: "Conscious sleep — documented in the Upaniṣads, now used by the U.S. Army for PTSD treatment."
 image: /images/topics/yoga-nidra.jpg
+image_caption: "Practitioner resting in Śavāsana (corpse posture) during yoga-nidrā practice. Joseph RENGER, CC BY-SA 3.0, Wikimedia Commons."
 draft: false
 audio: https://archive.org/download/YogaNidra/YogaNidra.mp3
 audio_credit: "Yoga Nidra — narrated by Tim Rowe, CC BY-NC-ND 3.0, via Internet Archive"

@@ -11,6 +11,7 @@ vedabase_refs: ["CC Ādi 16.31-32", "SB 3.12.47"]
 tagline: "Leonard Bloomfield: 'One of the greatest monuments of human intelligence.' Pāṇini's grammar is a Turing machine — 2,400 years before Turing."
 image: /images/topics/panini.jpg
 image_position: center bottom
+image_caption: "Modern relief portrait of Sanskrit grammarian Pāṇini. Jameela P., CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

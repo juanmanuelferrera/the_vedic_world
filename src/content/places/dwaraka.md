@@ -20,6 +20,7 @@ vedabase_refs:
   - "SB 3.1.18"
 tagline: "The city the texts say the ocean reclaimed — and the divers found structures on the sea floor."
 image: /images/topics/dwaraka.jpg
+image_caption: "Dvārakādhīśa Temple complex, Dvārakā, Gujarat. Vishnupranay.k, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

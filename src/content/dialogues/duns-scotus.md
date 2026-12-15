@@ -9,6 +9,7 @@ connections: [thomas-aquinas, vedanta]
 tagline: The will behind the cosmos — Scotus's God of freedom and the Vedic power of divine desire
 image: /images/topics/duns-scotus.jpg
 image_position: center top
+image_caption: "Portrait of John Duns Scotus by Justus van Gent and Pedro Berruguete (Palazzo Ducale, Urbino). Public domain, Wikimedia Commons."
 draft: false
 ---
 

@@ -12,6 +12,7 @@ vedabase_refs: []
 tagline: "The most-read philosopher of 19th-century Germany named his dogs 'Atman' and rewrote Western philosophy with Upaniṣadic concepts."
 image: /images/topics/frankfurt-schopenhauer.jpg
 image_position: center top
+image_caption: "Early 19th-century panorama of Frankfurt am Main from the Sachsenhäuser Berg by H. Worms. Public domain, Wikimedia Commons."
 draft: false
 ---
 

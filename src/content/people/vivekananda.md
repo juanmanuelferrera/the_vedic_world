@@ -15,7 +15,7 @@ works:
   - "Complete Works (9 vols)"
 vedabase_refs: []
 tagline: "In 1893, he walked onto a stage in Chicago and introduced the Western world to the idea that the divine is within every human being."
-image_caption: "Signed studio portrait of Swami Vivekananda, Chicago, September 1893, at the time of his Parliament of the World's Religions address."
+image_caption: "Signed studio portrait of Swami Vivekananda, Chicago, September 1893, at the Parliament of the World's Religions. Unknown photographer, Public domain, Wikimedia Commons."
 image: "/images/topics/vivekananda.jpg"
 image_position: center bottom
 draft: false

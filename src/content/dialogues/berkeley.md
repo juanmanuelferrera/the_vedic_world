@@ -9,6 +9,7 @@ connections: [locke, hume, descartes, consciousness, samkhya]
 tagline: Esse est percipi — to be is to be perceived, the Western philosopher who almost said it first
 image: /images/topics/berkeley.jpg
 image_position: center top
+image_caption: "Portrait of Bishop George Berkeley by John Smibert. Public domain, Wikimedia Commons."
 draft: false
 ---
 

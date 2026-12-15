@@ -9,6 +9,7 @@ connections: [jung, nietzsche, consciousness, yoga-sutras, frankfurt-schopenhaue
 tagline: The unconscious and its contents — Freud mapped the basement but missed the sky
 image: /images/topics/freud.jpg
 image_position: center top
+image_caption: "Autograph postcard from Sigmund Freud, Vienna, 7 January 1920. Public domain, Wikimedia Commons."
 draft: false
 ---
 

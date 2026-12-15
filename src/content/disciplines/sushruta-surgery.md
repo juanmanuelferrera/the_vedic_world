@@ -10,6 +10,7 @@ connections: ["ayurveda", "kalaripayattu"]
 vedabase_refs: []
 tagline: "Rhinoplasty was invented in India. The technique used today is still called the 'Indian method'."
 image: /images/topics/sushruta-surgery.jpg
+image_caption: "Portrait pen drawing of Vedic surgeon Suśruta, Wellcome Collection (V0006619). CC BY 4.0, Wikimedia Commons."
 draft: false
 ---
 

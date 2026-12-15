@@ -22,6 +22,7 @@ vedabase_refs:
   - "SB 1.14.28-29"
 tagline: "The capital where the decisions were made — and where it all went wrong."
 image: /images/topics/hastinapura.jpg
+image_caption: "Kailāśa Parvata Racanā structure at Hastināpura, Uttar Pradesh. Pratyk321, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

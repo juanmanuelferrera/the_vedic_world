@@ -21,6 +21,7 @@ vedabase_refs: []
 tagline: "The Mahābhārata codified combat ethics — forbidden targets, rules of engagement, care for fallen enemies — in a systematic war doctrine before 400 CE."
 image: /images/topics/dhanurveda.jpg
 image_position: center top
+image_caption: "Stone statue of Arjuna drawing his bow near Ubud, Bali. Ilussion, CC BY 3.0, Wikimedia Commons."
 draft: false
 ---
 

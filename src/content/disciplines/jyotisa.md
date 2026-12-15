@@ -10,6 +10,7 @@ connections: [astronomy, mathematics, cosmology, panchanga]
 vedabase_refs: ["SB 10.8.5"]
 tagline: "27 lunar mansions — a star-mapping system 3,200 years old, still used by 1 billion people today."
 image: /images/topics/jyotisa.jpg
+image_caption: "Architectural astronomical instruments at Jantar Mantar, Jaipur, built 1734 CE. Sudipta Maulik, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

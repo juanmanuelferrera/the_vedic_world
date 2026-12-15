@@ -12,6 +12,7 @@ vedabase_refs: []
 tagline: "Mercury as medicine — the alchemical tradition that produced the world's first industrial zinc smelting."
 image: /images/topics/rasa-sastra.jpg
 image_position: center top
+image_caption: "Sculpture of Bharata Muni, author of the Nāṭyaśāstra, at the Indira Gandhi National Centre for the Arts, New Delhi. Nabhas Chandra, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

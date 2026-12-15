@@ -11,6 +11,7 @@ vedabase_refs: ["SB 9.17.4", "SB 1.3.17", "SB 6.8.18", "SB 9.3.11"]
 tagline: "1,120 diseases classified, 700 medicinal plants documented, and a complete surgical manual — the oldest systematic medical corpus."
 image: /images/topics/ayurveda.jpg
 image_position: center top
+image_caption: "Dried Ayurvedic medicinal herbs displayed in bowls. Vis M, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

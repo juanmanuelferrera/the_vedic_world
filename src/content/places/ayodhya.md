@@ -20,6 +20,7 @@ vedabase_refs:
   - "SB 9.10.32"
 tagline: "The city built to demonstrate what a city is for — governance as an argument."
 image: /images/topics/ayodhya.jpg
+image_caption: "Rāma Janmabhūmi Temple during its consecration ceremony, Ayodhyā, Uttar Pradesh, 2024. Prime Minister's Office of India, GODL-India, Wikimedia Commons."
 draft: false
 ---
 

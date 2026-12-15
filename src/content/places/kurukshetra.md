@@ -22,6 +22,7 @@ vedabase_refs:
   - "SB 7.14.30-33"
 tagline: "The only canonical philosophical text spoken on a battlefield — before the battle began."
 image: /images/topics/kurukshetra.jpg
+image_caption: "Pahari miniature painting depicting the Pāṇḍava and Kaurava armies arrayed at Kurukṣetra (c. 18th–19th century). Public domain, Wikimedia Commons."
 draft: false
 ---
 

@@ -11,6 +11,7 @@ connections: [mathematics, grammar, oral-tradition]
 vedabase_refs: []
 tagline: "Binary numbers, Pascal's triangle, and Fibonacci — all discovered in a treatise on poetry."
 image: /images/topics/chandas.jpg
+image_caption: "Early 19th-century Sanskrit Ṛgveda manuscript in Devanāgarī script, Schøyen Collection (MS 2097). Public domain, Wikimedia Commons."
 audio: https://upload.wikimedia.org/wikipedia/commons/1/1a/%E0%A4%AC%E0%A5%83%E0%A4%B9%E0%A4%A4%E0%A5%8D_%E0%A4%B8%E0%A4%BE%E0%A4%AE_Brihat_sama.ogg
 draft: false
 audio_credit: "Bṛhat Sāma — Puranastudy, CC BY-SA 4.0, via Wikimedia Commons"

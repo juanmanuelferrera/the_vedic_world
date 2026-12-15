@@ -12,6 +12,7 @@ vedabase_refs: []
 tagline: "Damascus steel was Indian. Europe spent centuries trying to reverse-engineer it."
 image: /images/topics/wootz-steel.jpg
 image_position: center 40%
+image_caption: "Nineteenth-century North Indian talwār sword forged from crystalline wootz steel. Worldantiques, CC BY-SA 3.0, Wikimedia Commons."
 draft: false
 ---
 

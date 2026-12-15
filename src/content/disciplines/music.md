@@ -11,6 +11,7 @@ vedabase_refs: ["SB 6.5.22", "SB 1.6.32", "BG 10.35", "SB 3.12.47"]
 tagline: "The seven notes of every music school in the world — sa-ri-ga-ma and do-re-mi — both trace to the Sāma Veda."
 image: /images/topics/music.jpg
 image_position: center top
+image_caption: "Traditional Tanjore-style Carnatic tāmbūrā. Martin spaink, CC BY-SA 3.0, Wikimedia Commons."
 audio: https://upload.wikimedia.org/wikipedia/commons/a/a8/Rag_Bahar_-_NCERT.opus
 draft: false
 audio_credit: "Rāg Bahār — NCERT, CC BY 3.0, via Wikimedia Commons"

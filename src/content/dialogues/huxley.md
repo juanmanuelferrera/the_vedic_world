@@ -9,6 +9,7 @@ connections: [darwin, logic]
 tagline: Darwin's bulldog and the agnostic who invented the word — why honest uncertainty points further than science allows
 image: /images/topics/huxley.jpg
 image_position: center top
+image_caption: "Portrait photograph of Thomas Henry Huxley by Lock & Whitfield, Wellcome Collection (V0026596). CC BY 4.0, Wikimedia Commons."
 draft: false
 ---
 

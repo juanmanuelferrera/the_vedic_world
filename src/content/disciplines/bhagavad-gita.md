@@ -11,6 +11,7 @@ vedabase_refs: ["BG 2.20", "BG 3.9", "BG 18.66"]
 tagline: "700 verses. 18 chapters. Three paths to liberation. The most translated Indian text in history."
 image: /images/topics/bhagavad-gita.jpg
 image_position: center top
+image_caption: "Illustrated 19th-century Sanskrit manuscript of the Bhagavad-gītā (Chapter 1.20–21), British Library (Or. 13758). Public domain, Wikimedia Commons."
 draft: false
 ---
 

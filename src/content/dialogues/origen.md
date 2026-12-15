@@ -9,6 +9,7 @@ connections: [plotinus, augustine, samsara, moksha]
 tagline: Souls before birth, universal return — the early Church's most Vedic theologian
 image: /images/topics/origen.jpg
 image_position: center top
+image_caption: "Sixteenth-century engraved portrait of theologian Origen, published by Guillaume Chaudière, 1584. Public domain, Wikimedia Commons."
 draft: false
 ---
 

@@ -15,7 +15,7 @@ works:
 vedabase_refs: []
 tagline: "The first Indian teacher to settle permanently in America. His book has never gone out of print."
 image: /images/topics/yogananda.jpg
-image_caption: "Yogananda with students at the Encinitas hermitage, California, c. 1930s — the Self-Realization Fellowship ashram he established on the Pacific coast."
+image_caption: "Paramahansa Yogananda with students at the Encinitas hermitage, California, c. 1930s. Self-Realization Fellowship / Calcutta Yoga, Public domain, Wikimedia Commons."
 draft: false
 ---
 

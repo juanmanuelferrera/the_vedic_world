@@ -16,6 +16,7 @@ vedabase_refs: []
 tagline: "He derived π to 11 decimal places and invented infinite series — 300 years before Newton and Leibniz."
 image: /images/topics/madhava.jpg
 image_position: center bottom
+image_caption: "Kūḍalmāṇikyaṁ Temple, Irinjalakuda, Thrissur district, Kerala — home region of mathematician Mādhava of Saṅgamagrāma. Pyngodan, CC BY 2.0, Wikimedia Commons."
 draft: false
 ---
 

@@ -10,6 +10,7 @@ connections: [yoga, logic, cosmology, karma]
 vedabase_refs: ["BG 2.20", "BG 3.42", "SB 11.3.35"]
 tagline: "Freud mapped the unconscious in 1899. The Vedic tradition mapped five layers of consciousness 3,000 years earlier."
 image: /images/topics/consciousness.jpg
+image_caption: "Sapta-cakra diagram from a 1899 Braj Bhāṣā manuscript of the Jogapradīpikā, British Library. Public domain, Wikimedia Commons."
 draft: false
 ---
 

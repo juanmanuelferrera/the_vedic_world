@@ -15,6 +15,7 @@ tagline: "Every school of Vedic philosophy disagrees on what liberation is. All 
 draft: false
 image: /images/topics/moksha.jpg
 image_position: center top
+image_caption: "Folio 53r from a c. 1472 Kalpasūtra manuscript depicting Mahāvīra's liberation and Siddhaśilā, Patan, Gujarat. Scan by Anishshah19, Public domain, Wikimedia Commons."
 ---
 
 # Mokṣa — Liberation and Its Contested Nature

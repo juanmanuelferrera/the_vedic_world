@@ -9,6 +9,7 @@ connections: [origen, plotinus, thomas-aquinas, vedanta, moksha]
 tagline: "\"Our heart is restless until it rests in Thee\" — Augustine's hunger for the absolute"
 image: /images/topics/augustine.jpg
 image_position: center top
+image_caption: "Saint Augustine in his Study, oil on canvas by Philippe de Champaigne (c. 1645–1650), Los Angeles County Museum of Art. Public domain, Wikimedia Commons."
 draft: false
 ---
 

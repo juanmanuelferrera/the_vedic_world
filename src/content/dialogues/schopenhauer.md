@@ -9,6 +9,7 @@ connections: [kant, hegel, nietzsche, upanishads, moksha, frankfurt-schopenhauer
 tagline: The will and its denial — the Western philosopher who read the Upaniṣads and arrived home
 image: /images/topics/schopenhauer.jpg
 image_position: center top
+image_caption: "Portrait photograph of philosopher Arthur Schopenhauer by Johann Schäfer, 1859. Public domain, Wikimedia Commons."
 draft: false
 ---
 

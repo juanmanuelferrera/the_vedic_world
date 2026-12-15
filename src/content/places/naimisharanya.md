@@ -17,6 +17,7 @@ vedabase_refs:
   - "SB 1.1.21"
 tagline: "Where 33,000 sages assembled to solve the problem of knowledge preservation at the dawn of the Kali Yuga."
 image: /images/topics/naimisharanya.jpg
+image_caption: "Cakratīrtha sacred circular tank at Naimiṣāraṇya, Uttar Pradesh. T.sujatha, CC BY-SA 3.0, Wikimedia Commons."
 draft: false
 ---
 

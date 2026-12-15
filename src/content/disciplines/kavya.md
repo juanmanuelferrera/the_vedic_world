@@ -10,7 +10,7 @@ connections: [natyasastra, chandas, grammar, rasa-sastra]
 vedabase_refs: []
 tagline: "Sanskrit has a word for the kind of meaning a poem can carry that a logical proposition cannot."
 image: /images/topics/kavya.jpg
-image_caption: "Cover of a palm-leaf manuscript of Kālidāsa's Abhijñānaśākuntalam, Kathmandu Valley, Nepal, c. 12th century CE."
+image_caption: "Seventeenth-century Sanskrit manuscript folio of Kālidāsa's Raghuvaṃśa. Ms Sarah Welch, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

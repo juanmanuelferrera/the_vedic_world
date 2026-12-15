@@ -13,6 +13,7 @@ vedabase_refs: ["SB 9.4.22", "SB 9.14.33"]
 tagline: "Scholars called it mythology. Satellite imagery found 1,000 cities on its banks."
 image: /images/topics/sarasvati.jpg
 image_position: center top
+image_caption: "Sarasvatī playing the vīṇā, lithograph after Raja Ravi Varma (c. 1896). Public domain, Wikimedia Commons."
 draft: false
 ---
 

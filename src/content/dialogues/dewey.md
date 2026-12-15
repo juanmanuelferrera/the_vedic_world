@@ -9,6 +9,7 @@ connections: [william-james, mill, education]
 tagline: Learning by doing — Dewey's education for democracy and the Vedic education for liberation
 image: /images/topics/dewey.jpg
 image_position: center top
+image_caption: "Bust portrait of American philosopher John Dewey. Underwood & Underwood, Public domain, Wikimedia Commons."
 draft: false
 ---
 
