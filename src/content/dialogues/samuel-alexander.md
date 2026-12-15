@@ -9,7 +9,7 @@ connections: [bergson, darwin, upanishads, cosmology]
 tagline: Space-Time and deity — Alexander's emergent God and why the absolute cannot be an arrival
 image: /images/topics/samuel-alexander.jpg
 image_position: center top
-image_caption: "Portrait illustrating the dialogue on British philosopher Samuel Alexander (1859–1938)."
+image_caption: "Contemporary portrait photograph of British philosopher Samuel Alexander (1859–1938). Public domain, Wikimedia Commons."
 draft: false
 ---
 

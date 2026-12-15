@@ -11,8 +11,7 @@ connections: [chicago-vivekananda, calcutta-jones, frankfurt-schopenhauer]
 vedabase_refs: ["BG 3.19"]
 tagline: "The founding document of American literature was written at a pond, with a Sanskrit text as morning reading."
 image: /images/topics/concord-emerson.jpg
-image_position: center top
-image_caption: "Historic Emerson House, 58 Ayers Village Road, Methuen, Massachusetts. EraserGirl, Public domain, Wikimedia Commons."
+image_caption: "Ralph Waldo Emerson House, Concord, Massachusetts. Daderot, CC BY-SA 3.0, Wikimedia Commons."
 draft: false
 ---
 

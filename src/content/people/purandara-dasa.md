@@ -14,7 +14,7 @@ works:
 vedabase_refs: []
 tagline: "He gave away a merchant's fortune in Hampi and reorganized Carnatic music's teaching grammar — still the first lessons every student learns."
 image: "/images/topics/purandara-dasa.jpg"
-image_caption: "Detail of a painting depicting three Haridāsa and Carnatic poet-saints holding vīṇā and tāmbūrā."
+image_caption: "Purandara Dāsa Maṇḍapa by the Tuṅgabhadra River at Hampi, Karnataka, where Purandara Dāsa composed and taught. Ingo Mehling, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 
