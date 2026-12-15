@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: A, B y C en vivo (14-dic); D parte 1 (citas automáticas) hecha; Lighthouse tras C: accesibilidad 96–100, SEO 100, escritorio 94–100, móvil 90–99; 176 artículos.
-Siguiente: D, parte 2 — decidir dónde guardar el informe de citas y el script; luego revisión manual de las 99 citas con fuente fuera del corpus o sin atribución, y de los pies de foto.
+Estado: A, B y C en vivo; D (informe en `plan/block-d-audit.md` + `scripts/check_quotes.py`) y E (`README.md`) completados (15-dic); 176 artículos.
+Siguiente: Bloque F — arreglos técnicos y editoriales de C y D (contraste `/explore`, URLs en «Sources» del libro, `world_first`, páginas `/es/`, descripciones >160 car., fuentes autoalojadas, citas rotas/1972 y 8 pies de foto).
 
 ---
 
@@ -267,3 +267,19 @@ Pendiente (no hecho):
 - Pies de foto: 138 de 176 artículos sin `image_caption` (diálogos 36/36, disciplinas 53/70, personas 17/30, lugares 32/40).
 - Informe y script en el scratchpad de la sesión (se pierde al reiniciar): pendiente de decidir si van al repo.
 - Límite: la Īśopaniṣad y las demás Upaniṣads no están en el caché; «OK» de una cita sin atribución solo dice que el texto existe en el corpus.
+
+### Bloque D (15-dic) — parte 2: auditoría manual de citas y pies de foto ✅ (solo informe)
+- Reconstruido `check_quotes.py` (incluyendo `isopanisad` y `git grep` sobre `~/git_projects/vedabase-original`) y verificadas manualmente las citas señaladas y pies de foto; informe en artefacto de sesión (`block_d_audit_report.md`).
+- **Citas:** 81 OK exactas (incluidas 2 en Īśopaniṣad) + 3 en ficheros agrupados de SB (`1.16.26–30`, `7.14.30-33`, `1.14.28–29`).
+- **Errores graves nuevos además de `CC Ādi 16.31–32` (`logic.md:67`, `panini.md:39`) y `BG 2.20`/`4.17`:**
+  - `mahabharata.md:43` atribuye a `SB 1.9.5` una frase inexistente en el corpus.
+  - `panini.md:42` atribuye a `SB 3.12.47` una frase sobre Brahmā que no corresponde a ese verso.
+  - `vastu-city-planning.md:119` mezcla `SB 1.11.12` y `SB 1.11.14` bajo una sola cita `SB 1.11.12`; `vastu-city-planning.md:122` (`SB 10.50.50` → Kṛṣṇa Book cap. 68), `education.md:165` (`SB 11.3.21`), `nyc-prabhupada.md:64` (`SB 12.3.52`) y `pascal.md:27-29` (`SB 11.19.17`, solo sánscrito con errata `anpāyinī`) quedan fuera de la 1.ª edición de Prabhupāda.
+  - `sanskrit-etymology.md:28,76,86-97` mantiene `Proto-Germanic`, raíces `*trei-` con asterisco y atribuye el verso *ātmārāma* a `CC Ādi 16.31-32` (es Madhya 24).
+  - En los 36 diálogos (`39` citas): paráfrasis propias (`bergson`, `plotinus`, `socrates`, `william-james`, `jung`, `mill`, `freud`, `hegel:27` sin cita) y diferencias respecto a 1972 (`aristotle`, `augustine`, `dewey`, `duns-scotus`, `hegel:39`, `machiavelli`, `plato`, `sartre`, `schopenhauer`).
+- **Pies de foto (`image_caption`):** los 176 archivos de imagen existen; 138 sin pie (`53/70` disciplinas, `32/40` lugares, `17/30` personas, `36/36` diálogos) y **8 desajustes visuales entre los 38 existentes**: `yoga.md` (sello Paśupati vs práctica al aire libre), `kerala-school.md` (gráfico de linaje vs templo), `pancatantra.md` (manuscrito vs relieve en piedra), `tyagaraja.md` (auditorio vs retrato), `abhinavagupta.md` (relieve Śiva-Pārvatī vs pintura), `adi-shankara.md` (monasterio Śṛṅgerī vs pintura con discípulos), `vivekananda.md` (monumento Chicago vs retrato 1893) y `william-jones.md` (no indica que la foto es su obelisco funerario en Calcuta).
+- **Descripciones (`tagline`) > 160 car.:** 16 artículos (`32` páginas EN/ES) + `story.astro` (`175` car.) = 33 páginas.
+
+### Bloque E (15-dic) — Guía «cómo añadir un artículo» y actualización de `README.md` ✅
+- Guardados `scripts/check_quotes.py` y `plan/block-d-audit.md` en el repo.
+- Actualizado `README.md` con cifras reales (`70` disciplinas, `40` lugares, `30` personas, `36` diálogos, `114` preguntas de filosofía, `29` puntos de mapa, Astro 7) y añadida la sección **Adding an Article** (esquema `src/content.config.ts`, límite de `tagline`, imagen original + `image_caption`, verificación verbatim contra `vedabase-original`, `src/data/map-points.ts`, `npm test` / `check:site` y reconstrucción automática del libro en CI).
