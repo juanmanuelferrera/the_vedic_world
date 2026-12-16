@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: A–G completado (15-dic); atribución verificada 176/176 (`missing_captions_total: 0`), `<figcaption>` en diálogos y colofón del libro actualizado; 176 artículos, 362 pp.; commit de cierre de 6 imágenes listo en local para `push`.
-Siguiente: `git push origin main` para publicar las 6 imágenes finales; pendientes opcionales a futuro: índice de créditos al final del libro, Cantos 11–12 / citas externas, traducciones `/es/`, `/roots` dataset y limpieza menor.
+Estado: Bloque ES-1 completado (16-dic); infraestructura `/es/` íntegra (`/es/`, `search-index.json`, `explore`, `map`, `words`, `story`, `etymology`, `dialogue`, `philosophy`, `{discipline,place,person}` con colecciones espejo `*_es`), flujo donativo ES (`?locale=es` + `vw_lang`), libro EN+ES (`build_book.py --lang all`: `362 pp.`) y `/thank-you` con descargas EN+ES; `npm test` 12/12, `npm run build` 601 pp., `check:site` 850 archivos OK; Cloudflare Bot Fight Mode pendiente en Dashboard.
+Siguiente: Bloque ES-2 (traducir las 70 disciplinas a `src/content/es/disciplines/`), seguido de ES-3 (40 lugares + 30 personas), ES-4 (36 diálogos) y ES-5 (`philosophy-questions.json` + `philosophy-perspectives.json`); desactivar Bot Fight Mode / JS Detections en Cloudflare para `vedicworld.vedabase.cc`.
 
 ---
 
@@ -310,3 +310,19 @@ Pendiente (no hecho):
   - **Correcciones sobre pies existentes:** corregidos desajustes reales detectados en inspección visual/metadatos (`kavya.md` es *Raghuvaṃśa*, no *Abhijñānaśākuntalam*; `sankaradeva.md` es Kalākṣetra de Guwahati, no Cooch Behar; `oppenheimer.md` NARA 558579 en vez de AIP; `ramanujan.md` Trinity College Cambridge CC BY 4.0).
 - **Web y Libro:** añadido `<figcaption>` en `src/pages/dialogue/[id].astro` para mostrar las atribuciones en los 36 diálogos; actualizado el colofón de `scripts/build_book.py` (*"as credited beneath each image"*).
 - **Verificación tras últimos cambios:** `check_quotes.py` (`missing_captions_total: 0`, `existing_captions_total: 176`), `npm test` (`12/12`), `build_book.py --install` (`176` entradas, `362 pp.`, `18,8 MB` PDF / `17,2 MB` EPUB), `npm run build` (`442` páginas) y `npm run check:site` (`672` archivos, OK).
+
+### Bloque ES-1 (16-dic) — Arquitectura `/es/`, páginas núcleo, flujo de donativo y libro bilingüe ✅
+- **Cloudflare Bot (investigación):** `https://vedicworld.vedabase.cc/` inyecta `/cdn-cgi/challenge-platform/scripts/jsd/main.js` (Lighthouse Best Practices `77`), ausente en `vedabase.cc`. El token OAuth de `.wrangler` devuelve `403` en la API de zonas; queda pendiente desactivar Bot Fight Mode / JS Detections (o crear regla Skip) en Cloudflare Dashboard para `vedicworld.vedabase.cc`.
+- **Arquitectura de contenidos e i18n:**
+  - `src/content.config.ts`, `src/content/es/{places,disciplines,people,dialogues}/`: colecciones espejo `*_es`.
+  - `src/lib/es-content.ts` y `src/lib/i18n.ts`: `getEsMap()`, `mergeEsData()`, `ES_LABELS` y claves completas de interfaz.
+  - `src/layouts/Base.astro`: navegación `/es/`, barra de recorrido (`vwJourney`), `HAS_ES` ampliado a todas las rutas, `vw_lang` para conservar el idioma tras Stripe y `#gm-buy` con `?locale=es` en `/es/`.
+  - `public/_redirects`: retiradas las redirecciones de `/es/` a `/es/explore/` al existir ya portada en español.
+- **Páginas núcleo en `/es/`:**
+  - `src/pages/es/index.astro`, `src/pages/es/search-index.json.ts`, `src/pages/es/explore/index.astro`, `src/pages/es/map.astro` + `src/data/map-points-es.ts` (`29` puntos), `src/pages/es/words.astro`, `src/pages/es/story.astro`, `src/pages/es/etymology.astro`, `src/pages/es/about.astro`, `src/pages/es/sonic.astro`.
+  - Plantillas de artículos y filosofía: actualizadas `es/{discipline,place,person}/[id].astro` (colecciones `*_es`, `#vw-meta`, `vw_read`) y creadas `es/dialogue/[id].astro` (con `<figcaption>`), `es/philosophy/index.astro` y `es/philosophy/[id].astro`.
+- **Descargas y libro EN + ES:**
+  - `scripts/build_book.py`: soporte `--lang en|es|all` con superposición automática de `src/content/es/`, portada/colofón/contraportada/secciones/EPUB en español y salida `vedic-world-es.pdf` + `vedic-world-es.epub` + `book-es.json` (CI `.github/workflows/deploy.yml` actualizado a `--lang all --install` y `scripts/check-site.mjs` validando las 6 salidas).
+  - `src/pages/thank-you.astro` y `src/pages/es/thank-you.astro`: redirección automática según `vw_lang` (respetando `?lang=en` / selector de idioma) y descarga directa de ambas ediciones (ES + EN en PDF y ePub).
+- **Verificación:** `build_book.py --lang all --install` (`en`: `362 pp.`, `18,8 MB` PDF / `17,2 MB` EPUB; `es`: `362 pp.`, `18,8 MB` PDF / `17,2 MB` EPUB), `npm test` (`12/12`), `npm run build` (`601` páginas) y `npm run check:site` (`850` archivos, `0` enlaces rotos).
+- **Pendiente de traducción (ES-2..ES-5):** 70 `disciplines` (`ES-2`), 40 `places` + 30 `people` (`ES-3`), 36 `dialogues` (`ES-4`), y `philosophy-questions.json` + `philosophy-perspectives.json` (`ES-5`).

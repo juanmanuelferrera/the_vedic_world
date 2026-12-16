@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import { articleCount } from '../../lib/counts';
+import { POINTS } from '../../data/map-points';
+
+const articles = await articleCount();
+---
+<Base title="Acerca de" lang="es" description="Acerca de The Vedic World — una publicación cultural sobre la civilización védica como sistema de conocimiento.">
+
+<article class="about-page shell">
+
+  <header class="about-header">
+    <h1 class="serif">Sobre esta publicación</h1>
+  </header>
+
+  <section class="about-body">
+
+    <h2>Qué es</h2>
+    <p><em>The Vedic World</em> es una publicación cultural independiente dedicada a la civilización védica como sistema integral de conocimiento: cosmología, matemáticas, medicina, gramática, música, arquitectura, filosofía y la transmisión de estas disciplinas a través del tiempo y la geografía.</p>
+    <p>El enfoque editorial: la tradición védica no separa la ciencia de la conciencia, la medicina de la psicología ni la astronomía de la cosmología. Esa integración es el tema central, y lo que la hace relevante para el lector contemporáneo.</p>
+
+    <h2>Criterio editorial</h2>
+    <p>Cada artículo se apoya en uno de tres tipos de fuentes:</p>
+    <ul>
+      <li><strong>Datos arqueológicos verificables</strong> — excavación, institución, fecha y hallazgo concreto</li>
+      <li><strong>Texto primario literal</strong> — con su referencia exacta (libro, canto y verso)</li>
+      <li><strong>Datos culturales o lingüísticos verificables</strong> — etimología documentada y registro histórico fechado</li>
+    </ul>
+    <p>El tono es periodístico. Esta publicación expone lo que la propia civilización afirma de sí misma y lo que confirman la arqueología y la lingüística.</p>
+
+    <h2>Cómo explorar el sitio</h2>
+    <p><strong>El Mapa</strong> es la puerta de entrada: {POINTS.length} ciudades y enclaves, desde las capitales épicas del subcontinente hasta los lugares donde la tradición llegó a Occidente, cada uno con una ficha editorial sobre qué ocurrió allí y por qué importa. Empieza por ahí si prefieres la geografía como contexto.</p>
+    <p><strong>Explorar</strong> es la biblioteca: {articles} artículos entre disciplinas, personas, lugares y preguntas filosóficas. Usa los filtros para navegar por materia o busca por palabra clave. Los artículos que ya has leído quedan marcados para continuar donde lo dejaste.</p>
+    <p><strong>Diálogos</strong> ofrece la capa filosófica comparada: preguntas estructuradas que ponen en diálogo la filosofía védica con pensadores occidentales como Platón, Kant, Hume o Schopenhauer, sin exigir conocimientos previos.</p>
+    <p>Cada artículo es autónomo. No hay un orden obligatorio: sigue lo que despierte tu interés.</p>
+
+    <h2>Autor</h2>
+    <p>Esta publicación está escrita y editada por <strong>Jagannatha Mishra Dasa</strong>, quien estudia en profundidad los textos sánscritos y las ramas del conocimiento védico desde 1981 en centros de aprendizaje de todo el mundo. Su labor se centra en profundizar y transmitir los Dharma-śāstras y las diversas disciplinas de la sabiduría védica y aplicarlas de forma práctica al mundo moderno. <em>The Vedic World</em> nace de ese trabajo.</p>
+    <p>Existe una edición impresa complementaria — <em>The Vedic World: Encyclopedia</em> — disponible en Amazon.</p>
+
+    <h2>Contacto</h2>
+    <p>Correspondencia editorial: <a href="mailto:jaganat@mail.com">jaganat@mail.com</a></p>
+
+    <h2>Tus datos</h2>
+    <p>Este sitio guarda únicamente dos datos en tu navegador: qué artículos has leído y si tienes un recorrido guiado en curso. No se envía nada a ningún servidor. Sin cuentas, sin rastreo y sin más cookies que las locales de tu navegador.</p>
+    <p>Para borrar tu historial de lectura y cualquier recorrido activo: <button id="about-reset" class="about-reset-btn">Borrar mi progreso</button></p>
+
+    <p class="about-legal">© 2026 The Vedic World. Contenido publicado con fines educativos y culturales. Las citas de textos primarios se atribuyen a sus ediciones fuente. Las imágenes están acreditadas donde aparecen.</p>
+
+  </section>
+
+</article>
+
+<script>
+document.getElementById('about-reset')?.addEventListener('click', () => {
+  try { localStorage.removeItem('vw_read'); } catch {}
+  try { localStorage.removeItem('vw_journey'); } catch {}
+  try { localStorage.removeItem('vw_support_seen'); } catch {}
+  const btn = document.getElementById('about-reset') as HTMLButtonElement | null;
+  if (btn) { btn.textContent = 'Listo — progreso borrado'; btn.disabled = true; }
+});
+</script>
+
+</Base>
+
+<style>
+.about-page { max-width: 680px; margin: 0 auto; padding: 4rem 1.5rem 6rem; }
+.about-header { margin-bottom: 3rem; border-bottom: 1px solid var(--line); padding-bottom: 2rem; }
+.about-header h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); color: var(--ink); margin: 0; }
+.about-body h2 { font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin: 2.5rem 0 0.75rem; }
+.about-body p, .about-body li { font-size: 1rem; line-height: 1.75; color: var(--ink-muted); }
+.about-body ul { padding-left: 1.5rem; }
+.about-body li { margin-bottom: 0.4rem; }
+.about-body strong { color: var(--ink); }
+.about-body a { color: var(--accent); text-decoration: none; }
+.about-body a:hover { text-decoration: underline; }
+.about-reset-btn { background: none; border: 1px solid var(--line-strong); border-radius: 3px; color: var(--muted); font-size: 0.875rem; padding: 0.25rem 0.75rem; cursor: pointer; transition: color 120ms, border-color 120ms; }
+.about-reset-btn:hover { color: var(--accent); border-color: var(--accent); }
+.about-legal { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: 0.8rem !important; color: var(--muted) !important; }
+</style>

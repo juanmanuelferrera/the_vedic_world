@@ -45,10 +45,17 @@ const problems = [];
 for (const [href, from] of broken) problems.push(`broken link ${href}  (in ${from.length} page(s), e.g. ${from[0]})`);
 if (!files.has('/404.html')) problems.push('missing /404.html');
 if (![...files].some(f => /^\/sitemap(-index)?\.xml$/.test(f))) problems.push('missing sitemap');
-// The book is built by scripts/build_book.py --install before the site build.
-for (const f of ['/downloads/vedic-world.pdf', '/downloads/vedic-world.epub', '/downloads/book.json']) {
+// The book is built by scripts/build_book.py --lang all --install before the site build.
+for (const f of [
+  '/downloads/vedic-world.pdf',
+  '/downloads/vedic-world.epub',
+  '/downloads/book.json',
+  '/downloads/vedic-world-es.pdf',
+  '/downloads/vedic-world-es.epub',
+  '/downloads/book-es.json',
+]) {
   if (!files.has(f)) problems.push(`missing ${f}`);
-  else if (f !== '/downloads/book.json' && statSync(join(dist, f)).size < 1e6) problems.push(`${f} is under 1 MB`);
+  else if (!f.endsWith('.json') && statSync(join(dist, f)).size < 1e6) problems.push(`${f} is under 1 MB`);
 }
 
 if (problems.length) {

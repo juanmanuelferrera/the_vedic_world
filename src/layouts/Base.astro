@@ -9,35 +9,52 @@ interface Props {
   ogImage?: string;
   noindex?: boolean;
 }
-const { title, description = 'The oldest living civilization. 5,000 years to now.', lang = 'en', ogImage, noindex = false } = Astro.props;
-const ogTitle = title === 'Home' ? 'The Vedic World — 5,000 Years to Now' : `${title} — The Vedic World`;
+const {
+  title,
+  description,
+  lang = 'en',
+  ogImage,
+  noindex = false,
+} = Astro.props;
+const defaultDesc = lang === 'es'
+  ? 'La civilización viva más antigua. 5.000 años hasta hoy.'
+  : 'The oldest living civilization. 5,000 years to now.';
+const resolvedDesc = description ?? defaultDesc;
+const isHomeTitle = title === 'Home' || title === 'Inicio';
+const ogTitle = isHomeTitle
+  ? (lang === 'es' ? 'The Vedic World — 5.000 años hasta hoy' : 'The Vedic World — 5,000 Years to Now')
+  : `${title} — The Vedic World`;
 const ogUrl = `https://vedicworld.vedabase.cc${Astro.url.pathname}`;
+
+const STRIPE_PAYMENT_URL = 'https://buy.stripe.com/8x228q9jNbWtb6h4w78og0I';
+const stripeUrl = lang === 'es' ? `${STRIPE_PAYMENT_URL}?locale=es` : STRIPE_PAYMENT_URL;
 
 const nav = [
   { href: lang === 'es' ? '/es/explore' : '/explore', label: t(lang, 'nav.explore') },
-  { href: '/map', label: t(lang, 'nav.map') },
+  { href: lang === 'es' ? '/es/map' : '/map', label: t(lang, 'nav.map') },
 ];
 
 const path = Astro.url.pathname;
-const isCurrent = (href: string) => path === href || (href !== '/' && path.startsWith(href));
+const isCurrent = (href: string) => path === href || (href !== '/' && href !== '/es' && href !== '/es/' && path.startsWith(href));
 
-// Only these sections have a Spanish version (src/pages/es/); elsewhere the switch is hidden.
-const HAS_ES = /^\/(explore|discipline|person|place)(\/|$)|^\/$/;
+// Routes that have both EN and ES versions.
+const HAS_ES = /^\/(explore|discipline|person|place|dialogue|map|words|etymology|story|about|philosophy|thank-you)(\/|$)|^\/$/;
+const enPath = lang === 'es' ? (path.replace(/^\/es(?=\/|$)/, '') || '/') : path;
 const switchUrl = lang === 'en'
-  ? (HAS_ES.test(path) ? `/es${path}` : null)
-  : (path.replace(/^\/es/, '') || '/');
+  ? (HAS_ES.test(enPath) ? (enPath === '/' ? '/es/' : `/es${enPath}`) : null)
+  : enPath;
 const switchLabel = t(lang, 'lang.switch');
 
 // SEO: canonical URL, English/Spanish alternates where both exist, share image, structured data.
 const SITE = 'https://vedicworld.vedabase.cc';
-const enPath = lang === 'es' ? (path.replace(/^\/es/, '') || '/') : path;
-const hasPair = enPath !== '/' && HAS_ES.test(enPath);
+const esPath = enPath === '/' ? '/es/' : `/es${enPath}`;
+const hasPair = HAS_ES.test(enPath);
 const canonical = `${SITE}${path}`;
 const shareImage = `${SITE}${ogImage ?? '/images/og-default.jpg'}`;
-const jsonLd = path === '/'
-  ? { '@context': 'https://schema.org', '@type': 'WebSite', name: 'The Vedic World', url: `${SITE}/`, description }
+const jsonLd = enPath === '/'
+  ? { '@context': 'https://schema.org', '@type': 'WebSite', name: 'The Vedic World', url: `${SITE}${path}`, inLanguage: lang, description: resolvedDesc }
   : ogImage
-    ? { '@context': 'https://schema.org', '@type': 'Article', headline: title, description, image: shareImage,
+    ? { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: resolvedDesc, image: shareImage,
         inLanguage: lang, url: canonical, mainEntityOfPage: canonical,
         publisher: { '@type': 'Organization', name: 'Light of Dharma Publishing' } }
     : null;
@@ -47,33 +64,33 @@ const jsonLd = path === '/'
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content={description} />
+  <meta name="description" content={resolvedDesc} />
   <title>{ogTitle}</title>
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="The Vedic World" />
   <meta property="og:title" content={ogTitle} />
-  <meta property="og:description" content={description} />
+  <meta property="og:description" content={resolvedDesc} />
   <meta property="og:url" content={ogUrl} />
   <meta property="og:image" content={shareImage} />
   <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_US'} />
   {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
   {hasPair && <link rel="alternate" hreflang="en" href={`${SITE}${enPath}`} />}
-  {hasPair && <link rel="alternate" hreflang="es" href={`${SITE}/es${enPath}`} />}
+  {hasPair && <link rel="alternate" hreflang="es" href={`${SITE}${esPath}`} />}
   {hasPair && <link rel="alternate" hreflang="x-default" href={`${SITE}${enPath}`} />}
   {!noindex && jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={ogTitle} />
-  <meta name="twitter:description" content={description} />
+  <meta name="twitter:description" content={resolvedDesc} />
   <meta name="twitter:image" content={shareImage} />
   <link rel="stylesheet" href="/styles/global.css" />
 </head>
 <body>
 
-  <a href="#main" class="skip-link">Skip to content</a>
+  <a href="#main" class="skip-link">{t(lang, 'nav.skip')}</a>
 
   <header class="site-header" data-site-header>
     <div class="shell">
-      <a href="/" class="site-logo" aria-label="The Vedic World — Home">
+      <a href={lang === 'es' ? '/es/' : '/'} class="site-logo" aria-label={t(lang, 'nav.home_aria')}>
         <span class="logo-main serif">The Vedic World</span>
       </a>
       <nav class="site-nav" aria-label="Primary">
@@ -88,7 +105,7 @@ const jsonLd = path === '/'
             <span class="nav-dot" aria-hidden="true"></span>
           </a>
         ))}
-        {switchUrl && <a href={switchUrl} class="lang-switch" aria-label={`Switch to ${switchLabel}`}>{switchLabel}</a>}
+        {switchUrl && <a href={switchUrl === '/thank-you' ? '/thank-you?lang=en' : switchUrl} class="lang-switch" data-target-lang={lang === 'es' ? 'en' : 'es'} aria-label={`Switch to ${switchLabel}`}>{switchLabel}</a>}
       </nav>
     </div>
   </header>
@@ -100,10 +117,10 @@ const jsonLd = path === '/'
   <!-- Journey footer — shown on article pages when a journey is active -->
   <div class="journey-bar" id="journey-bar" data-build={BUILD_ID} hidden>
     <div class="jb-inner shell">
-      <span class="jb-label">Journey</span>
+      <span class="jb-label">{t(lang, 'journey.label')}</span>
       <span class="jb-count" id="jb-count"></span>
-      <a class="jb-next" id="jb-next" href="/explore#journey">Continue →</a>
-      <button class="jb-end" id="jb-end">End</button>
+      <a class="jb-next" id="jb-next" href={lang === 'es' ? '/es/explore#journey' : '/explore#journey'}>{t(lang, 'journey.continue')}</a>
+      <button class="jb-end" id="jb-end">{t(lang, 'journey.end')}</button>
     </div>
   </div>
   <script is:inline src="/js/journey.js"></script>
@@ -111,22 +128,22 @@ const jsonLd = path === '/'
   <footer class="site-footer">
     <div class="shell">
       <span>The Vedic World · © 2026</span>
-      <a href="https://www.lightofdharma.com" class="footer-publisher" rel="noopener" aria-label="Published by Light of Dharma Publishing">
-        <span>Published by</span>
+      <a href="https://www.lightofdharma.com" class="footer-publisher" rel="noopener" aria-label="Light of Dharma Publishing">
+        <span>{t(lang, 'footer.published_by')}</span>
         <img src="/images/lod-logo-light.png" alt="Light of Dharma Publishing" width="104" height="20" loading="lazy" />
       </a>
-      <a href="/about" class="footer-about">About</a>
+      <a href={lang === 'es' ? '/es/about' : '/about'} class="footer-about">{t(lang, 'footer.about')}</a>
     </div>
   </footer>
 
   <div id="gm-overlay" hidden aria-modal="true" role="dialog">
     <div id="gm-card">
-      <button id="gm-close" aria-label="Close">✕</button>
+      <button id="gm-close" aria-label={t(lang, 'support.close')}>✕</button>
       <div id="gm-body">
-        <p id="gm-headline">Get the site in PDF &amp; ePub.<br>Support if it was useful.</p>
-        <p id="gm-sub">Pay what you like.</p>
-        <a id="gm-buy" href="https://buy.stripe.com/8x228q9jNbWtb6h4w78og0I" target="_blank" rel="noopener">Get the download →</a>
-        <button id="gm-dismiss">Not now</button>
+        <p id="gm-headline">{lang === 'es' ? (<>Descarga el sitio en PDF y ePub.<br />Apoya si te resultó útil.</>) : (<>Get the site in PDF &amp; ePub.<br />Support if it was useful.</>)}</p>
+        <p id="gm-sub">{t(lang, 'support.sub')}</p>
+        <a id="gm-buy" href={stripeUrl} target="_blank" rel="noopener">{t(lang, 'support.buy')}</a>
+        <button id="gm-dismiss">{t(lang, 'support.dismiss')}</button>
       </div>
     </div>
   </div>
@@ -136,6 +153,17 @@ const jsonLd = path === '/'
 
 <script>
   (function () {
+    const isEsPage = document.documentElement.lang === 'es';
+    if (!/^\/(es\/)?thank-you(\/|$)/.test(location.pathname)) {
+      try { localStorage.setItem('vw_lang', isEsPage ? 'es' : 'en'); } catch {}
+    }
+    document.querySelectorAll('.lang-switch[data-target-lang]').forEach(el => {
+      el.addEventListener('click', () => {
+        const target = el.getAttribute('data-target-lang');
+        if (target) try { localStorage.setItem('vw_lang', target); } catch {}
+      });
+    });
+
     if (localStorage.getItem('vw_supporter') === '1') return;
     const read = JSON.parse(localStorage.getItem('vw_read') || '[]');
     const seenAt = parseInt(localStorage.getItem('vw_support_seen') || '0', 10);
@@ -153,7 +181,10 @@ const jsonLd = path === '/'
     }
     document.getElementById('gm-close')?.addEventListener('click', dismiss);
     document.getElementById('gm-dismiss')?.addEventListener('click', dismiss);
-    document.getElementById('gm-buy')?.addEventListener('click', dismiss);
+    document.getElementById('gm-buy')?.addEventListener('click', () => {
+      try { localStorage.setItem('vw_lang', isEsPage ? 'es' : 'en'); } catch {}
+      dismiss();
+    });
     overlay.addEventListener('click', (e) => { if (e.target === overlay) dismiss(); });
   })();
 </script>
@@ -406,7 +437,7 @@ const jsonLd = path === '/'
 
     bar.hidden = false;
     const countEl = document.getElementById('jb-count');
-    if (countEl) countEl.textContent = `${journey.path.length} visited`;
+    if (countEl) countEl.textContent = isEs ? `${journey.path.length} visitados` : `${journey.path.length} visited`;
 
     const api = window.vwJourney;
     const graph = api ? api.graphFromJSON(await loadGraph(bar.dataset.build || '')) : new Map();
@@ -416,12 +447,11 @@ const jsonLd = path === '/'
     const nextBtn = document.getElementById('jb-next');
     if (!nextBtn) return;
     if (node) {
-      // Dialogues exist only in English
-      nextBtn.href = isEs && node.collection !== 'dialogue' ? `/es${node.url}` : node.url;
-      nextBtn.textContent = `Next: ${node.name} →`;
+      nextBtn.href = isEs ? `/es${node.url}` : node.url;
+      nextBtn.textContent = isEs ? `Siguiente: ${node.name} →` : `Next: ${node.name} →`;
     } else {
       nextBtn.href = isEs ? '/es/explore' : '/explore';
-      nextBtn.textContent = 'Explore more →';
+      nextBtn.textContent = isEs ? 'Explorar más →' : 'Explore more →';
     }
   }
 
@@ -436,7 +466,7 @@ const jsonLd = path === '/'
 
 <script>
 // ── Progress tracker (localStorage) ─────────────────────────────────
-const CHAPTERS = ['/map', '/explore'];
+const CHAPTERS = ['/map', '/explore', '/es/map', '/es/explore'];
 const KEY = 'vw_read';
 
 function getRead(): string[] {

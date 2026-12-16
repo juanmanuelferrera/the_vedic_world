@@ -1,0 +1,105 @@
+---
+import Base from '../../layouts/Base.astro';
+import { readFileSync, existsSync } from 'node:fs';
+
+const enMetaPath = 'public/downloads/book.json';
+const esMetaPath = 'public/downloads/book-es.json';
+const bookEn = existsSync(enMetaPath) ? JSON.parse(readFileSync(enMetaPath, 'utf8')) : null;
+const bookEs = existsSync(esMetaPath) ? JSON.parse(readFileSync(esMetaPath, 'utf8')) : null;
+const hasEsBook = existsSync('public/downloads/vedic-world-es.pdf') && existsSync('public/downloads/vedic-world-es.epub');
+const mb = (bytes?: number) => (bytes ? `${Math.round(bytes / 1e6)} MB · ` : '');
+---
+<Base title="Gracias" lang="es" description="Gracias por apoyar a The Vedic World." noindex>
+  <script is:inline>
+    try {
+      localStorage.setItem('vw_supporter', '1');
+      localStorage.setItem('vw_lang', 'es');
+    } catch {}
+  </script>
+
+  <div class="ty-wrap shell">
+    <h1 class="serif ty-title">Gracias.</h1>
+    <p class="ty-text">Tu apoyo mantiene este archivo independiente y sin publicidad. Elige tu edición abajo.</p>
+
+    {hasEsBook && (
+      <section class="ty-edition" aria-labelledby="ed-es">
+        <h2 id="ed-es" class="ty-ed-label">Edición en español</h2>
+        {bookEs && typeof bookEs.translated === 'number' && bookEs.translated < bookEs.entries && (
+          <p class="ty-note">
+            Traducción en curso ({bookEs.translated} de {bookEs.entries} artículos ya en español; el resto en inglés mientras completamos la edición íntegra).
+          </p>
+        )}
+        <div class="ty-downloads">
+          <a href="/downloads/vedic-world-es.pdf" class="ty-dl-btn" download>
+            <span class="ty-dl-icon">↓</span>
+            <span>
+              <strong>PDF (ES)</strong>
+              <small>{mb(bookEs?.pdf_bytes)}{bookEs ? `${bookEs.pages} páginas ilustradas` : 'edición ilustrada'}</small>
+            </span>
+          </a>
+          <a href="/downloads/vedic-world-es.epub" class="ty-dl-btn" download>
+            <span class="ty-dl-icon">↓</span>
+            <span>
+              <strong>ePub (ES)</strong>
+              <small>{mb(bookEs?.epub_bytes)}lectores electrónicos</small>
+            </span>
+          </a>
+        </div>
+      </section>
+    )}
+
+    <section class={`ty-edition ${hasEsBook ? 'ty-edition--alt' : ''}`} aria-labelledby="ed-en">
+      <h2 id="ed-en" class="ty-ed-label">Edición en inglés · English Edition</h2>
+      <div class="ty-downloads">
+        <a href="/downloads/vedic-world.pdf" class="ty-dl-btn" download>
+          <span class="ty-dl-icon">↓</span>
+          <span>
+            <strong>PDF (EN)</strong>
+            <small>{mb(bookEn?.pdf_bytes)}{bookEn ? `${bookEn.pages} páginas ilustradas` : 'edición ilustrada'}</small>
+          </span>
+        </a>
+        <a href="/downloads/vedic-world.epub" class="ty-dl-btn" download>
+          <span class="ty-dl-icon">↓</span>
+          <span>
+            <strong>ePub (EN)</strong>
+            <small>{mb(bookEn?.epub_bytes)}lectores electrónicos</small>
+          </span>
+        </a>
+      </div>
+    </section>
+
+    <a href="/es/explore" class="ty-btn">Seguir explorando →</a>
+  </div>
+</Base>
+
+<style>
+.ty-wrap { padding-block: 5rem 7rem; text-align: center; max-width: 38rem; margin: 0 auto; }
+.ty-title { font-size: clamp(2rem, 5vw, 3rem); color: var(--ink); margin-bottom: 1rem; }
+.ty-text { font-size: 1.05rem; color: var(--muted); line-height: 1.65; margin-bottom: 2.25rem; }
+.ty-edition { margin-bottom: 2rem; }
+.ty-edition--alt { padding-top: 1.75rem; border-top: 1px solid var(--line); }
+.ty-ed-label {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.9rem;
+}
+.ty-note {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: -0.35rem auto 1rem;
+  max-width: 32rem;
+  line-height: 1.5;
+}
+.ty-btn { display: inline-block; margin-top: 0.5rem; background: var(--accent); color: #0d0c0a; font-weight: 600; padding: 0.65rem 1.5rem; border-radius: 3px; text-decoration: none; }
+.ty-btn:hover { opacity: 0.88; }
+.ty-downloads { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.ty-dl-btn { display: flex; align-items: center; gap: 0.75rem; background: #1c1a17; border: 1px solid var(--line); border-radius: 5px; padding: 0.9rem 1.4rem; text-decoration: none; color: var(--ink); min-width: 11.5rem; transition: border-color 120ms; }
+.ty-dl-btn:hover { border-color: var(--accent); }
+.ty-dl-icon { font-size: 1.3rem; color: var(--accent); flex-shrink: 0; }
+.ty-dl-btn strong { display: block; font-size: 1rem; }
+.ty-dl-btn small { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 0.1rem; }
+</style>

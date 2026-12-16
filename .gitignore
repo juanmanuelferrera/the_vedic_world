@@ -4,10 +4,13 @@ dist/
 .env
 build/
 
-# Book: built by scripts/build_book.py --install (in CI on every deploy)
+# Book: built by scripts/build_book.py --lang all --install (in CI on every deploy)
 public/downloads/vedic-world.pdf
 public/downloads/vedic-world.epub
 public/downloads/book.json
+public/downloads/vedic-world-es.pdf
+public/downloads/vedic-world-es.epub
+public/downloads/book-es.json
 
 __pycache__/
 *.pyc

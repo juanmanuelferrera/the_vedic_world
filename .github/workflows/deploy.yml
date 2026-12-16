@@ -63,7 +63,7 @@ jobs:
         if: steps.book.outputs.cache-hit != 'true'
         run: |
           pip install -q pyyaml pillow
-          python scripts/build_book.py --install
+          python scripts/build_book.py --lang all --install
 
       - name: Save book to cache
         if: steps.book.outputs.cache-hit != 'true'
@@ -81,6 +81,9 @@ jobs:
             public/downloads/vedic-world.pdf
             public/downloads/vedic-world.epub
             public/downloads/book.json
+            public/downloads/vedic-world-es.pdf
+            public/downloads/vedic-world-es.epub
+            public/downloads/book-es.json
           retention-days: 3
 
       # ── Site ──────────────────────────────────────────────────────────────

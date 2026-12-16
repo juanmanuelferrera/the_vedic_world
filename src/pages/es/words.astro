@@ -1,0 +1,270 @@
+---
+import Base from '../../layouts/Base.astro';
+
+const WORDS = [
+  {
+    spanish: 'Azúcar',
+    sanskrit: 'śarkarā',
+    sanskrit_note: '«grava, arenilla» — la textura de los cristales triturados',
+    chain: [
+      { lang: 'Sánscrito', date: 'c. 500 a. e. c.', word: 'śarkarā' },
+      { lang: 'Persa',     date: 'siglo VI',        word: 'shakar' },
+      { lang: 'Árabe',     date: 'siglo VIII',      word: 'sukkar' },
+      { lang: 'Español',   date: 'siglo XIII',      word: 'azúcar' },
+      { lang: 'Inglés',    date: 'siglo XV',        word: 'sugar' },
+    ],
+    story: 'La sustancia es india. La palabra es india. Seis siglos de rutas comerciales simplemente limaron el sonido original.',
+  },
+  {
+    spanish: 'Cero',
+    sanskrit: 'śūnya',
+    sanskrit_note: '«vacío, nulidad» — un concepto filosófico antes de ser un número',
+    chain: [
+      { lang: 'Sánscrito', date: '628 e. c.',   word: 'śūnya' },
+      { lang: 'Árabe',     date: 'siglo IX',    word: 'ṣifr' },
+      { lang: 'Latín',     date: 'siglo XII',   word: 'zephirum' },
+      { lang: 'Italiano',  date: 'siglo XIII',  word: 'zefiro' },
+      { lang: 'Español',   date: 'siglo XVI',   word: 'cero' },
+    ],
+    story: 'Sin el śūnya de Brahmagupta — formulado en el 628 e. c. — no existiría el cálculo, ni la informática, ni la física moderna. Toda pantalla que has mirado funciona sobre una palabra sánscrita para el vacío.',
+  },
+  {
+    spanish: 'Ajedrez',
+    sanskrit: 'chaturanga',
+    sanskrit_note: '«cuatro miembros» — las cuatro armas del antiguo ejército indio',
+    chain: [
+      { lang: 'Sánscrito', date: 'c. siglo VI', word: 'chaturanga' },
+      { lang: 'Persa',     date: 'siglo VI',    word: 'chatrang' },
+      { lang: 'Árabe',     date: 'siglo VII',   word: 'shatranj' },
+      { lang: 'Español',   date: 'siglo X',     word: 'ajedrez' },
+      { lang: 'Inglés',    date: 'siglo XIII',  word: 'chess' },
+    ],
+    story: 'El elefante se transformó en alfil en España y en obispo en Inglaterra. Nadie recordaba ya por qué aquella pieza se movía en diagonal, solo que lo hacía.',
+  },
+  {
+    spanish: 'Naranja',
+    sanskrit: 'nāraṅga',
+    sanskrit_note: 'el fruto — y el nombre del color llegó con él',
+    chain: [
+      { lang: 'Sánscrito', date: 'c. 500 a. e. c.', word: 'nāraṅga' },
+      { lang: 'Persa',     date: 'siglo V',         word: 'nārang' },
+      { lang: 'Árabe',     date: 'siglo VIII',      word: 'nāranj' },
+      { lang: 'Español',   date: 'siglo XII',       word: 'naranja' },
+      { lang: 'Francés',   date: 'siglo XIV',       word: 'orange' },
+    ],
+    story: 'Antes de la llegada del fruto, Europa no tenía nombre específico para este color. La n inicial de nāraṅga sobrevivió en español («naranja») durante dos milenios, mientras el francés la fundió en el artículo («un orange»).',
+  },
+  {
+    spanish: 'Yoga',
+    sanskrit: 'yoga',
+    sanskrit_note: '«uncir, unir» — la unión de la conciencia individual con lo universal',
+    chain: [
+      { lang: 'Sánscrito', date: 'c. 1500 a. e. c.', word: 'yoga' },
+      { lang: 'Inglés',    date: '1820',            word: 'Yog (Yoga)' },
+      { lang: 'Occidente', date: '1893',            word: 'yoga (Chicago)' },
+      { lang: 'Global',    date: '2024',            word: 'yoga (600M personas)' },
+    ],
+    story: 'Cuando Vivekananda pronunció la palabra en el Parlamento de las Religiones de Chicago en 1893, casi nadie la conocía. Hoy la practican 600 millones de personas: su mayor velocidad de expansión ocurrió en los últimos treinta años.',
+  },
+  {
+    spanish: 'Avatar',
+    sanskrit: 'avatāra',
+    sanskrit_note: '«descenso» — el descenso de una divinidad al mundo material',
+    chain: [
+      { lang: 'Sánscrito', date: 'c. 400 a. e. c.', word: 'avatāra' },
+      { lang: 'Inglés',    date: '1784',            word: 'avatar (religioso)' },
+      { lang: 'Informática', date: '1985',          word: 'avatar (digital)' },
+      { lang: 'Cine',      date: '2009',            word: 'Avatar ($2.900M)' },
+    ],
+    story: 'Una forma asumida dentro de un mundo que no es la realidad última: el concepto pasó intacto de Viṣṇu a los videojuegos y de ahí a una película de casi tres mil millones de dólares de recaudación.',
+  },
+  {
+    spanish: 'Jungla',
+    sanskrit: 'jangala',
+    sanskrit_note: '«árido, despejado, seco» — lo contrario de lo que significa hoy',
+    chain: [
+      { lang: 'Sánscrito', date: 'c. 500 a. e. c.', word: 'jangala' },
+      { lang: 'Hindi',     date: 'siglo XVI',       word: 'jangal' },
+      { lang: 'Inglés',    date: '1776',            word: 'jungle' },
+      { lang: 'Español',   date: 'siglo XIX',       word: 'jungla' },
+    ],
+    story: 'La palabra sobrevivió 2.500 años y llegó a Europa con el sentido invertido. El Libro de la selva de Kipling toma título de un término que originalmente designaba terreno seco y sin arboleda cerrada.',
+  },
+  {
+    spanish: 'Thug',
+    sanskrit: 'sthaga',
+    sanskrit_note: '«embaucador, estafador» — de la raíz que significa ocultar',
+    chain: [
+      { lang: 'Sánscrito', date: 'c. 300 e. c.', word: 'sthaga' },
+      { lang: 'Hindi',     date: 'siglo XV',     word: 'ṭhag' },
+      { lang: 'Inglés',    date: '1810',         word: 'thug' },
+    ],
+    story: 'Dos mil años desde el término sánscrito hasta la cultura pop contemporánea, recorriendo la mayor parte de esa distancia en apenas medio siglo.',
+  },
+  {
+    spanish: 'Champú',
+    sanskrit: 'cāmpa',
+    sanskrit_note: 'del verbo «presionar, amasar, dar masaje»',
+    chain: [
+      { lang: 'Sánscrito', date: 'c. 500 a. e. c.', word: 'capayati' },
+      { lang: 'Hindi',     date: 'siglo XVII',      word: 'cāmpo' },
+      { lang: 'Inglés',    date: '1860',            word: 'shampoo' },
+      { lang: 'Español',   date: 'siglo XX',        word: 'champú' },
+    ],
+    story: 'En 1762 designaba un masaje craneal con aceites en la India. Un siglo después, los fabricantes europeos embotellaron el producto, prescindieron del masaje y conservaron el nombre.',
+  },
+  {
+    spanish: 'Zen',
+    sanskrit: 'dhyāna',
+    sanskrit_note: '«absorción meditativa profunda» — la séptima rama del yoga de Patañjali',
+    chain: [
+      { lang: 'Sánscrito', date: 'c. 400 a. e. c.', word: 'dhyāna' },
+      { lang: 'Pali',      date: 'siglo III a. e. c.', word: 'jhāna' },
+      { lang: 'Chino',     date: 'siglo I e. c.',   word: 'Chán 禅' },
+      { lang: 'Japonés',   date: 'siglo XII',       word: 'Zen' },
+      { lang: 'Occidente', date: '1727',            word: 'Zen' },
+    ],
+    story: 'La mayoría de las palabras sánscritas viajaron hacia el oeste. Esta viajó hacia el este — diez mil kilómetros, tres lenguas y un mismo estado de concentración — para nombrar toda una escuela del budismo.',
+  },
+  {
+    spanish: 'Karma',
+    sanskrit: 'karma',
+    sanskrit_note: '«acción» — y la consecuencia inseparable de cada acción',
+    chain: [
+      { lang: 'Sánscrito', date: 'c. 1500 a. e. c.', word: 'karma' },
+      { lang: 'Inglés',    date: '1827',            word: 'Karma (preciso)' },
+      { lang: 'Occidente', date: 'años 1960',       word: 'karma (difuso)' },
+      { lang: 'Global',    date: '2024',            word: 'karma (coloquial)' },
+    ],
+    story: 'De término técnico de las Upaniṣads sobre causalidad moral a palabra de uso cotidiano en casi todo el mundo.',
+  },
+];
+---
+<Base title="Ya lo conoces" lang="es" description="Palabras sánscritas que ya usas cada día: azúcar, cero, ajedrez, naranja, yoga, avatar, jungla, champú y karma.">
+
+  <div class="words-layout">
+
+    <section class="words-hero">
+      <div class="hero-inner">
+        <h1 class="hero-title">Ya lo conoces</h1>
+        <p class="hero-sub">Once palabras cotidianas. Todas vienen del sánscrito.</p>
+        <span class="hero-scroll">↓ desliza</span>
+      </div>
+    </section>
+
+    {WORDS.map((word, i) => (
+      <section class="word-scene" data-index={i}>
+        <div class="scene-inner">
+
+          <div class="scene-english reveal-1">
+            <span class="label-lang">Uso actual</span>
+            <span class="word-en">{word.spanish}</span>
+          </div>
+
+          <div class="scene-origin reveal-2">
+            <span class="label-lang">Origen sánscrito</span>
+            <span class="word-sa">{word.sanskrit}</span>
+            <span class="word-note">{word.sanskrit_note}</span>
+          </div>
+
+          <div class="scene-chain reveal-3">
+            {word.chain.map((node, j) => (
+              <div class="chain-node">
+                <span class="node-lang">{node.lang}</span>
+                <span class="node-date">{node.date}</span>
+                <span class="node-word">{node.word}</span>
+                {j < word.chain.length - 1 && <span class="node-arrow" aria-hidden="true">→</span>}
+              </div>
+            ))}
+          </div>
+
+          <p class="scene-story reveal-4">{word.story}</p>
+
+        </div>
+      </section>
+    ))}
+
+    <section class="words-bridge">
+      <div class="bridge-inner">
+        <hr class="bridge-rule" />
+        <p class="bridge-thread">
+          Cada una de estas palabras perdió algo en el viaje.
+          Azúcar perdió su geografía. Cero perdió su filosofía. Yoga perdió su método.
+        </p>
+        <p class="bridge-question">
+          Lo que todas perdieron fue lo mismo: la civilización que las creó.
+        </p>
+        <p class="bridge-turn">
+          Todas proceden del mismo horizonte cultural. No de un país moderno,
+          sino de una civilización que se extendió del valle del Indo a las cortes
+          de Roma, de Asia Central al Sudeste Asiático.
+        </p>
+        <p class="bridge-turn">
+          Este es el mapa de dónde nacieron estas palabras y hasta dónde llegaron.
+        </p>
+        <div class="bridge-actions">
+          <a href="/es/map" class="bridge-cta-primary">Continuar: El Mapa →</a>
+          <a href="/es/etymology" class="bridge-cta-secondary">Más palabras y raíces ↓</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+</Base>
+
+<style>
+.words-layout { min-height: 100vh; }
+.words-hero { height: calc(100dvh - var(--header-h)); display: flex; align-items: center; justify-content: center; text-align: center; border-bottom: 1px solid var(--line); }
+.hero-inner { display: flex; flex-direction: column; align-items: center; gap: 1.25rem; }
+.hero-title { font-family: var(--font-serif); font-size: clamp(2.5rem, 7vw, 5.5rem); font-weight: 400; color: var(--ink); line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
+.hero-sub { font-family: var(--font-sans); font-size: clamp(1rem, 2.5vw, 1.3125rem); color: var(--body); margin: 0; max-width: 36ch; }
+.hero-scroll { font-family: var(--font-sans); font-size: 0.75rem; letter-spacing: 0.1em; color: var(--muted); margin-top: 2rem; animation: bob 2.4s ease-in-out infinite; }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+.word-scene { min-height: 100dvh; display: flex; align-items: center; border-bottom: 1px solid var(--line); padding: 6rem 0; }
+.word-scene:nth-child(even) { background: var(--sunken); }
+.scene-inner { max-width: 56rem; margin: 0 auto; padding: 0 var(--pad); width: 100%; }
+.reveal-1, .reveal-2, .reveal-3, .reveal-4 { opacity: 0; transform: translateY(24px); transition: opacity 600ms ease, transform 600ms ease; }
+.word-scene.is-visible .reveal-1 { opacity: 1; transform: none; transition-delay: 0ms; }
+.word-scene.is-visible .reveal-2 { opacity: 1; transform: none; transition-delay: 200ms; }
+.word-scene.is-visible .reveal-3 { opacity: 1; transform: none; transition-delay: 450ms; }
+.word-scene.is-visible .reveal-4 { opacity: 1; transform: none; transition-delay: 700ms; }
+.scene-english { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 2rem; }
+.label-lang { font-family: var(--font-sans); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.word-en { font-family: var(--font-serif); font-size: clamp(3.5rem, 10vw, 7rem); font-weight: 400; color: var(--ink); line-height: 1; letter-spacing: -0.02em; }
+.scene-origin { display: flex; flex-direction: column; gap: 0.25rem; margin-bottom: 2.5rem; padding-left: 1.5rem; border-left: 2px solid var(--accent); }
+.word-sa { font-family: var(--font-serif); font-size: clamp(1.5rem, 4vw, 2.5rem); font-weight: 400; color: var(--accent); line-height: 1.2; }
+.word-note { font-family: var(--font-sans); font-size: 0.9375rem; color: var(--body); font-style: italic; }
+.scene-chain { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0; margin-bottom: 2.5rem; padding: 1.25rem 1.5rem; background: var(--surface); border: 1px solid var(--line); }
+.chain-node { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.node-lang { font-family: var(--font-sans); font-size: 0.6875rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.node-date { font-family: var(--font-sans); font-size: 0.6875rem; color: var(--muted); }
+.node-word { font-family: var(--font-serif); font-size: 1.125rem; color: var(--ink); margin: 0 0.25rem; }
+.node-arrow { font-size: 0.875rem; color: var(--muted); margin: 0 0.5rem; flex-shrink: 0; }
+.scene-story { font-family: var(--font-sans); font-size: clamp(1rem, 2vw, 1.125rem); line-height: 1.75; color: var(--body); max-width: 64ch; margin: 0; }
+.words-bridge { padding: 6rem var(--pad) 8rem; max-width: 56rem; margin: 0 auto; }
+.bridge-inner { display: flex; flex-direction: column; gap: 1.5rem; max-width: 52ch; }
+.bridge-rule { border: none; border-top: 1px solid var(--line); margin-bottom: 1rem; }
+.bridge-thread { font-family: var(--font-sans); font-size: clamp(0.9375rem, 2vw, 1.0625rem); color: var(--muted); line-height: 1.7; margin: 0; }
+.bridge-question { font-family: var(--font-serif); font-size: clamp(1.25rem, 3vw, 1.75rem); font-weight: 400; color: var(--ink); line-height: 1.3; margin: 0; }
+.bridge-turn { font-family: var(--font-sans); font-size: clamp(0.9375rem, 2vw, 1.0625rem); color: var(--body); line-height: 1.75; margin: 0; }
+.bridge-actions { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
+.bridge-cta-primary { font-family: var(--font-sans); font-size: 1rem; color: var(--accent); text-decoration: none; letter-spacing: 0.03em; border-bottom: 1px solid transparent; transition: border-color 160ms; align-self: flex-start; }
+.bridge-cta-primary:hover { border-bottom-color: var(--accent); }
+.bridge-cta-secondary { font-family: var(--font-sans); font-size: 0.875rem; color: var(--muted); text-decoration: none; letter-spacing: 0.03em; border-bottom: 1px solid transparent; transition: border-color 160ms, color 160ms; align-self: flex-start; }
+.bridge-cta-secondary:hover { border-bottom-color: var(--muted); color: var(--body); }
+@media (max-width: 600px) {
+  .scene-chain { flex-direction: column; gap: 0.75rem; }
+  .node-arrow { display: none; }
+  .chain-node { border-left: 2px solid var(--line); padding-left: 0.75rem; }
+}
+</style>
+
+<script>
+const scenes = document.querySelectorAll('.word-scene');
+const observer = new IntersectionObserver(
+  (entries) => { entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('is-visible'); }); },
+  { threshold: 0.15 }
+);
+scenes.forEach(scene => observer.observe(scene));
+</script>

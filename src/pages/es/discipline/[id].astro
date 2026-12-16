@@ -2,26 +2,46 @@
 import { getCollection, render } from 'astro:content';
 import ArticleBody from '../../../components/ArticleBody.astro';
 import Base from '../../../layouts/Base.astro';
-import { t } from '../../../lib/i18n';
+import { getEsMap, mergeEsData } from '../../../lib/es-content';
+import { labelEs, t } from '../../../lib/i18n';
 
 const lang = 'es' as const;
 
 export async function getStaticPaths() {
-  const disciplines = await getCollection('disciplines');
-  return disciplines.map(d => ({ params: { id: d.data.id }, props: { entry: d } }));
+  const [disciplines, esMap] = await Promise.all([
+    getCollection('disciplines'),
+    getEsMap('disciplines_es'),
+  ]);
+  return disciplines.map(d => ({
+    params: { id: d.data.id },
+    props: { entry: d, esEntry: esMap.get(d.data.id) },
+  }));
 }
 
-const { entry } = Astro.props;
-const { Content } = await render(entry);
-const { data } = entry;
+const { entry, esEntry } = Astro.props;
+const { Content } = await render(esEntry ?? entry);
+const data = mergeEsData(entry.data, esEntry?.data);
+const articleKey = `discipline-${data.id}`;
 
-const allDisciplines = await getCollection('disciplines');
-const connected = allDisciplines.filter(d => data.connections.includes(d.data.id));
+const [allDisciplines, esDiscMap] = await Promise.all([
+  getCollection('disciplines'),
+  getEsMap('disciplines_es'),
+]);
+const connected = allDisciplines
+  .filter(d => data.connections.includes(d.data.id))
+  .map(d => mergeEsData(d.data, esDiscMap.get(d.data.id)?.data));
 
 const tagline = data.tagline_es ?? data.tagline;
 ---
 
 <Base title={data.name} description={tagline} lang={lang} ogImage={data.image}>
+<div id="vw-meta" data-connections={JSON.stringify(data.connections ?? [])} data-name={data.name} hidden></div>
+<script define:vars={{ articleKey }}>
+  try {
+    const r = JSON.parse(localStorage.getItem('vw_read') || '[]');
+    if (!r.includes(articleKey)) { r.push(articleKey); localStorage.setItem('vw_read', JSON.stringify(r)); }
+  } catch(e) {}
+</script>
   <article class="topic-article shell">
 
     <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -34,7 +54,7 @@ const tagline = data.tagline_es ?? data.tagline;
         <img src={data.image} alt={data.image_caption || data.name} loading="eager" fetchpriority="high" style={data.image_position ? `object-position: ${data.image_position}` : undefined} />
         <div class="topic-hero-overlay">
           <header class="topic-header">
-            <span class="topic-meta">{data.type} · {data.era}</span>
+            <span class="topic-meta">{labelEs(data.type)} · {data.era}</span>
             <h1 class="topic-title serif">{data.name}</h1>
             <p class="topic-tagline">{tagline}</p>
           </header>
@@ -43,7 +63,7 @@ const tagline = data.tagline_es ?? data.tagline;
       </figure>
     ) : (
       <header class="topic-header">
-        <span class="topic-meta">{data.type} · {data.era}</span>
+        <span class="topic-meta">{labelEs(data.type)} · {data.era}</span>
         <h1 class="topic-title serif">{data.name}</h1>
         <p class="topic-tagline">{tagline}</p>
       </header>
@@ -71,9 +91,9 @@ const tagline = data.tagline_es ?? data.tagline;
         <h2 class="connections-heading">{t(lang, 'article.connections')}</h2>
         <div class="connections-grid">
           {connected.map(c => (
-            <a href={`/es/discipline/${c.data.id}`} class="conn-card">
-              <strong class="serif">{c.data.name}</strong>
-              <span>{c.data.tagline_es ?? c.data.tagline}</span>
+            <a href={`/es/discipline/${c.id}`} class="conn-card">
+              <strong class="serif">{c.name}</strong>
+              <span>{c.tagline_es ?? c.tagline}</span>
             </a>
           ))}
         </div>

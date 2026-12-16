@@ -4,6 +4,18 @@ export const ui = {
   en: {
     'nav.explore': 'Explore',
     'nav.map': 'The Map',
+    'nav.home_aria': 'The Vedic World — Home',
+    'nav.skip': 'Skip to content',
+    'footer.about': 'About',
+    'footer.published_by': 'Published by',
+    'journey.label': 'Journey',
+    'journey.continue': 'Continue →',
+    'journey.end': 'End',
+    'support.headline': 'Get the site in PDF & ePub.\nSupport if it was useful.',
+    'support.sub': 'Pay what you like.',
+    'support.buy': 'Get the download →',
+    'support.dismiss': 'Not now',
+    'support.close': 'Close',
     'explore.title': 'Explore',
     'explore.search': 'Search topics…',
     'explore.stats.topics': 'topics',
@@ -13,6 +25,8 @@ export const ui = {
     'section.disciplines': 'Disciplines',
     'section.places': 'Places',
     'section.people': 'People',
+    'section.dialogues': 'Dialogues',
+    'section.philosophy': 'Philosophy',
     'article.breadcrumb.explore': '← Explore',
     'article.connections': 'Connected topics',
     'article.world_first': 'First in world history',
@@ -20,9 +34,11 @@ export const ui = {
     'article.works': 'Key works',
     'article.dates': 'Dates',
     'article.vedic_sources': 'Vedic sources',
+    'article.vedic_concept': 'Vedic concept',
     'article.section.disciplines': 'discipline',
     'article.section.places': 'place',
     'article.section.people': 'person',
+    'article.section.dialogues': 'dialogue',
     'badge.first_history': 'First in history',
     'lang.switch': 'ES',
     'filter.all': 'All',
@@ -34,6 +50,18 @@ export const ui = {
   es: {
     'nav.explore': 'Explorar',
     'nav.map': 'El Mapa',
+    'nav.home_aria': 'The Vedic World — Inicio',
+    'nav.skip': 'Ir al contenido',
+    'footer.about': 'Acerca de',
+    'footer.published_by': 'Publicado por',
+    'journey.label': 'Recorrido',
+    'journey.continue': 'Continuar →',
+    'journey.end': 'Salir',
+    'support.headline': 'Descarga el sitio en PDF y ePub.\nApoya si te resultó útil.',
+    'support.sub': 'Aporta lo que quieras.',
+    'support.buy': 'Descargar edición →',
+    'support.dismiss': 'Ahora no',
+    'support.close': 'Cerrar',
     'explore.title': 'Explorar',
     'explore.search': 'Buscar temas…',
     'explore.stats.topics': 'temas',
@@ -43,6 +71,8 @@ export const ui = {
     'section.disciplines': 'Disciplinas',
     'section.places': 'Lugares',
     'section.people': 'Personas',
+    'section.dialogues': 'Diálogos',
+    'section.philosophy': 'Filosofía',
     'article.breadcrumb.explore': '← Explorar',
     'article.connections': 'Temas relacionados',
     'article.world_first': 'Primera vez en la historia',
@@ -50,9 +80,11 @@ export const ui = {
     'article.works': 'Obras principales',
     'article.dates': 'Fechas',
     'article.vedic_sources': 'Fuentes védicas',
+    'article.vedic_concept': 'Concepto védico',
     'article.section.disciplines': 'disciplina',
     'article.section.places': 'lugar',
     'article.section.people': 'persona',
+    'article.section.dialogues': 'diálogo',
     'badge.first_history': 'Primero en la historia',
     'lang.switch': 'EN',
     'filter.all': 'Todos',
@@ -62,6 +94,36 @@ export const ui = {
     'filter.of': 'de',
   },
 } as const;
+
+export const ES_LABELS: Record<string, string> = {
+  // Discipline types
+  science: 'ciencia',
+  art: 'arte',
+  philosophy: 'filosofía',
+  language: 'lengua',
+  'social-system': 'sistema social',
+  mathematics: 'matemáticas',
+  cosmology: 'cosmología',
+  // Place types
+  'sacred-city': 'ciudad sagrada',
+  university: 'universidad',
+  battlefield: 'campo de batalla',
+  capital: 'capital',
+  'transmission-point': 'punto de transmisión',
+  'transmission-site': 'lugar de transmisión',
+  archaeological: 'yacimiento arqueológico',
+  ashrama: 'āśrama',
+  'epic-site': 'lugar épico',
+  'epic-city': 'ciudad épica',
+  // Regions
+  india: 'India',
+  'southeast-asia': 'Sudeste Asiático',
+  west: 'Occidente',
+};
+
+export function labelEs(key: string): string {
+  return ES_LABELS[key] ?? key.replace(/-/g, ' ');
+}
 
 export function t(lang: Lang, key: keyof typeof ui.en): string {
   return ui[lang][key] ?? ui.en[key];

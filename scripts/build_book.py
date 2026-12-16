@@ -4,45 +4,211 @@
 Needs: pandoc, xelatex (TeX Live), rsvg-convert, pdftoppm, pdfinfo; Python: pyyaml, pillow.
 Fonts come from assets/fonts/ (EB Garamond, Noto Serif Devanagari), so the book is the same on a Mac and in CI.
 Exits 1 if the PDF or EPUB fails, or if a file is too big for Cloudflare Pages (25 MiB).
-Usage: python3 scripts/build_book.py [--no-pdf] [--no-epub] [--install]
-Output goes to build/book/; --install copies the PDF and EPUB into public/downloads/
-and writes public/downloads/book.json (pages, sizes, entries) for the download page.
+Usage: python3 scripts/build_book.py [--lang en|es|all] [--no-pdf] [--no-epub] [--install]
+Output goes to build/book/<lang>/; --install copies PDF/EPUB into public/downloads/
+and writes public/downloads/book.json / book-es.json for the download pages.
 """
 
-import re, subprocess, sys, shutil, yaml
+import argparse, datetime, json, re, subprocess, sys, shutil, yaml
 from pathlib import Path
 from PIL import Image
 
 REPO    = Path(__file__).resolve().parent.parent
 CONTENT = REPO / "src/content"
 PUBLIC  = REPO / "public"
-OUT     = REPO / "build" / "book"
-IMG     = OUT / "img900"
-FIG     = OUT / "fig"
-for d in (OUT, IMG, FIG):
-    d.mkdir(parents=True, exist_ok=True)
+BUILD   = REPO / "build" / "book"
+IMG     = BUILD / "img900"
+IMG.mkdir(parents=True, exist_ok=True)
 
 TW = 140.0          # text width, mm
 PAPER_W, PAPER_H = 170.0, 240.0
 
-SECTIONS = [
-    dict(dir="disciplines", num="I",   title="Disciplines of Knowledge", label="Discipline",
-         image="astronomy.jpg",
-         intro="The sciences, arts and philosophies developed within the Vedic tradition — "
-               "from grammar and geometry to medicine, music and the analysis of consciousness."),
-    dict(dir="places",      num="II",  title="Sacred Geography",         label="Place",
-         image="varanasi.jpg",
-         intro="Cities, temples and landscapes that have served as centres of Vedic learning "
-               "and memory for millennia, read through their texts and their archaeology."),
-    dict(dir="people",      num="III", title="Scholars and Teachers",    label="Person",
-         image="nalanda.jpg",
-         intro="The mathematicians, grammarians, physicians, poets and philosophers who shaped "
-               "the tradition — and those who carried it across the world."),
-    dict(dir="dialogues",   num="IV",  title="Dialogues with the West",  label="Dialogue",
-         image="oxford-muller.jpg",
-         intro="Points of convergence and divergence between Vedic thought and the philosophers, "
-               "scientists and writers of the Western tradition."),
-]
+SECTIONS = {
+    "en": [
+        dict(dir="disciplines", num="I",   title="Disciplines of Knowledge", label="Discipline",
+             image="astronomy.jpg",
+             intro="The sciences, arts and philosophies developed within the Vedic tradition — "
+                   "from grammar and geometry to medicine, music and the analysis of consciousness."),
+        dict(dir="places",      num="II",  title="Sacred Geography",         label="Place",
+             image="varanasi.jpg",
+             intro="Cities, temples and landscapes that have served as centres of Vedic learning "
+                   "and memory for millennia, read through their texts and their archaeology."),
+        dict(dir="people",      num="III", title="Scholars and Teachers",    label="Person",
+             image="nalanda.jpg",
+             intro="The mathematicians, grammarians, physicians, poets and philosophers who shaped "
+                   "the tradition — and those who carried it across the world."),
+        dict(dir="dialogues",   num="IV",  title="Dialogues with the West",  label="Dialogue",
+             image="oxford-muller.jpg",
+             intro="Points of convergence and divergence between Vedic thought and the philosophers, "
+                   "scientists and writers of the Western tradition."),
+    ],
+    "es": [
+        dict(dir="disciplines", num="I",   title="Disciplinas del Conocimiento", label="Disciplina",
+             image="astronomy.jpg",
+             intro="Las ciencias, artes y filosofías desarrolladas dentro de la tradición védica: "
+                   "desde la gramática y la geometría hasta la medicina, la música y el análisis de la conciencia."),
+        dict(dir="places",      num="II",  title="Geografía Sagrada",            label="Lugar",
+             image="varanasi.jpg",
+             intro="Ciudades, templos y paisajes que han servido como centros de saber y memoria "
+                   "védica durante milenios, leídos a través de sus textos y su arqueología."),
+        dict(dir="people",      num="III", title="Eruditos y Maestros",          label="Persona",
+             image="nalanda.jpg",
+             intro="Los matemáticos, gramáticos, médicos, poetas y filósofos que dieron forma "
+                   "a la tradición —y quienes la transmitieron por el mundo."),
+        dict(dir="dialogues",   num="IV",  title="Diálogos con Occidente",       label="Diálogo",
+             image="oxford-muller.jpg",
+             intro="Puntos de convergencia y divergencia entre el pensamiento védico y los filósofos, "
+                   "científicos y escritores de la tradición occidental."),
+    ],
+}
+
+ES_TYPE_LABELS = {
+    "science": "ciencia",
+    "art": "arte",
+    "philosophy": "filosofía",
+    "language": "lengua",
+    "social-system": "sistema social",
+    "mathematics": "matemáticas",
+    "cosmology": "cosmología",
+    "sacred-city": "ciudad sagrada",
+    "university": "universidad",
+    "battlefield": "campo de batalla",
+    "capital": "capital",
+    "transmission-point": "punto de transmisión",
+    "transmission-site": "lugar de transmisión",
+    "archaeological": "yacimiento arqueológico",
+    "ashrama": "āśrama",
+    "epic-site": "lugar épico",
+    "epic-city": "ciudad épica",
+}
+
+ES_MONTHS = (
+    "", "enero", "febrero", "marzo", "abril", "mayo", "junio",
+    "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre",
+)
+
+LANG_STRINGS = {
+    "en": dict(
+        book_title="The Vedic World",
+        subtitle="An Encyclopaedia of Vedic Civilisation",
+        cover_top="THE",
+        cover_main=r"\displayfont\fontsize{47}{49}\selectfont\addfontfeatures{LetterSpace=8}VEDIC WORLD",
+        cover_years="FIVE THOUSAND YEARS TO NOW",
+        title_main=r"\displayfont\fontsize{34}{38}\selectfont\color{vedic}\addfontfeatures{LetterSpace=12}VEDIC WORLD",
+        title_years="five thousand years to now",
+        title_parts=r"Disciplines \,·\, Sacred Geography \,·\, Scholars \,·\, Dialogues",
+        part_word="part",
+        question_word="question",
+        parallel_word="vedic parallel",
+        in_texts="In the Texts",
+        also_word="also ",
+        toc_heading="Contents",
+        about_heading="About the Author",
+        pdf_subject="Vedic civilisation as a system of knowledge",
+        epub_desc="The Vedic tradition as a holistic system of knowledge — five thousand years to now.",
+        audio_note=lambda c: f"\n*Audio: {c}. The recording can be heard at vedicworld.vedabase.cc.*\n",
+        audio_default="Audio recording",
+        colophon_p1=r"\textit{The Vedic World} presents the Vedic tradition as a holistic system of knowledge: cosmology, mathematics, medicine, grammar, music, architecture, moral philosophy, the epics, and the long transmission of these ideas to the West.",
+        colophon_p2=r"This edition collects the articles published at \textit{vedicworld.vedabase.cc} as of BUILDDATE. Primary texts are quoted verbatim with their references.",
+        colophon_cov=r"Cover: stone wheel of the Sun Temple, Koṇārk, Odisha, 13th century CE. Photograph by Subhrajyoti07, Wikimedia Commons, CC BY-SA 4.0.",
+        colophon_img=r"Article images are reproduced from Wikimedia Commons and public archives as credited beneath each image.",
+        colophon_type=r"Typeset in EB Garamond with XeLaTeX.",
+        colophon_copy=r"© BUILDYEAR Jagannatha Mishra Dasa. All rights reserved.",
+        colophon_pub=r"Published by Light of Dharma Publishing \,·\, www.lightofdharma.com",
+        epub_credits=lambda year: (
+            "\n# The Vedic World {.unnumbered .unlisted}\n\n"
+            "::: {.credits}\n*An Encyclopaedia of Vedic Civilisation*\n\n"
+            "**Jagannatha Mishra Dasa**\n:::\n\n"
+            "![](lodlogo.png){.publogo width=45%}\n\n"
+            f"::: {{.colophon}}\n© {year} Jagannatha Mishra Dasa. All rights reserved.\n\n"
+            "Published by Light of Dharma Publishing · www.lightofdharma.com\n\n"
+            "Cover: stone wheel of the Sun Temple, Koṇārk, Odisha, 13th century CE. "
+            "Photograph by Subhrajyoti07, Wikimedia Commons, CC BY-SA 4.0.\n:::\n"
+        ),
+        author_bio=(
+            "Jagannatha Mishra Dasa has studied the Sanskrit texts and the branches of "
+            "Vedic knowledge intensively since 1981, in centres of learning around the world. "
+            "His main work has been to deepen and convey the Dharma-śāstras and the many "
+            "disciplines of Vedic wisdom, and to apply them for practical purposes in the "
+            "modern world. The Vedic World grew out of that work."
+        ),
+        back_blurb=(
+            "For five thousand years, one civilisation declined to separate science from consciousness.\n"
+            "    Its grammarians produced a complete generative description of a language some\n"
+            "    2,500 years before modern linguistics. Its physicians treated surgery, pharmacology\n"
+            "    and the mind as a single field. Its astronomers, architects and musicians worked\n"
+            "    from the same picture of an ordered universe.\n\n"
+            r"    \textit{The Vedic World} gathers NENTRIES illustrated entries --- disciplines of knowledge," "\n"
+            "    sacred geography, scholars and teachers, and the tradition's long dialogue with the\n"
+            "    West --- into a single reference. Each entry rests on an archaeological finding, a\n"
+            "    primary text quoted with its reference, or a documented linguistic record.\n\n"
+            "    This is an encyclopaedia for readers with no prior background."
+        ),
+        pdf_name="vedic-world.pdf",
+        epub_name="vedic-world.epub",
+        json_name="book.json",
+    ),
+    "es": dict(
+        book_title="El Mundo Védico",
+        subtitle="Una Enciclopedia de la Civilización Védica",
+        cover_top="EL",
+        cover_main=r"\displayfont\fontsize{42}{45}\selectfont\addfontfeatures{LetterSpace=6}MUNDO VÉDICO",
+        cover_years="CINCO MIL AÑOS HASTA HOY",
+        title_main=r"\displayfont\fontsize{30}{34}\selectfont\color{vedic}\addfontfeatures{LetterSpace=8}MUNDO VÉDICO",
+        title_years="cinco mil años hasta hoy",
+        title_parts=r"Disciplinas \,·\, Geografía sagrada \,·\, Eruditos \,·\, Diálogos",
+        part_word="parte",
+        question_word="pregunta",
+        parallel_word="paralelo védico",
+        in_texts="En los textos",
+        also_word="también ",
+        toc_heading="Índice",
+        about_heading="Sobre el autor",
+        pdf_subject="La civilización védica como sistema de conocimiento",
+        epub_desc="La tradición védica como sistema integral de conocimiento: cinco mil años hasta hoy.",
+        audio_note=lambda c: f"\n*Audio: {c}. La grabación puede escucharse en vedicworld.vedabase.cc.*\n",
+        audio_default="Grabación de audio",
+        colophon_p1=r"\textit{El Mundo Védico} presenta la tradición védica como un sistema integral de conocimiento: cosmología, matemáticas, medicina, gramática, música, arquitectura, filosofía moral, las epopeyas y la larga transmisión de estas ideas hacia Occidente.",
+        colophon_p2=r"Esta edición reúne los artículos publicados en \textit{vedicworld.vedabase.cc} a fecha de BUILDDATE. Los textos primarios se citan literalmente con su referencia.",
+        colophon_cov=r"Cubierta: rueda de piedra del Templo del Sol, Koṇārk, Odisha, siglo XIII e. c. Fotografía de Subhrajyoti07, Wikimedia Commons, CC BY-SA 4.0.",
+        colophon_img=r"Las imágenes de los artículos se reproducen de Wikimedia Commons y archivos públicos según se acredita al pie de cada una.",
+        colophon_type=r"Composición en EB Garamond con XeLaTeX.",
+        colophon_copy=r"© BUILDYEAR Jagannatha Mishra Dasa. Todos los derechos reservados.",
+        colophon_pub=r"Publicado por Light of Dharma Publishing \,·\, www.lightofdharma.com",
+        epub_credits=lambda year: (
+            "\n# El Mundo Védico {.unnumbered .unlisted}\n\n"
+            "::: {.credits}\n*Una Enciclopedia de la Civilización Védica*\n\n"
+            "**Jagannatha Mishra Dasa**\n:::\n\n"
+            "![](lodlogo.png){.publogo width=45%}\n\n"
+            f"::: {{.colophon}}\n© {year} Jagannatha Mishra Dasa. Todos los derechos reservados.\n\n"
+            "Publicado por Light of Dharma Publishing · www.lightofdharma.com\n\n"
+            "Cubierta: rueda de piedra del Templo del Sol, Koṇārk, Odisha, siglo XIII e. c. "
+            "Fotografía de Subhrajyoti07, Wikimedia Commons, CC BY-SA 4.0.\n:::\n"
+        ),
+        author_bio=(
+            "Jagannatha Mishra Dasa ha estudiado intensamente los textos sánscritos y las ramas del "
+            "conocimiento védico desde 1981 en centros de estudio de todo el mundo. "
+            "Su labor principal ha consistido en profundizar y transmitir los Dharma-śāstras y las diversas "
+            "disciplinas de la sabiduría védica, y en aplicarlas con fines prácticos en el "
+            "mundo moderno. El Mundo Védico nació de ese trabajo."
+        ),
+        back_blurb=(
+            "Durante cinco mil años, una civilización rehusó separar la ciencia de la conciencia.\n"
+            "    Sus gramáticos produjeron una descripción generativa completa de una lengua unos\n"
+            "    2.500 años antes de la lingüística moderna. Sus médicos trataron la cirugía, la farmacología\n"
+            "    y la mente como un único campo. Sus astrónomos, arquitectos y músicos trabajaron\n"
+            "    desde la misma visión de un universo ordenado.\n\n"
+            r"    \textit{El Mundo Védico} reúne NENTRIES entradas ilustradas --- disciplinas del conocimiento," "\n"
+            "    geografía sagrada, eruditos y maestros, y el largo diálogo de la tradición con\n"
+            "    Occidente --- en una sola obra de referencia. Cada entrada se apoya en un hallazgo arqueológico,\n"
+            "    un texto primario citado con su referencia o un registro lingüístico documentado.\n\n"
+            "    Esta es una enciclopedia pensada para lectores sin conocimientos previos."
+        ),
+        pdf_name="vedic-world-es.pdf",
+        epub_name="vedic-world-es.epub",
+        json_name="book-es.json",
+    ),
+}
 
 # ── helpers ────────────────────────────────────────────────────────────────
 
@@ -164,7 +330,7 @@ AUDIO_BLOCK = re.compile(r"<figure class=\"audio-figure\">.*?</figure>", re.S | 
 DETAILS = re.compile(r"<details\b[^>]*>\s*<summary[^>]*>(.*?)</summary>(.*?)</details>", re.S | re.I)
 
 
-def prepare_body(body, slug):
+def prepare_body(body, slug, fig_dir, lang):
     """Return (subtitle, body_md, figures, details)."""
     subtitle = None
     m = re.match(r"^#\s+(.+?)\s*$", body, re.M)
@@ -179,10 +345,11 @@ def prepare_body(body, slug):
     body = re.sub(r"<!--.*?-->", "", body, flags=re.S)
     body = re.sub(r"\]\(/", "](https://vedicworld.vedabase.cc/", body)
 
+    cfg = LANG_STRINGS[lang]
     def audio(mm):
         cap = re.search(r"<figcaption>(.*?)</figcaption>", mm.group(0), re.S)
-        c = cap.group(1).strip() if cap else "Audio recording"
-        return f"\n*Audio: {c}. The recording can be heard at vedicworld.vedabase.cc.*\n"
+        c = cap.group(1).strip() if cap else cfg["audio_default"]
+        return cfg["audio_note"](c)
     body = AUDIO_BLOCK.sub(audio, body)
 
     figures = []
@@ -194,7 +361,7 @@ def prepare_body(body, slug):
             a = re.search(r'aria-label="([^"]+)"', outer)
             cap = a.group(1) if a else ""
         n = len(figures)
-        svgpath = FIG / f"{slug}-{n}.svg"
+        svgpath = fig_dir / f"{slug}-{n}.svg"
         if "xmlns=" not in svgsrc[:300]:
             svgsrc = svgsrc.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"', 1)
         svgpath.write_text(svgsrc, encoding="utf-8")
@@ -252,7 +419,7 @@ def add_lettrine(latex):
     for i, ln in enumerate(lines):
         if len(ln) < 120 or ln.startswith("\\") or ln.startswith("{"):
             continue
-        m = re.match(r"^([A-Z])([^\W\d_]*)(.*)$", ln)
+        m = re.match(r"^([A-ZÁÉÍÓÚÑ])([^\W\d_]*)(.*)$", ln)
         if not m:
             return latex
         first, rest, tail = m.groups()
@@ -261,14 +428,15 @@ def add_lettrine(latex):
     return latex
 
 
-def details_latex(summary, inner):
+def details_latex(summary, inner, lang):
     title = None
     m = re.match(r"^###\s+(.+?)\s*$", inner, re.M)
     if m and inner[:m.start()].strip() == "":
         title = m.group(1).strip()
         inner = inner[m.end():].strip()
     if not title:
-        title = "In the Texts" if summary.lower().startswith("go deeper") else summary
+        low = summary.lower()
+        title = LANG_STRINGS[lang]["in_texts"] if (low.startswith("go deeper") or low.startswith("profundiza")) else summary
     body = postprocess(pandoc_latex(inner))
     return (f"\n\\end{{multicols}}\n\\textspanel{{{md_inline_to_tex(title)}}}\n"
             f"\\begin{{multicols}}{{2}}\\small\n{body.strip()}\n\\end{{multicols}}\n\\textspanelend\n\\begin{{multicols}}{{2}}\n")
@@ -282,15 +450,16 @@ def figure_latex(fig):
 
 # ── entry rendering ────────────────────────────────────────────────────────
 
-def label_for(sec, fm):
+def label_for(sec, fm, lang):
     parts = [sec["label"]]
     t = fm.get("type") or fm.get("tradition")
     if t:
-        parts.append(str(t).replace("-", " "))
+        t_str = str(t)
+        parts.append(ES_TYPE_LABELS.get(t_str, t_str.replace("-", " ")) if lang == "es" else t_str.replace("-", " "))
     return " · ".join(parts)
 
 
-def meta_for(fm):
+def meta_for(fm, lang):
     bits = []
     name, tr = fm.get("name", ""), fm.get("transliteration")
     if tr and tr != name:
@@ -300,27 +469,27 @@ def meta_for(fm):
         bits.append(tex(d))
     aka = fm.get("also_known_as")
     if aka:
-        bits.append("also " + ", ".join(f"\\textit{{{tex(a)}}}" for a in aka))
+        bits.append(LANG_STRINGS[lang]["also_word"] + ", ".join(f"\\textit{{{tex(a)}}}" for a in aka))
     return " \\textperiodcentered\\ ".join(bits)
 
 
-def entry_latex(sec, fm, body, slug):
+def entry_latex(sec, fm, body, slug, fig_dir, lang):
     name = fm.get("name", slug)
-    subtitle, body_md, figures, details = prepare_body(body, slug)
+    subtitle, body_md, figures, details = prepare_body(body, slug, fig_dir, lang)
 
     latex = pandoc_latex(body_md)
     latex = postprocess(latex)
     latex = add_lettrine(latex)
     for i, (summ, inner) in enumerate(details):
-        latex = latex.replace(f"DETAILSMARK{i}END", details_latex(summ, inner))
+        latex = latex.replace(f"DETAILSMARK{i}END", details_latex(summ, inner, lang))
     for i, fig in enumerate(figures):
         latex = latex.replace(f"FIGUREMARK{i}END", figure_latex(fig))
 
     head = []
-    label = f"\\entrylabel{{{tex(label_for(sec, fm))}}}"
+    label = f"\\entrylabel{{{tex(label_for(sec, fm, lang))}}}"
     title = f"\\entrytitle{{{tex(name)}}}"
     sub = f"\\entrysubtitle{{{md_inline_to_tex(subtitle)}}}" if subtitle else ""
-    meta = meta_for(fm)
+    meta = meta_for(fm, lang)
     meta = f"\\entrymeta{{{meta}}}" if meta else ""
     tagline = fm.get("tagline")
     tag = f"\\entrytagline{{{md_inline_to_tex(tagline)}}}" if tagline else "\\entryrule"
@@ -371,31 +540,85 @@ def part_latex(sec):
 
 # ── document ───────────────────────────────────────────────────────────────
 
-def collect():
+def sort_key(e):
+    return (
+        str(e[0].get("name", e[2])).lower()
+        .translate(str.maketrans(
+            "āīūṛṝḷśṣṭḍṇṅñṃḥáéíóúüĀĪŪṚŚṢṬḌṆÁÉÍÓÚÜ",
+            "aiurrlsstdnnnmhaeiouuAIURSSTDNAEIOUU",
+        ))
+    )
+
+
+def collect(lang):
     out = []
-    for sec in SECTIONS:
+    translated = 0
+    for sec in SECTIONS[lang]:
         entries = []
         for f in sorted((CONTENT / sec["dir"]).glob("*.md")):
             fm, body = parse_md(f)
             if fm.get("draft"):
                 continue
-            entries.append((fm, body, f.stem))
-        entries.sort(key=lambda e: str(e[0].get("name", e[2])).lower()
-                     .translate(str.maketrans("āīūṛṝḷśṣṭḍṇṅñṃḥĀĪŪṚŚṢṬḌṆ", "aiurrlsstdnnnmhAIURSSTDN")))
+            slug = f.stem
+            if lang == "es":
+                es_file = CONTENT / "es" / sec["dir"] / f.name
+                if es_file.exists():
+                    es_fm, es_body = parse_md(es_file)
+                    merged = dict(fm)
+                    for k, v in es_fm.items():
+                        if v is not None:
+                            merged[k] = v
+                    fm, body = merged, es_body
+                    translated += 1
+                elif fm.get("tagline_es"):
+                    fm = dict(fm)
+                    fm["tagline"] = fm["tagline_es"]
+            entries.append((fm, body, slug))
+        entries.sort(key=sort_key)
         out.append((sec, entries))
-    return out
+    return out, translated
 
 
-def build_tex(data):
+def build_tex(data, fig_dir, lang):
+    cfg = LANG_STRINGS[lang]
     parts = [PREAMBLE]
     for sec, entries in data:
         parts.append(part_latex(sec))
         for fm, body, slug in entries:
-            parts.append(entry_latex(sec, fm, body, slug))
+            parts.append(entry_latex(sec, fm, body, slug, fig_dir, lang))
     parts.append(ABOUT_AUTHOR)
     parts.append(BACKCOVER)
     parts.append("\\end{document}\n")
-    return "\n".join(parts)
+    src = "\n".join(parts)
+    repls = {
+        "PARTWORD": cfg["part_word"],
+        "QUESTIONWORD": cfg["question_word"],
+        "PARALLELWORD": cfg["parallel_word"],
+        "RUNNINGTITLE": cfg["book_title"],
+        "PDFTITLE": f"{cfg['book_title']} — {cfg['subtitle']}",
+        "PDFSUBJECT": cfg["pdf_subject"],
+        "COVERTOP": cfg["cover_top"],
+        "COVERMAIN": cfg["cover_main"],
+        "COVERSUBTITLE": cfg["subtitle"],
+        "COVERYEARS": cfg["cover_years"],
+        "TITLEMAIN": cfg["title_main"],
+        "TITLEYEARS": cfg["title_years"],
+        "TITLEPARTS": cfg["title_parts"],
+        "COLOPHONP1": cfg["colophon_p1"],
+        "COLOPHONP2": cfg["colophon_p2"],
+        "COLOPHONCOV": cfg["colophon_cov"],
+        "COLOPHONIMG": cfg["colophon_img"],
+        "COLOPHONTYPE": cfg["colophon_type"],
+        "COLOPHONCOPY": cfg["colophon_copy"],
+        "COLOPHONPUB": cfg["colophon_pub"],
+        "TOCHEADING": cfg["toc_heading"],
+        "ABOUTHEADING": cfg["about_heading"],
+        "BACKBLURB": cfg["back_blurb"],
+        "SITEURL": "vedicworld.vedabase.cc/es" if lang == "es" else "vedicworld.vedabase.cc",
+    }
+    for k, v in repls.items():
+        src = src.replace(k, v)
+    return src
 
 
 PREAMBLE = r"""
@@ -481,8 +704,8 @@ PREAMBLE = r"""
 \newcommand{\entrytagline}[1]{\par\vspace{5pt}\noindent{\color{gold}\rule{\linewidth}{0.6pt}}\par\vspace{3pt}
   \noindent{\itshape\color{vedic!85!black}#1}\par\vspace{3pt}
   \noindent{\color{gold}\rule{\linewidth}{0.3pt}}\par\vspace{6pt}}
-\newcommand{\entryquestion}[2]{\noindent{\small{\scshape\color{gold}question}\enspace\itshape #1}\par
-  \ifx\relax#2\relax\else\noindent{\small{\scshape\color{gold}vedic parallel}\enspace\itshape #2}\par\fi\vspace{6pt}}
+\newcommand{\entryquestion}[2]{\noindent{\small{\scshape\color{gold}QUESTIONWORD}\enspace\itshape #1}\par
+  \ifx\relax#2\relax\else\noindent{\small{\scshape\color{gold}PARALLELWORD}\enspace\itshape #2}\par\fi\vspace{6pt}}
 \newcommand{\entrysection}[1]{\par\addvspace{7pt}%
   {\raggedright\hyphenpenalty=10000\noindent\color{vedic}\scshape\addfontfeatures{LetterSpace=5}\MakeLowercase{#1}\par}\nobreak\vspace{2pt}\nobreak}
 \newcommand{\entrysubsection}[1]{\par\addvspace{4pt}\noindent{\bfseries\itshape #1}\par\nobreak}
@@ -536,7 +759,7 @@ PREAMBLE = r"""
   \end{tikzpicture}%
   \vspace*{112mm}%
   \begin{center}
-    {\small\color{gold}\scshape\tracked{part #1}}\par\vspace{5mm}
+    {\small\color{gold}\scshape\tracked{PARTWORD\ #1}}\par\vspace{5mm}
     {\displayfont\fontsize{30}{34}\selectfont\color{vedic}#2}\par\vspace{5mm}
     {\color{gold}\rule[0.55ex]{3em}{0.4pt}\enspace$\blacklozenge$\enspace\rule[0.55ex]{3em}{0.4pt}}\par\vspace{5mm}
     \begin{minipage}{100mm}\centering\itshape\color{muted}#3\end{minipage}
@@ -552,8 +775,8 @@ PREAMBLE = r"""
 \setkomafont{headsepline}{\color{goldlight}}
 \lehead{\scshape\color{vedic}\tracked{\MakeLowercase{\rightmark}}}
 \rohead{\scshape\color{vedic}\tracked{\MakeLowercase{\leftmark}}}
-\rehead{\itshape\color{muted}The Vedic World}
-\lohead{\itshape\color{muted}The Vedic World}
+\rehead{\itshape\color{muted}RUNNINGTITLE}
+\lohead{\itshape\color{muted}RUNNINGTITLE}
 \cfoot*{\color{muted}\thepage}
 \pagestyle{scrheadings}
 
@@ -563,9 +786,9 @@ PREAMBLE = r"""
 \RedeclareSectionCommand[tocentryformat=\displayfont\color{vedic},tocbeforeskip=10pt]{part}
 \usepackage{xurl}
 \usepackage[unicode,hidelinks,bookmarksopen,bookmarksopenlevel=0,
-  pdftitle={The Vedic World — An Encyclopaedia of Vedic Civilisation},
+  pdftitle={PDFTITLE},
   pdfauthor={Jagannatha Mishra Dasa},
-  pdfsubject={Vedic civilisation as a system of knowledge}]{hyperref}
+  pdfsubject={PDFSUBJECT}]{hyperref}
 
 \begin{document}
 
@@ -586,15 +809,15 @@ PREAMBLE = r"""
   }
   % title block, sized to stay legible as an e-book thumbnail
   \node[text=goldlight] at ([yshift=-31mm]T)
-    {\displayfont\fontsize{17}{17}\selectfont\addfontfeatures{LetterSpace=40}THE};
+    {\displayfont\fontsize{17}{17}\selectfont\addfontfeatures{LetterSpace=40}COVERTOP};
   \node[text=goldlight] at ([yshift=-44mm]T)
-    {\displayfont\fontsize{47}{49}\selectfont\addfontfeatures{LetterSpace=8}VEDIC WORLD};
+    {COVERMAIN};
   \node[text=gold] at ([yshift=-58mm]T)
     {\rule[0.55ex]{24mm}{0.5pt}\enspace$\blacklozenge$\enspace\rule[0.55ex]{24mm}{0.5pt}};
   \node[text=cream] at ([yshift=-67.5mm]T)
-    {\fontsize{16}{19}\selectfont\itshape An Encyclopaedia of Vedic Civilisation};
+    {\fontsize{16}{19}\selectfont\itshape COVERSUBTITLE};
   \node[text=goldlight] at ([yshift=-76mm]T)
-    {\fontsize{8.5}{9}\selectfont\addfontfeatures{LetterSpace=22}FIVE THOUSAND YEARS TO NOW};
+    {\fontsize{8.5}{9}\selectfont\addfontfeatures{LetterSpace=22}COVERYEARS};
   % the Koṇārk wheel as photographed, cut to its own rim
   \begin{scope}
     \clip (C) circle (44mm);
@@ -614,15 +837,15 @@ PREAMBLE = r"""
 \thispagestyle{empty}
 \begin{center}
 \vspace*{38mm}
-{\displayfont\fontsize{12}{12}\selectfont\color{gold}\addfontfeatures{LetterSpace=40}THE}\par\vspace{4mm}
-{\displayfont\fontsize{34}{38}\selectfont\color{vedic}\addfontfeatures{LetterSpace=12}VEDIC WORLD}\par\vspace{6mm}
+{\displayfont\fontsize{12}{12}\selectfont\color{gold}\addfontfeatures{LetterSpace=40}COVERTOP}\par\vspace{4mm}
+{TITLEMAIN}\par\vspace{6mm}
 {\color{gold}\rule[0.55ex]{3em}{0.4pt}\enspace$\blacklozenge$\enspace\rule[0.55ex]{3em}{0.4pt}}\par\vspace{6mm}
-{\Large\itshape An Encyclopaedia of Vedic Civilisation}\par\vspace{3mm}
-{\normalsize\scshape\tracked{five thousand years to now}}\par
+{\Large\itshape COVERSUBTITLE}\par\vspace{3mm}
+{\normalsize\scshape\tracked{TITLEYEARS}}\par
 \vspace{22mm}
 {\large\addfontfeatures{LetterSpace=14}JAGANNATHA MISHRA DASA}\par
 \vfill
-{\small\color{muted}Disciplines \,·\, Sacred Geography \,·\, Scholars \,·\, Dialogues}\par\vspace{9mm}
+{\small\color{muted}TITLEPARTS}\par\vspace{9mm}
 \includegraphics[width=34mm]{LODDARK}\par\vspace{10mm}
 \end{center}
 \clearpage
@@ -631,30 +854,26 @@ PREAMBLE = r"""
 \thispagestyle{empty}
 \vspace*{\fill}
 {\footnotesize\color{muted}\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
-\textit{The Vedic World} presents the Vedic tradition as a holistic system of knowledge:
-cosmology, mathematics, medicine, grammar, music, architecture, moral philosophy, the epics,
-and the long transmission of these ideas to the West.
+COLOPHONP1
 
-This edition collects the articles published at \textit{vedicworld.vedabase.cc} as of BUILDDATE.
-Primary texts are quoted verbatim with their references.
+COLOPHONP2
 
-Cover: stone wheel of the Sun Temple, Koṇārk, Odisha, 13th century CE.
-Photograph by Subhrajyoti07, Wikimedia Commons, CC BY-SA 4.0.
-Article images are reproduced from Wikimedia Commons and public archives as credited beneath each image.
+COLOPHONCOV
+COLOPHONIMG
 
-Typeset in EB Garamond with XeLaTeX.
+COLOPHONTYPE
 
 \medskip
-© BUILDYEAR Jagannatha Mishra Dasa. All rights reserved.
+COLOPHONCOPY
 
-Published by Light of Dharma Publishing \,·\, www.lightofdharma.com\par}
+COLOPHONPUB\par}
 \clearpage
 
 %% ── Contents ──────────────────────────────────────────────────────────────
 \thispagestyle{empty}
 \begin{center}
-{\small\color{gold}\scshape\tracked{the vedic world}}\par\vspace{3mm}
-{\displayfont\fontsize{26}{30}\selectfont\color{vedic}Contents}\par\vspace{3mm}
+{\small\color{gold}\scshape\tracked{\MakeLowercase{RUNNINGTITLE}}}\par\vspace{3mm}
+{\displayfont\fontsize{26}{30}\selectfont\color{vedic}TOCHEADING}\par\vspace{3mm}
 {\color{gold}\rule[0.55ex]{3em}{0.4pt}\enspace$\blacklozenge$\enspace\rule[0.55ex]{3em}{0.4pt}}
 \end{center}
 \vspace{4mm}
@@ -666,19 +885,13 @@ Published by Light of Dharma Publishing \,·\, www.lightofdharma.com\par}
 
 # ── Author, publisher, back cover ──────────────────────────────────────────
 
-AUTHOR_BIO = ("Jagannatha Mishra Dasa has studied the Sanskrit texts and the branches of "
-              "Vedic knowledge intensively since 1981, in centres of learning around the world. "
-              "His main work has been to deepen and convey the Dharma-śāstras and the many "
-              "disciplines of Vedic wisdom, and to apply them for practical purposes in the "
-              "modern world. The Vedic World grew out of that work.")
-
 ABOUT_AUTHOR = r"""
 %% ── About the author ──────────────────────────────────────────────────────
 \clearpage\thispagestyle{empty}\markboth{}{}
 \vspace*{24mm}
 \begin{center}
-{\small\color{gold}\scshape\tracked{the vedic world}}\par\vspace{3mm}
-{\displayfont\fontsize{24}{28}\selectfont\color{vedic}About the Author}\par\vspace{3mm}
+{\small\color{gold}\scshape\tracked{\MakeLowercase{RUNNINGTITLE}}}\par\vspace{3mm}
+{\displayfont\fontsize{24}{28}\selectfont\color{vedic}ABOUTHEADING}\par\vspace{3mm}
 {\color{gold}\rule[0.55ex]{3em}{0.4pt}\enspace$\blacklozenge$\enspace\rule[0.55ex]{3em}{0.4pt}}\par\vspace{12mm}
 \begin{tikzpicture}
   \clip (0,0) rectangle (50mm,50mm);
@@ -692,28 +905,21 @@ AUTHORBIO\end{minipage}\par
 \end{center}
 """
 
-def make_logo():
-    shutil.copy(REPO / "assets" / "book" / "lod-logo-dark.png", OUT / "lodlogo.png")
+def make_logo(out_dir):
+    shutil.copy(REPO / "assets" / "book" / "lod-logo-dark.png", out_dir / "lodlogo.png")
     return "lodlogo.png"
 
 
-def epub_front_md():
-    import datetime
+def epub_front_md(lang):
     year = datetime.date.today().year
-    return (
-        "\n# The Vedic World {.unnumbered .unlisted}\n\n"
-        "::: {.credits}\n*An Encyclopaedia of Vedic Civilisation*\n\n"
-        "**Jagannatha Mishra Dasa**\n:::\n\n"
-        "![](lodlogo.png){.publogo width=45%}\n\n"
-        f"::: {{.colophon}}\n© {year} Jagannatha Mishra Dasa. All rights reserved.\n\n"
-        "Published by Light of Dharma Publishing · www.lightofdharma.com\n\n"
-        "Cover: stone wheel of the Sun Temple, Koṇārk, Odisha, 13th century CE. "
-        "Photograph by Subhrajyoti07, Wikimedia Commons, CC BY-SA 4.0.\n:::\n")
+    return LANG_STRINGS[lang]["epub_credits"](year)
 
 
-def epub_about_md():
-    return ("\n# About the Author {.unnumbered}\n\n![](author.jpg){.authorpic width=55%}\n\n"
-            + AUTHOR_BIO.replace("The Vedic World", "*The Vedic World*")
+def epub_about_md(lang):
+    cfg = LANG_STRINGS[lang]
+    bio = cfg["author_bio"].replace("The Vedic World", "*The Vedic World*").replace("El Mundo Védico", "*El Mundo Védico*")
+    return (f"\n# {cfg['about_heading']} {{.unnumbered}}\n\n![](author.jpg){{.authorpic width=55%}}\n\n"
+            + bio
             + "\n\n![](lodlogo.png){.publogo width=40%}\n\n"
             "::: {.colophon}\nwww.lightofdharma.com\n:::\n")
 
@@ -733,18 +939,7 @@ BACKCOVER = r"""
     ([shift={(10.5mm,10.5mm)}]current page.south west) rectangle ([shift={(-10.5mm,-10.5mm)}]current page.north east);
   \node[anchor=north,inner sep=0,text=cream] at ([yshift=-20mm]T) {\parbox{132mm}{%
     \setlength{\parindent}{0pt}\setlength{\parskip}{7pt}\fontsize{13.2}{17.6}\selectfont
-    For five thousand years, one civilisation declined to separate science from consciousness.
-    Its grammarians produced a complete generative description of a language some
-    2,500 years before modern linguistics. Its physicians treated surgery, pharmacology
-    and the mind as a single field. Its astronomers, architects and musicians worked
-    from the same picture of an ordered universe.
-
-    \textit{The Vedic World} gathers NENTRIES illustrated entries --- disciplines of knowledge,
-    sacred geography, scholars and teachers, and the tradition's long dialogue with the
-    West --- into a single reference. Each entry rests on an archaeological finding, a
-    primary text quoted with its reference, or a documented linguistic record.
-
-    This is an encyclopaedia for readers with no prior background.}};
+    BACKBLURB}};
   \node[text=gold] at ([yshift=-129mm]T)
     {\rule[0.55ex]{24mm}{0.5pt}\enspace$\blacklozenge$\enspace\rule[0.55ex]{24mm}{0.5pt}};
   \begin{scope}
@@ -759,7 +954,7 @@ BACKCOVER = r"""
   \node[anchor=south west,inner sep=0,text=cream] at ([shift={(19mm,11mm)}]current page.south west)
     {\fontsize{11.5}{12}\selectfont www.lightofdharma.com};
   \node[anchor=south east,inner sep=0,text=cream!70!coverbg2] at ([shift={(-19mm,11mm)}]current page.south east)
-    {\footnotesize\addfontfeatures{LetterSpace=10}vedicworld.vedabase.cc};
+    {\footnotesize\addfontfeatures{LetterSpace=10}SITEURL};
 \end{tikzpicture}
 """
 
@@ -791,31 +986,33 @@ p.ornament { text-align: center; color: #A8823A; margin: 2em 0; }
 """
 
 
-def epub_md(data):
+def epub_md(data, out_dir, fig_dir, lang):
+    cfg = LANG_STRINGS[lang]
     lines = []
     for sec, entries in data:
         pimg = prep_image("/images/topics/" + sec["image"])
-        lines += [f'\n# <span class="partnum">Part {sec["num"]}</span> {sec["title"]} {{.part}}\n',
-                  f"![]({pimg[0].relative_to(OUT)})\n",
+        lines += [f'\n# <span class="partnum">{cfg["part_word"].title()} {sec["num"]}</span> {sec["title"]} {{.part}}\n',
+                  f"![]({pimg[0]})\n",
                   f'::: {{.partintro}}\n{sec["intro"]}\n:::\n']
         for fm, body, slug in entries:
             name = fm.get("name", slug)
-            subtitle, body_md, figures, details = prepare_body(body, slug)
+            subtitle, body_md, figures, details = prepare_body(body, slug, fig_dir, lang)
             body_md = re.sub(r"^(#{2,5}) ", r"#\1 ", body_md, flags=re.M)
             for i, (summ, inner) in enumerate(details):
                 t = None
                 m = re.match(r"^###\s+(.+?)\s*$", inner, re.M)
                 if m and inner[:m.start()].strip() == "":
                     t, inner = m.group(1).strip(), inner[m.end():].strip()
-                t = t or ("In the Texts" if summ.lower().startswith("go deeper") else summ)
+                low = summ.lower()
+                t = t or (cfg["in_texts"] if (low.startswith("go deeper") or low.startswith("profundiza")) else summ)
                 inner = re.sub(r"^(#{2,5}) ", r"#\1 ", inner, flags=re.M)
                 box = f'\n:::: {{.texts}}\n::: {{.boxtitle}}\n{t}\n:::\n\n{inner}\n::::\n'
                 body_md = body_md.replace(f"DETAILSMARK{i}END", box)
             for i, fig in enumerate(figures):
                 body_md = body_md.replace(
-                    f"FIGUREMARK{i}END", f"![{fig['caption']}]({fig['png'].relative_to(OUT)})")
+                    f"FIGUREMARK{i}END", f"![{fig['caption']}]({fig['png']})")
             lines.append(f"\n## {name}\n")
-            lines.append(f"::: {{.label}}\n{label_for(sec, fm)}\n:::\n")
+            lines.append(f"::: {{.label}}\n{label_for(sec, fm, lang)}\n:::\n")
             if subtitle:
                 lines.append(f"::: {{.subtitle}}\n{subtitle}\n:::\n")
             meta = [x for x in (fm.get("transliteration") if fm.get("transliteration") != name else None,
@@ -825,7 +1022,7 @@ def epub_md(data):
             img = prep_image(fm.get("image"))
             if img:
                 cap = fm.get("image_caption") or ""
-                lines.append(f"![{cap}]({img[0].relative_to(OUT)})\n")
+                lines.append(f"![{cap}]({img[0]})\n")
             if fm.get("tagline"):
                 lines.append(f"::: {{.tagline}}\n{fm['tagline']}\n:::\n")
             lines.append(body_md)
@@ -835,76 +1032,115 @@ def epub_md(data):
 
 # ── main ───────────────────────────────────────────────────────────────────
 
-if __name__ == "__main__":
-    import datetime
-    data = collect()
-    print("entries:", sum(len(e) for _, e in data))
+def format_build_date(lang):
+    today = datetime.date.today()
+    if lang == "es":
+        return f"{ES_MONTHS[today.month]} de {today.year}"
+    return today.strftime("%B %Y")
 
-    cover = REPO / "assets" / "book" / "cover-wheel.jpg"
-    shutil.copy(cover, OUT / "cover-wheel.jpg")  # the photograph as it is
-    shutil.copy(REPO / "assets" / "book" / "author.jpg", OUT / "author.jpg")
 
-    texsrc = build_tex(data)
+def build_language(lang, no_pdf=False, no_epub=False, install=False):
+    cfg = LANG_STRINGS[lang]
+    out_dir = BUILD / lang
+    fig_dir = out_dir / "fig"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    fig_dir.mkdir(parents=True, exist_ok=True)
+
+    data, translated = collect(lang)
+    total = sum(len(e) for _, e in data)
+    print(f"[{lang}] entries: {total}" + (f" (translated ES: {translated})" if lang == "es" else ""))
+
+    shutil.copy(REPO / "assets" / "book" / "cover-wheel.jpg", out_dir / "cover-wheel.jpg")
+    shutil.copy(REPO / "assets" / "book" / "author.jpg", out_dir / "author.jpg")
+
+    bio_tex = cfg["author_bio"].replace("The Vedic World", r"\textit{The Vedic World}").replace("El Mundo Védico", r"\textit{El Mundo Védico}")
+    texsrc = build_tex(data, fig_dir, lang)
     texsrc = texsrc.replace("FONTDIR", str(REPO / "assets" / "fonts"))
-    texsrc = texsrc.replace("COVERIMG", str(OUT / "cover-wheel.jpg"))
-    texsrc = texsrc.replace("BUILDDATE", datetime.date.today().strftime("%B %Y"))
+    texsrc = texsrc.replace("COVERIMG", str(out_dir / "cover-wheel.jpg"))
+    texsrc = texsrc.replace("BUILDDATE", format_build_date(lang))
     texsrc = texsrc.replace("BUILDYEAR", str(datetime.date.today().year))
-    texsrc = texsrc.replace("NENTRIES", str(sum(len(e) for _, e in data)))
-    texsrc = texsrc.replace("AUTHORIMG", str(OUT / "author.jpg"))
+    texsrc = texsrc.replace("NENTRIES", str(total))
+    texsrc = texsrc.replace("AUTHORIMG", str(out_dir / "author.jpg"))
     texsrc = texsrc.replace("LODLIGHT", str(REPO / "assets" / "book" / "lod-logo-light.png"))
     texsrc = texsrc.replace("LODDARK", str(REPO / "assets" / "book" / "lod-logo-dark.png"))
-    texsrc = texsrc.replace("AUTHORBIO", AUTHOR_BIO.replace("The Vedic World", r"\textit{The Vedic World}"))
-    (OUT / "vedic-world.tex").write_text(texsrc, encoding="utf-8")
-    print("tex written")
+    texsrc = texsrc.replace("AUTHORBIO", bio_tex)
+    tex_name = cfg["pdf_name"].replace(".pdf", ".tex")
+    (out_dir / tex_name).write_text(texsrc, encoding="utf-8")
+    print(f"[{lang}] tex written")
 
-    if "--no-pdf" not in sys.argv:
+    pdf_path = out_dir / cfg["pdf_name"]
+    if not no_pdf:
         for i in range(3):
             r = subprocess.run(["xelatex", "-interaction=nonstopmode", "-halt-on-error",
-                                "vedic-world.tex"], cwd=OUT, capture_output=True, text=True)
-            print(f"xelatex pass {i+1}: rc={r.returncode}")
+                                tex_name], cwd=out_dir, capture_output=True, text=True)
+            print(f"[{lang}] xelatex pass {i+1}: rc={r.returncode}")
             if r.returncode != 0:
                 print(r.stdout[-3000:])
-                sys.exit("PDF failed: xelatex error (log above)")
+                sys.exit(f"[{lang}] PDF failed: xelatex error (log above)")
 
-    if "--no-epub" not in sys.argv:
-        (OUT / "epub.css").write_text(EPUB_CSS, encoding="utf-8")
-        cover_png = OUT / "cover.jpg"
-        if (OUT / "vedic-world.pdf").exists():
+    if not no_epub:
+        (out_dir / "epub.css").write_text(EPUB_CSS, encoding="utf-8")
+        cover_png = out_dir / "cover.jpg"
+        if pdf_path.exists():
             subprocess.run(["pdftoppm", "-r", "240", "-f", "1", "-l", "1", "-jpeg", "-jpegopt", "quality=90", "-singlefile",
-                            "vedic-world.pdf", "cover"], cwd=OUT)
-        make_logo()
-        (OUT / "epub.md").write_text(epub_front_md() + epub_md(data) + epub_about_md(), encoding="utf-8")
-        meta = OUT / "epub-meta.yaml"
+                            cfg["pdf_name"], "cover"], cwd=out_dir)
+        make_logo(out_dir)
+        (out_dir / "epub.md").write_text(
+            epub_front_md(lang) + epub_md(data, out_dir, fig_dir, lang) + epub_about_md(lang),
+            encoding="utf-8",
+        )
+        meta = out_dir / "epub-meta.yaml"
         meta.write_text(
-            "title:\n- type: main\n  text: The Vedic World\n- type: subtitle\n"
-            "  text: An Encyclopaedia of Vedic Civilisation\n"
-            "creator: Jagannatha Mishra Dasa\npublisher: Light of Dharma Publishing\n"
-            f"rights: © {datetime.date.today().year} Jagannatha Mishra Dasa\nlang: en\n"
-            "description: The Vedic tradition as a holistic system of knowledge — five thousand years to now.\n",
-            encoding="utf-8")
+            yaml.safe_dump({
+                "title": [
+                    {"type": "main", "text": cfg["book_title"]},
+                    {"type": "subtitle", "text": cfg["subtitle"]},
+                ],
+                "creator": "Jagannatha Mishra Dasa",
+                "publisher": "Light of Dharma Publishing",
+                "rights": f"© {datetime.date.today().year} Jagannatha Mishra Dasa",
+                "lang": lang,
+                "description": cfg["epub_desc"],
+            }, allow_unicode=True, sort_keys=False),
+            encoding="utf-8",
+        )
         args = ["pandoc", "epub.md", "--metadata-file=epub-meta.yaml", "-f", "markdown-fancy_lists",
                 "-t", "epub3", "--toc", "--toc-depth=2", "--split-level=2",
-                "--css=epub.css", "-o", "vedic-world.epub"]
+                "--css=epub.css", "-o", cfg["epub_name"]]
         if cover_png.exists():
             args.insert(-2, f"--epub-cover-image={cover_png.name}")
-        r = subprocess.run(args, cwd=OUT, capture_output=True, text=True)
-        print("epub rc", r.returncode, r.stderr[-1500:])
+        r = subprocess.run(args, cwd=out_dir, capture_output=True, text=True)
+        print(f"[{lang}] epub rc", r.returncode, r.stderr[-1500:])
         if r.returncode != 0:
-            sys.exit("EPUB failed: pandoc error (above)")
+            sys.exit(f"[{lang}] EPUB failed: pandoc error (above)")
 
-    if "--install" in sys.argv:
-        import json
+    if install:
         limit = 24 * 1024 * 1024  # Cloudflare Pages refuses files over 25 MiB
         dl = REPO / "public" / "downloads"
         dl.mkdir(parents=True, exist_ok=True)
-        meta = {"entries": sum(len(e) for _, e in data), "built": datetime.date.today().isoformat()}
-        for f, key in (("vedic-world.pdf", "pdf_bytes"), ("vedic-world.epub", "epub_bytes")):
-            size = (OUT / f).stat().st_size
+        meta = {"entries": total, "built": datetime.date.today().isoformat()}
+        if lang == "es":
+            meta["translated"] = translated
+        for f, key in ((cfg["pdf_name"], "pdf_bytes"), (cfg["epub_name"], "epub_bytes")):
+            size = (out_dir / f).stat().st_size
             if size > limit:
                 sys.exit(f"{f} is {size / 2**20:.1f} MiB: over the 24 MiB limit for Cloudflare Pages")
-            shutil.copy(OUT / f, dl / f)
+            shutil.copy(out_dir / f, dl / f)
             meta[key] = size
-        info = subprocess.run(["pdfinfo", str(OUT / "vedic-world.pdf")], capture_output=True, text=True).stdout
+        info = subprocess.run(["pdfinfo", str(pdf_path)], capture_output=True, text=True).stdout
         meta["pages"] = int(re.search(r"^Pages:\s+(\d+)", info, re.M).group(1))
-        (dl / "book.json").write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
-        print("installed into public/downloads/:", meta)
+        (dl / cfg["json_name"]).write_text(json.dumps(meta, indent=2) + "\n", encoding="utf-8")
+        print(f"[{lang}] installed into public/downloads/:", meta)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--lang", choices=["en", "es", "all"], default="en")
+    parser.add_argument("--no-pdf", action="store_true")
+    parser.add_argument("--no-epub", action="store_true")
+    parser.add_argument("--install", action="store_true")
+    opts = parser.parse_args()
+
+    langs = ["en", "es"] if opts.lang == "all" else [opts.lang]
+    for l in langs:
+        build_language(l, no_pdf=opts.no_pdf, no_epub=opts.no_epub, install=opts.install)

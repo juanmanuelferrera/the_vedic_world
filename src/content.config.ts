@@ -118,4 +118,43 @@ const dialogues = defineCollection({
   }),
 });
 
-export const collections = { places, disciplines, people, dialogues };
+// ── Spanish mirror collections (translate text fields + body; inherit structural fields from EN) ──
+const esBase = {
+  name:             z.string().optional(),
+  transliteration:  z.string().optional(),
+  tagline:          z.string().optional(),
+  era:              z.string().optional(),
+  dates:            z.string().optional(),
+  also_known_as:    z.array(z.string()).optional(),
+  world_first:      z.string().optional(),
+  tradition:        z.string().optional(),
+  central_question: z.string().optional(),
+  vedic_concept:    z.string().optional(),
+  works: z.array(z.union([
+    z.string(),
+    z.object({
+      title:       z.string(),
+      date:        z.string().optional(),
+      description: z.string().optional(),
+    }),
+  ])).optional(),
+  image_caption:    z.string().optional(),
+  audio_credit:     z.string().optional(),
+  draft:            z.boolean().optional(),
+};
+
+const places_es      = defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/es/places' }), schema: z.object(esBase) });
+const disciplines_es = defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/es/disciplines' }), schema: z.object(esBase) });
+const people_es      = defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/es/people' }), schema: z.object(esBase) });
+const dialogues_es   = defineCollection({ loader: glob({ pattern: '**/*.md', base: './src/content/es/dialogues' }), schema: z.object(esBase) });
+
+export const collections = {
+  places,
+  disciplines,
+  people,
+  dialogues,
+  places_es,
+  disciplines_es,
+  people_es,
+  dialogues_es,
+};

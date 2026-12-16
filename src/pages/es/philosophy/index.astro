@@ -1,0 +1,230 @@
+---
+import Base from '../../../layouts/Base.astro';
+import questions from '../../../data/philosophy-questions.json';
+import perspectives from '../../../data/philosophy-perspectives.json';
+
+const lang = 'es' as const;
+
+const sections = ['Metaphysics', 'Epistemology', 'Mind', 'Ethics', 'Aesthetics', 'Science', 'Political', 'Religion', 'Comparative'];
+const SECTION_ES: Record<string, string> = {
+  Metaphysics: 'Metafísica',
+  Epistemology: 'Epistemología',
+  Mind: 'Mente',
+  Ethics: 'Ética',
+  Aesthetics: 'Estética',
+  Science: 'Ciencia',
+  Political: 'Política',
+  Religion: 'Religión',
+  Comparative: 'Comparada',
+};
+
+const bySection: Record<string, typeof questions> = {};
+for (const q of questions) {
+  if (!bySection[q.section]) bySection[q.section] = [];
+  bySection[q.section].push(q);
+}
+
+const persp = perspectives as Record<string, { advaita?: string; visistadvaita?: string; dvaita?: string }>;
+function traditionsFor(id: string): string {
+  const p = persp[id];
+  const t = ['vaishnava'];
+  if (p?.advaita) t.push('advaita');
+  if (p?.visistadvaita) t.push('visistadvaita');
+  if (p?.dvaita) t.push('dvaita');
+  return t.join(' ');
+}
+
+const multiCount = Object.keys(persp).length;
+---
+
+<Base
+  lang={lang}
+  title="Filosofía — The Vedic World"
+  description="114 preguntas fundamentales respondidas desde cuatro tradiciones filosóficas védicas: Vaiṣṇava, Advaita, Viśiṣṭādvaita y Dvaita."
+>
+  <div class="shell phil-shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="/es/explore">← Explorar</a>
+      <span>Filosofía</span>
+    </nav>
+
+    <header class="phil-header">
+      <h1 class="serif">Preguntas fundamentales — Cuatro perspectivas</h1>
+      <p class="phil-sub">
+        La filosofía védica no es una sola escuela. Las mismas {questions.length} preguntas han sido
+        respondidas a lo largo de más de mil años desde cuatro grandes tradiciones del Vedānta.
+        Filtra por tradición o elige cualquier pregunta para leer las cuatro perspectivas
+        (textos comparativos actualmente en inglés mientras completamos su traducción al español).
+      </p>
+
+      <div class="phil-filter-bar" role="group" aria-label="Filtrar por tradición">
+        <button class="trad-chip trad-vaishnava trad-active" data-trad="vaishnava">
+          Vaiṣṇava <span class="chip-count">{questions.length}</span>
+        </button>
+        <button class="trad-chip trad-advaita" data-trad="advaita">
+          Advaita · Śaṅkara <span class="chip-count">{multiCount}</span>
+        </button>
+        <button class="trad-chip trad-visistadvaita" data-trad="visistadvaita">
+          Viśiṣṭādvaita · Rāmānuja <span class="chip-count">{multiCount}</span>
+        </button>
+        <button class="trad-chip trad-dvaita" data-trad="dvaita">
+          Dvaita · Madhva <span class="chip-count">{multiCount}</span>
+        </button>
+      </div>
+
+      <a class="phil-source-link" href="https://philosophy.vedabase.cc" target="_blank" rel="noopener">
+        Sitio completo de filosofía Vaiṣṇava →
+      </a>
+    </header>
+
+    <div id="phil-questions">
+      {sections.filter(s => bySection[s]).map(section => (
+        <section class="phil-section" id={section.toLowerCase()}>
+          <h2 class="phil-section-title serif">{SECTION_ES[section] ?? section}</h2>
+          <ol class="phil-list">
+            {bySection[section].map((q) => (
+              <li data-traditions={traditionsFor(q.id)}>
+                <a class="phil-q-link" href={`/es/philosophy/${q.id}`}>
+                  {q.q}
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>
+
+<style>
+.phil-shell { max-width: 760px; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+
+.breadcrumb { display: flex; align-items: center; gap: 0.3rem; margin-bottom: 2rem; font-size: 0.875rem; color: var(--muted); flex-wrap: wrap; }
+.breadcrumb a { color: var(--accent); text-decoration: none; }
+.breadcrumb a:hover { opacity: 0.8; }
+.breadcrumb span { color: var(--muted); }
+.breadcrumb a + span::before,
+.breadcrumb a + a::before { content: '/'; margin-right: 0.3rem; color: var(--muted); opacity: 0.5; }
+
+.phil-header { margin-bottom: 3rem; }
+.phil-header h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin-bottom: 0.6rem; }
+.phil-sub { color: var(--muted); font-size: 1rem; line-height: 1.6; max-width: 600px; margin-bottom: 1.25rem; }
+
+/* Filter bar */
+.phil-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.trad-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  border: 1px solid;
+  cursor: pointer;
+  opacity: 0.5;
+  transition: opacity 160ms, background 160ms;
+  background: transparent;
+}
+.trad-chip:hover { opacity: 0.85; }
+.trad-chip.trad-active { opacity: 1; }
+
+.chip-count {
+  font-size: 0.65rem;
+  opacity: 0.7;
+  font-weight: 400;
+}
+
+.trad-vaishnava     { color: #c8923a; border-color: rgba(200,146,58,0.4); }
+.trad-advaita       { color: #4a9fd4; border-color: rgba(30,92,130,0.4); }
+.trad-visistadvaita { color: #4caf74; border-color: rgba(30,92,56,0.4); }
+.trad-dvaita        { color: #a07ac8; border-color: rgba(74,45,106,0.4); }
+
+.trad-vaishnava.trad-active     { background: rgba(200,146,58,0.1); }
+.trad-advaita.trad-active       { background: rgba(30,92,130,0.12); }
+.trad-visistadvaita.trad-active { background: rgba(30,92,56,0.12); }
+.trad-dvaita.trad-active        { background: rgba(74,45,106,0.12); }
+
+.phil-source-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(200,146,58,0.3);
+  padding-bottom: 1px;
+  transition: border-color 160ms;
+}
+.phil-source-link:hover { border-color: var(--accent); }
+
+/* Questions list */
+.phil-section { margin-bottom: 2.5rem; }
+.phil-section-title {
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--accent);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 0.5rem;
+}
+.phil-section.is-empty { display: none; }
+
+.phil-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+.phil-list li { transition: opacity 160ms; }
+.phil-list li[hidden] { display: none; }
+
+.phil-q-link {
+  display: block;
+  padding: 0.55rem 0.75rem;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  border-radius: 6px;
+  transition: background 140ms, color 140ms;
+}
+.phil-q-link:hover {
+  background: var(--surface);
+  color: var(--accent);
+}
+</style>
+
+<script>
+const chips = document.querySelectorAll<HTMLButtonElement>('.trad-chip[data-trad]');
+const items = document.querySelectorAll<HTMLLIElement>('#phil-questions li[data-traditions]');
+const sections = document.querySelectorAll<HTMLElement>('#phil-questions .phil-section');
+
+function filter(trad: string) {
+  chips.forEach(c => c.classList.toggle('trad-active', c.dataset.trad === trad));
+
+  items.forEach(li => {
+    const show = li.dataset.traditions?.split(' ').includes(trad) ?? false;
+    li.hidden = !show;
+  });
+
+  sections.forEach(sec => {
+    const visible = [...sec.querySelectorAll('li')].some(li => !li.hidden);
+    sec.classList.toggle('is-empty', !visible);
+  });
+}
+
+chips.forEach(chip => {
+  chip.addEventListener('click', () => filter(chip.dataset.trad!));
+});
+</script>

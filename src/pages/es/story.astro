@@ -1,0 +1,751 @@
+---
+import Base from '../../layouts/Base.astro';
+import { POINTS } from '../../data/map-points';
+---
+<Base
+  lang="es"
+  title="La Historia"
+  description="Lo que la civilización védica realmente sabía: las matemáticas detrás de tu teléfono, la gramática detrás de la lingüística y el manual de cirugía del 600 a. e. c."
+>
+
+<div class="story-layout">
+
+  <!-- ── Hero ─────────────────────────────────────────────────────────── -->
+  <section class="story-hero">
+    <div class="hero-inner">
+      <p class="chapter-label">Capítulo IV de IV</p>
+      <h1 class="hero-title serif">La Historia</h1>
+      <p class="hero-sub">
+        Una civilización se juzga por lo que construyó. Esto es lo que construyó esta:
+        el sistema numérico con el que funciona tu teléfono, la primera gramática formal de cualquier lengua,
+        el tratado quirúrgico que describió la rinoplastia en el 600 a. e. c.
+        y un modelo del tiempo aún más preciso que todo lo que intentaron los griegos.
+      </p>
+      <p class="hero-scroll">↓ desplázate</p>
+    </div>
+  </section>
+
+  <div class="scenes">
+
+    <!-- Escena 1: El marco — el tiempo -->
+    <section class="scene reveal-block" data-scene="time">
+      <div class="scene-inner">
+        <p class="scene-label reveal-1">cómo entendían el tiempo</p>
+        <div class="scene-stat reveal-1">4.320.000</div>
+        <p class="scene-unit reveal-1">años — un ciclo completo</p>
+        <p class="scene-body reveal-2">
+          El calendario védico no cuenta hacia adelante desde un acontecimiento de creación.
+          Mide ciclos. Un ciclo completo —un <em>mahā-yuga</em>—
+          dura 4.320.000 años, divididos en cuatro eras de cualidad y duración
+          decrecientes. Actualmente nos encontramos en la cuarta: <em>Kali-yuga</em>,
+          que comenzó el 18 de febrero del 3102 a. e. c., según el cálculo astronómico
+          registrado en el <em>Āryabhaṭīya</em> (499 e. c.).
+        </p>
+        <p class="scene-body reveal-3">
+          Esto no es mitología. Es un sistema de coordenadas para situar
+          la civilización humana dentro del tiempo cósmico: la misma función que cumple
+          el tiempo profundo de la geología, alcanzada por otro método.
+        </p>
+
+        <details class="expand-block reveal-4">
+          <summary class="expand-trigger">Los cuatro yugas y sus proporciones</summary>
+          <div class="expand-body">
+            <p>
+              Satya-yuga (1.728.000 años): capacidad plena — la edad de oro.
+              Tretā-yuga (1.296.000 años): tres cuartas partes de capacidad.
+              Dvāpara-yuga (864.000 años): la mitad. Kali-yuga (432.000 años):
+              una cuarta parte — la era presente, caracterizada por una memoria
+              mermada, menor longevidad y conflictos crecientes.
+            </p>
+            <p>
+              La proporción 4:3:2:1 es estructuralmente idéntica a las cuatro
+              edades del hombre de Hesíodo —oro, plata, bronce, hierro— registradas en Grecia
+              hacia el 700 a. e. c., el mismo período en que se compilaban textos védicos.
+              La correspondencia no es casual. La cuestión es la dirección
+              de la transmisión.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Escena 2: Matemáticas -->
+    <section class="scene reveal-block" data-scene="mathematics">
+      <div class="scene-inner">
+        <p class="scene-label reveal-1">lo que construyeron con números</p>
+        <h2 class="scene-heading serif reveal-1">Las matemáticas con las que funciona tu teléfono</h2>
+        <p class="scene-body reveal-2">
+          Todo dispositivo digital opera sobre un sistema decimal posicional:
+          la idea de que el mismo dígito significa cosas distintas según
+          su posición. Este sistema no vino de Grecia ni de Roma.
+          Los números romanos no tienen valor posicional. La Europa medieval calculaba
+          con un ábaco.
+        </p>
+        <p class="scene-body reveal-3">
+          El sistema decimal posicional indio, con el cero como marcador de posición,
+          llegó a Europa a través del <em>Liber Abaci</em> de Fibonacci en 1202.
+          Fibonacci lo aprendió en el norte de África de eruditos árabes que
+          lo habían aprendido de matemáticos indios un siglo antes.
+          La cadena está documentada.
+        </p>
+
+        <div class="math-grid reveal-4">
+          <div class="math-item">
+            <span class="math-name">El cero</span>
+            <span class="math-who">Brahmagupta, 628 e. c.</span>
+            <p class="math-desc">
+              <em>Brāhmasphūṭasiddhānta</em>: el primer tratamiento sistemático
+              del cero como un número con reglas aritméticas propias, no solo
+              como marcador de posición. Sin él: sin cálculo, sin computación, sin física.
+            </p>
+          </div>
+          <div class="math-item">
+            <span class="math-name">El teorema de Pitágoras</span>
+            <span class="math-who">Baudhāyana, c. 800 a. e. c.</span>
+            <p class="math-desc">
+              El <em>Baudhāyana Śulbasūtra</em> afirma: «La diagonal de un rectángulo
+              produce tanto como ambos lados combinados». 300 años antes de
+              Pitágoras. Los <em>Śulbasūtras</em> eran manuales de construcción
+              para altares de fuego védicos: geometría aplicada para arquitectura sagrada.
+            </p>
+          </div>
+          <div class="math-item">
+            <span class="math-name">Series infinitas</span>
+            <span class="math-who">Mādhava, c. 1340–1425 e. c.</span>
+            <p class="math-desc">
+              La escuela matemática de Kerala desarrolló series infinitas
+              para π, el seno y el coseno —el fundamento matemático del
+              cálculo— 300 años antes que Newton y Leibniz.
+              Las series concretas se atribuyeron a Newton hasta que
+              los historiadores las rastrearon hasta los manuscritos de Mādhava.
+            </p>
+          </div>
+          <div class="math-item">
+            <span class="math-name">Rotación terrestre</span>
+            <span class="math-who">Āryabhaṭa, 499 e. c.</span>
+            <p class="math-desc">
+              El <em>Āryabhaṭīya</em> afirma que la Tierra gira sobre su propio eje.
+              Āryabhaṭa calculó el diámetro de la Tierra con menos de un 1 % de error.
+              Su valor para π fue 3,1416 — exacto hasta cuatro decimales.
+              Copérnico publicó su modelo heliocéntrico en 1543.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Escena 3: Medicina -->
+    <section class="scene reveal-block" data-scene="medicine">
+      <div class="scene-inner">
+        <p class="scene-label reveal-1">lo que construyeron para el cuerpo</p>
+        <h2 class="scene-heading serif reveal-1">Cirugía en el 600 a. e. c.</h2>
+        <p class="scene-body reveal-2">
+          La <em>Suśruta Saṁhitā</em> —compilada hacia el 600 a. e. c., basada
+          en una transmisión oral más antigua— describe 300 procedimientos quirúrgicos
+          y 120 instrumentos de cirugía. Incluye una técnica detallada
+          para la rinoplastia mediante un colgajo de mejilla que sigue siendo la base
+          de la cirugía nasal reconstructiva actual.
+        </p>
+        <p class="scene-body reveal-3">
+          Los cirujanos europeos conocieron la rinoplastia por un médico italiano
+          llamado Gasparo Tagliacozzi en 1597 —quien aprendió la técnica
+          de fuentes indias. La revista médica británica <em>The Lancet</em>
+          publicó una descripción de la cirugía reconstructiva nasal india en 1794
+          y la introdujo en la medicina occidental.
+        </p>
+
+        <div class="ayurveda-grid reveal-4">
+          <div class="ayur-item">
+            <span class="ayur-name">Āyurveda</span>
+            <span class="ayur-desc">Ocho ramas: medicina interna, cirugía, oído/nariz/garganta, pediatría, toxicología, psiquiatría, rejuvenecimiento y afrodisíacos. El primer sistema médico sistemático con farmacología y psicología a la vez.</span>
+          </div>
+          <div class="ayur-item">
+            <span class="ayur-name">Suśruta Saṁhitā</span>
+            <span class="ayur-desc">Primer tratado quirúrgico conocido. Describe cirugía de cataratas, cesárea, reducción de fracturas y cirugía intestinal hace 2.600 años. Los instrumentos quirúrgicos coinciden en función con lo que ha excavado la arqueología moderna.</span>
+          </div>
+          <div class="ayur-item">
+            <span class="ayur-name">Charaka Saṁhitā</span>
+            <span class="ayur-desc">Medicina interna. Documenta que la enfermedad surge del desequilibrio, no del castigo. Contiene descripciones farmacológicas de cientos de compuestos, muchos validados hoy por la bioquímica moderna (cúrcuma, ashwagandha, nim).</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Escena 4: Gramática -->
+    <section class="scene reveal-block" data-scene="grammar-science">
+      <div class="scene-inner">
+        <p class="scene-label reveal-1">la ciencia que construyeron para proteger el conocimiento</p>
+        <h2 class="scene-heading serif reveal-1">La gramática más precisa jamás escrita</h2>
+        <p class="scene-body reveal-2">
+          Hacia el 400 a. e. c., un erudito llamado Pāṇini compuso el
+          <em>Aṣṭādhyāyī</em>: una gramática del sánscrito en 3.959 reglas.
+          Se memorizaba íntegra, se recitaba como sistema
+          y se transmitió sin escritura durante siglos.
+        </p>
+        <p class="scene-body reveal-3">
+          El <em>Aṣṭādhyāyī</em> no es la descripción de una lengua.
+          Es un algoritmo generativo: un conjunto de reglas capaz de producir
+          todo enunciado gramaticalmente válido en sánscrito a partir de un conjunto finito
+          de raíces y operaciones. Ninguna gramática de lengua alguna —ni griega,
+          ni latina, ni árabe, ni ninguna lengua moderna— se acercó a su
+          precisión formal hasta el siglo XX.
+        </p>
+        <p class="scene-body reveal-4">
+          La teoría de la gramática generativa de Noam Chomsky —el fundamento
+          de la lingüística moderna y de la teoría de los lenguajes formales— reconoce
+          explícitamente el modelo de Pāṇini como su precursor directo.
+          La gramática formal sobre la que descansa la informática
+          tiene una fuente de 2.400 años de antigüedad.
+        </p>
+
+        <details class="expand-block reveal-5">
+          <summary class="expand-trigger">Por qué la gramática importaba más allá del lenguaje</summary>
+          <div class="expand-body">
+            <p>
+              El <em>Aṣṭādhyāyī</em> se diseñó para proteger los textos védicos:
+              hacer imposible alterarlos incluso de forma accidental.
+              Una vez existió una gramática así de precisa, cualquier desviación respecto del
+              sánscrito correcto era detectable al instante.
+            </p>
+            <p>
+              La disciplina requerida para memorizar y aplicar la gramática también
+              produjo una tradición de razonamiento formal abstracto que influyó en la
+              lógica india (Nyāya), las matemáticas (el enfoque algebraico)
+              y la filosofía. El rigor formal como valor cultural comienza aquí.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Escena 5: Lo que se perdió -->
+    <section class="scene reveal-block" data-scene="nalanda">
+      <div class="scene-inner">
+        <p class="scene-label reveal-1">lo que fue destruido</p>
+        <h2 class="scene-heading serif reveal-1">Nueve millones de manuscritos</h2>
+        <p class="scene-body reveal-2">
+          Nālandā se fundó en el siglo V e. c. en el actual Bihar.
+          En su apogeo albergó a 10.000 estudiantes y 1.500 maestros de toda
+          Asia. Su biblioteca —Dharmagañja, «Tesoro de la Verdad»—
+          contenía nueve millones de manuscritos repartidos en tres grandes edificios.
+          Era el mayor repositorio de conocimiento humano sobre la Tierra.
+        </p>
+        <p class="scene-body reveal-3">
+          En 1193 e. c., las fuerzas de Bakhtiyar Khilji la incendiaron.
+          La biblioteca tardó tres meses en dejar de arder.
+          Las crónicas contemporáneas registran que había tantos libros
+          que el humo se veía a kilómetros y el fuego no se apagó
+          en semanas. Los eruditos que sobrevivieron huyeron al Tíbet, Nepal
+          y el sudeste asiático, llevando lo que pudieron.
+        </p>
+        <p class="scene-body reveal-4">
+          Lo que sobrevivió al fuego —en el Tíbet, en Kerala, en linajes de
+          memorización aldeana por todo el subcontinente—
+          fue desproporcionadamente la tradición oral.
+          Los manuscritos ardieron. Los recitadores, no.
+          La civilización que se había negado a depender de la escritura
+          sobrevivió a la civilización que quemó sus libros.
+        </p>
+      </div>
+    </section>
+
+    <!-- Escena 6: Lo que no se detuvo — por qué importa hoy -->
+    <section class="scene reveal-block" data-scene="now">
+      <div class="scene-inner">
+        <p class="scene-label reveal-1">por qué nada de esto es historia</p>
+        <h2 class="scene-heading serif reveal-1">Sigue en marcha</h2>
+        <p class="scene-body reveal-2">
+          El número que acabas de teclear en tu teléfono usa cifras indias —no árabes,
+          a pesar de cómo los llaman todos los manuales de matemáticas.
+          El cero que hace posible la computación digital fue formalizado
+          por un matemático indio en el 628 e. c. La gramática de Pāṇini es
+          el modelo directo de la teoría de los lenguajes formales que hizo
+          posible la programación informática.
+        </p>
+        <p class="scene-body reveal-3">
+          El yoga se ha estudiado en más de 400 ensayos clínicos aleatorizados
+          en instituciones como la Escuela de Medicina de Harvard, los NIH
+          y la OMS. El mindfulness —la forma clínica de la meditación védica—
+          se prescribe para el dolor crónico, la ansiedad y las enfermedades cardiovasculares
+          en hospitales de todo el mundo occidental. La cúrcuma y la ashwagandha
+          están en ensayos clínicos en universidades estadounidenses.
+        </p>
+        <p class="scene-body reveal-4">
+          La civilización que produjo estas cosas nunca fue interrumpida.
+          Fue dañada. Fue saqueada. Parte de ella fue destruida.
+          Pero la tradición oral —la tecnología diseñada precisamente para ser
+          indestructible— llevó su núcleo intacto hacia adelante.
+          Sigue transmitiéndose hoy, en linajes ininterrumpidos,
+          en la misma lengua y por el mismo método que hace 3.000 años.
+        </p>
+
+        <div class="still-running-grid reveal-5">
+          <div class="sr-item">
+            <span class="sr-domain">Matemáticas</span>
+            <span class="sr-status">El sistema decimal posicional + el cero hace funcionar todos los ordenadores y teléfonos de la Tierra</span>
+          </div>
+          <div class="sr-item">
+            <span class="sr-domain">Lingüística</span>
+            <span class="sr-status">La gramática generativa de Pāṇini es el precursor directo de Chomsky, la teoría de los lenguajes formales y el diseño de compiladores</span>
+          </div>
+          <div class="sr-item">
+            <span class="sr-domain">Medicina</span>
+            <span class="sr-status">Compuestos ayurvédicos en ensayos clínicos activos; el yoga prescrito por cardiólogos y oncólogos</span>
+          </div>
+          <div class="sr-item">
+            <span class="sr-domain">Ciencia contemplativa</span>
+            <span class="sr-status">Los marcos de meditación védica son la base de todo programa de mindfulness basado en la evidencia</span>
+          </div>
+          <div class="sr-item">
+            <span class="sr-domain">Transmisión oral</span>
+            <span class="sr-status">El Rig-Veda sigue recitándose hoy por recitadores formados en linajes ininterrumpidos: mismo texto, mismo acento, mismo método</span>
+          </div>
+          <div class="sr-item">
+            <span class="sr-domain">Lengua</span>
+            <span class="sr-status">El sánscrito es lengua oficial de la India, se enseña en universidades de todo el mundo y es la lengua antigua mejor documentada de la Tierra</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /scenes -->
+
+  <!-- ── Bridge — final de la narrativa ────────────────────────────────── -->
+  <section class="story-bridge">
+    <div class="bridge-inner">
+      <p class="bridge-label">Final de la secuencia guiada</p>
+      <p class="bridge-statement serif">
+        Ya has visto las palabras, el mapa, el método de transmisión
+        y la historia. La civilización que los produjo
+        sigue aquí.
+      </p>
+      <p class="bridge-turn">
+        El mapa tiene {POINTS.length} puntos. Cada uno tiene más que decir.
+        La página de palabras abre una puerta a 15 raíces sánscritas y sus cognados europeos.
+        La tradición oral sigue transmitiéndose, ahora mismo,
+        en la misma lengua en que fue compuesta.
+      </p>
+      <div class="bridge-actions">
+        <a href="/es/map" class="bridge-cta-primary">Volver al Mapa</a>
+        <a href="/es/words" class="bridge-cta-secondary">Volver al principio</a>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /story-layout -->
+
+</Base>
+
+<style>
+/* ── Layout ──────────────────────────────────────────────────────────── */
+.story-layout { min-height: 100vh; }
+
+/* ── Hero ────────────────────────────────────────────────────────────── */
+.story-hero {
+  height: calc(100dvh - var(--header-h));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  max-width: 46rem;
+  padding: 0 1.5rem;
+}
+
+.chapter-label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0;
+}
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.1;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.hero-sub {
+  font-family: var(--font-sans);
+  font-size: clamp(1rem, 2.5vw, 1.1875rem);
+  color: var(--body);
+  margin: 0;
+  max-width: 46ch;
+  line-height: 1.65;
+}
+
+.hero-scroll {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-top: 2rem;
+  animation: bob 2.4s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(6px); }
+}
+
+/* ── Scenes ──────────────────────────────────────────────────────────── */
+.scenes {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.scene {
+  padding: 6rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.scene:last-child { border-bottom: none; }
+
+.scene-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* ── Reveal animations ───────────────────────────────────────────────── */
+.reveal-block .reveal-1,
+.reveal-block .reveal-2,
+.reveal-block .reveal-3,
+.reveal-block .reveal-4,
+.reveal-block .reveal-5 {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.reveal-block.is-visible .reveal-1 { opacity: 1; transform: none; transition-delay: 0ms; }
+.reveal-block.is-visible .reveal-2 { opacity: 1; transform: none; transition-delay: 120ms; }
+.reveal-block.is-visible .reveal-3 { opacity: 1; transform: none; transition-delay: 240ms; }
+.reveal-block.is-visible .reveal-4 { opacity: 1; transform: none; transition-delay: 360ms; }
+.reveal-block.is-visible .reveal-5 { opacity: 1; transform: none; transition-delay: 480ms; }
+
+/* ── Typography ──────────────────────────────────────────────────────── */
+.scene-label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0;
+}
+
+.scene-heading {
+  font-family: var(--font-serif);
+  font-size: clamp(1.625rem, 4vw, 2.5rem);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.25;
+  margin: 0;
+}
+
+.scene-body {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.75;
+  color: var(--body);
+  margin: 0;
+  max-width: 60ch;
+}
+
+.scene-body em {
+  font-style: italic;
+  color: var(--ink);
+}
+
+/* ── Big stat ────────────────────────────────────────────────────────── */
+.scene-stat {
+  font-family: var(--font-serif);
+  font-size: clamp(3rem, 10vw, 6.5rem);
+  font-weight: 400;
+  color: var(--accent);
+  line-height: 0.9;
+  letter-spacing: -0.02em;
+}
+
+.scene-unit {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ── Mathematics grid ────────────────────────────────────────────────── */
+.math-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.math-item {
+  background: var(--canvas);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.math-name {
+  font-family: var(--font-serif);
+  font-size: 1.1875rem;
+  font-weight: 400;
+  color: var(--ink);
+  font-style: italic;
+}
+
+.math-who {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.math-desc {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--body);
+  margin: 0.25rem 0 0;
+}
+
+.math-desc em { font-style: italic; color: var(--ink); }
+
+/* ── Āyurveda grid ───────────────────────────────────────────────────── */
+.ayurveda-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+}
+
+.ayur-item {
+  background: var(--canvas);
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.ayur-name {
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  font-weight: 400;
+  color: var(--ink);
+  font-style: italic;
+}
+
+.ayur-desc {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--body);
+}
+
+/* ── Still running grid ──────────────────────────────────────────────── */
+.still-running-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  margin-top: 0.5rem;
+}
+
+.sr-item {
+  background: var(--canvas);
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.sr-domain {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.sr-status {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--body);
+}
+
+/* ── Expand blocks ───────────────────────────────────────────────────── */
+.expand-block {
+  border: 1px solid var(--line);
+  border-radius: 2px;
+}
+
+.expand-trigger {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 1.125rem;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--muted);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+  transition: color 150ms ease;
+}
+
+.expand-trigger::-webkit-details-marker { display: none; }
+
+.expand-trigger::before {
+  content: '+';
+  font-size: 1rem;
+  color: var(--accent);
+  transition: transform 200ms ease;
+  display: inline-block;
+}
+
+details[open] .expand-trigger { color: var(--body); }
+details[open] .expand-trigger::before { transform: rotate(45deg); }
+.expand-trigger:hover { color: var(--ink); }
+
+.expand-body {
+  padding: 1rem 1.125rem 1.125rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.expand-body p {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--body);
+  margin: 0;
+}
+
+.expand-body p em { font-style: italic; color: var(--ink); }
+
+/* ── Bridge ──────────────────────────────────────────────────────────── */
+.story-bridge {
+  border-top: 1px solid var(--line);
+  padding: 6rem 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+
+.bridge-inner {
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.bridge-label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0;
+}
+
+.bridge-statement {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.5vw, 1.625rem);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0;
+}
+
+.bridge-turn {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--body);
+  margin: 0;
+}
+
+.bridge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+
+.bridge-cta-primary {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--canvas);
+  background: var(--accent);
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  transition: opacity 150ms ease;
+}
+
+.bridge-cta-primary:hover { opacity: 0.85; }
+
+.bridge-cta-secondary {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  color: var(--body);
+  padding: 0.75rem 0;
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.bridge-cta-secondary:hover { color: var(--ink); border-color: var(--ink); }
+
+/* ── Responsive ──────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .scene { padding: 4rem 0; }
+  .math-grid { grid-template-columns: 1fr; }
+  .still-running-grid { grid-template-columns: 1fr; }
+}
+</style>
+
+<script>
+const blocks = document.querySelectorAll<HTMLElement>('.reveal-block');
+const observer = new IntersectionObserver(
+  (entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  },
+  { threshold: 0.1 }
+);
+blocks.forEach((b) => observer.observe(b));
+</script>

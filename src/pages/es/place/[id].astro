@@ -2,31 +2,58 @@
 import { getCollection, render } from 'astro:content';
 import ArticleBody from '../../../components/ArticleBody.astro';
 import Base from '../../../layouts/Base.astro';
-import { t } from '../../../lib/i18n';
+import { getEsMap, mergeEsData } from '../../../lib/es-content';
+import { labelEs, t } from '../../../lib/i18n';
 
 const lang = 'es' as const;
 
 export async function getStaticPaths() {
-  const places = await getCollection('places');
-  return places.map(p => ({ params: { id: p.data.id }, props: { entry: p } }));
+  const [places, esMap] = await Promise.all([
+    getCollection('places'),
+    getEsMap('places_es'),
+  ]);
+  return places.map(p => ({
+    params: { id: p.data.id },
+    props: { entry: p, esEntry: esMap.get(p.data.id) },
+  }));
 }
 
-const { entry } = Astro.props;
-const { Content } = await render(entry);
-const { data } = entry;
+const { entry, esEntry } = Astro.props;
+const { Content } = await render(esEntry ?? entry);
+const data = mergeEsData(entry.data, esEntry?.data);
+const articleKey = `place-${data.id}`;
 
-const allDisciplines = await getCollection('disciplines');
-const allPeople      = await getCollection('people');
-const allPlaces      = await getCollection('places');
+const [allDisciplines, allPeople, allPlaces, esDiscMap, esPeopleMap, esPlacesMap] = await Promise.all([
+  getCollection('disciplines'),
+  getCollection('people'),
+  getCollection('places'),
+  getEsMap('disciplines_es'),
+  getEsMap('people_es'),
+  getEsMap('places_es'),
+]);
 
-const connDisciplines = allDisciplines.filter(d => data.disciplines.includes(d.data.id));
-const connPeople      = allPeople.filter(p => data.people.includes(p.data.id));
-const connPlaces      = allPlaces.filter(p => data.connections.includes(p.data.id));
+const connDisciplines = allDisciplines
+  .filter(d => data.disciplines.includes(d.data.id))
+  .map(d => mergeEsData(d.data, esDiscMap.get(d.data.id)?.data));
+const connPeople = allPeople
+  .filter(p => data.people.includes(p.data.id))
+  .map(p => mergeEsData(p.data, esPeopleMap.get(p.data.id)?.data));
+const connPlaces = allPlaces
+  .filter(p => data.connections.includes(p.data.id))
+  .map(p => mergeEsData(p.data, esPlacesMap.get(p.data.id)?.data));
 
 const tagline = data.tagline_es ?? data.tagline;
+const metaParts = [labelEs(data.type), data.era, labelEs(data.region)].filter(Boolean).join(' · ');
 ---
 
 <Base title={data.name} description={tagline} lang={lang} ogImage={data.image}>
+<div id="vw-meta" data-connections={JSON.stringify(data.connections ?? [])} data-name={data.name} hidden></div>
+<script define:vars={{ articleKey }}>
+  try {
+    const r = JSON.parse(localStorage.getItem('vw_read') || '[]');
+    if (!r.includes(articleKey)) { r.push(articleKey); localStorage.setItem('vw_read', JSON.stringify(r)); }
+  } catch(e) {}
+</script>
   <article class="topic-article shell">
 
     <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -39,7 +66,7 @@ const tagline = data.tagline_es ?? data.tagline;
         <img src={data.image} alt={data.image_caption || data.name} loading="eager" fetchpriority="high" style={data.image_position ? `object-position: ${data.image_position}` : undefined} />
         <div class="topic-hero-overlay">
           <header class="topic-header">
-            <span class="topic-meta">{data.type.replace(/-/g, ' ')} · {data.era} · {data.region}</span>
+            <span class="topic-meta">{metaParts}</span>
             <h1 class="topic-title serif">{data.name}</h1>
             <p class="topic-tagline">{tagline}</p>
           </header>
@@ -48,7 +75,7 @@ const tagline = data.tagline_es ?? data.tagline;
       </figure>
     ) : (
       <header class="topic-header">
-        <span class="topic-meta">{data.type.replace(/-/g, ' ')} · {data.era} · {data.region}</span>
+        <span class="topic-meta">{metaParts}</span>
         <h1 class="topic-title serif">{data.name}</h1>
         <p class="topic-tagline">{tagline}</p>
       </header>
@@ -70,24 +97,24 @@ const tagline = data.tagline_es ?? data.tagline;
         <h2 class="connections-heading">{t(lang, 'article.connections')}</h2>
         <div class="connections-grid">
           {connDisciplines.map(d => (
-            <a href={`/es/discipline/${d.data.id}`} class="conn-card">
+            <a href={`/es/discipline/${d.id}`} class="conn-card">
               <span class="conn-type">{t(lang, 'article.section.disciplines')}</span>
-              <strong class="serif">{d.data.name}</strong>
-              <span>{d.data.tagline_es ?? d.data.tagline}</span>
+              <strong class="serif">{d.name}</strong>
+              <span>{d.tagline_es ?? d.tagline}</span>
             </a>
           ))}
           {connPeople.map(p => (
-            <a href={`/es/person/${p.data.id}`} class="conn-card">
+            <a href={`/es/person/${p.id}`} class="conn-card">
               <span class="conn-type">{t(lang, 'article.section.people')}</span>
-              <strong class="serif">{p.data.name}</strong>
-              <span>{p.data.tagline_es ?? p.data.tagline}</span>
+              <strong class="serif">{p.name}</strong>
+              <span>{p.tagline_es ?? p.tagline}</span>
             </a>
           ))}
           {connPlaces.map(p => (
-            <a href={`/es/place/${p.data.id}`} class="conn-card">
+            <a href={`/es/place/${p.id}`} class="conn-card">
               <span class="conn-type">{t(lang, 'article.section.places')}</span>
-              <strong class="serif">{p.data.name}</strong>
-              <span>{p.data.tagline_es ?? p.data.tagline}</span>
+              <strong class="serif">{p.name}</strong>
+              <span>{p.tagline_es ?? p.tagline}</span>
             </a>
           ))}
         </div>
