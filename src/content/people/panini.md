@@ -17,20 +17,35 @@ draft: false
 
 # Pāṇini
 
-## Who he is
+## Who he was
 
-Pāṇini is the most consequential grammarian in the history of human language. Born in Śalātura (modern Lahore district, ancient Gandhāra), he composed the *Aṣṭādhyāyī* — 3,959 sūtras that describe the complete grammar of Sanskrit. The feat is not encyclopedic description: Pāṇini wrote a formal, generative, rule-based grammar 2,400 years before Noam Chomsky independently described the same approach. Linguist Frits Staal demonstrated that Pāṇini's formalism is equivalent to a Turing machine.
+Pāṇini is the most consequential grammarian in the history of linguistics. Born in Śalātura — identified with modern Lahur (near Attock in ancient Gandhāra, modern Swabi district, Pakistan) — he lived around the 5th or 4th century BCE within the intellectual orbit of Takṣaśilā. When the Chinese Buddhist pilgrim Xuanzang visited Śalātura a millennium later in the 7th century CE, he recorded that a statue of Pāṇini still stood in the town and that local scholars continued memorizing his rules.
 
-## Key facts
+His surviving masterpiece, the *Aṣṭādhyāyī* ("Eight Chapters"), consists of 3,959 compressed *sūtras* (rules) divided into eight books (*adhyāyas*) of four quarter-chapters (*pādas*) each. Rather than listing word paradigms or writing discursive explanations, Pāṇini built a complete, generative, rule-based engine capable of deriving every grammatically valid Sanskrit sentence from raw roots and affixes — 2,400 years before modern formal linguistics independently arrived at generative grammar.
 
-- **Born**: Śalātura (Shalatula), near Attock, Pakistan — ancient Gandhāra
-- **Date**: c. 350–250 BCE
-- ***Aṣṭādhyāyī***: 3,959 sūtras in 8 books covering phonetics, morphology, compound words, verbal roots, and syntax
-- **Formal equivalence**: Frits Staal (1965) proved the *Aṣṭādhyāyī* is a context-sensitive grammar equivalent in computational power to a Turing machine
-- **Backus-Naur Form (BNF)**: the notation used in computer science to describe programming language syntax was explicitly modeled on Pāṇini's sūtra notation
-- **Chain of influence**: Pāṇini → comparative philology (19th c.) → Ferdinand de Saussure → modern linguistics → computational grammars → language models
+## Inside the formal engine
 
-The Caitanya-caritāmṛta places Pāṇini among the great Sanskrit grammatical systems alongside Kalāpa and Kaumudī, while the Śrīmad-Bhāgavatam links Sanskrit letters and musical notes directly to the structure of cosmic creation. The passages are here.
+The *Aṣṭādhyāyī* was composed for oral transmission, so brevity governed every design choice. To pack an entire language into under four thousand lines without losing precision, Pāṇini invented formal devices that look startlingly like modern computer science:
+
+- **The 14 *Śivasūtras***: Before the main rules begin, fourteen short sequences organize every phoneme of Sanskrit by articulatory properties, punctuated by silent boundary markers (*it* or *anubandha*). The arrangement is engineered purely to make phonological classes addressable in two syllables.
+- ***Pratyāhāras* (abbreviatory codes)**: Pairing any sound in the *Śivasūtras* with a later silent marker creates a compact label for every sound in between. Thus *aC* denotes all vowels, *haL* all consonants, and *iK* the four vowels *i, u, ṛ, ḷ*. Using this shorthand, *sūtra* 6.1.77 — *iko yaṇ aci* — states in three words that *i, u, ṛ, ḷ* transform into their corresponding semivowels (*y, v, r, l*) whenever followed by a dissimilar vowel.
+- **Meta-rules (*paribhāṣā*) and inheritance (*anuvṛtti*)**: Pāṇini explicitly separated object-language rules (about Sanskrit words) from metalanguage rules (about how the grammar itself operates). Meta-rules resolve conflicts when two rules apply at once, specify rule ordering, and govern *anuvṛtti* — carrying a term forward from one *sūtra* into subsequent *sūtras* so nothing is ever stated twice.
+- **The zero-morpheme (*lopa*)**: In *sūtra* 1.1.60 (*adarśanaṃ lopaḥ*), Pāṇini introduced the formal concept of an invisible zero element — a grammatical suffix or sound that participates in a derivation and triggers other rules before deleting cleanly from the spoken surface form. Western linguistics did not formulate an equivalent concept until the 20th century.
+- **The *Dhātupāṭha* and *Gaṇapāṭha***: The rule engine operates over two structured input databases compiled alongside it: the *Dhātupāṭha*, a classified catalog of roughly 2,000 Sanskrit verbal roots grouped into ten conjugation classes with their semantic labels, and the *Gaṇapāṭha*, lists of nominal stems subject to specialized rules.
+
+## The classical commentary tradition
+
+Because Pāṇini's *sūtras* are compressed to algebraic density, a rigorous commentary tradition grew around them. Around the 3rd century BCE, Kātyāyana composed the *Vārttikas*, testing edge cases and refining rules where usage had shifted. A century later, in the 2nd century BCE, Patañjali wrote the *Mahābhāṣya* ("Great Commentary"), examining Pāṇini's rules and Kātyāyana's notes through crisp philosophical dialogue on word meaning, sound permanence, and linguistic convention. Together, Pāṇini, Kātyāyana, and Patañjali form the *munitraya* ("three sages") of Sanskrit grammar, later carried into practical pedagogy by works such as Bhaṭṭoji Dīkṣita's 17th-century *Siddhāntakaumudī*.
+
+## From William Jones to computer science
+
+When European scholars encountered Sanskrit in the late 18th century, Pāṇini's analytical framework transformed Western language study. In his 1786 Calcutta address to the Asiatic Society, Sir William Jones praised Sanskrit's "wonderful structure; more perfect than the Greek, more copious than the Latin, and more exquisitely refined than either," noting its unmistakable structural kinship with European tongues — the spark that launched modern comparative linguistics, with Sanskrit standing as the oldest attested literary member of the language family stretching from Europe to Bengal.
+
+Nineteenth-century philologists adopted Pāṇini's root-and-affix morphology directly. Ferdinand de Saussure, founder of structural linguistics, wrote his doctoral thesis on Sanskrit genitive absolutes and lectured on Sanskrit for decades. In *Language* (1933), American linguist Leonard Bloomfield called the *Aṣṭādhyāyī* "one of the greatest monuments of human intelligence."
+
+In the 1960s, computer scientists noticed that the formal notation John Backus and Peter Naur had created to define the syntax of the ALGOL programming language — Backus–Naur Form (BNF) — replicated Pāṇini's recursive meta-rule architecture. In January 1967, computer scientist Peter Zilahy Ingerman published a paper in *Communications of the ACM* proposing that BNF be renamed "Pāṇini–Backus Form." Two years earlier, in 1965, Indologist and logician Frits Staal analyzed Pāṇini's derivations as context-sensitive rewrite rules possessing computational power equivalent to a Turing machine.
+
+The *Caitanya-caritāmṛta* places Pāṇini among the great Sanskrit grammatical systems alongside Kalāpa and Kaumudī, while the *Śrīmad-Bhāgavatam* links Sanskrit letters and musical notes directly to the structure of cosmic creation. The passages are here.
 
 <details>
 <summary>Go deeper</summary>

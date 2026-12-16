@@ -103,6 +103,8 @@ LANG_STRINGS = {
         in_texts="In the Texts",
         also_word="also ",
         toc_heading="Contents",
+        preface_heading="Introduction",
+        preface_file="preface-en.md",
         about_heading="About the Author",
         pdf_subject="Vedic civilisation as a system of knowledge",
         epub_desc="The Vedic tradition as a holistic system of knowledge — five thousand years to now.",
@@ -163,6 +165,8 @@ LANG_STRINGS = {
         in_texts="En los textos",
         also_word="también ",
         toc_heading="Índice",
+        preface_heading="Introducción",
+        preface_file="preface-es.md",
         about_heading="Sobre el autor",
         pdf_subject="La civilización védica como sistema de conocimiento",
         epub_desc="La tradición védica como sistema integral de conocimiento: cinco mil años hasta hoy.",
@@ -583,9 +587,34 @@ def collect(lang):
     return out, translated
 
 
+def preface_latex(lang):
+    cfg = LANG_STRINGS[lang]
+    pref_path = REPO / "assets" / "book" / cfg["preface_file"]
+    if not pref_path.exists():
+        return ""
+    md = pref_path.read_text(encoding="utf-8").strip()
+    body = add_lettrine(postprocess(pandoc_latex(md)))
+    heading = tex(cfg["preface_heading"])
+    return (
+        f"\n%% ── Introduction ──────────────────────────────────────────────────────────\n"
+        f"\\clearpage\\thispagestyle{{plain}}\\markboth{{{heading}}}{{{heading}}}\n"
+        f"\\phantomsection\\addcontentsline{{toc}}{{part}}{{{heading}}}\n"
+        f"\\vspace*{{10mm}}\n"
+        f"\\begin{{center}}\n"
+        f"{{\\small\\color{{gold}}\\scshape\\tracked{{\\MakeLowercase{{RUNNINGTITLE}}}}}}\\par\\vspace{{3mm}}\n"
+        f"{{\\displayfont\\fontsize{{26}}{{30}}\\selectfont\\color{{vedic}}{heading}}}\\par\\vspace{{3mm}}\n"
+        f"{{\\color{{gold}}\\rule[0.55ex]{{3em}}{{0.4pt}}\\enspace$\\blacklozenge$\\enspace\\rule[0.55ex]{{3em}}{{0.4pt}}}}\n"
+        f"\\end{{center}}\n"
+        f"\\vspace{{6mm}}\n"
+        f"{body.strip()}\n"
+        f"\\par\\vspace{{8mm}}\n"
+        f"\\begin{{center}}{{\\color{{gold}}\\rule[0.55ex]{{2.5em}}{{0.4pt}}\\enspace$\\blacklozenge$\\enspace\\rule[0.55ex]{{2.5em}}{{0.4pt}}}}\\end{{center}}\n"
+    )
+
+
 def build_tex(data, fig_dir, lang):
     cfg = LANG_STRINGS[lang]
-    parts = [PREAMBLE]
+    parts = [PREAMBLE, preface_latex(lang)]
     for sec, entries in data:
         parts.append(part_latex(sec))
         for fm, body, slug in entries:
@@ -618,6 +647,7 @@ def build_tex(data, fig_dir, lang):
         "TOCHEADING": cfg["toc_heading"],
         "ABOUTHEADING": cfg["about_heading"],
         "BACKBLURB": cfg["back_blurb"],
+        "BABELSETUP": r"\usepackage[spanish,es-noshorthands]{babel}" if lang == "es" else "",
         "SITEURL": "vedicworld.vedabase.cc/es" if lang == "es" else "vedicworld.vedabase.cc",
     }
     for k, v in repls.items():
@@ -647,6 +677,8 @@ PREAMBLE = r"""
 \newunicodechar{ℵ}{\ensuremath{\aleph}}
 \newunicodechar{─}{—}
 \linespread{1.06}
+\setlength{\emergencystretch}{2em}
+BABELSETUP
 \usepackage[protrusion=true]{microtype}
 
 %% Colour --------------------------------------------------------------------
@@ -993,6 +1025,11 @@ p.ornament { text-align: center; color: #A8823A; margin: 2em 0; }
 def epub_md(data, out_dir, fig_dir, lang):
     cfg = LANG_STRINGS[lang]
     lines = []
+    pref_path = REPO / "assets" / "book" / cfg["preface_file"]
+    if pref_path.exists():
+        pref_md = pref_path.read_text(encoding="utf-8").strip()
+        pref_md = re.sub(r"^(#{2,5}) ", r"#\1 ", pref_md, flags=re.M)
+        lines += [f"\n# {cfg['preface_heading']} {{.unnumbered}}\n", pref_md, '\n::: {.ornament}\n◆\n:::\n']
     for sec, entries in data:
         pimg = prep_image("/images/topics/" + sec["image"])
         lines += [f'\n# <span class="partnum">{cfg["part_word"].title()} {sec["num"]}</span> {sec["title"]} {{.part}}\n',

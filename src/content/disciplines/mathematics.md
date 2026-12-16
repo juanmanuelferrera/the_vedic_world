@@ -19,17 +19,42 @@ draft: false
 
 ## What it is
 
-The Vedic number system gave the world the decimal place-value system and the mathematical concept of zero — not as a placeholder but as a quantity: the number that makes all arithmetic possible. Without this, there is no algebra, no calculus, no computing. The word "zero" itself traces through Arabic (*ṣifr*) from Sanskrit *śūnya* ("empty"). Every digital device running today operates on a foundation laid in India between the 5th and 7th centuries CE.
+Classical Indian mathematics (*gaṇita*, "calculation") gave the world two interlocked inventions: decimal place-value notation and zero treated as an operational number rather than an empty column. Without place value and operational zero, modern arithmetic, algebra, calculus, and computing cannot work. Both English *zero* and *cipher* descend through Arabic *ṣifr* and Medieval Latin *zephirum* from Sanskrit *śūnya* ("empty"). From geometric altar manuals to 16th-century infinite series, Indian mathematicians built a continuous computational tradition that reshaped global science.
+
+## Early foundations: Śulbasūtras, Piṅgala, and place-value zero
+
+The oldest surviving Indian mathematical texts are the *Śulbasūtras* ("rules of the cord," c. 800–200 BCE), compiled by Baudhāyana, Āpastamba, and Kātyāyana for building Vedic fire altars of equal area in different shapes. Baudhāyana states the general Pythagorean theorem roughly three centuries before Pythagoras, lists systematic triples, and computes √2 as 1.4142156 — accurate to five decimal places using fractions alone.
+
+Around the 3rd or 2nd century BCE, Piṅgala composed the *Chandaḥśāstra*, analyzing Sanskrit poetic meters through light (*laghu*) and heavy (*guru*) syllables. Working directly with binary combinations, he formulated algorithms for metrical patterns, binomial coefficients (later laid out as *Meru-prastāra* by commentator Halāyudha, centuries before Pascal), and used *śūnya* as a counting marker.
+
+Material evidence of positional zero appears in both manuscript and stone. The Bakhshali manuscript — a birch-bark manual in Śāradā script from Gandhāra (modern Pakistan) — uses a heavy dot for positional zero; 2017 radiocarbon testing at Oxford's Bodleian Library dated separate folios from the 3rd to the 10th century CE. In stone, the dated Caturbhuja Temple inscription at Gwalior (876 CE) records 50 garlands and a garden of 270 *hastas* with a small circular zero glyph.
+
+## The classical masters: Āryabhaṭa, Brahmagupta, and Bhāskara II
+
+**Āryabhaṭa** (476–550 CE), working at Kusumapura (Pāṭaliputra), completed the *Āryabhaṭīya* in 499 CE at age twenty-three, compressing astronomy and mathematics into 121 Sanskrit verses. He approximated π as 62,832/20,000 = 3.1416 (explicitly calling it *āsanna*, "approximate"), built tables of half-chords (*jyā*, origin of trigonometric sine), solved linear indeterminate equations via the *kuṭṭaka* ("pulverizer") algorithm, and calculated the sidereal year as 365.3586805 days (within ~3 minutes of modern values). In *Gola* verse 9, Āryabhaṭa taught the axial rotation of the Earth within a geocentric planetary model, illustrating apparent celestial motion with a passenger in a moving boat who sees stationary riverbank trees moving backward.
+
+**Brahmagupta** (598–668 CE), at Bhillamāla in Rājasthān, completed the *Brāhmasphuṭasiddhānta* in 628 CE. He was the first mathematician on record to define zero as a number and codify arithmetic rules for zero and negative numbers — calling positives "fortunes" (*dhana*) and negatives "debts" (*ṛṇa*). He stated that *n* + 0 = *n*, *n* − 0 = *n*, *n* × 0 = 0, and *n* − *n* = 0, established sign rules for multiplication, and solved quadratics with negative roots, though his division-by-zero rules remained flawed.
+
+**Bhāskara II** (1114–1185 CE), head of the Ujjain observatory, wrote the *Siddhāntaśiromaṇi* (1150 CE). Its opening books — *Līlāvatī* (arithmetic and geometry) and *Bījagaṇita* (algebra) — remained standard Indian textbooks for centuries. Bhāskara refined the *cakravāla* ("cyclic") method for second-degree indeterminate equations (*x² − Ny² = 1*), treated division by zero as an infinite quantity (*khahara*), and computed instantaneous planetary speeds (*tātkālika-gati*), anticipating differential reasoning.
+
+## The Kerala school and transmission to Europe
+
+Between the 14th and 16th centuries, **Mādhava of Saṅgamagrāma** (c. 1340–1425 CE) and the Kerala school derived infinite power series for π, sine, cosine, and arctangent — results rediscovered in Europe over two centuries later by Gregory, Leibniz, and Taylor. In the same school, **Nīlakaṇṭha Somayājī** (1444–1544 CE) published the *Tantrasaṅgraha* (1501 CE), formulating a quasi-heliocentric model in which Mercury, Venus, Mars, Jupiter, and Saturn orbit the Sun while the Sun orbits the Earth — structurally parallel to Tycho Brahe's system eighty years later.
+
+Indian numerals and calculation methods had already traveled west. In the 8th century, Sanskrit astronomical tables (*siddhāntas*) reached Baghdad's House of Wisdom. Muḥammad ibn Mūsā al-Khwārizmī (c. 780–850 CE) wrote a manual on Indian arithmetic surviving in Latin as *Algoritmi de numero Indorum* (source of *algorithm*), alongside his algebra text *al-Jabr* (source of *algebra*). In 1202, Leonardo of Pisa (Fibonacci) published *Liber Abaci*, introducing the nine Indian figures and *zephirum* (0) to European commerce and scholarship.
 
 ## Historical facts
 
-- **Place-value decimal system**: Originated in India, attested in inscriptions from the 1st–4th centuries CE. Brought to the Arab world via al-Khwārizmī's 9th-century text (*Al-Kitāb al-mukhtaṣar fī ḥisāb al-jabr*), which transliterated Indian numerals. The word "algorithm" derives from al-Khwārizmī's name; "algebra" from his title *al-jabr*.
-- **Āryabhaṭa** (476–550 CE, Pāṭaliputra): Calculated the value of π to 3.1416; determined the Earth rotates on its axis (499 CE) — 1,000 years before Copernicus. Computed the length of the solar year as 365.3586805 days (error: ~3 minutes against modern calculation). Described a heliocentric model for planetary motion.
-- **Brahmagupta** (598–668 CE, Rājasthān): First to define zero as a number (not just a placeholder) and establish arithmetic rules: n + 0 = n; n × 0 = 0; n − n = 0. Also the first to work with negative numbers systematically.
-- **Mādhava of Saṅgamagrāma** (1340–1425 CE, Kerala): Developed infinite series for π and trigonometric functions — what Western mathematics calls the "Gregory–Leibniz series" and "Taylor series." These were developed in Kerala 200 years before Newton and Leibniz.
-- **Sulba Sūtras** (800–200 BCE): Geometric texts for altar construction containing the Pythagorean theorem stated explicitly — several centuries before Pythagoras (570–495 BCE).
+- **Śulbasūtras** (c. 800–200 BCE): general Pythagorean theorem, triples, and √2 to five decimal places.
+- **Piṅgala's Chandaḥśāstra** (c. 3rd–2nd c. BCE): binary combinatorics and *Meru-prastāra* binomial patterns.
+- **Place-value zero**: Bakhshali manuscript (3rd–10th c. CE folios) and Gwalior inscription (876 CE).
+- **Āryabhaṭa** (499 CE): π ≈ 3.1416, sine tables, and Earth's axial rotation (*Gola* 9 boat analogy) inside a geocentric model.
+- **Brahmagupta** (628 CE): first systematic rules for zero and negative numbers.
+- **Bhāskara II** (1150 CE): *Līlāvatī*, *Bījagaṇita*, *cakravāla* method, and instantaneous planetary motion.
+- **Kerala school** (14th–16th c.): Mādhava's infinite series; Nīlakaṇṭha Somayājī's quasi-heliocentric model (*Tantrasaṅgraha*, 1501 CE).
+- **Westward transmission**: Baghdad (al-Khwārizmī, 9th c.) → Europe via Fibonacci (*Liber Abaci*, 1202).
 
-Zero is not obvious — the Greek and Roman worlds had no concept of it. Here is the earliest textual evidence for the Vedic system that made it possible.
+Large-scale decimal calculation also shaped Indian cosmology, handling billions as routine units of time.
 
 <details>
 <summary>Go deeper</summary>
