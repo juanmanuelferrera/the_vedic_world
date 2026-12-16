@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: Bloque ES-4 completado en local (`176/176` artículos traducidos al español: `70` disciplinas + `40` lugares + `30` personas + `36` diálogos; libro ES completo `378 pp.`, `601` páginas compiladas, `check:site` OK); pendiente ES-5 (`philosophy-questions.json` + `philosophy-perspectives.json`) y `git push` final.
-Siguiente: Bloque ES-5 (traducir `src/data/philosophy-questions.json` y `src/data/philosophy-perspectives.json` a datos ES y conectar `src/pages/es/philosophy/`) y `git push` final.
+Estado: Traducción completa al español (ES-1..ES-5) terminada en local (`176/176` artículos, `114/114` preguntas/perspectivas de filosofía, libro ES completo `378 pp.`, `601` páginas compiladas, `check:site` OK); pendiente `git push` final y decidir nueva funcionalidad (línea de tiempo `/timeline` + `/es/timeline`).
+Siguiente: Esperar confirmación para `git push` de ES-4 + ES-5 y arrancar Bloque T-1 (línea de tiempo cronológica unificada con pestañas en `/timeline` y `/es/timeline`).
 
 ---
 
@@ -342,3 +342,8 @@ Pendiente (no hecho):
 - **Cobertura:** `36/36` diálogos traducidos (`aristotle.md` .. `william-james.md`), completando el **100 % (`176/176`)** de los artículos del sitio y del libro en español sin advertencias de colecciones vacías en `astro build`.
 - **Citas textuales y metadatos:** traducidos todos los campos `dialogues_es` (`name`, `dates`, `tradition`, `central_question`, `vedic_concept`, `tagline`, `image_caption`) y verificadas literalmente todas las citas de `BG`, `SB` y *Śrī Īśopaniṣad* Invocación (`iso_es.jsonl`) contra `~/git_projects/traducciones_vedabase/espanol/` (incluida la precisión de referencia `SB 5.5.4` en `thomas-hobbes.md`).
 - **Verificación local:** validación automática `36/36` (`validate_es4.py` OK); `/usr/bin/python3 scripts/build_book.py --lang es --install` (`entries: 176`, `translated: 176`, `pages: 378`, `18,93 MB` PDF / `17,33 MB` EPUB); `npm test` (`12/12`); `npm run build` (`601` páginas, `0` warnings); `npm run check:site` (`850` archivos, `0` enlaces rotos); comprobados `dist/es/dialogue/kant/index.html`, `dist/es/dialogue/hegel/index.html`, `public/downloads/book-es.json` y `dist/es/thank-you/index.html` (ya sin aviso de traducción parcial).
+
+### Bloque ES-5 (16-dic) — Traducción de Filosofía (`114` preguntas + `114` perspectivas) ✅
+- **Datos en español:** generados [src/data/philosophy-questions-es.json](src/data/philosophy-questions-es.json) (`114/114` preguntas y respuestas con `plain` regenerado y citas integradas) y [src/data/philosophy-perspectives-es.json](src/data/philosophy-perspectives-es.json) (`114/114` entradas de contraste *Advaita* / *Viśiṣṭādvaita* / *Dvaita*), verificando paridad 100 % de `id`, `section`, claves y multiconjunto exacto de `<a href="...">`.
+- **Plantillas:** actualizadas [src/pages/es/philosophy/index.astro](src/pages/es/philosophy/index.astro) y [src/pages/es/philosophy/[id].astro](src/pages/es/philosophy/[id].astro) para importar los JSON en español y retirada la nota provisional de textos en inglés.
+- **Verificación local:** `npm test` (`12/12`), `npm run build` (`601` páginas, `0` warnings), `npm run check:site` (`850` archivos, `0` enlaces rotos) y comprobación directa sobre `dist/es/philosophy/index.html` y `dist/es/philosophy/what-exists/index.html`.

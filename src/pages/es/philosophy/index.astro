@@ -1,7 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import questions from '../../../data/philosophy-questions.json';
-import perspectives from '../../../data/philosophy-perspectives.json';
+import questions from '../../../data/philosophy-questions-es.json';
+import perspectives from '../../../data/philosophy-perspectives-es.json';
 
 const lang = 'es' as const;
 
@@ -53,8 +53,7 @@ const multiCount = Object.keys(persp).length;
       <p class="phil-sub">
         La filosofía védica no es una sola escuela. Las mismas {questions.length} preguntas han sido
         respondidas a lo largo de más de mil años desde cuatro grandes tradiciones del Vedānta.
-        Filtra por tradición o elige cualquier pregunta para leer las cuatro perspectivas
-        (textos comparativos actualmente en inglés mientras completamos su traducción al español).
+        Filtra por tradición o elige cualquier pregunta para leer las cuatro perspectivas.
       </p>
 
       <div class="phil-filter-bar" role="group" aria-label="Filtrar por tradición">
