@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: Bloque ES-2 completado en local (70/70 disciplinas traducidas a `src/content/es/disciplines/`, libro ES `372 pp.`, `601` páginas compiladas, `check:site` OK); pendiente ES-3..ES-5 y `git push`.
-Siguiente: Bloque ES-3 (traducir 40 lugares a `src/content/es/places/` y 30 personas a `src/content/es/people/`), seguido de ES-4 (36 diálogos) y ES-5 (`philosophy-questions.json` + `philosophy-perspectives.json`).
+Estado: Bloque ES-3 completado en local (`140/176` artículos en español: `70` disciplinas + `40` lugares + `30` personas; libro ES `374 pp.`, `601` páginas compiladas, `check:site` OK); pendiente ES-4..ES-5 y `git push`.
+Siguiente: Bloque ES-4 (traducir los 36 diálogos a `src/content/es/dialogues/`), seguido de ES-5 (`philosophy-questions.json` + `philosophy-perspectives.json`).
 
 ---
 
@@ -332,3 +332,8 @@ Pendiente (no hecho):
 - **Cobertura:** `70/70` artículos traducidos al español (`agama-architecture.md` .. `yoga.md`) con esquema limpio `disciplines_es` (`mergeEsData()` hereda campos estructurales del inglés).
 - **Citas textuales y diagramas:** todas las citas de *Bhagavad-gītā*, *Śrīmad-Bhāgavatam*, *Caitanya-caritāmṛta*, *Śrī Īśopaniṣad* y *Kṛṣṇa Book* verificadas literalmente contra `~/git_projects/traducciones_vedabase/espanol/` y `vedabase` MCP; traducidos los 9 diagramas `<svg>` integrados (`haveli-sangit`, `namaste`, `om`, `panchanga`, `sanskrit-pronunciation`, `sushruta-surgery`, `svastika`, `vastu-city-planning`, `vedic-engineering`) y sus `<figcaption>`, más prefijo `/es/` en todos los enlaces internos.
 - **Verificación local:** validación automática 70/70 (paridad, YAML, enlaces `/es/`, SVG/tags, cero `PIE` y cero encabezados sin traducir); `/usr/bin/python3 scripts/build_book.py --lang es --install` (`entries: 176`, `translated: 70`, `pages: 372`, `18,89 MB` PDF / `17,31 MB` EPUB); `npm test` (`12/12`); `npm run build` (`601` páginas); `npm run check:site` (`850` archivos, `0` enlaces rotos); comprobados `dist/es/discipline/yoga/index.html`, `dist/es/explore/index.html`, `dist/es/search-index.json`, `public/downloads/book-es.json` y `dist/es/thank-you/index.html` (`70 de 176`).
+
+### Bloque ES-3 (16-dic) — Traducción de los 40 lugares y 30 personas (`src/content/es/places/` y `src/content/es/people/`) ✅
+- **Cobertura:** `40/40` lugares (`angkor-wat.md` .. `varanasi.md`) y `30/30` personas (`abhinavagupta.md` .. `yogananda.md`) traducidos al español (`140/176` entradas totales del sitio y libro en español).
+- **Citas textuales y metadatos:** citas de `BG`, `SB`, `CC` y *Kṛṣṇa Book* (`hastinapura`, `kurukshetra`, `ayodhya`, `badrikashrama`, `dwaraka`, `mathura`, `naimisharanya`, `nalanda`, `nyc-prabhupada`, `ramesvaram`, `sarasvati`, `taxila`, `varanasi`, `caitanya`, `caraka`, `oppenheimer`, `panini`, `sushruta`) verificadas literalmente contra `~/git_projects/traducciones_vedabase/espanol/` y `vedabase` MCP; traducidos `also_known_as`, `works`, `<figcaption>`, `<figure>` de audio (`nyc-prabhupada`, `purandara-dasa`) y el diagrama `<svg>` de `caitanya.md`.
+- **Verificación local:** validación automática `70/70` (`validate_es3.py` OK); `/usr/bin/python3 scripts/build_book.py --lang es --install` (`entries: 176`, `translated: 140`, `pages: 374`, `18,91 MB` PDF / `17,32 MB` EPUB); `npm test` (`12/12`); `npm run build` (`601` páginas); `npm run check:site` (`850` archivos, `0` enlaces rotos); comprobados `dist/es/place/ayodhya/index.html`, `dist/es/person/caitanya/index.html`, `dist/es/search-index.json`, `public/downloads/book-es.json` y `dist/es/thank-you/index.html` (`140 de 176`).
