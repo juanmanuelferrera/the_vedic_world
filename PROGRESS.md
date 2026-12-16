@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: Traducción completa al español (ES-1..ES-5) ya desplegada en vivo (`4983260...`, `176/176` artículos, `114/114` preguntas/perspectivas, libro ES `378 pp.`); Bloque T-1 (Línea de tiempo `/timeline` + `/es/timeline`, enlaces en cabecera/portada/Explorar y fix de `philosophy-questions-es.json` en `/es/explore/`) completado en local (`14/14` tests, `603` páginas, `854` archivos OK), pendiente de `git push`.
-Siguiente: Hacer `git push` para publicar la línea de tiempo `/timeline` y `/es/timeline` y verificar en vivo.
+Estado: Bloque T-1 v2 completado en local: línea de tiempo horizontal interactiva (`/timeline` y `/es/timeline` con carriles empaquetados, zoom `1×`/`2×`/`4×` y pestañas) + fix de pestañas en `/explore` y `/es/explore` (`.mode-link` + autorecuperación de `vw_explore_mode`); `14/14` tests, `603` páginas, `854` archivos OK, pendiente `git push`.
+Siguiente: Hacer `git push` para publicar el fix de `/explore` y la línea de tiempo horizontal en producción y verificar en vivo.
 
 ---
 
@@ -353,4 +353,9 @@ Pendiente (no hecho):
 - **Datos cronológicos (`src/data/timeline-dates.ts`):** mapeo tipado `[start, end, ongoing]` de los `176/176` artículos no-borrador (`70` disciplinas, `40` lugares, `30` personas, `36` diálogos; `59` tradiciones/lugares vigentes hasta hoy), agrupados en 5 franjas históricas con referencias paralelas de historia universal.
 - **Componente y rutas:** `src/components/TimelineView.astro`, `src/pages/timeline.astro` y `src/pages/es/timeline.astro` con pestañas (`Todos`, `Disciplinas`, `Lugares`, `Personas`, `Diálogos`), filtro `Vigentes hasta hoy (59)`, saltos por franja, barras de duración y persistencia `?tab=`/`?ongoing=1`.
 - **Navegación y ajustes:** añadida a la cabecera global en `src/layouts/Base.astro` + `src/lib/i18n.ts` (incluyendo `HAS_ES` para `hreflang`), enlaces en portada (`/`, `/es/`) y en `Explorar` (`/explore`, `/es/explore`), ajuste responsive de cabecera en `public/styles/global.css`, y corregido `src/pages/es/explore/index.astro` para importar `philosophy-questions-es.json`.
-- **Verificación local:** añadido `tests/timeline.test.js`; `npm test` (`14/14` pass), `npm run build` (`603` páginas), `npm run check:site` (`854` archivos, `0` enlaces rotos) y comprobadas `176/176` filas en `dist/timeline/index.html` y `dist/es/timeline/index.html`.
+- **Verificación (`4fd3335` + CI `49836979557`):** `npm test` (`14/14` pass), `npm run build` (`603` páginas), `npm run check:site` (`854` archivos, `0` enlaces rotos) y verificación en vivo con `Cache-Control: no-cache` en `/timeline/`, `/es/timeline/`, `/es/explore/` y `/downloads/book-es.json` (`176/176`, `378` pp.).
+
+### Bloque T-1 v2 (16-dic) — Línea de tiempo horizontal interactiva y fix `/explore` ✅
+- **Lienzo horizontal (`src/components/TimelineView.astro`):** eje horizontal continuo (`3200 a. e. c. – hoy`, marca `← -7000` para `krsi-sastra`) con carriles dinámicos empaquetados sin solapamiento de barras ni títulos, zoom `1×` / `2×` / `4×`, franjas históricas de fondo, filtrado sincronizado con pestañas (*Todos*, *Disciplinas*, *Lugares*, *Personas*, *Diálogos*) y *Vigentes hasta hoy (59)*, más inspector al pulsar cualquier barra.
+- **Fix `/explore` y `/es/explore` (`src/pages/explore/index.astro`, `src/pages/es/explore/index.astro`):** separado el enlace a Timeline/Cronología de `.mode-btn` a `.mode-link` (evitando guardar `vw_explore_mode = 'undefined'` al pulsarlo) y añadida validación defensiva que restaura `browse` si había `'undefined'` guardado en `localStorage`.
+- **Verificación local:** `npm test` (`14/14` pass), `npm run build` (`603` páginas), `npm run check:site` (`854` archivos, `0` enlaces rotos) y comprobación DOM en `dist/{explore,es/explore,timeline,es/timeline}/index.html`.

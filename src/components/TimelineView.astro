@@ -76,7 +76,7 @@ function buildItems(
       const clampedEnd = Math.max(clampedStart, Math.min(SCALE_MAX, span.end));
       const leftPct = ((clampedStart - SCALE_MIN) / SCALE_SPAN) * 100;
       const rawWidth = ((clampedEnd - clampedStart) / SCALE_SPAN) * 100;
-      const widthPct = Math.max(1.4, Math.min(100 - leftPct, rawWidth));
+      const widthPct = Math.max(1.2, Math.min(100 - leftPct, rawWidth));
 
       return {
         id: e.data.id,
@@ -118,14 +118,51 @@ const grouped = TIMELINE_BANDS.map(band => ({
   items: allItems.filter(i => i.band === band.id),
 }));
 
+const ticks = isEs
+  ? [
+      { yr: -3000, label: '3000 a. e. c.' },
+      { yr: -2000, label: '2000 a. e. c.' },
+      { yr: -1000, label: '1000 a. e. c.' },
+      { yr: -500, label: '500 a. e. c.' },
+      { yr: 1, label: 'Año 1' },
+      { yr: 500, label: '500 d. e. c.' },
+      { yr: 1000, label: '1000' },
+      { yr: 1500, label: '1500' },
+      { yr: 1800, label: '1800' },
+      { yr: 2026, label: 'Hoy' },
+    ]
+  : [
+      { yr: -3000, label: '3000 BCE' },
+      { yr: -2000, label: '2000 BCE' },
+      { yr: -1000, label: '1000 BCE' },
+      { yr: -500, label: '500 BCE' },
+      { yr: 1, label: '1 CE' },
+      { yr: 500, label: '500 CE' },
+      { yr: 1000, label: '1000' },
+      { yr: 1500, label: '1500' },
+      { yr: 1800, label: '1800' },
+      { yr: 2026, label: 'Now' },
+    ];
+
+const bandZones = TIMELINE_BANDS.map(b => {
+  const s = Math.max(SCALE_MIN, b.minYear);
+  const e = Math.min(SCALE_MAX, b.maxYear);
+  return {
+    id: b.id,
+    title: b.title[lang],
+    leftPct: Number((((s - SCALE_MIN) / SCALE_SPAN) * 100).toFixed(2)),
+    widthPct: Number((((e - s) / SCALE_SPAN) * 100).toFixed(2)),
+  };
+});
+
 const copy = isEs
   ? {
       pageTitle: 'Línea de tiempo',
-      description: 'Cronología completa de The Vedic World: 70 disciplinas, 40 lugares, 30 personas y 36 diálogos desde el 7000 a. e. c. hasta hoy.',
+      description: 'Línea de tiempo horizontal interactiva de The Vedic World: 70 disciplinas, 40 lugares, 30 personas y 36 diálogos desde el 7000 a. e. c. hasta hoy.',
       backExplore: '← Explorar',
-      kicker: 'CRONOLOGÍA · 7000 A. E. C. – PRESENTE',
+      kicker: 'CRONOLOGÍA HORIZONTAL · 7000 A. E. C. – PRESENTE',
       h1: '5.000 años hasta hoy',
-      sub: 'Un mismo eje cronológico para disciplinas, lugares, figuras históricas y diálogos con Occidente. Cada barra muestra el arco temporal desde el primer testimonio hasta hoy.',
+      sub: 'Cada barra traza en un eje horizontal continuo la duración real desde los primeros testimonios hasta hoy. Usa las pestañas para comparar disciplinas, lugares, personas y diálogos.',
       tabs: [
         { id: 'all', label: 'Todos', count: counts.all },
         { id: 'disciplines', label: 'Disciplinas', count: counts.disciplines },
@@ -142,18 +179,22 @@ const copy = isEs
         dialogues: 'Diálogo',
       } as Record<TimelineCollection, string>,
       presentTag: 'hoy',
-      scaleMinLabel: '3200 a. e. c.',
-      scaleMidLabel: 'Año 1',
-      scaleNowLabel: 'Hoy',
+      zoomLabel: 'Escala',
+      zoomFit: '1×',
+      zoomMed: '2×',
+      zoomDeep: '4×',
+      scrollHint: 'Desplaza horizontalmente para recorrer los siglos · pulsa cualquier barra para ver detalle o abrir su ficha',
+      openArticle: 'Abrir artículo →',
       emptyMsg: 'No hay entradas en esta combinación de filtros.',
+      directoryTitle: 'Índice cronológico completo',
     }
   : {
       pageTitle: 'Timeline',
-      description: 'Unified chronology of The Vedic World: 70 disciplines, 40 places, 30 people, and 36 Western dialogues from 7000 BCE to present.',
+      description: 'Interactive horizontal timeline of The Vedic World: 70 disciplines, 40 places, 30 people, and 36 Western dialogues from 7000 BCE to present.',
       backExplore: '← Explore',
-      kicker: 'CHRONOLOGY · 7000 BCE TO PRESENT',
+      kicker: 'HORIZONTAL CHRONOLOGY · 7000 BCE TO PRESENT',
       h1: '5,000 Years to Now',
-      sub: 'A single timeline across disciplines, places, historical figures and dialogues with the West. Each bar traces duration from earliest attestation to cessation — or to today.',
+      sub: 'One unbroken horizontal axis tracing duration from earliest attestation to cessation — or to today. Switch tabs to compare disciplines, places, people and Western dialogues.',
       tabs: [
         { id: 'all', label: 'All', count: counts.all },
         { id: 'disciplines', label: 'Disciplines', count: counts.disciplines },
@@ -170,11 +211,34 @@ const copy = isEs
         dialogues: 'Dialogue',
       } as Record<TimelineCollection, string>,
       presentTag: 'present',
-      scaleMinLabel: '3200 BCE',
-      scaleMidLabel: '1 CE',
-      scaleNowLabel: 'Now',
+      zoomLabel: 'Zoom',
+      zoomFit: '1×',
+      zoomMed: '2×',
+      zoomDeep: '4×',
+      scrollHint: 'Scroll horizontally across millennia · select any bar to inspect or open its article',
+      openArticle: 'Open article →',
       emptyMsg: 'No entries match the current filter.',
+      directoryTitle: 'Chronological index',
     };
+
+const clientPayload = {
+  items: allItems.map(i => ({
+    id: i.id,
+    col: i.collection,
+    href: `${i.routePrefix}/${i.id}`,
+    name: i.name,
+    tagline: i.tagline,
+    date: i.dateLabel,
+    start: i.start,
+    end: i.end,
+    ongoing: i.ongoing,
+    leftPct: i.leftPct,
+    widthPct: i.widthPct,
+    preAnchor: i.preAnchor,
+  })),
+  colLabels: copy.colLabels,
+  presentTag: copy.presentTag,
+};
 ---
 
 <Base lang={lang} title={copy.pageTitle} description={copy.description}>
@@ -190,7 +254,7 @@ const copy = isEs
       <p class="tl-sub">{copy.sub}</p>
     </header>
 
-    <!-- Filter bar + ongoing toggle -->
+    <!-- Controls: collection tabs + ongoing + zoom -->
     <div class="tl-controls">
       <div class="tl-tabs" role="tablist" aria-label={copy.pageTitle}>
         {copy.tabs.map((tab, idx) => (
@@ -208,16 +272,82 @@ const copy = isEs
       </div>
 
       <div class="tl-meta-row">
-        <button type="button" id="tl-ongoing-btn" class="tl-toggle" aria-pressed="false">
-          <span class="tl-live-dot" aria-hidden="true"></span>
-          <span>{copy.ongoingLabel}</span>
-        </button>
-        <span class="tl-status">
-          <strong id="tl-visible-count">{allItems.length}</strong> {copy.itemsShown}
-        </span>
-      </div>
+        <div class="tl-meta-left">
+          <button type="button" id="tl-ongoing-btn" class="tl-toggle" aria-pressed="false">
+            <span class="tl-live-dot" aria-hidden="true"></span>
+            <span>{copy.ongoingLabel}</span>
+          </button>
+          <span class="tl-status">
+            <strong id="tl-visible-count">{allItems.length}</strong> {copy.itemsShown}
+          </span>
+        </div>
 
-      <!-- Quick era jump pills -->
+        <div class="tl-zoom-bar" role="group" aria-label={copy.zoomLabel}>
+          <span class="tl-zoom-label">{copy.zoomLabel}:</span>
+          <button type="button" class="tl-zoom-btn" data-zoom="1">{copy.zoomFit}</button>
+          <button type="button" class="tl-zoom-btn is-active" data-zoom="2">{copy.zoomMed}</button>
+          <button type="button" class="tl-zoom-btn" data-zoom="4">{copy.zoomDeep}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── Full-bleed interactive horizontal timeline ─────────────────────── -->
+  <section class="tl-stage-wrap shell" aria-label={copy.pageTitle}>
+    <p class="tl-scroll-hint">{copy.scrollHint}</p>
+
+    <div class="tl-viewport" id="tl-viewport">
+      <div class="tl-canvas" id="tl-canvas" style="width: 1900px;">
+        <!-- Subtle background era columns -->
+        <div class="tl-zones" aria-hidden="true">
+          {bandZones.map((z, idx) => (
+            <div
+              class={`tl-zone${idx % 2 === 1 ? ' tl-zone--alt' : ''}`}
+              style={`left: ${z.leftPct}%; width: ${z.widthPct}%;`}
+            >
+              <span class="tl-zone-name">{z.title}</span>
+            </div>
+          ))}
+        </div>
+
+        <!-- Time ruler axis -->
+        <div class="tl-ruler" aria-hidden="true">
+          {ticks.map(t => {
+            const left = ((t.yr - SCALE_MIN) / SCALE_SPAN) * 100;
+            return (
+              <div class="tl-tick" style={`left: ${left.toFixed(2)}%;`}>
+                <span class="tl-tick-label">{t.label}</span>
+              </div>
+            );
+          })}
+        </div>
+
+        <!-- Dynamic packed horizontal lanes -->
+        <div class="tl-lanes" id="tl-lanes"></div>
+      </div>
+    </div>
+
+    <!-- Selected item detail bar -->
+    <div class="tl-inspector" id="tl-inspector" hidden>
+      <div class="tl-insp-meta">
+        <span class="tl-badge" id="tl-insp-col"></span>
+        <span class="tl-insp-date" id="tl-insp-date"></span>
+      </div>
+      <div class="tl-insp-body">
+        <h2 class="serif tl-insp-name" id="tl-insp-name"></h2>
+        <p class="tl-insp-tagline" id="tl-insp-tagline"></p>
+      </div>
+      <div class="tl-insp-actions">
+        <a href="#" class="tl-insp-link" id="tl-insp-link">{copy.openArticle}</a>
+        <button type="button" class="tl-insp-close" id="tl-insp-close" aria-label="Close">✕</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Chronological directory underneath (filter-synced & SEO links) ── -->
+  <div class="shell tl-shell tl-directory-wrap">
+    <div class="tl-dir-head">
+      <h2 class="serif tl-dir-title">{copy.directoryTitle}</h2>
       <div class="tl-era-jumps" aria-label="Era bands">
         {grouped.map(({ band, items }) => (
           <a href={`#band-${band.id}`} class="tl-jump-pill" data-jump-band={band.id}>
@@ -228,16 +358,6 @@ const copy = isEs
       </div>
     </div>
 
-    <!-- Global axis scale legend -->
-    <div class="tl-axis" aria-hidden="true">
-      <span class="tl-axis-label">{copy.scaleMinLabel}</span>
-      <span class="tl-axis-line"></span>
-      <span class="tl-axis-label">{copy.scaleMidLabel}</span>
-      <span class="tl-axis-line"></span>
-      <span class="tl-axis-label tl-axis-now">{copy.scaleNowLabel}</span>
-    </div>
-
-    <!-- Chronological bands -->
     <div id="tl-bands">
       {grouped.map(({ band, items }) => (
         <section class="tl-band" id={`band-${band.id}`} data-band={band.id}>
@@ -246,7 +366,7 @@ const copy = isEs
               <span class="tl-band-range">{band.range[lang]}</span>
               <span class="tl-band-count" data-band-count={band.id}>{items.length}</span>
             </div>
-            <h2 class="serif tl-band-title">{band.title[lang]}</h2>
+            <h3 class="serif tl-band-title">{band.title[lang]}</h3>
             <p class="tl-band-anchor">{band.anchor[lang]}</p>
           </header>
 
@@ -269,18 +389,9 @@ const copy = isEs
                       </span>
                     )}
                   </div>
-
                   <div class="tl-card-main">
-                    <h3 class="serif tl-item-name">{item.name}</h3>
+                    <h4 class="serif tl-item-name">{item.name}</h4>
                     <p class="tl-item-tagline">{item.tagline}</p>
-                  </div>
-
-                  <div class="tl-track" aria-hidden="true">
-                    {item.preAnchor && <span class="tl-pre-arrow">← {item.start}</span>}
-                    <div
-                      class={`tl-bar${item.ongoing ? ' tl-bar--ongoing' : ''} tl-bar--${item.collection}`}
-                      style={`left: ${item.leftPct}%; width: ${item.widthPct}%;`}
-                    />
                   </div>
                 </a>
               </li>
@@ -294,26 +405,134 @@ const copy = isEs
   </div>
 </Base>
 
+<script id="tl-data" type="application/json" set:html={JSON.stringify(clientPayload)}></script>
+
 <script>
+  const payloadEl = document.getElementById('tl-data');
+  const payload = payloadEl ? JSON.parse(payloadEl.textContent || '{}') : { items: [], colLabels: {} };
+
   const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tl-tab'));
   const ongoingBtn = document.getElementById('tl-ongoing-btn') as HTMLButtonElement | null;
-  const rows = Array.from(document.querySelectorAll<HTMLLIElement>('.tl-row'));
+  const zoomBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('.tl-zoom-btn'));
+  const viewport = document.getElementById('tl-viewport');
+  const canvas = document.getElementById('tl-canvas');
+  const lanesEl = document.getElementById('tl-lanes');
   const bands = Array.from(document.querySelectorAll<HTMLElement>('.tl-band'));
   const visibleEl = document.getElementById('tl-visible-count');
   const emptyEl = document.getElementById('tl-empty');
 
+  const inspector = document.getElementById('tl-inspector');
+  const inspCol = document.getElementById('tl-insp-col');
+  const inspDate = document.getElementById('tl-insp-date');
+  const inspName = document.getElementById('tl-insp-name');
+  const inspTagline = document.getElementById('tl-insp-tagline');
+  const inspLink = document.getElementById('tl-insp-link') as HTMLAnchorElement | null;
+  const inspClose = document.getElementById('tl-insp-close');
+
   let activeTab = 'all';
   let onlyOngoing = false;
+  let zoomLevel = 2;
+  let selectedHref: string | null = null;
 
   const validTabs = new Set(['all', 'disciplines', 'places', 'people', 'dialogues']);
   const params = new URLSearchParams(window.location.search);
   const initialTab = params.get('tab');
-  if (initialTab && validTabs.has(initialTab)) {
-    activeTab = initialTab;
+  if (initialTab && validTabs.has(initialTab)) activeTab = initialTab;
+  if (params.get('ongoing') === '1') onlyOngoing = true;
+
+  function canvasWidthPx(): number {
+    const vpWidth = viewport?.clientWidth || 1000;
+    if (zoomLevel === 1) return Math.max(vpWidth, 820);
+    if (zoomLevel === 2) return Math.max(vpWidth * 2, 1850);
+    return Math.max(vpWidth * 4, 3800);
   }
-  if (params.get('ongoing') === '1') {
-    onlyOngoing = true;
+
+  function escHtml(s: string): string {
+    return s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
   }
+
+  function openInspector(item: any) {
+    if (!inspector || !inspCol || !inspDate || !inspName || !inspTagline || !inspLink) return;
+    selectedHref = item.href;
+    inspCol.textContent = payload.colLabels[item.col] || item.col;
+    inspCol.className = `tl-badge tl-badge--${item.col}`;
+    inspDate.textContent = item.date + (item.ongoing ? ` (→ ${payload.presentTag})` : '');
+    inspName.textContent = item.name;
+    inspTagline.textContent = item.tagline;
+    inspLink.href = item.href;
+    inspector.hidden = false;
+
+    document.querySelectorAll('.tl-pill.is-selected').forEach(el => el.classList.remove('is-selected'));
+    document.querySelector(`.tl-pill[href="${CSS.escape(item.href)}"]`)?.classList.add('is-selected');
+  }
+
+  inspClose?.addEventListener('click', () => {
+    if (inspector) inspector.hidden = true;
+    selectedHref = null;
+    document.querySelectorAll('.tl-pill.is-selected').forEach(el => el.classList.remove('is-selected'));
+  });
+
+  function renderHorizontalTimeline(filtered: any[]) {
+    if (!canvas || !lanesEl) return;
+    const widthPx = canvasWidthPx();
+    canvas.style.width = `${widthPx}px`;
+
+    // Greedy interval packing in percentages so neither bars nor text labels collide in a lane
+    const laneEnds: number[] = [];
+    const ROW_H = 34;
+    const placed: { item: any; lane: number }[] = [];
+
+    for (const item of filtered) {
+      const approxTextPx = Math.min(item.name.length, 24) * 6.5 + (item.ongoing ? 22 : 14);
+      const textWidthPct = (approxTextPx / widthPx) * 100;
+      const occupiedEnd = Math.min(101.5, Math.max(item.leftPct + item.widthPct, item.leftPct + textWidthPct) + 1.1);
+
+      let chosenLane = -1;
+      for (let l = 0; l < laneEnds.length; l++) {
+        if (laneEnds[l] <= item.leftPct - 0.35) {
+          chosenLane = l;
+          laneEnds[l] = occupiedEnd;
+          break;
+        }
+      }
+      if (chosenLane === -1) {
+        chosenLane = laneEnds.length;
+        laneEnds.push(occupiedEnd);
+      }
+      placed.push({ item, lane: chosenLane });
+    }
+
+    const totalHeight = Math.max(140, laneEnds.length * ROW_H + 22);
+    lanesEl.style.height = `${totalHeight}px`;
+
+    lanesEl.innerHTML = placed
+      .map(({ item, lane }) => {
+        const top = lane * ROW_H + 16;
+        const alignRight = item.leftPct > 84;
+        const sel = selectedHref === item.href ? ' is-selected' : '';
+        return `<a
+          href="${escHtml(item.href)}"
+          class="tl-pill tl-pill--${item.col}${item.ongoing ? ' is-ongoing' : ''}${alignRight ? ' is-edge-right' : ''}${sel}"
+          style="left:${item.leftPct}%;width:${item.widthPct}%;top:${top}px;"
+          data-href="${escHtml(item.href)}"
+          title="${escHtml(item.name)} — ${escHtml(item.date)}"
+        >${item.preAnchor ? '<span class="tl-pill-pre">←</span>' : ''}<span class="tl-pill-bar"></span><span class="tl-pill-text">${escHtml(item.name)}</span></a>`;
+      })
+      .join('');
+  }
+
+  lanesEl?.addEventListener('click', (e) => {
+    const anchor = (e.target as HTMLElement).closest<HTMLAnchorElement>('.tl-pill');
+    if (!anchor) return;
+    const href = anchor.getAttribute('href');
+    const item = payload.items.find((x: any) => x.href === href);
+    if (!item) return;
+    // First click inspects/highlights; clicking again or clicking "Open article" navigates directly
+    if (selectedHref !== href) {
+      e.preventDefault();
+      openInspector(item);
+    }
+  });
 
   function applyFilter(pushUrl = false) {
     tabs.forEach(btn => {
@@ -325,14 +544,23 @@ const copy = isEs
       ongoingBtn.classList.toggle('is-active', onlyOngoing);
       ongoingBtn.setAttribute('aria-pressed', onlyOngoing ? 'true' : 'false');
     }
+    zoomBtns.forEach(btn => {
+      btn.classList.toggle('is-active', Number(btn.dataset.zoom) === zoomLevel);
+    });
+
+    const filteredItems = payload.items.filter((item: any) => {
+      const colOk = activeTab === 'all' || item.col === activeTab;
+      const ongOk = !onlyOngoing || item.ongoing;
+      return colOk && ongOk;
+    });
+
+    renderHorizontalTimeline(filteredItems);
 
     let totalVisible = 0;
-
     bands.forEach(band => {
       const bandId = band.dataset.band!;
       let bandVisible = 0;
-      const bandRows = band.querySelectorAll<HTMLLIElement>('.tl-row');
-      bandRows.forEach(row => {
+      band.querySelectorAll<HTMLLIElement>('.tl-row').forEach(row => {
         const colOk = activeTab === 'all' || row.dataset.collection === activeTab;
         const ongOk = !onlyOngoing || row.dataset.ongoing === 'true';
         const show = colOk && ongOk;
@@ -377,21 +605,37 @@ const copy = isEs
     applyFilter(true);
   });
 
+  zoomBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      zoomLevel = Number(btn.dataset.zoom || '2');
+      applyFilter(false);
+    });
+  });
+
+  window.addEventListener('resize', () => {
+    const filteredItems = payload.items.filter((item: any) => {
+      const colOk = activeTab === 'all' || item.col === activeTab;
+      const ongOk = !onlyOngoing || item.ongoing;
+      return colOk && ongOk;
+    });
+    renderHorizontalTimeline(filteredItems);
+  });
+
   applyFilter(false);
 </script>
 
-<style>
+<style is:global>
 .tl-shell {
-  max-width: 920px;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 2rem 1.25rem 5rem;
+  padding: 2rem 1.25rem 1.25rem;
 }
 
 .breadcrumb {
   display: flex;
   align-items: center;
   gap: 0.35rem;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.4rem;
   font-size: 0.875rem;
   color: var(--muted);
 }
@@ -399,7 +643,7 @@ const copy = isEs
 .breadcrumb a:hover { opacity: 0.8; }
 .breadcrumb a + span::before { content: '/'; margin-right: 0.35rem; color: var(--muted); opacity: 0.5; }
 
-.tl-header { margin-bottom: 2rem; }
+.tl-header { margin-bottom: 1.5rem; }
 .tl-kicker {
   display: block;
   font-size: 0.72rem;
@@ -407,26 +651,25 @@ const copy = isEs
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--accent);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
 }
 .tl-title {
-  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  font-size: clamp(2rem, 4.5vw, 3.1rem);
   line-height: 1.1;
   color: var(--ink);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.6rem;
 }
 .tl-sub {
   color: var(--body);
-  font-size: 1rem;
-  line-height: 1.6;
-  max-width: 660px;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  max-width: 720px;
 }
 
 .tl-controls {
   display: flex;
   flex-direction: column;
-  gap: 0.9rem;
-  margin-bottom: 1.5rem;
+  gap: 0.8rem;
 }
 
 .tl-tabs {
@@ -455,10 +698,7 @@ const copy = isEs
   border-color: var(--accent);
   background: color-mix(in srgb, var(--accent) 14%, transparent);
 }
-.tl-count {
-  font-size: 0.72rem;
-  opacity: 0.75;
-}
+.tl-count { font-size: 0.72rem; opacity: 0.75; }
 
 .tl-meta-row {
   display: flex;
@@ -466,6 +706,12 @@ const copy = isEs
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 0.75rem;
+}
+.tl-meta-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.85rem;
 }
 
 .tl-toggle {
@@ -493,20 +739,244 @@ const copy = isEs
   height: 6px;
   border-radius: 50%;
   background: var(--accent);
-  opacity: 0.8;
+  opacity: 0.85;
 }
-
-.tl-status {
-  font-size: 0.8rem;
-  color: var(--muted);
-}
+.tl-status { font-size: 0.8rem; color: var(--muted); }
 .tl-status strong { color: var(--ink); font-weight: 600; }
 
-.tl-era-jumps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+.tl-zoom-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
 }
+.tl-zoom-label { font-size: 0.75rem; color: var(--muted); margin-right: 0.25rem; }
+.tl-zoom-btn {
+  padding: 0.24rem 0.55rem;
+  border-radius: 4px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-family: var(--font-sans);
+  cursor: pointer;
+}
+.tl-zoom-btn:hover { color: var(--ink); border-color: var(--line-strong); }
+.tl-zoom-btn.is-active {
+  color: var(--ink);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+/* ── Horizontal timeline canvas ────────────────────────────────────────── */
+.tl-stage-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.25rem 2rem;
+}
+
+.tl-scroll-hint {
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.02em;
+}
+
+.tl-viewport {
+  position: relative;
+  overflow-x: auto;
+  overflow-y: auto;
+  max-height: 70vh;
+  border: 1px solid var(--line-strong);
+  border-radius: 8px;
+  background: var(--canvas);
+  scrollbar-color: var(--line-strong) var(--surface);
+}
+
+.tl-canvas {
+  position: relative;
+  min-height: 180px;
+}
+
+.tl-zones {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tl-zone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-right: 1px dashed rgba(255,255,255,0.05);
+}
+.tl-zone--alt { background: rgba(255,255,255,0.015); }
+.tl-zone-name {
+  display: block;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(139,127,109,0.55);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tl-ruler {
+  position: sticky;
+  top: 0;
+  z-index: 4;
+  height: 28px;
+  background: color-mix(in srgb, var(--surface) 96%, transparent);
+  border-bottom: 1px solid var(--line-strong);
+}
+.tl-tick {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-left: 1px solid var(--line-strong);
+  padding-left: 4px;
+  display: flex;
+  align-items: center;
+}
+.tl-tick-label {
+  font-size: 0.68rem;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-lanes {
+  position: relative;
+  width: 100%;
+}
+
+.tl-pill {
+  position: absolute;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+.tl-pill-bar {
+  position: relative;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  opacity: 0.85;
+  transition: opacity 120ms, height 120ms;
+}
+.tl-pill:hover .tl-pill-bar,
+.tl-pill.is-selected .tl-pill-bar {
+  opacity: 1;
+  height: 9px;
+}
+
+.tl-pill--disciplines .tl-pill-bar { background: #c8923a; }
+.tl-pill--places .tl-pill-bar      { background: #5a95ba; }
+.tl-pill--people .tl-pill-bar      { background: #6ea877; }
+.tl-pill--dialogues .tl-pill-bar   { background: #9b7cb8; }
+
+.tl-pill.is-ongoing .tl-pill-bar::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: -1px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e9b45c;
+  box-shadow: 0 0 6px rgba(200,146,58,0.8);
+}
+
+.tl-pill-pre {
+  position: absolute;
+  left: 2px;
+  top: -1px;
+  font-size: 0.65rem;
+  color: var(--accent);
+  z-index: 2;
+}
+
+.tl-pill-text {
+  position: absolute;
+  left: 4px;
+  top: -12px;
+  font-size: 0.68rem;
+  line-height: 1;
+  color: var(--body);
+  white-space: nowrap;
+  pointer-events: none;
+  text-shadow: 0 1px 2px #0d0c0a;
+}
+.tl-pill.is-edge-right .tl-pill-text {
+  left: auto;
+  right: 2px;
+}
+.tl-pill:hover .tl-pill-text,
+.tl-pill.is-selected .tl-pill-text {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* Inspector bar */
+.tl-inspector {
+  margin-top: 0.85rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.tl-inspector[hidden] { display: none; }
+.tl-insp-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+}
+.tl-insp-date { font-size: 0.78rem; color: var(--body); }
+.tl-insp-body { flex: 1; min-width: 220px; }
+.tl-insp-name { font-size: 1.25rem; color: var(--ink); line-height: 1.2; }
+.tl-insp-tagline { font-size: 0.86rem; color: var(--muted); margin-top: 0.2rem; }
+.tl-insp-actions { display: flex; align-items: center; gap: 0.75rem; }
+.tl-insp-link {
+  padding: 0.45rem 0.9rem;
+  border-radius: 4px;
+  background: var(--accent);
+  color: #0d0c0a;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.tl-insp-link:hover { opacity: 0.88; }
+.tl-insp-close {
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--muted);
+  cursor: pointer;
+  padding: 0.35rem 0.55rem;
+}
+.tl-insp-close:hover { color: var(--ink); }
+
+/* ── Directory below ────────────────────────────────────────────────────── */
+.tl-directory-wrap { padding-top: 1.5rem; padding-bottom: 5rem; }
+.tl-dir-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.tl-dir-title { font-size: 1.5rem; color: var(--ink); }
+
+.tl-era-jumps { display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .tl-jump-pill {
   display: inline-flex;
   align-items: center;
@@ -522,43 +992,14 @@ const copy = isEs
 }
 .tl-jump-pill[hidden] { display: none; }
 .tl-jump-pill:hover { border-color: var(--accent); color: var(--ink); }
-.tl-jump-count {
-  color: var(--accent);
-  font-weight: 600;
-}
+.tl-jump-count { color: var(--accent); font-weight: 600; }
 
-.tl-axis {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 2rem;
-  padding: 0.5rem 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-.tl-axis-line {
-  flex: 1;
-  height: 1px;
-  background: var(--line);
-}
-.tl-axis-now { color: var(--accent); font-weight: 600; }
-
-.tl-band { margin-bottom: 3.5rem; }
+.tl-band { margin-bottom: 3rem; }
 .tl-band[hidden] { display: none; }
-
 .tl-band-header {
-  position: sticky;
-  top: var(--header-h);
-  z-index: 5;
-  background: color-mix(in srgb, var(--canvas) 94%, transparent);
-  backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--line-strong);
-  padding: 0.85rem 0 0.75rem;
-  margin-bottom: 1.15rem;
+  padding: 0.6rem 0;
+  margin-bottom: 1rem;
 }
 .tl-band-top {
   display: flex;
@@ -573,58 +1014,41 @@ const copy = isEs
   text-transform: uppercase;
   color: var(--accent);
 }
-.tl-band-count {
-  font-size: 0.75rem;
-  color: var(--muted);
-  font-variant-numeric: tabular-nums;
-}
-.tl-band-title {
-  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
-  color: var(--ink);
-  line-height: 1.2;
-}
-.tl-band-anchor {
-  font-size: 0.82rem;
-  color: var(--muted);
-  margin-top: 0.25rem;
-}
+.tl-band-count { font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.tl-band-title { font-size: clamp(1.3rem, 2.3vw, 1.7rem); color: var(--ink); line-height: 1.2; }
+.tl-band-anchor { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
 
 .tl-list {
   list-style: none;
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
   gap: 0.65rem;
 }
 .tl-row[hidden] { display: none; }
-
 .tl-card {
   display: block;
-  padding: 0.9rem 1rem 0.8rem;
+  height: 100%;
+  padding: 0.85rem 0.95rem;
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 6px;
   text-decoration: none;
   transition: border-color 150ms, background 150ms;
 }
-.tl-card:hover {
-  border-color: var(--accent);
-  background: var(--sunken);
-}
-
+.tl-card:hover { border-color: var(--accent); background: var(--sunken); }
 .tl-card-head {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 0.5rem;
+  gap: 0.45rem;
   margin-bottom: 0.35rem;
 }
-
 .tl-badge {
-  font-size: 0.66rem;
+  font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 0.12rem 0.45rem;
+  padding: 0.1rem 0.42rem;
   border-radius: 3px;
   border: 1px solid;
 }
@@ -633,79 +1057,16 @@ const copy = isEs
 .tl-badge--people      { color: #82bf8a; border-color: rgba(130,191,138,0.35); }
 .tl-badge--dialogues   { color: #b594d4; border-color: rgba(181,148,212,0.35); }
 
-.tl-date {
-  font-size: 0.78rem;
-  color: var(--body);
-  font-variant-numeric: tabular-nums;
-}
-
+.tl-date { font-size: 0.76rem; color: var(--body); }
 .tl-ongoing-pill {
   margin-left: auto;
-  font-size: 0.66rem;
+  font-size: 0.65rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--accent);
 }
-
-.tl-item-name {
-  font-size: 1.2rem;
-  font-weight: 500;
-  color: var(--ink);
-  line-height: 1.25;
-}
-.tl-item-tagline {
-  font-size: 0.85rem;
-  color: var(--muted);
-  margin-top: 0.2rem;
-  line-height: 1.45;
-}
-
-.tl-track {
-  position: relative;
-  height: 4px;
-  background: var(--line);
-  border-radius: 2px;
-  margin-top: 0.7rem;
-  overflow: visible;
-}
-.tl-pre-arrow {
-  position: absolute;
-  left: 0;
-  top: -13px;
-  font-size: 0.62rem;
-  color: var(--accent);
-}
-.tl-bar {
-  position: absolute;
-  top: 0;
-  height: 4px;
-  border-radius: 2px;
-  min-width: 6px;
-}
-.tl-bar--disciplines { background: #c8923a; }
-.tl-bar--places      { background: #5a95ba; }
-.tl-bar--people      { background: #6ea877; }
-.tl-bar--dialogues   { background: #9b7cb8; }
-
-.tl-bar--ongoing::after {
-  content: '';
-  position: absolute;
-  right: -2px;
-  top: -2px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-}
-
-.tl-empty {
-  text-align: center;
-  padding: 3rem 1rem;
-  color: var(--muted);
-}
-
-@media (max-width: 640px) {
-  .tl-ongoing-pill { margin-left: 0; }
-}
+.tl-item-name { font-size: 1.15rem; font-weight: 500; color: var(--ink); line-height: 1.25; }
+.tl-item-tagline { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; line-height: 1.4; }
+.tl-empty { text-align: center; padding: 3rem 1rem; color: var(--muted); }
 </style>

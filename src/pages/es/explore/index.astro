@@ -58,7 +58,7 @@ const total = allTopics.length;
       <button class="mode-btn" data-mode="journey" aria-pressed="false">
         <span class="mode-icon">→</span> Recorrido
       </button>
-      <a class="mode-btn" href="/es/timeline" style="text-decoration:none;">
+      <a class="mode-link" href="/es/timeline">
         <span class="mode-icon">—</span> Cronología
       </a>
     </div>
@@ -234,8 +234,8 @@ const total = allTopics.length;
 
 <style>
 .mode-bar { display: flex; gap: 0; margin-bottom: 2.5rem; border-bottom: 1px solid var(--line); }
-.mode-btn { display: flex; align-items: center; gap: 0.4rem; background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 0.65rem 1.4rem 0.65rem 0; margin-right: 0.25rem; color: var(--muted); font-size: 0.9rem; font-family: var(--font-sans); font-weight: 500; cursor: pointer; transition: color 140ms, border-color 140ms; }
-.mode-btn:hover { color: var(--ink); }
+.mode-btn, .mode-link { display: flex; align-items: center; gap: 0.4rem; background: none; border: none; border-bottom: 2px solid transparent; margin-bottom: -1px; padding: 0.65rem 1.4rem 0.65rem 0; margin-right: 0.25rem; color: var(--muted); font-size: 0.9rem; font-family: var(--font-sans); font-weight: 500; text-decoration: none; cursor: pointer; transition: color 140ms, border-color 140ms; }
+.mode-btn:hover, .mode-link:hover { color: var(--ink); }
 .mode-btn.active { color: var(--accent); border-bottom-color: var(--accent); font-weight: 600; }
 .mode-icon { font-size: 1rem; opacity: 0.7; }
 .explore-shell { padding-block: 2.5rem 5rem; }
@@ -323,9 +323,11 @@ function saveJourney(j) { try { localStorage.setItem(JOURNEY_KEY, JSON.stringify
 
 const modes = { browse: document.getElementById('mode-browse'), bubbles: document.getElementById('mode-bubbles'), journey: document.getElementById('mode-journey') };
 const modeBtns = document.querySelectorAll('.mode-btn');
-let currentMode = localStorage.getItem(MODE_KEY) || 'browse';
+const storedMode = localStorage.getItem(MODE_KEY);
+let currentMode = (storedMode && modes[storedMode]) ? storedMode : 'browse';
 
 function activateMode(mode) {
+  if (!modes[mode]) mode = 'browse';
   currentMode = mode;
   if (mode !== 'bubbles') localStorage.setItem(MODE_KEY, mode);
   Object.entries(modes).forEach(([k, el]) => { if (el) el.hidden = k !== mode; });
@@ -337,7 +339,9 @@ function activateMode(mode) {
   if (mode === 'journey') renderJourneyActive();
 }
 
-modeBtns.forEach(btn => btn.addEventListener('click', () => activateMode(btn.dataset.mode)));
+modeBtns.forEach(btn => btn.addEventListener('click', () => {
+  if (btn.dataset.mode) activateMode(btn.dataset.mode);
+}));
 
 const urlMode = new URLSearchParams(location.search).get('mode');
 if (urlMode && modes[urlMode]) currentMode = urlMode;
