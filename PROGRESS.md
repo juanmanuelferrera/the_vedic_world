@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: Bloque P-1 desplegado en vivo (`6d008b3` vía CI `49864955728`) y Bloque P-2 completado localmente (libros EN 362 pp. / ES 378 pp. con `0` caracteres perdidos y `0` overfulls >15 pt; `14/14` tests, `603` páginas, `854` archivos OK).
-Siguiente: Subir Bloque P-2 (`git push`), pasar Bloque P-3 (Lighthouse móvil/escritorio tras quitar Cloudflare Bot JS y añadir `/timeline`) y abordar Bloque P-4 (Prólogo del libro EN + ES y ampliación de las 8 fichas emblemáticas).
+Estado: Bloques P-1 (`49864955728`) y P-2 (`49867196931`) desplegados en vivo; Bloque P-3 completado localmente (favicon Koṇārk SVG+ICO, contraste `.tl-count`, altura estable `.tl-viewport` y cabecera responsive móvil `≤640px`; Lighthouse `100/100/100/100` en portada EN/ES móvil+escritorio y timeline escritorio, `98–99/100/100/100` en timeline móvil local; `14/14` tests, `603` páginas, `856` archivos OK).
+Siguiente: Subir Bloque P-3 (`git push`), verificar Lighthouse en vivo y abordar Bloque P-4 (Prólogo del libro EN + ES y ampliación de las 8 fichas emblemáticas).
 
 ---
 
@@ -369,14 +369,15 @@ Pendiente (no hecho):
    - Sustituidas en las `60` preguntas afectadas de `src/data/philosophy-questions.json` y `src/data/philosophy-questions-es.json` las referencias personales a Prabhupāda y fechas de conferencias 1967–1977 por atribución sobria a la tradición Gauḍīya Vaiṣṇava, preservando el 100 % de los `257` `<a href="...">` por idioma (`0` menciones visibles de Prabhupāda y `0` años 196x/197x en texto visible).
    - Emparejados los `2` IDs desconectados en `src/data/philosophy-perspectives.json` y `src/data/philosophy-perspectives-es.json` (`how-do-the-theistic-vedanta-schools-challenge-advaita` y `how-does-the-vedic-tradition-account-for-the-buddha`) — ahora `114/114` páginas EN y `114/114` ES renderizan los 3 paneles comparativos (`Advaita`, `Viśiṣṭādvaita`, `Dvaita`) — y corregido `>GB ` → `>BG ` (`9` en EN, `4` en ES; `0` restantes).
    - Verificación: `npm test` (`14/14`), `npm run build` (`603` páginas), `npm run check:site` (`854` archivos) + verificación en vivo con `Cache-Control: no-cache` en las rutas EN y ES.
-2. **Bloque P-2 — Pulido técnico de los libros PDF/ePub (EN + ES) ✅ (16-dic, verificado localmente):**
+2. **Bloque P-2 — Pulido técnico de los libros PDF/ePub (EN + ES) ✅ (16-dic, desplegado `32f3b7c` vía CI `49867196931`):**
    - Eliminado el nombre malayalam `വെള്ളെഴുത്ത്` (dejando `Vellezhuthu`) en `image_caption` de `src/content/disciplines/sulbasutras.md` y `src/content/es/disciplines/sulbasutras.md` → `0` `Missing character` en XeLaTeX (antes `12`).
    - Convertida la URL Devanāgarī de `svastika.md` (EN y ES) a enlace Markdown con URL percent-encoded → `0` `Overfull \hbox > 15pt` (antes `80.6 pt` EN / `83.3 pt` ES; máximo residual `10.3 pt` EN / `12.9 pt` ES).
    - Ajustado `add_lettrine()` en `scripts/build_book.py` para omitir la capitular en iniciales seguidas de punto (`J. Robert Oppenheimer`, `T. S. Eliot`) y palabras de ≤ 2 letras con diacrítico no-ASCII (`Oṁ`, pág. 104), conservando las capitulares normales (`El`, `La`, `In`, etc.), y unificado `siglo XIII e. c.` → `siglo XIII d. e. c.` en el colofón PDF y ePub en español.
-   - Verificación local: `/usr/bin/python3 scripts/build_book.py --lang all --install` (EN `362` págs. `18,84 MB` PDF / `17,25 MB` ePub; ES `378` págs. `18,92 MB` PDF / `17,33 MB` ePub; `0` missing chars, `0` overfull >15 pt, `0` undefined refs), revisión visual de pág. 4 (colofón) y pág. 104 (`Oṁ`) con `pdftoppm`, `npm test` (`14/14`), `npm run build` (`603` páginas) y `npm run check:site` (`854` archivos, `0` enlaces rotos).
-3. **Bloque P-3 — Auditoría final web (Lighthouse + móvil):**
-   - Pasar Lighthouse móvil y escritorio tras quitar Cloudflare Bot JS (`enable_js: false`) y añadir `/timeline` + `/es/timeline` sobre `/`, `/es/`, `/timeline/` y `/es/timeline/`.
-   - Revisar en móvil real el scroll horizontal del timeline y la cabecera.
+   - Verificación: compilación local y en CI (`49867196931`) + verificación en vivo con `Cache-Control: no-cache` (`/downloads/book.json` 362 pp., `/downloads/book-es.json` 378 pp., `sulbasutras`, `svastika`).
+3. **Bloque P-3 — Auditoría final web (Lighthouse + móvil) ✅ (16-dic, verificado localmente):**
+   - Auditoría inicial en producción (`/`, `/es/`, `/timeline/`, `/es/timeline/` móvil + escritorio): Best Practices recuperado de `77` → `96` tras desactivar Cloudflare Bot JS; detectados 3 avisos puntuales (`404 /favicon.ico`, contraste `3.27:1` en `.tl-count`, CLS `0.111–0.168` en `.tl-viewport` escritorio) más posible solape de cabecera en pantallas móviles estrechas (`≤640px`).
+   - Arreglos aplicados: creados `public/favicon.svg` + `public/favicon.ico` (rueda de Koṇārk) y enlazados en `src/layouts/Base.astro`; subido contraste de `.tl-count` a `var(--body)` y fijada altura estable `clamp(360px, 65vh, 580px)` en `.tl-viewport` (`src/components/TimelineView.astro`); cabecera adaptable con `flex-wrap` por debajo de `640px` en `public/styles/global.css`.
+   - Verificación post-arreglo sobre `dist/`: `npm test` (`14/14`), `npm run build` (`603` páginas), `npm run check:site` (`856` archivos, `0` enlaces rotos); Lighthouse `100/100/100/100` en `/` y `/es/` (móvil + escritorio) y en `/timeline/` y `/es/timeline/` escritorio (`CLS=0.008`, `BP=100`, `A=100`), `98–99/100/100/100` en timeline móvil local (`http.server` sin Brotli); capturas móviles reales verificadas sin desborde horizontal.
 4. **Bloque P-4 — Edición comercial del libro y nivelación editorial:**
    - Redactar Prólogo / Introducción EN + ES (2–3 páginas) antes de la Parte I en `scripts/build_book.py`, condensando la tesis de `/story` y `/words`.
    - Ampliar las `8` fichas emblemáticas más cortas (`sushruta`, `canakya`, `caraka`, `panini`, `yoga`, `chess`, `mathematics`, `mahabharata`) de ~245–400 palabras a ~800–1.000 palabras (EN + ES).
