@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: Bloque T-1 v2 completado en local: línea de tiempo horizontal interactiva (`/timeline` y `/es/timeline` con carriles empaquetados, zoom `1×`/`2×`/`4×` y pestañas) + fix de pestañas en `/explore` y `/es/explore` (`.mode-link` + autorecuperación de `vw_explore_mode`); `14/14` tests, `603` páginas, `854` archivos OK, pendiente `git push`.
-Siguiente: Hacer `git push` para publicar el fix de `/explore` y la línea de tiempo horizontal en producción y verificar en vivo.
+Estado: Todo desplegado en vivo (`97d3608` vía CI `49846859536` + simplificación de descargas `/thank-you` y `/es/thank-you` con 2 botones por idioma + enlace cruzado); `14/14` tests, `603` páginas, `854` archivos OK.
+Siguiente: Pasar Lighthouse tras retirar Cloudflare Bot JS y añadir la línea de tiempo, y emparejar los 2 IDs de `philosophy-perspectives.json` si se desea.
 
 ---
 
@@ -358,4 +358,5 @@ Pendiente (no hecho):
 ### Bloque T-1 v2 (16-dic) — Línea de tiempo horizontal interactiva y fix `/explore` ✅
 - **Lienzo horizontal (`src/components/TimelineView.astro`):** eje horizontal continuo (`3200 a. e. c. – hoy`, marca `← -7000` para `krsi-sastra`) con carriles dinámicos empaquetados sin solapamiento de barras ni títulos, zoom `1×` / `2×` / `4×`, franjas históricas de fondo, filtrado sincronizado con pestañas (*Todos*, *Disciplinas*, *Lugares*, *Personas*, *Diálogos*) y *Vigentes hasta hoy (59)*, más inspector al pulsar cualquier barra.
 - **Fix `/explore` y `/es/explore` (`src/pages/explore/index.astro`, `src/pages/es/explore/index.astro`):** separado el enlace a Timeline/Cronología de `.mode-btn` a `.mode-link` (evitando guardar `vw_explore_mode = 'undefined'` al pulsarlo) y añadida validación defensiva que restaura `browse` si había `'undefined'` guardado en `localStorage`.
-- **Verificación local:** `npm test` (`14/14` pass), `npm run build` (`603` páginas), `npm run check:site` (`854` archivos, `0` enlaces rotos) y comprobación DOM en `dist/{explore,es/explore,timeline,es/timeline}/index.html`.
+- **Verificación (`97d3608` + CI `49846859536`):** `npm test` (`14/14` pass), `npm run build` (`603` páginas), `npm run check:site` (`854` archivos, `0` enlaces rotos) y comprobación en vivo en `/explore/`, `/es/explore/`, `/timeline/` y `/es/timeline/`.
+- **Descargas limpias por idioma (`src/pages/thank-you.astro`, `src/pages/es/thank-you.astro`):** cada página muestra únicamente sus 2 botones (PDF + ePub del idioma correspondiente) y un único enlace discreto al otro idioma (`/es/thank-you` / `/thank-you?lang=en`), conservando la redirección automática de `vw_lang` desde Stripe y actualizando `vw_lang = 'en'` con `?lang=en`. Comprobado en `dist/{thank-you,es/thank-you}/index.html`.

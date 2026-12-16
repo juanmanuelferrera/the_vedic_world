@@ -4,9 +4,7 @@ import { readFileSync, existsSync } from 'node:fs';
 
 // Written by scripts/build_book.py --lang all --install, which runs before the site build in CI.
 const enMetaPath = 'public/downloads/book.json';
-const esMetaPath = 'public/downloads/book-es.json';
 const bookEn = existsSync(enMetaPath) ? JSON.parse(readFileSync(enMetaPath, 'utf8')) : null;
-const bookEs = existsSync(esMetaPath) ? JSON.parse(readFileSync(esMetaPath, 'utf8')) : null;
 const hasEsBook = existsSync('public/downloads/vedic-world-es.pdf') && existsSync('public/downloads/vedic-world-es.epub');
 const mb = (bytes?: number) => (bytes ? `${Math.round(bytes / 1e6)} MB · ` : '');
 ---
@@ -14,7 +12,9 @@ const mb = (bytes?: number) => (bytes ? `${Math.round(bytes / 1e6)} MB · ` : ''
   <script is:inline>
     try {
       const params = new URLSearchParams(window.location.search);
-      if (params.get('lang') !== 'en' && localStorage.getItem('vw_lang') === 'es') {
+      if (params.get('lang') === 'en') {
+        localStorage.setItem('vw_lang', 'en');
+      } else if (localStorage.getItem('vw_lang') === 'es') {
         window.location.replace('/es/thank-you' + window.location.search);
       }
       localStorage.setItem('vw_supporter', '1');
@@ -23,48 +23,29 @@ const mb = (bytes?: number) => (bytes ? `${Math.round(bytes / 1e6)} MB · ` : ''
 
   <div class="ty-wrap shell">
     <h1 class="serif ty-title">Thank you.</h1>
-    <p class="ty-text">Your support keeps this archive independent and ad-free. Choose your edition below.</p>
+    <p class="ty-text">Your support keeps this archive independent and ad-free. Your download is ready below.</p>
 
-    <section class="ty-edition" aria-labelledby="ed-en">
-      <h2 id="ed-en" class="ty-ed-label">English Edition</h2>
-      <div class="ty-downloads">
-        <a href="/downloads/vedic-world.pdf" class="ty-dl-btn" download>
-          <span class="ty-dl-icon">↓</span>
-          <span>
-            <strong>PDF</strong>
-            <small>{mb(bookEn?.pdf_bytes)}{bookEn ? `${bookEn.pages} illustrated pages` : 'illustrated edition'}</small>
-          </span>
-        </a>
-        <a href="/downloads/vedic-world.epub" class="ty-dl-btn" download>
-          <span class="ty-dl-icon">↓</span>
-          <span>
-            <strong>ePub</strong>
-            <small>{mb(bookEn?.epub_bytes)}e-readers</small>
-          </span>
-        </a>
-      </div>
-    </section>
+    <div class="ty-downloads">
+      <a href="/downloads/vedic-world.pdf" class="ty-dl-btn" download>
+        <span class="ty-dl-icon">↓</span>
+        <span>
+          <strong>PDF</strong>
+          <small>{mb(bookEn?.pdf_bytes)}{bookEn ? `${bookEn.pages} illustrated pages` : 'illustrated edition'}</small>
+        </span>
+      </a>
+      <a href="/downloads/vedic-world.epub" class="ty-dl-btn" download>
+        <span class="ty-dl-icon">↓</span>
+        <span>
+          <strong>ePub</strong>
+          <small>{mb(bookEn?.epub_bytes)}e-readers</small>
+        </span>
+      </a>
+    </div>
 
     {hasEsBook && (
-      <section class="ty-edition ty-edition--alt" aria-labelledby="ed-es">
-        <h2 id="ed-es" class="ty-ed-label">Spanish Edition · Edición en español</h2>
-        <div class="ty-downloads">
-          <a href="/downloads/vedic-world-es.pdf" class="ty-dl-btn" download>
-            <span class="ty-dl-icon">↓</span>
-            <span>
-              <strong>PDF (ES)</strong>
-              <small>{mb(bookEs?.pdf_bytes)}{bookEs ? `${bookEs.pages} páginas ilustradas` : 'edición ilustrada'}</small>
-            </span>
-          </a>
-          <a href="/downloads/vedic-world-es.epub" class="ty-dl-btn" download>
-            <span class="ty-dl-icon">↓</span>
-            <span>
-              <strong>ePub (ES)</strong>
-              <small>{mb(bookEs?.epub_bytes)}lectores electrónicos</small>
-            </span>
-          </a>
-        </div>
-      </section>
+      <p class="ty-alt-lang">
+        <a href="/es/thank-you">¿Buscas la edición en español? →</a>
+      </p>
     )}
 
     <a href="/explore" class="ty-btn">Continue exploring →</a>
@@ -89,38 +70,12 @@ const mb = (bytes?: number) => (bytes ? `${Math.round(bytes / 1e6)} MB · ` : ''
   line-height: 1.65;
   margin-bottom: 2.25rem;
 }
-.ty-edition {
-  margin-bottom: 2rem;
-}
-.ty-edition--alt {
-  padding-top: 1.75rem;
-  border-top: 1px solid var(--line);
-}
-.ty-ed-label {
-  font-family: var(--font-sans);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.9rem;
-}
-.ty-btn {
-  display: inline-block;
-  margin-top: 0.5rem;
-  background: var(--accent);
-  color: #0d0c0a;
-  font-weight: 600;
-  padding: 0.65rem 1.5rem;
-  border-radius: 3px;
-  text-decoration: none;
-}
-.ty-btn:hover { opacity: 0.88; }
 .ty-downloads {
   display: flex;
   gap: 1rem;
   justify-content: center;
   flex-wrap: wrap;
+  margin-bottom: 1.5rem;
 }
 .ty-dl-btn {
   display: flex;
@@ -143,4 +98,30 @@ const mb = (bytes?: number) => (bytes ? `${Math.round(bytes / 1e6)} MB · ` : ''
 }
 .ty-dl-btn strong { display: block; font-size: 1rem; }
 .ty-dl-btn small { display: block; font-size: 0.75rem; color: var(--muted); margin-top: 0.1rem; }
+.ty-alt-lang {
+  margin-bottom: 1.75rem;
+  font-size: 0.85rem;
+}
+.ty-alt-lang a {
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 2px;
+  transition: color 120ms, border-color 120ms;
+}
+.ty-alt-lang a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.ty-btn {
+  display: inline-block;
+  margin-top: 0.25rem;
+  background: var(--accent);
+  color: #0d0c0a;
+  font-weight: 600;
+  padding: 0.65rem 1.5rem;
+  border-radius: 3px;
+  text-decoration: none;
+}
+.ty-btn:hover { opacity: 0.88; }
 </style>
