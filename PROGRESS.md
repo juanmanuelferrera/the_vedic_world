@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: Bloque ES-1 completado (16-dic); infraestructura `/es/` íntegra (`/es/`, `search-index.json`, `explore`, `map`, `words`, `story`, `etymology`, `dialogue`, `philosophy`, `{discipline,place,person}` con colecciones espejo `*_es`), flujo donativo ES (`?locale=es` + `vw_lang`), libro EN+ES (`build_book.py --lang all`: `362 pp.`) y `/thank-you` con descargas EN+ES; `npm test` 12/12, `npm run build` 601 pp., `check:site` 850 archivos OK; Cloudflare Bot Fight Mode pendiente en Dashboard.
-Siguiente: Bloque ES-2 (traducir las 70 disciplinas a `src/content/es/disciplines/`), seguido de ES-3 (40 lugares + 30 personas), ES-4 (36 diálogos) y ES-5 (`philosophy-questions.json` + `philosophy-perspectives.json`); desactivar Bot Fight Mode / JS Detections en Cloudflare para `vedicworld.vedabase.cc`.
+Estado: Bloque ES-1 completado y desplegado (`49795119816`); Cloudflare `enable_js` desactivado con `cf` (`challenge-platform`: `NONE` en vivo); infraestructura `/es/`, flujo donativo ES (`?locale=es` + `vw_lang`), libro EN+ES (`362 pp.`) y `/thank-you` EN+ES en producción.
+Siguiente: Bloque ES-2 (traducir las 70 disciplinas a `src/content/es/disciplines/`), seguido de ES-3 (40 lugares + 30 personas), ES-4 (36 diálogos) y ES-5 (`philosophy-questions.json` + `philosophy-perspectives.json`).
 
 ---
 
@@ -312,7 +312,7 @@ Pendiente (no hecho):
 - **Verificación tras últimos cambios:** `check_quotes.py` (`missing_captions_total: 0`, `existing_captions_total: 176`), `npm test` (`12/12`), `build_book.py --install` (`176` entradas, `362 pp.`, `18,8 MB` PDF / `17,2 MB` EPUB), `npm run build` (`442` páginas) y `npm run check:site` (`672` archivos, OK).
 
 ### Bloque ES-1 (16-dic) — Arquitectura `/es/`, páginas núcleo, flujo de donativo y libro bilingüe ✅
-- **Cloudflare Bot (investigación):** `https://vedicworld.vedabase.cc/` inyecta `/cdn-cgi/challenge-platform/scripts/jsd/main.js` (Lighthouse Best Practices `77`), ausente en `vedabase.cc`. El token OAuth de `.wrangler` devuelve `403` en la API de zonas; queda pendiente desactivar Bot Fight Mode / JS Detections (o crear regla Skip) en Cloudflare Dashboard para `vedicworld.vedabase.cc`.
+- **Cloudflare Bot (resuelto con `cf` CLI):** aunque *Bot fight mode* figuraba apagado en Dashboard, `cf bot-management get -z vedabase.cc` mostraba `"enable_js": true` activo en segundo plano. Desactivado con `cf bot-management update -z vedabase.cc --body '{"fight_mode":false,"enable_js":false}'`; verificado en vivo con `curl -sL -H 'Cache-Control: no-cache'` en `vedicworld.vedabase.cc` y `vedabase.cc` (`NONE` / sin `challenge-platform/scripts/jsd/main.js`).
 - **Arquitectura de contenidos e i18n:**
   - `src/content.config.ts`, `src/content/es/{places,disciplines,people,dialogues}/`: colecciones espejo `*_es`.
   - `src/lib/es-content.ts` y `src/lib/i18n.ts`: `getEsMap()`, `mergeEsData()`, `ES_LABELS` y claves completas de interfaz.
