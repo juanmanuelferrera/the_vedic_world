@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: Traducción completa al español (ES-1..ES-5) terminada en local (`176/176` artículos, `114/114` preguntas/perspectivas de filosofía, libro ES completo `378 pp.`, `601` páginas compiladas, `check:site` OK); pendiente `git push` final y decidir nueva funcionalidad (línea de tiempo `/timeline` + `/es/timeline`).
-Siguiente: Esperar confirmación para `git push` de ES-4 + ES-5 y arrancar Bloque T-1 (línea de tiempo cronológica unificada con pestañas en `/timeline` y `/es/timeline`).
+Estado: Traducción completa al español (ES-1..ES-5) ya desplegada en vivo (`4983260...`, `176/176` artículos, `114/114` preguntas/perspectivas, libro ES `378 pp.`); Bloque T-1 (Línea de tiempo `/timeline` + `/es/timeline`, enlaces en cabecera/portada/Explorar y fix de `philosophy-questions-es.json` en `/es/explore/`) completado en local (`14/14` tests, `603` páginas, `854` archivos OK), pendiente de `git push`.
+Siguiente: Hacer `git push` para publicar la línea de tiempo `/timeline` y `/es/timeline` y verificar en vivo.
 
 ---
 
@@ -347,3 +347,10 @@ Pendiente (no hecho):
 - **Datos en español:** generados [src/data/philosophy-questions-es.json](src/data/philosophy-questions-es.json) (`114/114` preguntas y respuestas con `plain` regenerado y citas integradas) y [src/data/philosophy-perspectives-es.json](src/data/philosophy-perspectives-es.json) (`114/114` entradas de contraste *Advaita* / *Viśiṣṭādvaita* / *Dvaita*), verificando paridad 100 % de `id`, `section`, claves y multiconjunto exacto de `<a href="...">`.
 - **Plantillas:** actualizadas [src/pages/es/philosophy/index.astro](src/pages/es/philosophy/index.astro) y [src/pages/es/philosophy/[id].astro](src/pages/es/philosophy/[id].astro) para importar los JSON en español y retirada la nota provisional de textos en inglés.
 - **Verificación local:** `npm test` (`12/12`), `npm run build` (`601` páginas, `0` warnings), `npm run check:site` (`850` archivos, `0` enlaces rotos) y comprobación directa sobre `dist/es/philosophy/index.html` y `dist/es/philosophy/what-exists/index.html`.
+- **Despliegue en vivo (`4983260...`, `4m30s`, `success`):** comprobada `https://vedicworld.vedabase.cc/es/philosophy/what-is-the-nature-of-possibility-and-necessity/` con `Cache-Control: no-cache` ya servida en español.
+
+### Bloque T-1 (16-dic) — Línea de tiempo unificada (`/timeline` y `/es/timeline`) ✅
+- **Datos cronológicos (`src/data/timeline-dates.ts`):** mapeo tipado `[start, end, ongoing]` de los `176/176` artículos no-borrador (`70` disciplinas, `40` lugares, `30` personas, `36` diálogos; `59` tradiciones/lugares vigentes hasta hoy), agrupados en 5 franjas históricas con referencias paralelas de historia universal.
+- **Componente y rutas:** `src/components/TimelineView.astro`, `src/pages/timeline.astro` y `src/pages/es/timeline.astro` con pestañas (`Todos`, `Disciplinas`, `Lugares`, `Personas`, `Diálogos`), filtro `Vigentes hasta hoy (59)`, saltos por franja, barras de duración y persistencia `?tab=`/`?ongoing=1`.
+- **Navegación y ajustes:** añadida a la cabecera global en `src/layouts/Base.astro` + `src/lib/i18n.ts` (incluyendo `HAS_ES` para `hreflang`), enlaces en portada (`/`, `/es/`) y en `Explorar` (`/explore`, `/es/explore`), ajuste responsive de cabecera en `public/styles/global.css`, y corregido `src/pages/es/explore/index.astro` para importar `philosophy-questions-es.json`.
+- **Verificación local:** añadido `tests/timeline.test.js`; `npm test` (`14/14` pass), `npm run build` (`603` páginas), `npm run check:site` (`854` archivos, `0` enlaces rotos) y comprobadas `176/176` filas en `dist/timeline/index.html` y `dist/es/timeline/index.html`.

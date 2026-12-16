@@ -31,6 +31,7 @@ const stripeUrl = lang === 'es' ? `${STRIPE_PAYMENT_URL}?locale=es` : STRIPE_PAY
 
 const nav = [
   { href: lang === 'es' ? '/es/explore' : '/explore', label: t(lang, 'nav.explore') },
+  { href: lang === 'es' ? '/es/timeline' : '/timeline', label: t(lang, 'nav.timeline') },
   { href: lang === 'es' ? '/es/map' : '/map', label: t(lang, 'nav.map') },
 ];
 
@@ -38,7 +39,7 @@ const path = Astro.url.pathname;
 const isCurrent = (href: string) => path === href || (href !== '/' && href !== '/es' && href !== '/es/' && path.startsWith(href));
 
 // Routes that have both EN and ES versions.
-const HAS_ES = /^\/(explore|discipline|person|place|dialogue|map|words|etymology|story|about|philosophy|thank-you)(\/|$)|^\/$/;
+const HAS_ES = /^\/(explore|timeline|discipline|person|place|dialogue|map|words|etymology|story|about|philosophy|thank-you)(\/|$)|^\/$/;
 const enPath = lang === 'es' ? (path.replace(/^\/es(?=\/|$)/, '') || '/') : path;
 const switchUrl = lang === 'en'
   ? (HAS_ES.test(enPath) ? (enPath === '/' ? '/es/' : `/es${enPath}`) : null)

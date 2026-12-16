@@ -1,0 +1,711 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { getEsMap, mergeEsData } from '../lib/es-content';
+import type { Lang } from '../lib/i18n';
+import {
+  TIMELINE_BANDS,
+  TIMELINE_SPANS,
+  bandForYear,
+  type EraBandId,
+  type TimelineCollection,
+} from '../data/timeline-dates';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isEs = lang === 'es';
+const prefix = isEs ? '/es' : '';
+
+const [discEn, placesEn, peopleEn, dialoguesEn] = await Promise.all([
+  getCollection('disciplines'),
+  getCollection('places'),
+  getCollection('people'),
+  getCollection('dialogues'),
+]);
+
+const [discEsMap, placesEsMap, peopleEsMap, dialoguesEsMap] = isEs
+  ? await Promise.all([
+      getEsMap('disciplines_es'),
+      getEsMap('places_es'),
+      getEsMap('people_es'),
+      getEsMap('dialogues_es'),
+    ])
+  : [new Map(), new Map(), new Map(), new Map()];
+
+interface TimelineEntry {
+  id: string;
+  key: string;
+  collection: TimelineCollection;
+  routePrefix: string;
+  name: string;
+  tagline: string;
+  dateLabel: string;
+  start: number;
+  end: number;
+  ongoing: boolean;
+  band: EraBandId;
+  leftPct: number;
+  widthPct: number;
+  preAnchor: boolean;
+}
+
+const SCALE_MIN = -3200;
+const SCALE_MAX = 2026;
+const SCALE_SPAN = SCALE_MAX - SCALE_MIN;
+
+function buildItems(
+  entries: any[],
+  esMap: Map<string, any>,
+  collection: TimelineCollection,
+  routePrefix: string,
+  dateField: 'era' | 'dates',
+): TimelineEntry[] {
+  return entries
+    .filter(e => !e.data.draft)
+    .map(e => {
+      const merged = isEs ? mergeEsData(e.data, esMap.get(e.data.id)?.data) : e.data;
+      const key = `${collection}/${e.data.id}`;
+      const span = TIMELINE_SPANS[key];
+      if (!span) {
+        throw new Error(`Missing TIMELINE_SPANS entry for ${key}`);
+      }
+      const clampedStart = Math.max(SCALE_MIN, Math.min(SCALE_MAX, span.start));
+      const clampedEnd = Math.max(clampedStart, Math.min(SCALE_MAX, span.end));
+      const leftPct = ((clampedStart - SCALE_MIN) / SCALE_SPAN) * 100;
+      const rawWidth = ((clampedEnd - clampedStart) / SCALE_SPAN) * 100;
+      const widthPct = Math.max(1.4, Math.min(100 - leftPct, rawWidth));
+
+      return {
+        id: e.data.id,
+        key,
+        collection,
+        routePrefix,
+        name: merged.name,
+        tagline: merged.tagline,
+        dateLabel: String(merged[dateField] ?? ''),
+        start: span.start,
+        end: span.end,
+        ongoing: span.ongoing,
+        band: bandForYear(span.start),
+        leftPct: Number(leftPct.toFixed(2)),
+        widthPct: Number(widthPct.toFixed(2)),
+        preAnchor: span.start < SCALE_MIN,
+      };
+    });
+}
+
+const allItems: TimelineEntry[] = [
+  ...buildItems(discEn, discEsMap, 'disciplines', `${prefix}/discipline`, 'era'),
+  ...buildItems(placesEn, placesEsMap, 'places', `${prefix}/place`, 'era'),
+  ...buildItems(peopleEn, peopleEsMap, 'people', `${prefix}/person`, 'dates'),
+  ...buildItems(dialoguesEn, dialoguesEsMap, 'dialogues', `${prefix}/dialogue`, 'dates'),
+].sort((a, b) => a.start - b.start || a.end - b.end || a.name.localeCompare(b.name));
+
+const counts = {
+  all: allItems.length,
+  disciplines: allItems.filter(x => x.collection === 'disciplines').length,
+  places: allItems.filter(x => x.collection === 'places').length,
+  people: allItems.filter(x => x.collection === 'people').length,
+  dialogues: allItems.filter(x => x.collection === 'dialogues').length,
+  ongoing: allItems.filter(x => x.ongoing).length,
+};
+
+const grouped = TIMELINE_BANDS.map(band => ({
+  band,
+  items: allItems.filter(i => i.band === band.id),
+}));
+
+const copy = isEs
+  ? {
+      pageTitle: 'Línea de tiempo',
+      description: 'Cronología completa de The Vedic World: 70 disciplinas, 40 lugares, 30 personas y 36 diálogos desde el 7000 a. e. c. hasta hoy.',
+      backExplore: '← Explorar',
+      kicker: 'CRONOLOGÍA · 7000 A. E. C. – PRESENTE',
+      h1: '5.000 años hasta hoy',
+      sub: 'Un mismo eje cronológico para disciplinas, lugares, figuras históricas y diálogos con Occidente. Cada barra muestra el arco temporal desde el primer testimonio hasta hoy.',
+      tabs: [
+        { id: 'all', label: 'Todos', count: counts.all },
+        { id: 'disciplines', label: 'Disciplinas', count: counts.disciplines },
+        { id: 'places', label: 'Lugares', count: counts.places },
+        { id: 'people', label: 'Personas', count: counts.people },
+        { id: 'dialogues', label: 'Diálogos', count: counts.dialogues },
+      ],
+      ongoingLabel: `Vigentes hasta hoy (${counts.ongoing})`,
+      itemsShown: 'entradas visibles',
+      colLabels: {
+        disciplines: 'Disciplina',
+        places: 'Lugar',
+        people: 'Persona',
+        dialogues: 'Diálogo',
+      } as Record<TimelineCollection, string>,
+      presentTag: 'hoy',
+      scaleMinLabel: '3200 a. e. c.',
+      scaleMidLabel: 'Año 1',
+      scaleNowLabel: 'Hoy',
+      emptyMsg: 'No hay entradas en esta combinación de filtros.',
+    }
+  : {
+      pageTitle: 'Timeline',
+      description: 'Unified chronology of The Vedic World: 70 disciplines, 40 places, 30 people, and 36 Western dialogues from 7000 BCE to present.',
+      backExplore: '← Explore',
+      kicker: 'CHRONOLOGY · 7000 BCE TO PRESENT',
+      h1: '5,000 Years to Now',
+      sub: 'A single timeline across disciplines, places, historical figures and dialogues with the West. Each bar traces duration from earliest attestation to cessation — or to today.',
+      tabs: [
+        { id: 'all', label: 'All', count: counts.all },
+        { id: 'disciplines', label: 'Disciplines', count: counts.disciplines },
+        { id: 'places', label: 'Places', count: counts.places },
+        { id: 'people', label: 'People', count: counts.people },
+        { id: 'dialogues', label: 'Dialogues', count: counts.dialogues },
+      ],
+      ongoingLabel: `Unbroken to present (${counts.ongoing})`,
+      itemsShown: 'entries shown',
+      colLabels: {
+        disciplines: 'Discipline',
+        places: 'Place',
+        people: 'Person',
+        dialogues: 'Dialogue',
+      } as Record<TimelineCollection, string>,
+      presentTag: 'present',
+      scaleMinLabel: '3200 BCE',
+      scaleMidLabel: '1 CE',
+      scaleNowLabel: 'Now',
+      emptyMsg: 'No entries match the current filter.',
+    };
+---
+
+<Base lang={lang} title={copy.pageTitle} description={copy.description}>
+  <div class="shell tl-shell">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href={`${prefix}/explore`}>{copy.backExplore}</a>
+      <span>{copy.pageTitle}</span>
+    </nav>
+
+    <header class="tl-header">
+      <span class="tl-kicker">{copy.kicker}</span>
+      <h1 class="serif tl-title">{copy.h1}</h1>
+      <p class="tl-sub">{copy.sub}</p>
+    </header>
+
+    <!-- Filter bar + ongoing toggle -->
+    <div class="tl-controls">
+      <div class="tl-tabs" role="tablist" aria-label={copy.pageTitle}>
+        {copy.tabs.map((tab, idx) => (
+          <button
+            type="button"
+            role="tab"
+            class={`tl-tab${idx === 0 ? ' is-active' : ''}`}
+            data-tab={tab.id}
+            aria-selected={idx === 0 ? 'true' : 'false'}
+          >
+            <span>{tab.label}</span>
+            <span class="tl-count">{tab.count}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="tl-meta-row">
+        <button type="button" id="tl-ongoing-btn" class="tl-toggle" aria-pressed="false">
+          <span class="tl-live-dot" aria-hidden="true"></span>
+          <span>{copy.ongoingLabel}</span>
+        </button>
+        <span class="tl-status">
+          <strong id="tl-visible-count">{allItems.length}</strong> {copy.itemsShown}
+        </span>
+      </div>
+
+      <!-- Quick era jump pills -->
+      <div class="tl-era-jumps" aria-label="Era bands">
+        {grouped.map(({ band, items }) => (
+          <a href={`#band-${band.id}`} class="tl-jump-pill" data-jump-band={band.id}>
+            <span class="tl-jump-range">{band.range[lang]}</span>
+            <span class="tl-jump-count" data-band-pill-count={band.id}>{items.length}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <!-- Global axis scale legend -->
+    <div class="tl-axis" aria-hidden="true">
+      <span class="tl-axis-label">{copy.scaleMinLabel}</span>
+      <span class="tl-axis-line"></span>
+      <span class="tl-axis-label">{copy.scaleMidLabel}</span>
+      <span class="tl-axis-line"></span>
+      <span class="tl-axis-label tl-axis-now">{copy.scaleNowLabel}</span>
+    </div>
+
+    <!-- Chronological bands -->
+    <div id="tl-bands">
+      {grouped.map(({ band, items }) => (
+        <section class="tl-band" id={`band-${band.id}`} data-band={band.id}>
+          <header class="tl-band-header">
+            <div class="tl-band-top">
+              <span class="tl-band-range">{band.range[lang]}</span>
+              <span class="tl-band-count" data-band-count={band.id}>{items.length}</span>
+            </div>
+            <h2 class="serif tl-band-title">{band.title[lang]}</h2>
+            <p class="tl-band-anchor">{band.anchor[lang]}</p>
+          </header>
+
+          <ol class="tl-list">
+            {items.map(item => (
+              <li
+                class="tl-row"
+                data-collection={item.collection}
+                data-ongoing={item.ongoing ? 'true' : 'false'}
+              >
+                <a class="tl-card" href={`${item.routePrefix}/${item.id}`}>
+                  <div class="tl-card-head">
+                    <span class={`tl-badge tl-badge--${item.collection}`}>
+                      {copy.colLabels[item.collection]}
+                    </span>
+                    <span class="tl-date">{item.dateLabel}</span>
+                    {item.ongoing && (
+                      <span class="tl-ongoing-pill" title={copy.ongoingLabel}>
+                        → {copy.presentTag}
+                      </span>
+                    )}
+                  </div>
+
+                  <div class="tl-card-main">
+                    <h3 class="serif tl-item-name">{item.name}</h3>
+                    <p class="tl-item-tagline">{item.tagline}</p>
+                  </div>
+
+                  <div class="tl-track" aria-hidden="true">
+                    {item.preAnchor && <span class="tl-pre-arrow">← {item.start}</span>}
+                    <div
+                      class={`tl-bar${item.ongoing ? ' tl-bar--ongoing' : ''} tl-bar--${item.collection}`}
+                      style={`left: ${item.leftPct}%; width: ${item.widthPct}%;`}
+                    />
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </section>
+      ))}
+    </div>
+
+    <p id="tl-empty" class="tl-empty" hidden>{copy.emptyMsg}</p>
+  </div>
+</Base>
+
+<script>
+  const tabs = Array.from(document.querySelectorAll<HTMLButtonElement>('.tl-tab'));
+  const ongoingBtn = document.getElementById('tl-ongoing-btn') as HTMLButtonElement | null;
+  const rows = Array.from(document.querySelectorAll<HTMLLIElement>('.tl-row'));
+  const bands = Array.from(document.querySelectorAll<HTMLElement>('.tl-band'));
+  const visibleEl = document.getElementById('tl-visible-count');
+  const emptyEl = document.getElementById('tl-empty');
+
+  let activeTab = 'all';
+  let onlyOngoing = false;
+
+  const validTabs = new Set(['all', 'disciplines', 'places', 'people', 'dialogues']);
+  const params = new URLSearchParams(window.location.search);
+  const initialTab = params.get('tab');
+  if (initialTab && validTabs.has(initialTab)) {
+    activeTab = initialTab;
+  }
+  if (params.get('ongoing') === '1') {
+    onlyOngoing = true;
+  }
+
+  function applyFilter(pushUrl = false) {
+    tabs.forEach(btn => {
+      const on = btn.dataset.tab === activeTab;
+      btn.classList.toggle('is-active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    if (ongoingBtn) {
+      ongoingBtn.classList.toggle('is-active', onlyOngoing);
+      ongoingBtn.setAttribute('aria-pressed', onlyOngoing ? 'true' : 'false');
+    }
+
+    let totalVisible = 0;
+
+    bands.forEach(band => {
+      const bandId = band.dataset.band!;
+      let bandVisible = 0;
+      const bandRows = band.querySelectorAll<HTMLLIElement>('.tl-row');
+      bandRows.forEach(row => {
+        const colOk = activeTab === 'all' || row.dataset.collection === activeTab;
+        const ongOk = !onlyOngoing || row.dataset.ongoing === 'true';
+        const show = colOk && ongOk;
+        row.hidden = !show;
+        if (show) {
+          bandVisible += 1;
+          totalVisible += 1;
+        }
+      });
+
+      band.hidden = bandVisible === 0;
+      const bandCountEl = document.querySelector(`[data-band-count="${bandId}"]`);
+      if (bandCountEl) bandCountEl.textContent = String(bandVisible);
+      const pillCountEl = document.querySelector(`[data-band-pill-count="${bandId}"]`);
+      if (pillCountEl) pillCountEl.textContent = String(bandVisible);
+      const jumpEl = document.querySelector<HTMLAnchorElement>(`[data-jump-band="${bandId}"]`);
+      if (jumpEl) jumpEl.hidden = bandVisible === 0;
+    });
+
+    if (visibleEl) visibleEl.textContent = String(totalVisible);
+    if (emptyEl) emptyEl.hidden = totalVisible > 0;
+
+    if (pushUrl) {
+      const url = new URL(window.location.href);
+      if (activeTab === 'all') url.searchParams.delete('tab');
+      else url.searchParams.set('tab', activeTab);
+      if (!onlyOngoing) url.searchParams.delete('ongoing');
+      else url.searchParams.set('ongoing', '1');
+      window.history.replaceState({}, '', url.toString());
+    }
+  }
+
+  tabs.forEach(btn => {
+    btn.addEventListener('click', () => {
+      activeTab = btn.dataset.tab || 'all';
+      applyFilter(true);
+    });
+  });
+
+  ongoingBtn?.addEventListener('click', () => {
+    onlyOngoing = !onlyOngoing;
+    applyFilter(true);
+  });
+
+  applyFilter(false);
+</script>
+
+<style>
+.tl-shell {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 5rem;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: 1.75rem;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.breadcrumb a { color: var(--accent); text-decoration: none; }
+.breadcrumb a:hover { opacity: 0.8; }
+.breadcrumb a + span::before { content: '/'; margin-right: 0.35rem; color: var(--muted); opacity: 0.5; }
+
+.tl-header { margin-bottom: 2rem; }
+.tl-kicker {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+.tl-title {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  line-height: 1.1;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+}
+.tl-sub {
+  color: var(--body);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 660px;
+}
+
+.tl-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.tl-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.tl-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 140ms, border-color 140ms, background 140ms;
+}
+.tl-tab:hover { color: var(--ink); border-color: var(--muted); }
+.tl-tab.is-active {
+  color: var(--ink);
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.tl-count {
+  font-size: 0.72rem;
+  opacity: 0.75;
+}
+
+.tl-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.tl-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  cursor: pointer;
+  transition: color 140ms, border-color 140ms, background 140ms;
+}
+.tl-toggle:hover { color: var(--ink); border-color: var(--line-strong); }
+.tl-toggle.is-active {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.tl-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0.8;
+}
+
+.tl-status {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.tl-status strong { color: var(--ink); font-weight: 600; }
+
+.tl-era-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.tl-jump-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-decoration: none;
+  transition: border-color 140ms, color 140ms;
+}
+.tl-jump-pill[hidden] { display: none; }
+.tl-jump-pill:hover { border-color: var(--accent); color: var(--ink); }
+.tl-jump-count {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tl-axis {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.tl-axis-line {
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+.tl-axis-now { color: var(--accent); font-weight: 600; }
+
+.tl-band { margin-bottom: 3.5rem; }
+.tl-band[hidden] { display: none; }
+
+.tl-band-header {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 5;
+  background: color-mix(in srgb, var(--canvas) 94%, transparent);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line-strong);
+  padding: 0.85rem 0 0.75rem;
+  margin-bottom: 1.15rem;
+}
+.tl-band-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.2rem;
+}
+.tl-band-range {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.tl-band-count {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.tl-band-title {
+  font-size: clamp(1.35rem, 2.5vw, 1.8rem);
+  color: var(--ink);
+  line-height: 1.2;
+}
+.tl-band-anchor {
+  font-size: 0.82rem;
+  color: var(--muted);
+  margin-top: 0.25rem;
+}
+
+.tl-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.tl-row[hidden] { display: none; }
+
+.tl-card {
+  display: block;
+  padding: 0.9rem 1rem 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  text-decoration: none;
+  transition: border-color 150ms, background 150ms;
+}
+.tl-card:hover {
+  border-color: var(--accent);
+  background: var(--sunken);
+}
+
+.tl-card-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.tl-badge {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.12rem 0.45rem;
+  border-radius: 3px;
+  border: 1px solid;
+}
+.tl-badge--disciplines { color: #d4a352; border-color: rgba(200,146,58,0.4); }
+.tl-badge--places      { color: #67a9cf; border-color: rgba(103,169,207,0.35); }
+.tl-badge--people      { color: #82bf8a; border-color: rgba(130,191,138,0.35); }
+.tl-badge--dialogues   { color: #b594d4; border-color: rgba(181,148,212,0.35); }
+
+.tl-date {
+  font-size: 0.78rem;
+  color: var(--body);
+  font-variant-numeric: tabular-nums;
+}
+
+.tl-ongoing-pill {
+  margin-left: auto;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.tl-item-name {
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.tl-item-tagline {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 0.2rem;
+  line-height: 1.45;
+}
+
+.tl-track {
+  position: relative;
+  height: 4px;
+  background: var(--line);
+  border-radius: 2px;
+  margin-top: 0.7rem;
+  overflow: visible;
+}
+.tl-pre-arrow {
+  position: absolute;
+  left: 0;
+  top: -13px;
+  font-size: 0.62rem;
+  color: var(--accent);
+}
+.tl-bar {
+  position: absolute;
+  top: 0;
+  height: 4px;
+  border-radius: 2px;
+  min-width: 6px;
+}
+.tl-bar--disciplines { background: #c8923a; }
+.tl-bar--places      { background: #5a95ba; }
+.tl-bar--people      { background: #6ea877; }
+.tl-bar--dialogues   { background: #9b7cb8; }
+
+.tl-bar--ongoing::after {
+  content: '';
+  position: absolute;
+  right: -2px;
+  top: -2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.tl-empty {
+  text-align: center;
+  padding: 3rem 1rem;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .tl-ongoing-pill { margin-left: 0; }
+}
+</style>

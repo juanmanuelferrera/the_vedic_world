@@ -1,7 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
-import philosophyQuestions from '../../../data/philosophy-questions.json';
+import philosophyQuestions from '../../../data/philosophy-questions-es.json';
 import { getEsMap, mergeEsData } from '../../../lib/es-content';
 import { labelEs, t } from '../../../lib/i18n';
 
@@ -58,6 +58,9 @@ const total = allTopics.length;
       <button class="mode-btn" data-mode="journey" aria-pressed="false">
         <span class="mode-icon">→</span> Recorrido
       </button>
+      <a class="mode-btn" href="/es/timeline" style="text-decoration:none;">
+        <span class="mode-icon">—</span> Cronología
+      </a>
     </div>
 
     <!-- ── MODO: EXPLORAR ───────────────────────────────────────────── -->

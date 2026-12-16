@@ -3,6 +3,7 @@ export type Lang = 'en' | 'es';
 export const ui = {
   en: {
     'nav.explore': 'Explore',
+    'nav.timeline': 'Timeline',
     'nav.map': 'The Map',
     'nav.home_aria': 'The Vedic World — Home',
     'nav.skip': 'Skip to content',
@@ -49,6 +50,7 @@ export const ui = {
   },
   es: {
     'nav.explore': 'Explorar',
+    'nav.timeline': 'Cronología',
     'nav.map': 'El Mapa',
     'nav.home_aria': 'The Vedic World — Inicio',
     'nav.skip': 'Ir al contenido',

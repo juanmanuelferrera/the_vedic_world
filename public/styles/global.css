@@ -232,6 +232,11 @@ a { color: var(--accent); text-decoration: none; }
 .nav-link:hover { color: var(--ink); text-decoration: none; }
 .nav-link[aria-current="page"] { color: var(--accent); }
 
+@media (max-width: 560px) {
+  .nav-link { padding: 0 0.45rem; font-size: 0.8rem; }
+  .logo-main { font-size: 1rem; }
+}
+
 /* ── Footer ─────────────────────────────────────────────────────────────── */
 
 .site-footer {
