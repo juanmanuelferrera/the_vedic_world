@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: Todo desplegado en vivo (`97d3608` vía CI `49846859536` + simplificación de descargas `/thank-you` y `/es/thank-you` con 2 botones por idioma + enlace cruzado); `14/14` tests, `603` páginas, `854` archivos OK.
-Siguiente: Pasar Lighthouse tras retirar Cloudflare Bot JS y añadir la línea de tiempo, y emparejar los 2 IDs de `philosophy-perspectives.json` si se desea.
+Estado: Bloque P-1 completado localmente (sin desplegar aún): reescritas 60/60 preguntas de Filosofía EN + ES sin referencias personales a Prabhupāda ni fechas de conferencias 1967–1977 (0 menciones visibles, 257 enlaces preservados), emparejados 114/114 IDs de `philosophy-perspectives*.json` y corregido `GB → BG`; `14/14` tests, `603` páginas, `854` archivos OK.
+Siguiente: Decidir si hacer `git push` de Bloque P-1 ahora o encadenar antes Bloque P-2 (pulido técnico de los libros PDF/ePub EN + ES).
 
 ---
 
@@ -360,3 +360,23 @@ Pendiente (no hecho):
 - **Fix `/explore` y `/es/explore` (`src/pages/explore/index.astro`, `src/pages/es/explore/index.astro`):** separado el enlace a Timeline/Cronología de `.mode-btn` a `.mode-link` (evitando guardar `vw_explore_mode = 'undefined'` al pulsarlo) y añadida validación defensiva que restaura `browse` si había `'undefined'` guardado en `localStorage`.
 - **Verificación (`97d3608` + CI `49846859536`):** `npm test` (`14/14` pass), `npm run build` (`603` páginas), `npm run check:site` (`854` archivos, `0` enlaces rotos) y comprobación en vivo en `/explore/`, `/es/explore/`, `/timeline/` y `/es/timeline/`.
 - **Descargas limpias por idioma (`src/pages/thank-you.astro`, `src/pages/es/thank-you.astro`):** cada página muestra únicamente sus 2 botones (PDF + ePub del idioma correspondiente) y un único enlace discreto al otro idioma (`/es/thank-you` / `/thank-you?lang=en`), conservando la redirección automática de `vw_lang` desde Stripe y actualizando `vw_lang = 'en'` con `?lang=en`. Comprobado en `dist/{thank-you,es/thank-you}/index.html`.
+
+---
+
+## Plan de pulido y publicación (auditoría 16-dic)
+
+1. **Bloque P-1 — Filosofía EN + ES ✅ (16-dic, verificado localmente):**
+   - Sustituidas en las `60` preguntas afectadas de `src/data/philosophy-questions.json` y `src/data/philosophy-questions-es.json` las referencias personales a Prabhupāda y fechas de conferencias 1967–1977 por atribución sobria a la tradición Gauḍīya Vaiṣṇava, preservando el 100 % de los `257` `<a href="...">` por idioma (`0` menciones visibles de Prabhupāda y `0` años 196x/197x en texto visible).
+   - Emparejados los `2` IDs desconectados en `src/data/philosophy-perspectives.json` y `src/data/philosophy-perspectives-es.json` (`how-do-the-theistic-vedanta-schools-challenge-advaita` y `how-does-the-vedic-tradition-account-for-the-buddha`) — ahora `114/114` páginas EN y `114/114` ES renderizan los 3 paneles comparativos (`Advaita`, `Viśiṣṭādvaita`, `Dvaita`) — y corregido `>GB ` → `>BG ` (`9` en EN, `4` en ES; `0` restantes).
+   - Verificación local: `npm test` (`14/14` pass), `npm run build` (`603` páginas, `0` errores), `npm run check:site` (`854` archivos, `0` enlaces rotos) + inspección directa sobre las `228` páginas HTML construidas en `dist/{,es/}philosophy/*/index.html`.
+2. **Bloque P-2 — Pulido técnico de los libros PDF/ePub (EN + ES):**
+   - Transliterar el crédito en malayalam `വെള്ളെഴുത്ത്` en `sulbasutras.md` (EN y ES) para eliminar los `12` caracteres perdidos en XeLaTeX.
+   - Resolver el desborde de `80.6 pt` / `83.3 pt` de la URL en Devanāgarī en `svastika.md` (EN y ES).
+   - Evitar la letra capitular en palabras de ≤ 2 letras (`Oṁ`, pág. 104) y unificar `e. c.` → `d. e. c.` en el colofón ES en `scripts/build_book.py`.
+   - Recompilar `--lang all --install` y comprobar `0` `Missing character` y `0` overfulls graves.
+3. **Bloque P-3 — Auditoría final web (Lighthouse + móvil):**
+   - Pasar Lighthouse móvil y escritorio tras quitar Cloudflare Bot JS (`enable_js: false`) y añadir `/timeline` + `/es/timeline` sobre `/`, `/es/`, `/timeline/` y `/es/timeline/`.
+   - Revisar en móvil real el scroll horizontal del timeline y la cabecera.
+4. **Bloque P-4 — Edición comercial del libro y nivelación editorial:**
+   - Redactar Prólogo / Introducción EN + ES (2–3 páginas) antes de la Parte I en `scripts/build_book.py`, condensando la tesis de `/story` y `/words`.
+   - Ampliar las `8` fichas emblemáticas más cortas (`sushruta`, `canakya`, `caraka`, `panini`, `yoga`, `chess`, `mathematics`, `mahabharata`) de ~245–400 palabras a ~800–1.000 palabras (EN + ES).
