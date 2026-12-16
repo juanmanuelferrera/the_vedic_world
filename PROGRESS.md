@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: Bloque ES-3 completado en local (`140/176` artículos en español: `70` disciplinas + `40` lugares + `30` personas; libro ES `374 pp.`, `601` páginas compiladas, `check:site` OK); pendiente ES-4..ES-5 y `git push`.
-Siguiente: Bloque ES-4 (traducir los 36 diálogos a `src/content/es/dialogues/`), seguido de ES-5 (`philosophy-questions.json` + `philosophy-perspectives.json`).
+Estado: Bloque ES-4 completado en local (`176/176` artículos traducidos al español: `70` disciplinas + `40` lugares + `30` personas + `36` diálogos; libro ES completo `378 pp.`, `601` páginas compiladas, `check:site` OK); pendiente ES-5 (`philosophy-questions.json` + `philosophy-perspectives.json`) y `git push` final.
+Siguiente: Bloque ES-5 (traducir `src/data/philosophy-questions.json` y `src/data/philosophy-perspectives.json` a datos ES y conectar `src/pages/es/philosophy/`) y `git push` final.
 
 ---
 
@@ -337,3 +337,8 @@ Pendiente (no hecho):
 - **Cobertura:** `40/40` lugares (`angkor-wat.md` .. `varanasi.md`) y `30/30` personas (`abhinavagupta.md` .. `yogananda.md`) traducidos al español (`140/176` entradas totales del sitio y libro en español).
 - **Citas textuales y metadatos:** citas de `BG`, `SB`, `CC` y *Kṛṣṇa Book* (`hastinapura`, `kurukshetra`, `ayodhya`, `badrikashrama`, `dwaraka`, `mathura`, `naimisharanya`, `nalanda`, `nyc-prabhupada`, `ramesvaram`, `sarasvati`, `taxila`, `varanasi`, `caitanya`, `caraka`, `oppenheimer`, `panini`, `sushruta`) verificadas literalmente contra `~/git_projects/traducciones_vedabase/espanol/` y `vedabase` MCP; traducidos `also_known_as`, `works`, `<figcaption>`, `<figure>` de audio (`nyc-prabhupada`, `purandara-dasa`) y el diagrama `<svg>` de `caitanya.md`.
 - **Verificación local:** validación automática `70/70` (`validate_es3.py` OK); `/usr/bin/python3 scripts/build_book.py --lang es --install` (`entries: 176`, `translated: 140`, `pages: 374`, `18,91 MB` PDF / `17,32 MB` EPUB); `npm test` (`12/12`); `npm run build` (`601` páginas); `npm run check:site` (`850` archivos, `0` enlaces rotos); comprobados `dist/es/place/ayodhya/index.html`, `dist/es/person/caitanya/index.html`, `dist/es/search-index.json`, `public/downloads/book-es.json` y `dist/es/thank-you/index.html` (`140 de 176`).
+
+### Bloque ES-4 (16-dic) — Traducción de los 36 diálogos (`src/content/es/dialogues/`) ✅
+- **Cobertura:** `36/36` diálogos traducidos (`aristotle.md` .. `william-james.md`), completando el **100 % (`176/176`)** de los artículos del sitio y del libro en español sin advertencias de colecciones vacías en `astro build`.
+- **Citas textuales y metadatos:** traducidos todos los campos `dialogues_es` (`name`, `dates`, `tradition`, `central_question`, `vedic_concept`, `tagline`, `image_caption`) y verificadas literalmente todas las citas de `BG`, `SB` y *Śrī Īśopaniṣad* Invocación (`iso_es.jsonl`) contra `~/git_projects/traducciones_vedabase/espanol/` (incluida la precisión de referencia `SB 5.5.4` en `thomas-hobbes.md`).
+- **Verificación local:** validación automática `36/36` (`validate_es4.py` OK); `/usr/bin/python3 scripts/build_book.py --lang es --install` (`entries: 176`, `translated: 176`, `pages: 378`, `18,93 MB` PDF / `17,33 MB` EPUB); `npm test` (`12/12`); `npm run build` (`601` páginas, `0` warnings); `npm run check:site` (`850` archivos, `0` enlaces rotos); comprobados `dist/es/dialogue/kant/index.html`, `dist/es/dialogue/hegel/index.html`, `public/downloads/book-es.json` y `dist/es/thank-you/index.html` (ya sin aviso de traducción parcial).
