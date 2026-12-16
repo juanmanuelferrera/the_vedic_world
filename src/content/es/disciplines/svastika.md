@@ -127,7 +127,7 @@ La palabra es un caso de estudio en etimología sánscrita: un compuesto de *su*
 ### Fuentes
 
 - Ṛg Veda 1.89, traducción de Griffith: https://www.sacred-texts.com/hin/rigveda/rv01089.htm
-- Ṛg Veda 1.89 (sánscrito): https://sa.wikisource.org/wiki/ऋग्वेदः_सूक्तं_१.८९
+- [Ṛg Veda 1.89 (sánscrito, Wikisource)](https://sa.wikisource.org/wiki/%E0%A4%8B%E0%A4%97%E0%A5%8D%E0%A4%B5%E0%A5%87%E0%A4%A6%E0%A4%83_%E0%A4%B8%E0%A5%82%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%82_%E0%A5%A7.%E0%A5%AE%E0%A5%AF)
 - Pāṇini 6.3.115 con Kāśikā: https://sanskritdocuments.org/learning_tools/ashtadhyayi/vyakhya/6/6.3.115.htm
 - Thomas Wilson, *The Swastika, the Earliest Known Symbol, and Its Migrations*, U.S. National Museum Report for 1894 (Washington, 1896): https://www.gutenberg.org/ebooks/40812
 - Heinrich Schliemann, *Troy and Its Remains* (Londres, 1875): https://archive.org/details/troyitsremainsna00schl

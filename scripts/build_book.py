@@ -170,7 +170,7 @@ LANG_STRINGS = {
         audio_default="Grabación de audio",
         colophon_p1=r"\textit{El Mundo Védico} presenta la tradición védica como un sistema integral de conocimiento: cosmología, matemáticas, medicina, gramática, música, arquitectura, filosofía moral, las epopeyas y la larga transmisión de estas ideas hacia Occidente.",
         colophon_p2=r"Esta edición reúne los artículos publicados en \textit{vedicworld.vedabase.cc} a fecha de BUILDDATE. Los textos primarios se citan literalmente con su referencia.",
-        colophon_cov=r"Cubierta: rueda de piedra del Templo del Sol, Koṇārk, Odisha, siglo XIII e. c. Fotografía de Subhrajyoti07, Wikimedia Commons, CC BY-SA 4.0.",
+        colophon_cov=r"Cubierta: rueda de piedra del Templo del Sol, Koṇārk, Odisha, siglo XIII d. e. c. Fotografía de Subhrajyoti07, Wikimedia Commons, CC BY-SA 4.0.",
         colophon_img=r"Las imágenes de los artículos se reproducen de Wikimedia Commons y archivos públicos según se acredita al pie de cada una.",
         colophon_type=r"Composición en EB Garamond con XeLaTeX.",
         colophon_copy=r"© BUILDYEAR Jagannatha Mishra Dasa. Todos los derechos reservados.",
@@ -182,7 +182,7 @@ LANG_STRINGS = {
             "![](lodlogo.png){.publogo width=45%}\n\n"
             f"::: {{.colophon}}\n© {year} Jagannatha Mishra Dasa. Todos los derechos reservados.\n\n"
             "Publicado por Light of Dharma Publishing · www.lightofdharma.com\n\n"
-            "Cubierta: rueda de piedra del Templo del Sol, Koṇārk, Odisha, siglo XIII e. c. "
+            "Cubierta: rueda de piedra del Templo del Sol, Koṇārk, Odisha, siglo XIII d. e. c. "
             "Fotografía de Subhrajyoti07, Wikimedia Commons, CC BY-SA 4.0.\n:::\n"
         ),
         author_bio=(
@@ -423,6 +423,10 @@ def add_lettrine(latex):
         if not m:
             return latex
         first, rest, tail = m.groups()
+        # Skip drop-cap for initials ("J. Robert", "T. S. Eliot") and 2-letter
+        # non-ASCII words like "Oṁ" whose second glyph lacks a small-cap form.
+        if tail.startswith(".") or (len(first) + len(rest) <= 2 and any(ord(c) > 255 for c in first + rest)):
+            return latex
         lines[i] = f"\\lettrine{{{first}}}{{{rest}}}{tail}"
         return "\n".join(lines)
     return latex

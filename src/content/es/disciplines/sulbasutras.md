@@ -3,7 +3,7 @@ name: "Śulbasūtras"
 era: "c. 800 a. e. c. – c. 200 a. e. c."
 world_first: "Primera formulación escrita del teorema de Pitágoras (Baudhāyana, c. 800 a. e. c.) — 300 años antes de Pitágoras, en un manual para construir altares de fuego"
 tagline: "El teorema de Pitágoras — escrito en la India 300 años antes de Pitágoras, en un manual para construir altares de fuego."
-image_caption: "Cabaña del altar Agnidhrīya durante el ritual védico del fuego Pāññāl Atirātraṁ, Kerala, 2010 — los Śulbasūtras prescribían la geometría del altar. വെള്ളെഴുത്ത് (Vellezhuthu), CC BY-SA 3.0, Wikimedia Commons."
+image_caption: "Cabaña del altar Agnidhrīya durante el ritual védico del fuego Pāññāl Atirātraṁ, Kerala, 2010 — los Śulbasūtras prescribían la geometría del altar. Vellezhuthu, CC BY-SA 3.0, Wikimedia Commons."
 ---
 
 # Śulbasūtras

@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: Bloque P-1 completado localmente (sin desplegar aún): reescritas 60/60 preguntas de Filosofía EN + ES sin referencias personales a Prabhupāda ni fechas de conferencias 1967–1977 (0 menciones visibles, 257 enlaces preservados), emparejados 114/114 IDs de `philosophy-perspectives*.json` y corregido `GB → BG`; `14/14` tests, `603` páginas, `854` archivos OK.
-Siguiente: Decidir si hacer `git push` de Bloque P-1 ahora o encadenar antes Bloque P-2 (pulido técnico de los libros PDF/ePub EN + ES).
+Estado: Bloque P-1 desplegado en vivo (`6d008b3` vía CI `49864955728`) y Bloque P-2 completado localmente (libros EN 362 pp. / ES 378 pp. con `0` caracteres perdidos y `0` overfulls >15 pt; `14/14` tests, `603` páginas, `854` archivos OK).
+Siguiente: Subir Bloque P-2 (`git push`), pasar Bloque P-3 (Lighthouse móvil/escritorio tras quitar Cloudflare Bot JS y añadir `/timeline`) y abordar Bloque P-4 (Prólogo del libro EN + ES y ampliación de las 8 fichas emblemáticas).
 
 ---
 
@@ -365,15 +365,15 @@ Pendiente (no hecho):
 
 ## Plan de pulido y publicación (auditoría 16-dic)
 
-1. **Bloque P-1 — Filosofía EN + ES ✅ (16-dic, verificado localmente):**
+1. **Bloque P-1 — Filosofía EN + ES ✅ (16-dic, desplegado `6d008b3` vía CI `49864955728`):**
    - Sustituidas en las `60` preguntas afectadas de `src/data/philosophy-questions.json` y `src/data/philosophy-questions-es.json` las referencias personales a Prabhupāda y fechas de conferencias 1967–1977 por atribución sobria a la tradición Gauḍīya Vaiṣṇava, preservando el 100 % de los `257` `<a href="...">` por idioma (`0` menciones visibles de Prabhupāda y `0` años 196x/197x en texto visible).
    - Emparejados los `2` IDs desconectados en `src/data/philosophy-perspectives.json` y `src/data/philosophy-perspectives-es.json` (`how-do-the-theistic-vedanta-schools-challenge-advaita` y `how-does-the-vedic-tradition-account-for-the-buddha`) — ahora `114/114` páginas EN y `114/114` ES renderizan los 3 paneles comparativos (`Advaita`, `Viśiṣṭādvaita`, `Dvaita`) — y corregido `>GB ` → `>BG ` (`9` en EN, `4` en ES; `0` restantes).
-   - Verificación local: `npm test` (`14/14` pass), `npm run build` (`603` páginas, `0` errores), `npm run check:site` (`854` archivos, `0` enlaces rotos) + inspección directa sobre las `228` páginas HTML construidas en `dist/{,es/}philosophy/*/index.html`.
-2. **Bloque P-2 — Pulido técnico de los libros PDF/ePub (EN + ES):**
-   - Transliterar el crédito en malayalam `വെള്ളെഴുത്ത്` en `sulbasutras.md` (EN y ES) para eliminar los `12` caracteres perdidos en XeLaTeX.
-   - Resolver el desborde de `80.6 pt` / `83.3 pt` de la URL en Devanāgarī en `svastika.md` (EN y ES).
-   - Evitar la letra capitular en palabras de ≤ 2 letras (`Oṁ`, pág. 104) y unificar `e. c.` → `d. e. c.` en el colofón ES en `scripts/build_book.py`.
-   - Recompilar `--lang all --install` y comprobar `0` `Missing character` y `0` overfulls graves.
+   - Verificación: `npm test` (`14/14`), `npm run build` (`603` páginas), `npm run check:site` (`854` archivos) + verificación en vivo con `Cache-Control: no-cache` en las rutas EN y ES.
+2. **Bloque P-2 — Pulido técnico de los libros PDF/ePub (EN + ES) ✅ (16-dic, verificado localmente):**
+   - Eliminado el nombre malayalam `വെള്ളെഴുത്ത്` (dejando `Vellezhuthu`) en `image_caption` de `src/content/disciplines/sulbasutras.md` y `src/content/es/disciplines/sulbasutras.md` → `0` `Missing character` en XeLaTeX (antes `12`).
+   - Convertida la URL Devanāgarī de `svastika.md` (EN y ES) a enlace Markdown con URL percent-encoded → `0` `Overfull \hbox > 15pt` (antes `80.6 pt` EN / `83.3 pt` ES; máximo residual `10.3 pt` EN / `12.9 pt` ES).
+   - Ajustado `add_lettrine()` en `scripts/build_book.py` para omitir la capitular en iniciales seguidas de punto (`J. Robert Oppenheimer`, `T. S. Eliot`) y palabras de ≤ 2 letras con diacrítico no-ASCII (`Oṁ`, pág. 104), conservando las capitulares normales (`El`, `La`, `In`, etc.), y unificado `siglo XIII e. c.` → `siglo XIII d. e. c.` en el colofón PDF y ePub en español.
+   - Verificación local: `/usr/bin/python3 scripts/build_book.py --lang all --install` (EN `362` págs. `18,84 MB` PDF / `17,25 MB` ePub; ES `378` págs. `18,92 MB` PDF / `17,33 MB` ePub; `0` missing chars, `0` overfull >15 pt, `0` undefined refs), revisión visual de pág. 4 (colofón) y pág. 104 (`Oṁ`) con `pdftoppm`, `npm test` (`14/14`), `npm run build` (`603` páginas) y `npm run check:site` (`854` archivos, `0` enlaces rotos).
 3. **Bloque P-3 — Auditoría final web (Lighthouse + móvil):**
    - Pasar Lighthouse móvil y escritorio tras quitar Cloudflare Bot JS (`enable_js: false`) y añadir `/timeline` + `/es/timeline` sobre `/`, `/es/`, `/timeline/` y `/es/timeline/`.
    - Revisar en móvil real el scroll horizontal del timeline y la cabecera.
