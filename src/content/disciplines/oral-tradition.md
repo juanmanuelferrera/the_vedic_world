@@ -11,7 +11,7 @@ vedabase_refs: ["BG 4.2"]
 tagline: "The Ṛg Veda was transmitted for 3,000 years without writing — with zero phonemic variation. That is an engineering problem, and they solved it."
 image: /images/topics/oral-tradition.jpg
 image_position: center top
-image_caption: "1636 CE palm-leaf and paper manuscript of the Ṣaḍviṃśa Brāhmaṇa of the Sāmaveda, Varanasi. Ms Sarah Welch, CC BY-SA 4.0, Wikimedia Commons."
+image_caption: "Students chanting Vedic hymns together in a traditional gurukula setting, continuing an unbroken oral transmission. Kshitijpatle13, CC BY-SA 4.0, Wikimedia Commons."
 audio: https://upload.wikimedia.org/wikipedia/commons/1/11/Gayatri_mantra.ogg
 draft: false
 audio_credit: "Gāyatrī mantra — Wilfredo Rodríguez, CC0, via Wikimedia Commons"

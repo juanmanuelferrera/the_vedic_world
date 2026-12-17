@@ -2,7 +2,7 @@
 name: "Tradición oral"
 era: "c. 1500 a. e. c. – presente"
 tagline: "El Ṛg Veda se transmitió durante 3.000 años sin escritura y con cero variaciones fonémicas. Eso es un problema de ingeniería, y lo resolvieron."
-image_caption: "Manuscrito en hoja de palma y papel de 1636 d. e. c. del Ṣaḍviṃśa Brāhmaṇa del Sāmaveda, Varanasi. Ms Sarah Welch, CC BY-SA 4.0, Wikimedia Commons."
+image_caption: "Estudiantes recitando himnos védicos al unísono en un gurukula tradicional, continuando una transmisión oral ininterrumpida. Kshitijpatle13, CC BY-SA 4.0, Wikimedia Commons."
 audio_credit: "Gāyatrī mantra — Wilfredo Rodríguez, CC0, vía Wikimedia Commons"
 ---
 

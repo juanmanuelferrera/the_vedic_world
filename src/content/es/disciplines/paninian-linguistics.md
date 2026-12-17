@@ -3,7 +3,7 @@ name: "Lingüística pāṇiniana"
 era: "c. siglo IV a. e. c."
 world_first: "La primera gramática formal de cualquier lengua: 3.959 reglas, cero redundancia y un poder descriptivo aún no superado"
 tagline: "Una gramática de hace 2.400 años que los científicos de la computación siguen aplicando mediante ingeniería inversa."
-image_caption: "Manuscrito cachemiro en corteza de abedul del tratado gramatical Rūpāvatāra, Wellcome Collection (MS L0032691). CC BY 4.0, Wikimedia Commons."
+image_caption: "Ruinas de la estupa del Águila Bicéfala en Sirkap, Takṣaśilā (antigua Gandhāra) — la región histórica donde Pāṇini formuló su gramática generativa. Furqanlw, CC BY-SA 4.0, Wikimedia Commons."
 audio_credit: "Aṣṭādhyāyī 1.1, recitación sūtra-pāṭha — Swami Amrutananda Saraswati, dominio público, vía Internet Archive"
 ---
 

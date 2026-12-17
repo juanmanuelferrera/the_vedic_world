@@ -2,7 +2,7 @@
 name: "Karma"
 era: "c. 800 a. e. c. – presente"
 tagline: "Tercera ley de Newton: 1687. Karma: 800 a. e. c. El mismo principio, distinto alcance."
-image_caption: "Manuscrito sánscrito de la Bhagavad-gītā escrito en escritura grantha. Ms Sarah Welch, CC BY-SA 4.0, Wikimedia Commons."
+image_caption: "Rueda del tiempo tallada en piedra en el Templo del Sol de Koṇārk (siglo XIII), Odisha — la rueda (cakra) es el emblema clásico indio de la continuidad causal. Joydeep, CC BY-SA 4.0, Wikimedia Commons."
 ---
 
 # Karma — La acción y su arquitectura

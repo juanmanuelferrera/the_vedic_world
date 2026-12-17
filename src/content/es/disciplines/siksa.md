@@ -2,7 +2,7 @@
 name: "Śikṣā"
 era: "c. 1200 a. e. c. – presente"
 tagline: "La ciencia del sonido correcto — la fonética védica como disciplina formal, uno de los seis Vedāṅgas."
-image_caption: "Manuscrito en devanāgarī de 1877 d. e. c. del tratado Yājñavalkya Śikṣā sobre fonética védica. Ms Sarah Welch, CC BY-SA 4.0, Wikimedia Commons."
+image_caption: "Escultura del siglo XII de Sarasvatī, deidad de la palabra y el sonido articulado, en el templo Hoysaleśvara, Halebīḍu, Karnataka. Ms Sarah Welch, CC0, Wikimedia Commons."
 ---
 
 # Śikṣā — La ciencia del sonido

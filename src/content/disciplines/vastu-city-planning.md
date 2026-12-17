@@ -11,7 +11,7 @@ connections: [architecture, cosmology, mathematics]
 vedabase_refs: ["SB 1.11.12", "SB 10.50.50"]
 tagline: "Mohenjo-daro, c. 2600 BCE: grid streets, standardized bricks, covered sewers, and house toilets — the oldest known urban sanitation system."
 image: /images/topics/vastu-city-planning.jpg
-image_caption: "Eighteenth-century manuscript page of the Mānasāra treatise on Vāstu architecture and town planning. Ms Sarah Welch, CC0, Wikimedia Commons."
+image_caption: "View of Jaipur's planned urban grid from Nahargarh Fort, Rajasthan — founded in 1727 on the nine-square prastara model of Vāstu Śāstra. Jakub Hałun, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

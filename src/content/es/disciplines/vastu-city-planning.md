@@ -3,7 +3,7 @@ name: "Urbanismo Vāstu"
 era: "c. 2600 a. e. c. – 1200 d. e. c."
 world_first: "Primeras ciudades planificadas con trazado en retícula, pesos y medidas estandarizados y sistemas de saneamiento (valle del Indo, c. 2600 a. e. c.)"
 tagline: "Mohenjo-daro, c. 2600 a. e. c.: calles en retícula, ladrillos estandarizados, alcantarillas cubiertas y retretes domésticos; el sistema de saneamiento urbano más antiguo conocido."
-image_caption: "Página de un manuscrito del siglo XVIII del tratado Mānasāra sobre arquitectura y urbanismo Vāstu. Ms Sarah Welch, CC0, Wikimedia Commons."
+image_caption: "Vista de la trama urbana planificada de Jaipur desde el fuerte Nahargarh, Rajastán — fundada en 1727 según el modelo de nueve cuadrados (prastara) del Vāstu Śāstra. Jakub Hałun, CC BY-SA 4.0, Wikimedia Commons."
 ---
 
 # Vāstu Śāstra — La ciencia de la arquitectura consciente

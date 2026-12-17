@@ -2,7 +2,7 @@
 name: "Upaniṣads"
 era: "c. 800–200 a. e. c."
 tagline: "108 textos. Una sola pregunta: ¿qué es el yo? Las Upaniṣads la plantearon en el 800 a. e. c. La filosofía no ha respondido desde entonces."
-image_caption: "Manuscrito en devanāgarī de la Vajrasūci Upaniṣad del Sāmaveda. Ms Sarah Welch, CC BY-SA 4.0, Wikimedia Commons."
+image_caption: "El Ganges al salir de las estribaciones del Himalaya en Rishikesh, evocando los retiros forestales donde se sitúan los diálogos de las Upaniṣads. Emőke Dénes, CC BY-SA 4.0, Wikimedia Commons."
 ---
 
 # Upaniṣads — El fin del Veda y el comienzo de la filosofía

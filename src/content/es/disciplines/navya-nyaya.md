@@ -3,7 +3,7 @@ name: "Nāvya-nyāya"
 era: "c. 1300 d. e. c. – 1800 d. e. c."
 world_first: "Primer metalenguaje lógico formal de la historia mundial (Gaṅgeśa, c. 1300 d. e. c.): un vocabulario técnico para la expresión lógica unívoca que los filósofos analíticos del siglo XX compararon con Frege y Russell"
 tagline: "Un lenguaje lógico formal tan preciso que los filósofos analíticos del siglo XX lo compararon con Frege, construido en la India del siglo XIII."
-image_caption: "Hoja de manuscrito en sánscrito-devanāgarī escrita sobre papel de cáñamo. Moefuzz, CC BY-SA 4.0, Wikimedia Commons."
+image_caption: "Templo de terracota Jor-Bangla en Bishnupur, Bengala Occidental — perteneciente al ámbito cultural bengalí donde floreció la lógica formal Navya-Nyāya. Shatarupa Dutta, CC BY-SA 4.0, Wikimedia Commons."
 ---
 
 # Nāvya-nyāya — Lógica formal

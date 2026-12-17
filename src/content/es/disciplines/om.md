@@ -2,7 +2,7 @@
 name: "Oṁ"
 era: "c. 800 a. e. c. – presente"
 tagline: "Una sílaba, tres sonidos y un silencio: la Māṇḍūkya Upaniṣad la usa como mapa en doce versos de la vigilia, el sueño con ensueños, el sueño profundo y un cuarto estado más allá de ellos."
-image_caption: "Inicio del Ṛg Veda en un manuscrito devanāgarī de comienzos del siglo XIX (India, papel, 4 vols.). La línea comienza con la invocación Śrī Gaṇeśāya namaḥ, seguida de la sílaba Oṁ, escrita con el numeral 3 tras la vocal, y después la primera palabra de los himnos, Agnim. Colección Schøyen MS 2097; Wikimedia Commons, dominio público (PD-Art, PD-old-100)."
+image_caption: "Amanecer en los ghats del Ganges en Vārāṇasī, donde la recitación del alba se abre con la sílaba Oṁ. Ilya Mauter, CC BY 3.0, Wikimedia Commons."
 ---
 
 # Oṁ — Una sílaba como mapa de la conciencia

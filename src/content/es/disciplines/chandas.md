@@ -3,7 +3,7 @@ name: "Chandas"
 tagline: "Los números binarios, el triángulo de Pascal y la sucesión de Fibonacci, todos descubiertos en un tratado sobre poesía."
 era: "c. 300 a. e. c. – presente"
 world_first: "Primera descripción de los números binarios en la historia mundial (Piṅgala, c. 300 a. e. c.), descubierta al analizar el ritmo del verso védico, 1979 años antes que Leibniz"
-image_caption: "Manuscrito sánscrito del Ṛgveda de principios del siglo XIX en escritura Devanāgarī, colección Schøyen (MS 2097). Dominio público, Wikimedia Commons."
+image_caption: "Escultura hoysala del siglo XII de un músico con tambor en el templo Hoysaleśvara, Halebīḍu, Karnataka — el ritmo y la métrica silábica (chandas) estructuraban tanto la música como la recitación védica. Ms Sarah Welch, CC BY-SA 4.0, Wikimedia Commons."
 audio_credit: "Bṛhat Sāma — Puranastudy, CC BY-SA 4.0, vía Wikimedia Commons"
 ---
 

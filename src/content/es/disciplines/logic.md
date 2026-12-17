@@ -2,7 +2,7 @@
 name: "Nyāya — Lógica védica"
 era: "c. 500 a. e. c. – 1200 d. e. c."
 tagline: "La India contaba con un sistema completo de lógica formal hacia el 200 a. e. c., desarrollado en paralelo con Aristóteles, pero de forma independiente."
-image_caption: "Diagrama y página manuscrita que ilustran los cuatro pramāṇas (medios de conocimiento válido) en la epistemología Nyāya. Ms Sarah Welch, CC BY-SA 4.0, Wikimedia Commons."
+image_caption: "Ruinas arqueológicas de la Universidad de Vikramaśīla, Bihar — uno de los principales centros de debate sistemático y lógica Nyāya de la India medieval. Spotplayerx, CC BY-SA 4.0, Wikimedia Commons."
 ---
 
 # Nyāya — La ciencia del razonamiento correcto

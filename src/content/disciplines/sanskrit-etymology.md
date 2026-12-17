@@ -10,7 +10,7 @@ connections: [grammar, oral-tradition, education, logic, namaste, svastika]
 vedabase_refs: ["CC Ādi 16.31-32", "SB 3.12.47"]
 tagline: "Yoga, karma, avatar, jungle, sugar, loot, thug — the language you speak every day is older than you think."
 image: /images/topics/sanskrit-etymology.jpg
-image_caption: "Illustrated 19th-century Sanskrit manuscript of the Bhagavad-gītā, British Library (Or. 13758). Public domain, Wikimedia Commons."
+image_caption: "Third-century BCE Mauryan stone pillar at Vaiśālī, Bihar — monument from the earliest epigraphic era of Indo-Aryan linguistic history. Bpilgrim, CC BY-SA 2.5, Wikimedia Commons."
 draft: false
 ---
 

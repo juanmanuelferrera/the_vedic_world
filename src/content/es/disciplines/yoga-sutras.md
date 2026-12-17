@@ -2,7 +2,7 @@
 name: "Yoga Sūtras"
 era: "c. 400 a. e. c. – presente"
 tagline: "196 reglas para la mente: el manual que aún siguen 300 millones de practicantes."
-image_caption: "Manuscrito sánscrito en devanāgarī del comentario Yogabhāṣya de Vyāsa sobre los Yoga-sūtras de Patañjali. Ms Sarah Welch, CC BY-SA 4.0, Wikimedia Commons."
+image_caption: "Escultura en piedra de Śiva Dakṣiṇāmūrti, emblema clásico de la enseñanza contemplativa silenciosa en la tradición yóguica. Jagat321jeet, Dominio público, Wikimedia Commons."
 ---
 
 Tres mil millones de personas han oído hablar del yoga. Casi ninguna sabe que «yoga», en su acepción original, tiene muy poco que ver con las posturas y todo que ver con la mente. Los *Yoga Sūtras* de Patañjali, 196 enunciados redactados en el sánscrito más comprimido posible, constituyen el primer manual sistemático de ciencia de la conciencia del mundo.

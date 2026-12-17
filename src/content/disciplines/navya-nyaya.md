@@ -12,7 +12,7 @@ vedabase_refs: ["CC Madhya 17.96", "SB 1.1.7"]
 tagline: "A formal logical language so precise that 20th-century analytic philosophers compared it to Frege — built in 13th-century India."
 image: /images/topics/navya-nyaya.jpg
 image_position: center top
-image_caption: "Sanskrit-Devanāgarī manuscript leaf written on hemp paper. Moefuzz, CC BY-SA 4.0, Wikimedia Commons."
+image_caption: "Jor-Bangla terracotta temple at Bishnupur, West Bengal — from the Bengali cultural world in which Navya-Nyāya formal logic flourished. Shatarupa Dutta, CC BY-SA 4.0, Wikimedia Commons."
 draft: false
 ---
 

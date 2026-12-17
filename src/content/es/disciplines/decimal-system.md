@@ -3,7 +3,7 @@ name: "Sistema numérico decimal"
 era: "c. siglo V d. e. c."
 world_first: "El sistema decimal posicional: el sistema numérico que hoy utiliza todo el mundo"
 tagline: "Cada número que has escrito alguna vez emplea un sistema inventado en la India."
-image_caption: "Manuscrito matemático de Bakhshali en corteza de abedul con marcadores de cero y notación posicional. National Geographic, dominio público, Wikimedia Commons."
+image_caption: "Templo Chaturbhuj en el fuerte de Gwalior, Madhya Pradesh (876 d. e. c.), donde una inscripción conserva el testimonio epigráfico en piedra más antiguo del cero posicional decimal. Ms Sarah Welch, CC0, Wikimedia Commons."
 ---
 
 # Sistema numérico decimal — La invención que hizo posible la matemática

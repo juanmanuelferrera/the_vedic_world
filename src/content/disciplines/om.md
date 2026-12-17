@@ -10,7 +10,7 @@ connections: [upanishads, oral-tradition, sanskrit-pronunciation, consciousness,
 vedabase_refs: ["BG 7.8", "BG 17.23", "BG 17.24"]
 tagline: "One syllable, three sounds and a silence: the Māṇḍūkya Upaniṣad uses it as a twelve-verse map of waking, dreaming, deep sleep and a fourth state beyond them."
 image: /images/topics/om.jpg
-image_caption: "Opening of the Ṛg Veda in an early 19th-century Devanagari manuscript (India, paper, 4 vols.). The line begins with the invocation Śrī Gaṇeśāya namaḥ, then the syllable Oṁ, written with a numeral 3 after the vowel, then the first word of the hymns, Agnim. Schøyen Collection MS 2097; Wikimedia Commons, public domain (PD-Art, PD-old-100)."
+image_caption: "Sunrise along the Gaṅgā ghats of Vārāṇasī, where dawn recitation opens with the syllable Oṁ. Ilya Mauter, CC BY 3.0, Wikimedia Commons."
 draft: false
 ---
 

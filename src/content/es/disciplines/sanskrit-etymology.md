@@ -2,7 +2,7 @@
 name: "Sánscrito — Ya lo conoces"
 era: "c. 1500 a. e. c. – presente (documentado); tradición oral más antigua"
 tagline: "Yoga, karma, avatar, jungla, azúcar, loot, thug — el idioma que hablas todos los días es más antiguo de lo que crees."
-image_caption: "Manuscrito sánscrito ilustrado del siglo XIX de la Bhagavad-gītā, British Library (Or. 13758). Dominio público, Wikimedia Commons."
+image_caption: "Pilar maurya de piedra del siglo III a. e. c. en Vaiśālī, Bihar — monumento de la etapa epigráfica más temprana de la historia lingüística indoaria. Bpilgrim, CC BY-SA 2.5, Wikimedia Commons."
 ---
 
 # Etimología del sánscrito — Ya lo conoces

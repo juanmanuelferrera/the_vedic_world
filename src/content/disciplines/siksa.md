@@ -10,7 +10,7 @@ connections: [grammar, oral-tradition, sanskrit-pronunciation, chandas]
 vedabase_refs: []
 tagline: "The science of correct sound — Vedic phonetics as a formal discipline, one of the six Vedāṅgas."
 image: /images/topics/siksa.jpg
-image_caption: "1877 CE Devanāgarī manuscript copy of the Yājñavalkya Śikṣā treatise on Vedic phonetics. Ms Sarah Welch, CC BY-SA 4.0, Wikimedia Commons."
+image_caption: "Twelfth-century sculpture of Sarasvatī, deity of speech and articulate sound, at Hoysaleśvara Temple, Halebīḍu, Karnataka. Ms Sarah Welch, CC0, Wikimedia Commons."
 draft: false
 ---
 

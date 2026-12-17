@@ -2,7 +2,7 @@
 name: "Kāvya"
 era: "c. 500 a. e. c. – presente"
 tagline: "El sánscrito tiene una palabra para el tipo de significado que puede transmitir un poema y que una proposición lógica no alcanza."
-image_caption: "Folio manuscrito sánscrito del siglo XVII del Raghuvaṃśa de Kālidāsa. Ms Sarah Welch, CC BY-SA 4.0, Wikimedia Commons."
+image_caption: "Pintura clásica sobre tela del poema épico Sumanasāntaka, adaptación del mahākāvya sánscrito Raghuvaṃśa de Kālidāsa. Dominio público, Wikimedia Commons."
 ---
 
 # Kāvya — La ciencia de la poesía

@@ -12,7 +12,7 @@ vedabase_refs: []
 tagline: "Every number you have ever written uses a system invented in India."
 image: /images/topics/decimal-system.jpg
 image_position: center 20%
-image_caption: "Bakhshali birch-bark mathematical manuscript showing zero placeholders and place-value notation. National Geographic, Public domain, Wikimedia Commons."
+image_caption: "Chaturbhuj Temple at Gwalior Fort, Madhya Pradesh (876 CE), where an inscription preserves the oldest surviving stone record of the decimal place-value zero. Ms Sarah Welch, CC0, Wikimedia Commons."
 draft: false
 ---
 

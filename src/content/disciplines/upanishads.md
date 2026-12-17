@@ -13,7 +13,7 @@ vedabase_refs: ["Iso 1", "SB 1.1.1"]
 tagline: "108 texts. One question. What is the self? The Upaniṣads posed it in 800 BCE. Philosophy has not answered it since."
 draft: false
 image: /images/topics/upanishads.jpg
-image_caption: "Devanāgarī manuscript of the Vajrasūci Upaniṣad of the Sāmaveda. Ms Sarah Welch, CC BY-SA 4.0, Wikimedia Commons."
+image_caption: "The Gaṅgā flowing out of the Himalayan foothills at Rishikesh, evoking the forest retreats where the Upaniṣadic dialogues are set. Emőke Dénes, CC BY-SA 4.0, Wikimedia Commons."
 ---
 
 # Upaniṣads — The End of the Veda and the Beginning of Philosophy

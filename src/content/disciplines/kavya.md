@@ -10,7 +10,7 @@ connections: [natyasastra, chandas, grammar, rasa-sastra]
 vedabase_refs: []
 tagline: "Sanskrit has a word for the kind of meaning a poem can carry that a logical proposition cannot."
 image: /images/topics/kavya.jpg
-image_caption: "Seventeenth-century Sanskrit manuscript folio of Kālidāsa's Raghuvaṃśa. Ms Sarah Welch, CC BY-SA 4.0, Wikimedia Commons."
+image_caption: "Classical painted cloth illustration of the Sumanasāntaka epic, adapted from Kālidāsa's Sanskrit mahākāvya Raghuvaṃśa. Public domain, Wikimedia Commons."
 draft: false
 ---
 
