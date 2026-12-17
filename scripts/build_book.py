@@ -113,7 +113,9 @@ LANG_STRINGS = {
         colophon_p1=r"\textit{The Vedic World} presents the Vedic tradition as a holistic system of knowledge: cosmology, mathematics, medicine, grammar, music, architecture, moral philosophy, the epics, and the long transmission of these ideas to the West.",
         colophon_p2=r"This edition collects the articles published at \textit{vedicworld.vedabase.cc} as of BUILDDATE. Primary texts are quoted verbatim with their references.",
         colophon_cov=r"Cover: stone wheel of the Sun Temple, Koṇārk, Odisha, 13th century CE. Photograph by Subhrajyoti07, Wikimedia Commons, CC BY-SA 4.0.",
-        colophon_img=r"Article images are reproduced from Wikimedia Commons and public archives as credited beneath each image.",
+        colophon_img=r"Article images are reproduced from Wikimedia Commons and public archives, as listed in the Illustration Credits at the back of this volume.",
+        credits_heading="Illustration Credits",
+        credits_intro="All photographs and historical illustrations are reproduced from Wikimedia Commons and public archives under the licences listed below, in order of appearance. Cover photograph: stone wheel of the Sun Temple, Koṇārk, Odisha (13th century CE), by Subhrajyoti07, CC BY-SA 4.0, Wikimedia Commons.",
         colophon_type=r"Typeset in EB Garamond with XeLaTeX.",
         colophon_copy=r"© BUILDYEAR Jagannatha Mishra Dasa. All rights reserved.",
         colophon_pub=r"Published by Light of Dharma Publishing \,·\, www.lightofdharma.com",
@@ -175,7 +177,9 @@ LANG_STRINGS = {
         colophon_p1=r"\textit{El Mundo Védico} presenta la tradición védica como un sistema integral de conocimiento: cosmología, matemáticas, medicina, gramática, música, arquitectura, filosofía moral, las epopeyas y la larga transmisión de estas ideas hacia Occidente.",
         colophon_p2=r"Esta edición reúne los artículos publicados en \textit{vedicworld.vedabase.cc} a fecha de BUILDDATE. Los textos primarios se citan literalmente con su referencia.",
         colophon_cov=r"Cubierta: rueda de piedra del Templo del Sol, Koṇārk, Odisha, siglo XIII d. e. c. Fotografía de Subhrajyoti07, Wikimedia Commons, CC BY-SA 4.0.",
-        colophon_img=r"Las imágenes de los artículos se reproducen de Wikimedia Commons y archivos públicos según se acredita al pie de cada una.",
+        colophon_img=r"Las imágenes de los artículos se reproducen de Wikimedia Commons y archivos públicos, según se detalla en los Créditos de las ilustraciones al final de este volumen.",
+        credits_heading="Créditos de las ilustraciones",
+        credits_intro="Todas las fotografías e ilustraciones históricas se reproducen de Wikimedia Commons y archivos públicos bajo las licencias indicadas a continuación, en orden de aparición. Fotografía de cubierta: rueda de piedra del Templo del Sol, Koṇārk, Odisha (siglo XIII d. e. c.), de Subhrajyoti07, CC BY-SA 4.0, Wikimedia Commons.",
         colophon_type=r"Composición en EB Garamond con XeLaTeX.",
         colophon_copy=r"© BUILDYEAR Jagannatha Mishra Dasa. Todos los derechos reservados.",
         colophon_pub=r"Publicado por Light of Dharma Publishing \,·\, www.lightofdharma.com",
@@ -289,7 +293,14 @@ def prep_image(rel):
         return IMG_CACHE[src]
     dst = IMG / src.name.replace(".png", ".jpg")
     if not dst.exists():
-        im = Image.open(src).convert("RGB")
+        im = Image.open(src)
+        if im.mode in ("RGBA", "LA", "PA") or "transparency" in im.info:
+            rgba = im.convert("RGBA")
+            bg = Image.new("RGB", rgba.size, (255, 255, 255))
+            bg.paste(rgba, mask=rgba.split()[3])
+            im = bg
+        else:
+            im = im.convert("RGB")
         im.thumbnail((900, 900), Image.LANCZOS)
         im.save(dst, "JPEG", quality=72, optimize=True, progressive=True)
     w, h = Image.open(dst).size
@@ -481,7 +492,41 @@ def meta_for(fm, lang):
     return " \\textperiodcentered\\ ".join(bits)
 
 
-def entry_latex(sec, fm, body, slug, fig_dir, lang):
+def split_caption_credit(cap):
+    """Split a full image caption into (editorial_description, attribution_credit)."""
+    if not cap:
+        return "", ""
+    s = str(cap).strip()
+    lic_m = re.search(
+        r"(?:CC[\s-]BY|Public\s+domain|dominio\s+p[úu]blico|CC0|GFDL|GODL-India|Wikimedia\s+Commons)",
+        s, re.I,
+    )
+    if not lic_m:
+        return s, ""
+    prefix = s[:lic_m.start()]
+    split_pos = None
+    for m in re.finditer(r"\.\s+", prefix):
+        before = prefix[:m.start()]
+        after = s[m.end():]
+        last_tok = re.split(r"[\s(\[~]+", before)[-1]
+        if before.endswith(("d. e. c", "a. e. c")):
+            split_pos = m.end()
+            continue
+        if last_tok == "I" and re.match(r"(?:Public\s+domain|dominio\s+p[úu]blico|CC)", after, re.I):
+            split_pos = m.end()
+            continue
+        if len(last_tok) == 1 or last_tok.lower() in (
+            "c", "ca", "st", "dr", "mr", "mrs", "ms", "or", "no",
+            "vol", "ch", "rev", "prof", "al", "col", "gen", "fig", "d", "a", "e", "s",
+        ):
+            continue
+        split_pos = m.end()
+    if split_pos is None:
+        return s, ""
+    return s[:split_pos].strip(), s[split_pos:].strip()
+
+
+def entry_latex(sec, fm, body, slug, fig_dir, lang, credits_out=None):
     name = fm.get("name", slug)
     subtitle, body_md, figures, details = prepare_body(body, slug, fig_dir, lang)
 
@@ -504,8 +549,11 @@ def entry_latex(sec, fm, body, slug, fig_dir, lang):
     question = fm.get("central_question")
     q = (f"\\entryquestion{{{md_inline_to_tex(question)}}}{{{md_inline_to_tex(fm.get('vedic_concept',''))}}}"
          if question else "")
-    caption = fm.get("image_caption")
-    cap = f"\\entrycaption{{{md_inline_to_tex(caption)}}}" if caption else ""
+    caption_raw = fm.get("image_caption")
+    caption_desc, caption_cred = split_caption_credit(caption_raw)
+    if caption_cred and credits_out is not None:
+        credits_out.append((name, caption_cred))
+    cap = f"\\entrycaption{{{md_inline_to_tex(caption_desc)}}}" if caption_desc else ""
 
     img = prep_image(fm.get("image"))
     head.append("\\entrysep")
@@ -612,13 +660,44 @@ def preface_latex(lang):
     )
 
 
+def credits_latex(credits, lang):
+    if not credits:
+        return ""
+    cfg = LANG_STRINGS[lang]
+    heading = tex(cfg["credits_heading"])
+    intro = tex(cfg["credits_intro"])
+    items = []
+    for name, cred in credits:
+        items.append(f"\\noindent\\textbf{{{tex(name)}:}} {md_inline_to_tex(cred.rstrip('.'))}.\\par")
+    return (
+        f"\n%% ── Illustration Credits ──────────────────────────────────────────────────\n"
+        f"\\cleardoubleemptypage\\thispagestyle{{plain}}\\markboth{{{heading}}}{{{heading}}}\n"
+        f"\\phantomsection\\addcontentsline{{toc}}{{part}}{{{heading}}}\n"
+        f"\\vspace*{{4mm}}\n"
+        f"\\begin{{center}}\n"
+        f"{{\\small\\color{{gold}}\\scshape\\tracked{{\\MakeLowercase{{RUNNINGTITLE}}}}}}\\par\\vspace{{2.5mm}}\n"
+        f"{{\\displayfont\\fontsize{{24}}{{28}}\\selectfont\\color{{vedic}}{heading}}}\\par\\vspace{{2.5mm}}\n"
+        f"{{\\color{{gold}}\\rule[0.55ex]{{3em}}{{0.4pt}}\\enspace$\\blacklozenge$\\enspace\\rule[0.55ex]{{3em}}{{0.4pt}}}}\n"
+        f"\\end{{center}}\n"
+        f"\\vspace{{3mm}}\n"
+        f"{{\\footnotesize\\color{{muted}}\\noindent {intro}\\par}}\n"
+        f"\\vspace{{3mm}}\n"
+        f"{{\\fontsize{{8}}{{10.2}}\\selectfont\\setlength{{\\parindent}}{{0pt}}\\setlength{{\\parskip}}{{1.8pt}}\\raggedright\n"
+        f"\\begin{{multicols}}{{2}}\n"
+        + "\n".join(items)
+        + "\n\\end{multicols}}\n"
+    )
+
+
 def build_tex(data, fig_dir, lang):
     cfg = LANG_STRINGS[lang]
+    credits = []
     parts = [PREAMBLE, preface_latex(lang)]
     for sec, entries in data:
         parts.append(part_latex(sec))
         for fm, body, slug in entries:
-            parts.append(entry_latex(sec, fm, body, slug, fig_dir, lang))
+            parts.append(entry_latex(sec, fm, body, slug, fig_dir, lang, credits_out=credits))
+    parts.append(credits_latex(credits, lang))
     parts.append(ABOUT_AUTHOR)
     parts.append(BACKCOVER)
     parts.append("\\end{document}\n")
@@ -819,7 +898,8 @@ BABELSETUP
 %% TOC ----------------------------------------------------------------------
 \RedeclareSectionCommand[tocindent=0pt,tocnumwidth=0pt,tocentryformat=\small,
   tocpagenumberformat=\small\color{muted}]{section}
-\RedeclareSectionCommand[tocentryformat=\displayfont\color{vedic},tocbeforeskip=10pt]{part}
+\RedeclareSectionCommand[tocentryformat=\displayfont\color{vedic},
+  tocpagenumberformat=\normalfont\small\bfseries\color{muted},tocbeforeskip=8pt]{part}
 \usepackage{xurl}
 \usepackage[unicode,hidelinks,bookmarksopen,bookmarksopenlevel=0,
   pdftitle={PDFTITLE},
@@ -923,21 +1003,19 @@ COLOPHONPUB\par}
 
 ABOUT_AUTHOR = r"""
 %% ── About the author ──────────────────────────────────────────────────────
-\clearpage\thispagestyle{empty}\markboth{}{}
-\vspace*{24mm}
+\cleardoubleemptypage\thispagestyle{empty}\markboth{}{}
+\vspace*{30mm}
 \begin{center}
 {\small\color{gold}\scshape\tracked{\MakeLowercase{RUNNINGTITLE}}}\par\vspace{3mm}
 {\displayfont\fontsize{24}{28}\selectfont\color{vedic}ABOUTHEADING}\par\vspace{3mm}
-{\color{gold}\rule[0.55ex]{3em}{0.4pt}\enspace$\blacklozenge$\enspace\rule[0.55ex]{3em}{0.4pt}}\par\vspace{12mm}
+{\color{gold}\rule[0.55ex]{3em}{0.4pt}\enspace$\blacklozenge$\enspace\rule[0.55ex]{3em}{0.4pt}}\par\vspace{14mm}
 \begin{tikzpicture}
   \clip (0,0) rectangle (50mm,50mm);
   \node[anchor=south west,inner sep=0] at (0,0) {\includegraphics[width=50mm]{AUTHORIMG}};
-\end{tikzpicture}\par\vspace{10mm}
+\end{tikzpicture}\par\vspace{12mm}
 \begin{minipage}{112mm}\setlength{\parindent}{0pt}\fontsize{11.5}{16}\selectfont
-AUTHORBIO\end{minipage}\par
-\vfill
-\includegraphics[width=42mm]{LODDARK}\par\vspace{3mm}
-{\footnotesize\color{muted}www.lightofdharma.com}\par\vspace{8mm}
+AUTHORBIO\end{minipage}\par\vspace{16mm}
+{\color{gold}\rule[0.55ex]{2.5em}{0.4pt}\enspace$\blacklozenge$\enspace\rule[0.55ex]{2.5em}{0.4pt}}\par
 \end{center}
 """
 
@@ -1025,6 +1103,7 @@ p.ornament { text-align: center; color: #A8823A; margin: 2em 0; }
 def epub_md(data, out_dir, fig_dir, lang):
     cfg = LANG_STRINGS[lang]
     lines = []
+    epub_credits = []
     pref_path = REPO / "assets" / "book" / cfg["preface_file"]
     if pref_path.exists():
         pref_md = pref_path.read_text(encoding="utf-8").strip()
@@ -1062,12 +1141,20 @@ def epub_md(data, out_dir, fig_dir, lang):
                 lines.append(f"::: {{.meta}}\n{' · '.join(str(x) for x in meta)}\n:::\n")
             img = prep_image(fm.get("image"))
             if img:
-                cap = fm.get("image_caption") or ""
-                lines.append(f"![{cap}]({img[0]})\n")
+                cap_desc, cap_cred = split_caption_credit(fm.get("image_caption") or "")
+                if cap_cred:
+                    epub_credits.append((name, cap_cred))
+                lines.append(f"![{cap_desc}]({img[0]})\n")
             if fm.get("tagline"):
                 lines.append(f"::: {{.tagline}}\n{fm['tagline']}\n:::\n")
             lines.append(body_md)
             lines.append('\n::: {.ornament}\n◆\n:::\n')
+    if epub_credits:
+        lines.append(f"\n# {cfg['credits_heading']} {{.unnumbered}}\n")
+        lines.append(f"{cfg['credits_intro']}\n")
+        for ename, ecred in epub_credits:
+            lines.append(f"- **{ename}:** {ecred.rstrip('.')}.")
+        lines.append("")
     return "\n".join(lines)
 
 
