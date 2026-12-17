@@ -2,7 +2,7 @@
 name: "El infinito en las matemáticas"
 era: "c. siglo IV a. e. c. – siglo X d. e. c."
 tagline: "Georg Cantor formuló las matemáticas del infinito en 1874. La India ya las usaba dos mil años antes."
-image_caption: "Formas tipográficas del símbolo matemático del infinito (∞). Magister Mathematicae, dominio público, Wikimedia Commons."
+image_caption: "Triángulo de Sierpiński, una geometría fractal infinitamente autosimilar. Dominio público, Wikimedia Commons."
 ---
 
 # El infinito en las matemáticas — Ananta y la estructura de lo infinito
