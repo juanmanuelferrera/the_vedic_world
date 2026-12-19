@@ -1,0 +1,1625 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { POINTS } from '../data/map-points';
+import { POINTS_ES } from '../data/map-points-es';
+import { TIMELINE_SPANS } from '../data/timeline-dates';
+import {
+  EXTRA_PLACE_META,
+  PEOPLE_COORDS,
+  DIALOGUE_COORDS,
+  DISCIPLINE_COORDS,
+  LAYER_COLORS,
+} from '../data/map-entities';
+import {
+  TIMELINE_SEGMENTS,
+  declutterCoordinates,
+  type MapTimelineItem,
+} from '../lib/map-timeline';
+import { getEsMap, mergeEsData } from '../lib/es-content';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const isEs = lang === 'es';
+const prefix = isEs ? '/es' : '';
+
+const [placesEn, peopleEn, dialoguesEn, disciplinesEn] = await Promise.all([
+  getCollection('places'),
+  getCollection('people'),
+  getCollection('dialogues'),
+  getCollection('disciplines'),
+]);
+
+const [placesEsMap, peopleEsMap, dialoguesEsMap, disciplinesEsMap] = isEs
+  ? await Promise.all([
+      getEsMap('places_es'),
+      getEsMap('people_es'),
+      getEsMap('dialogues_es'),
+      getEsMap('disciplines_es'),
+    ])
+  : [new Map(), new Map(), new Map(), new Map()];
+
+// Helper to extract the first clean paragraph of markdown body for side-panel context
+function firstBodyParagraph(body: string | undefined): string {
+  if (!body) return '';
+  const blocks = body
+    .split(/\n\s*\n/)
+    .map(b => b.trim())
+    .filter(b => b && !b.startsWith('#') && !b.startsWith('>') && !b.startsWith('-') && !b.startsWith('*') && !b.startsWith('|'));
+  if (!blocks.length) return '';
+  const clean = blocks[0]
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
+    .replace(/[*_`]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return clean.length > 340 ? clean.slice(0, 337).replace(/\s+\S*$/, '') + '…' : clean;
+}
+
+const curatedPoints = isEs ? POINTS_ES : POINTS;
+const curatedById = new Map(curatedPoints.map(p => [p.id, p]));
+
+const rawItems: MapTimelineItem[] = [];
+
+// 1. All 40 Places (29 curated + 11 additional from src/content/places/)
+for (const entry of placesEn) {
+  if (entry.data.draft) continue;
+  const id = entry.data.id;
+  const key = `places/${id}`;
+  const span = TIMELINE_SPANS[key];
+  if (!span) continue;
+
+  const curated = curatedById.get(id);
+  if (curated) {
+    rawItems.push({
+      id,
+      key,
+      kind: 'place',
+      layer: curated.layer as MapTimelineItem['layer'],
+      color: curated.color,
+      lat: curated.lat,
+      lng: curated.lng,
+      name: curated.name,
+      location: curated.location,
+      period: curated.period,
+      summary: curated.summary,
+      detail: curated.detail,
+      tag: curated.tag,
+      href: `${prefix}/place/${id}`,
+      start: span.start,
+      end: span.end,
+      ongoing: span.ongoing,
+    });
+    continue;
+  }
+
+  const meta = EXTRA_PLACE_META[id];
+  const coords = entry.data.coordinates;
+  if (!meta || !coords) continue;
+
+  const esEntry = placesEsMap.get(id);
+  const merged = isEs ? mergeEsData(entry.data, esEntry?.data) : entry.data;
+  const body = isEs ? (esEntry?.body ?? entry.body) : entry.body;
+
+  rawItems.push({
+    id,
+    key,
+    kind: 'place',
+    layer: meta.layer,
+    color: meta.color,
+    lat: coords[1],
+    lng: coords[0],
+    name: merged.name,
+    location: meta.location[lang],
+    period: String(merged.era ?? ''),
+    summary: merged.tagline,
+    detail: firstBodyParagraph(body),
+    tag: meta.tag[lang],
+    href: `${prefix}/place/${id}`,
+    start: span.start,
+    end: span.end,
+    ongoing: span.ongoing,
+  });
+}
+
+// 2. All 30 People
+for (const entry of peopleEn) {
+  if (entry.data.draft) continue;
+  const id = entry.data.id;
+  const anchor = PEOPLE_COORDS[id];
+  const key = `people/${id}`;
+  const span = TIMELINE_SPANS[key];
+  if (!anchor || !span) continue;
+
+  const esEntry = peopleEsMap.get(id);
+  const merged = isEs ? mergeEsData(entry.data, esEntry?.data) : entry.data;
+  const body = isEs ? (esEntry?.body ?? entry.body) : entry.body;
+
+  rawItems.push({
+    id,
+    key,
+    kind: 'person',
+    layer: 'people',
+    color: LAYER_COLORS.people,
+    lat: anchor.lat,
+    lng: anchor.lng,
+    name: merged.name,
+    location: anchor.location[lang],
+    period: String(merged.dates ?? ''),
+    summary: merged.tagline,
+    detail: firstBodyParagraph(body),
+    tag: isEs ? 'Personalidad' : 'Personality',
+    href: `${prefix}/person/${id}`,
+    start: span.start,
+    end: span.end,
+    ongoing: span.ongoing,
+  });
+}
+
+// 3. All 36 Western Dialogues
+for (const entry of dialoguesEn) {
+  if (entry.data.draft) continue;
+  const id = entry.data.id;
+  const anchor = DIALOGUE_COORDS[id];
+  const key = `dialogues/${id}`;
+  const span = TIMELINE_SPANS[key];
+  if (!anchor || !span) continue;
+
+  const esEntry = dialoguesEsMap.get(id);
+  const merged = isEs ? mergeEsData(entry.data, esEntry?.data) : entry.data;
+
+  const detail = isEs
+    ? `Pregunta central: ${merged.central_question} En diálogo con: ${merged.vedic_concept}.`
+    : `Central question: ${merged.central_question} In dialogue with: ${merged.vedic_concept}.`;
+
+  rawItems.push({
+    id,
+    key,
+    kind: 'dialogue',
+    layer: 'dialogues',
+    color: LAYER_COLORS.dialogues,
+    lat: anchor.lat,
+    lng: anchor.lng,
+    name: merged.name,
+    location: anchor.location[lang],
+    period: String(merged.dates ?? ''),
+    summary: merged.tagline,
+    detail,
+    tag: isEs ? `Diálogo · ${merged.tradition}` : `Dialogue · ${merged.tradition}`,
+    href: `${prefix}/dialogue/${id}`,
+    start: span.start,
+    end: span.end,
+    ongoing: span.ongoing,
+  });
+}
+
+// 4. 18 Geo-anchored Disciplines / Breakthroughs
+for (const entry of disciplinesEn) {
+  if (entry.data.draft) continue;
+  const id = entry.data.id;
+  const anchor = DISCIPLINE_COORDS[id];
+  const key = `disciplines/${id}`;
+  const span = TIMELINE_SPANS[key];
+  if (!anchor || !span) continue;
+
+  const esEntry = disciplinesEsMap.get(id);
+  const merged = isEs ? mergeEsData(entry.data, esEntry?.data) : entry.data;
+  const body = isEs ? (esEntry?.body ?? entry.body) : entry.body;
+
+  rawItems.push({
+    id,
+    key,
+    kind: 'discipline',
+    layer: 'disciplines',
+    color: LAYER_COLORS.disciplines,
+    lat: anchor.lat,
+    lng: anchor.lng,
+    name: merged.name,
+    location: anchor.location[lang],
+    period: String(merged.era ?? ''),
+    summary: merged.tagline,
+    detail: merged.world_first ? `${merged.world_first} ${firstBodyParagraph(body)}`.trim() : firstBodyParagraph(body),
+    tag: isEs ? 'Hito · Disciplina' : 'Breakthrough · Discipline',
+    href: `${prefix}/discipline/${id}`,
+    start: span.start,
+    end: span.end,
+    ongoing: span.ongoing,
+  });
+}
+
+const mapItems = declutterCoordinates(rawItems);
+
+const ui = isEs
+  ? {
+      pageTitle: 'El Mapa',
+      pageDesc: 'Mapa interactivo y línea temporal de la civilización védica: recorre cinco milenios de ciudades, personalidades, hallazgos y diálogos con Occidente.',
+      layersAria: 'Capas del mapa',
+      layersLabel: 'capas',
+      mapAria: 'Mapa interactivo de la civilización védica a través de las edades',
+      closePanel: 'Cerrar panel',
+      exploreVerb: 'Explorar',
+      allAges: 'Todas las épocas',
+      allAgesSubtitle: '5.000 años hasta hoy',
+      play: 'Reproducir',
+      pause: 'Pausar',
+      playAria: 'Reproducir o pausar el recorrido temporal',
+      sliderAria: 'Línea temporal histórica del mapa (3100 a. e. c. a 2026)',
+      visibleWord: 'en mapa',
+      emergingLabel: 'En escena',
+      dragHint: 'Desliza para recorrer las edades',
+      bridgeLabel: 'Capítulo II de IV',
+      bridgeStatement: 'Cada uno de estos lugares existió. Las ciudades se levantaron. Las rutas se recorrieron. El conocimiento cambió de manos entre continentes.',
+      bridgeQuestion: 'Se transmitió durante tres mil años sin escribir una sola palabra. De viva voz. Cómo fue posible — y qué transformó — es la siguiente cuestión.',
+      bridgeCta: 'Explorar la biblioteca →',
+      bridgeHref: '/es/explore',
+      layers: [
+        { id: 'mahabharata', label: 'Mahābhārata', shape: 'dot', color: LAYER_COLORS.mahabharata },
+        { id: 'ramayana', label: 'Rāmāyaṇa', shape: 'dot', color: LAYER_COLORS.ramayana },
+        { id: 'transmission', label: 'Transmisión', shape: 'dot', color: LAYER_COLORS.transmission },
+        { id: 'knowledge', label: 'Centros de saber', shape: 'dot', color: LAYER_COLORS.knowledge },
+        { id: 'people', label: 'Personalidades', shape: 'diamond', color: LAYER_COLORS.people, sep: true },
+        { id: 'disciplines', label: 'Hitos', shape: 'triangle', color: LAYER_COLORS.disciplines },
+        { id: 'dialogues', label: 'Diálogos', shape: 'square', color: LAYER_COLORS.dialogues },
+      ],
+    }
+  : {
+      pageTitle: 'The Map',
+      pageDesc: 'An interactive map and historical timeline of Vedic civilization — scrub through 5,000 years of cities, thinkers, breakthroughs, and dialogues with the West.',
+      layersAria: 'Map layers',
+      layersLabel: 'layers',
+      mapAria: 'Interactive map of Vedic civilization across the ages',
+      closePanel: 'Close panel',
+      exploreVerb: 'Explore',
+      allAges: 'All Ages',
+      allAgesSubtitle: '5,000 Years to Now',
+      play: 'Play',
+      pause: 'Pause',
+      playAria: 'Play or pause timeline animation',
+      sliderAria: 'Historical map timeline slider (3100 BCE to 2026 CE)',
+      visibleWord: 'on map',
+      emergingLabel: 'Emerging',
+      dragHint: 'Drag across the ages',
+      bridgeLabel: 'Chapter II of IV',
+      bridgeStatement: 'Every one of these places existed. The cities were built. The routes were traveled. The knowledge changed hands across continents.',
+      bridgeQuestion: 'It was transmitted for three thousand years without writing a word of it down. In sound. How that was possible — and what it changed — is the next question.',
+      bridgeCta: 'Explore the library →',
+      bridgeHref: '/explore',
+      layers: [
+        { id: 'mahabharata', label: 'Mahābhārata', shape: 'dot', color: LAYER_COLORS.mahabharata },
+        { id: 'ramayana', label: 'Rāmāyaṇa', shape: 'dot', color: LAYER_COLORS.ramayana },
+        { id: 'transmission', label: 'Transmission West', shape: 'dot', color: LAYER_COLORS.transmission },
+        { id: 'knowledge', label: 'Knowledge Centers', shape: 'dot', color: LAYER_COLORS.knowledge },
+        { id: 'people', label: 'People', shape: 'diamond', color: LAYER_COLORS.people, sep: true },
+        { id: 'disciplines', label: 'Breakthroughs', shape: 'triangle', color: LAYER_COLORS.disciplines },
+        { id: 'dialogues', label: 'Dialogues', shape: 'square', color: LAYER_COLORS.dialogues },
+      ],
+    };
+
+const clientConfig = {
+  lang,
+  exploreVerb: ui.exploreVerb,
+  allAges: ui.allAges,
+  allAgesSubtitle: ui.allAgesSubtitle,
+  play: ui.play,
+  pause: ui.pause,
+  visibleWord: ui.visibleWord,
+  emergingLabel: ui.emergingLabel,
+};
+---
+
+<Base title={ui.pageTitle} lang={lang} description={ui.pageDesc}>
+
+  <div class="map-layout">
+    <h1 class="sr-only">{ui.pageTitle}</h1>
+
+    <!-- Layer controls -->
+    <div class="map-controls" id="map-controls" aria-label={ui.layersAria}>
+      <span class="controls-label">{ui.layersLabel}</span>
+      {ui.layers.map(l => (
+        <>
+          {l.sep && <span class="controls-sep" aria-hidden="true"></span>}
+          <button class="layer-btn active" data-layer={l.id} aria-pressed="true">
+            <span class={`layer-glyph glyph-${l.shape}`} style={`--glyph-color:${l.color}`}></span>
+            <span>{l.label}</span>
+          </button>
+        </>
+      ))}
+    </div>
+
+    <!-- Map data & client config -->
+    <script id="map-data" type="application/json" set:html={JSON.stringify(mapItems)}></script>
+    <script id="map-config" type="application/json" set:html={JSON.stringify(clientConfig)}></script>
+
+    <!-- Map canvas -->
+    <div id="map" role="application" aria-label={ui.mapAria}></div>
+    <div id="map-tooltip" aria-hidden="true"></div>
+
+    <!-- Timeline slider dock -->
+    <div class="timeline-dock" id="timeline-dock" role="region" aria-label={ui.sliderAria}>
+      <div class="emerging-strip" id="emerging-strip" aria-live="polite" hidden></div>
+
+      <div class="dock-card">
+        <div class="dock-top">
+          <div class="dock-left">
+            <button
+              type="button"
+              class="play-btn"
+              id="tl-play"
+              aria-label={ui.playAria}
+              aria-pressed="false"
+            >
+              <span class="play-icon" id="tl-play-icon" aria-hidden="true">▶</span>
+              <span class="play-text" id="tl-play-text">{ui.play}</span>
+            </button>
+
+            <div class="year-readout">
+              <span class="year-value" id="tl-year">{ui.allAges}</span>
+              <span class="year-era" id="tl-era">{ui.allAgesSubtitle}</span>
+            </div>
+          </div>
+
+          <div class="dock-right">
+            <span class="active-count" id="tl-count">{mapItems.length} {ui.visibleWord}</span>
+            <button
+              type="button"
+              class="all-ages-btn active"
+              id="tl-all"
+              aria-pressed="true"
+            >
+              {ui.allAges}
+            </button>
+          </div>
+        </div>
+
+        <div class="slider-wrap">
+          <div class="slider-ticks" id="tl-ticks" aria-hidden="true"></div>
+          <input
+            type="range"
+            id="tl-slider"
+            class="tl-slider"
+            min="0"
+            max="1000"
+            step="1"
+            value="0"
+            aria-label={ui.sliderAria}
+          />
+        </div>
+
+        <div class="era-jumps" role="group" aria-label={ui.dragHint}>
+          {TIMELINE_SEGMENTS.map(seg => (
+            <button
+              type="button"
+              class="era-jump-btn"
+              data-era={seg.id}
+              data-jump={seg.jumpYear}
+            >
+              {seg.label[lang]}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <!-- Side panel -->
+    <aside class="map-panel" id="map-panel" aria-hidden="true" inert>
+      <button class="panel-close" id="panel-close" aria-label={ui.closePanel}>✕</button>
+      <div class="panel-body" id="panel-body"></div>
+    </aside>
+
+  </div>
+
+  <!-- Bridge to next chapter -->
+  <section class="map-bridge">
+    <div class="map-bridge-inner">
+      <p class="bridge-label">{ui.bridgeLabel}</p>
+      <p class="bridge-statement">{ui.bridgeStatement}</p>
+      <p class="bridge-question">{ui.bridgeQuestion}</p>
+      <a href={ui.bridgeHref} class="bridge-cta">{ui.bridgeCta}</a>
+    </div>
+  </section>
+
+</Base>
+
+<style is:inline>
+.map-bridge {
+  background: var(--canvas);
+  border-top: 1px solid var(--line);
+  padding: 6rem 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+.map-bridge-inner {
+  max-width: 36rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+.bridge-label {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0;
+}
+.map-bridge .bridge-statement {
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2.5vw, 1.625rem);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+  margin: 0;
+}
+.map-bridge .bridge-question {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--body);
+  margin: 0;
+}
+.map-bridge .bridge-cta {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--canvas);
+  background: var(--accent);
+  padding: 0.75rem 1.5rem;
+  text-decoration: none;
+  transition: opacity 150ms ease;
+  align-self: flex-start;
+  margin-top: 0.5rem;
+}
+.map-bridge .bridge-cta:hover { opacity: 0.85; }
+</style>
+
+<style>
+/* ── Map canvas & tooltip ────────────────────────────────────────────── */
+.map-layout {
+  position: relative;
+  height: calc(100dvh - var(--header-h));
+  min-height: 540px;
+  overflow: hidden;
+  background: #080c12;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+}
+
+#map :global(svg) {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+#map :global(svg:active) { cursor: grabbing; }
+
+#map :global(.vw-marker) {
+  cursor: pointer;
+  transition: opacity 260ms ease;
+}
+
+#map :global(.vw-label) {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  fill: #f0ece2;
+  paint-order: stroke;
+  stroke: #07090f;
+  stroke-linejoin: round;
+  pointer-events: none;
+  user-select: none;
+}
+
+#map-tooltip {
+  position: absolute;
+  pointer-events: none;
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 0.6rem 0.85rem;
+  max-width: 240px;
+  z-index: 950;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+}
+#map-tooltip :global(.tt-name) {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  color: var(--accent);
+  margin-bottom: 0.15rem;
+}
+#map-tooltip :global(.tt-tag) {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.3rem;
+}
+#map-tooltip :global(.tt-summary) {
+  font-size: 0.78rem;
+  color: var(--body);
+  line-height: 1.4;
+}
+
+/* ── Layer controls ──────────────────────────────────────────────────── */
+.map-controls {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  max-width: fit-content;
+  z-index: 650;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line-strong);
+  padding: 0.45rem 0.75rem;
+  flex-wrap: wrap;
+}
+
+.controls-label {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 0.25rem;
+}
+
+.controls-sep {
+  width: 1px;
+  height: 14px;
+  background: var(--line-strong);
+  margin: 0 0.25rem;
+}
+
+.layer-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.38rem;
+  background: none;
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--body);
+  cursor: pointer;
+  padding: 0.22rem 0.45rem;
+  border-radius: 2px;
+  transition: color 160ms, background 160ms, opacity 160ms;
+  white-space: nowrap;
+}
+.layer-btn:hover { background: var(--sunken); color: var(--ink); }
+.layer-btn.active { color: var(--ink); }
+.layer-btn:not(.active) { opacity: 0.38; }
+
+.layer-glyph {
+  display: inline-block;
+  flex-shrink: 0;
+}
+.glyph-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--glyph-color);
+}
+.glyph-diamond {
+  width: 7px;
+  height: 7px;
+  background: var(--glyph-color);
+  transform: rotate(45deg);
+}
+.glyph-square {
+  width: 7px;
+  height: 7px;
+  background: var(--glyph-color);
+}
+.glyph-triangle {
+  width: 0;
+  height: 0;
+  border-left: 4.5px solid transparent;
+  border-right: 4.5px solid transparent;
+  border-bottom: 8px solid var(--glyph-color);
+}
+
+/* ── Timeline dock ───────────────────────────────────────────────────── */
+.timeline-dock {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(820px, calc(100% - 2rem));
+  z-index: 650;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  pointer-events: none;
+}
+
+.emerging-strip {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  pointer-events: auto;
+}
+.emerging-strip[hidden] { display: none; }
+
+.emerging-strip :global(.em-label) {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: rgba(7, 9, 15, 0.78);
+  padding: 0.22rem 0.5rem;
+  border: 1px solid var(--line);
+}
+
+.emerging-strip :global(.em-chip) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  padding: 0.22rem 0.55rem;
+  cursor: pointer;
+  transition: border-color 150ms, transform 150ms;
+}
+.emerging-strip :global(.em-chip:hover) {
+  border-color: var(--accent);
+  transform: translateY(-1px);
+}
+.emerging-strip :global(.em-dot) {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dock-card {
+  pointer-events: auto;
+  background: color-mix(in srgb, var(--surface) 94%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line-strong);
+  padding: 0.7rem 1rem 0.65rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.dock-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.dock-left {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+}
+
+.dock-right {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: var(--accent);
+  color: var(--canvas);
+  border: none;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.38rem 0.75rem;
+  cursor: pointer;
+  transition: opacity 150ms;
+  flex-shrink: 0;
+}
+.play-btn:hover { opacity: 0.88; }
+.play-icon { font-size: 0.68rem; line-height: 1; }
+
+.year-readout {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.year-value {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--ink);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.year-era {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.active-count {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.all-ages-btn {
+  background: none;
+  border: 1px solid var(--line-strong);
+  color: var(--body);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  padding: 0.28rem 0.6rem;
+  cursor: pointer;
+  transition: all 150ms;
+  white-space: nowrap;
+}
+.all-ages-btn:hover { border-color: var(--accent); color: var(--ink); }
+.all-ages-btn.active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+/* Slider track & density ticks */
+.slider-wrap {
+  position: relative;
+  height: 24px;
+  display: flex;
+  align-items: center;
+}
+
+.slider-ticks {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 14px;
+  pointer-events: none;
+}
+
+.slider-ticks :global(.tl-tick) {
+  position: absolute;
+  bottom: 0;
+  width: 2px;
+  background: rgba(200, 146, 58, 0.28);
+  border-radius: 1px;
+}
+
+.tl-slider {
+  position: relative;
+  width: 100%;
+  margin: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.tl-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: linear-gradient(
+    to right,
+    var(--accent) 0%,
+    var(--accent) var(--pct, 0%),
+    rgba(255, 255, 255, 0.16) var(--pct, 0%),
+    rgba(255, 255, 255, 0.16) 100%
+  );
+}
+.tl-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.16);
+}
+.tl-slider::-moz-range-progress {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+.tl-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #080c12;
+  box-shadow: 0 0 0 2px rgba(200, 146, 58, 0.35);
+  margin-top: -6px;
+  transition: transform 120ms ease;
+}
+.tl-slider::-webkit-slider-thumb:hover { transform: scale(1.15); }
+.tl-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid #080c12;
+  box-shadow: 0 0 0 2px rgba(200, 146, 58, 0.35);
+}
+
+.era-jumps {
+  display: grid;
+  grid-template-columns: 18fr 18fr 22fr 18fr 24fr;
+  gap: 0.25rem;
+}
+
+.era-jump-btn {
+  background: none;
+  border: none;
+  border-top: 2px solid transparent;
+  padding: 0.25rem 0.2rem 0.1rem;
+  font-family: var(--font-sans);
+  font-size: 0.68rem;
+  color: var(--muted);
+  cursor: pointer;
+  text-align: center;
+  transition: color 150ms, border-color 150ms;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.era-jump-btn:hover { color: var(--ink); }
+.era-jump-btn.active {
+  color: var(--accent);
+  border-top-color: var(--accent);
+  font-weight: 500;
+}
+
+/* ── Side panel ──────────────────────────────────────────────────────── */
+.map-panel {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: min(400px, 100%);
+  background: var(--surface);
+  border-left: 1px solid var(--line-strong);
+  z-index: 800;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 280ms var(--ease-out-expo);
+  display: flex;
+  flex-direction: column;
+}
+.map-panel[aria-hidden="false"] { transform: translateX(0); }
+
+.panel-close {
+  position: sticky;
+  top: 0;
+  align-self: flex-end;
+  background: var(--sunken);
+  border: none;
+  border-left: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.875rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.panel-close:hover { color: var(--ink); }
+
+.panel-body {
+  padding: 1.5rem 1.75rem 2.5rem;
+  flex: 1;
+}
+.panel-body :global(.panel-category) {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 0.75rem;
+}
+.panel-body :global(.panel-title) {
+  font-family: var(--font-serif);
+  font-size: var(--text-title);
+  color: var(--ink);
+  margin: 0 0 0.25rem;
+  line-height: 1.25;
+}
+.panel-body :global(.panel-subtitle) {
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  color: var(--body);
+  margin: 0 0 1.25rem;
+}
+.panel-body :global(.panel-rule) {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 0 0 1.25rem;
+}
+.panel-body :global(.panel-summary) {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--ink);
+  margin: 0 0 1rem;
+  font-weight: 450;
+}
+.panel-body :global(.panel-detail) {
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--body);
+  margin: 0 0 1.5rem;
+}
+.panel-body :global(.panel-explore) {
+  display: inline-block;
+  font-family: var(--font-sans);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--canvas);
+  background: var(--accent);
+  padding: 0.6rem 1.25rem;
+  text-decoration: none;
+  transition: opacity 150ms;
+}
+.panel-body :global(.panel-explore:hover) { opacity: 0.85; }
+
+/* ── Mobile ──────────────────────────────────────────────────────────── */
+@media (max-width: 720px) {
+  .map-controls {
+    top: 0.6rem;
+    left: 0.6rem;
+    right: 0.6rem;
+    max-width: none;
+    padding: 0.35rem 0.55rem;
+    gap: 0.2rem;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+  .controls-label { display: none; }
+  .timeline-dock {
+    bottom: 0.6rem;
+    width: calc(100% - 1.2rem);
+  }
+  .dock-card { padding: 0.55rem 0.7rem; gap: 0.4rem; }
+  .year-era { display: none; }
+  .year-value { font-size: 1.05rem; }
+  .play-text { display: none; }
+  .era-jumps { grid-template-columns: repeat(5, 1fr); }
+  .era-jump-btn { font-size: 0.6rem; }
+  .emerging-strip { display: none; }
+
+  .map-panel {
+    width: 100%;
+    height: 58%;
+    top: auto;
+    bottom: 0;
+    right: 0;
+    border-left: none;
+    border-top: 1px solid var(--line-strong);
+    transform: translateY(100%);
+  }
+  .map-panel[aria-hidden="false"] { transform: translateY(0); }
+}
+</style>
+
+<script>
+import * as d3 from 'd3';
+import * as topojson from 'topojson-client';
+import worldData from 'world-atlas/countries-110m.json';
+import {
+  SLIDER_MAX,
+  sliderToYear,
+  yearToSlider,
+  segmentForYear,
+  formatYear,
+  entityStateAtYear,
+  type MapTimelineItem,
+  type VisibilityState,
+} from '../lib/map-timeline';
+
+type PlottedItem = MapTimelineItem & {
+  plotLat: number;
+  plotLng: number;
+  px: number;
+  py: number;
+  state: VisibilityState;
+};
+
+interface ClientConfig {
+  lang: 'en' | 'es';
+  exploreVerb: string;
+  allAges: string;
+  allAgesSubtitle: string;
+  play: string;
+  pause: string;
+  visibleWord: string;
+  emergingLabel: string;
+}
+
+const dataEl = document.getElementById('map-data');
+const configEl = document.getElementById('map-config');
+if (dataEl && configEl) {
+  const RAW_ITEMS: Array<MapTimelineItem & { plotLat: number; plotLng: number }> = JSON.parse(
+    dataEl.textContent || '[]',
+  );
+  const CFG: ClientConfig = JSON.parse(configEl.textContent || '{}');
+
+  const container = document.getElementById('map')!;
+  const W = container.clientWidth || 960;
+  const H = container.clientHeight || 600;
+
+  // Natural Earth projection — editorial, non-Mercator, shifted slightly up to
+  // leave room for the floating timeline dock at the bottom.
+  const projection = d3
+    .geoNaturalEarth1()
+    .scale(W / 6.3)
+    .translate([W / 2, H * 0.47]);
+
+  const pathGen = d3.geoPath().projection(projection);
+
+  const ITEMS: PlottedItem[] = RAW_ITEMS.map(item => {
+    const c = projection([item.plotLng, item.plotLat]);
+    return {
+      ...item,
+      px: c ? c[0] : -999,
+      py: c ? c[1] : -999,
+      state: 'active',
+    };
+  });
+
+  const svg = d3.select('#map').append('svg').attr('width', W).attr('height', H);
+  const g = svg.append('g');
+
+  // Ocean sphere
+  g.append('path')
+    .datum({ type: 'Sphere' } as any)
+    .attr('class', 'ocean')
+    .attr('fill', '#07090f')
+    .attr('d', pathGen as any);
+
+  // Graticule
+  g.append('path')
+    .datum(d3.geoGraticule().step([20, 20])())
+    .attr('class', 'graticule')
+    .attr('fill', 'none')
+    .attr('stroke', '#111c2a')
+    .attr('stroke-width', 0.5)
+    .attr('d', pathGen as any);
+
+  // Land
+  g.append('path')
+    .datum(topojson.feature(worldData as any, (worldData as any).objects.land) as any)
+    .attr('class', 'land')
+    .attr('fill', '#2c4257')
+    .attr('d', pathGen as any);
+
+  // Country borders
+  g.append('path')
+    .datum(topojson.mesh(worldData as any, (worldData as any).objects.countries, (a: any, b: any) => a !== b) as any)
+    .attr('class', 'borders')
+    .attr('fill', 'none')
+    .attr('stroke', '#3d5a73')
+    .attr('stroke-width', 0.7)
+    .attr('d', pathGen as any);
+
+  // Layers inside zoomable group
+  const pulsesGroup = g.append('g').attr('class', 'pulses-layer');
+  const pointsGroup = g.append('g').attr('class', 'points-layer');
+  const labelsGroup = g.append('g').attr('class', 'labels-layer');
+
+  const activeLayers = new Set([
+    'mahabharata',
+    'ramayana',
+    'transmission',
+    'knowledge',
+    'people',
+    'disciplines',
+    'dialogues',
+  ]);
+
+  let currentK = 1;
+  let activeKey: string | null = null;
+  let timelineMode = false; // false = All Ages, true = scrubbing specific year
+  let currentSlider = 0;
+  let currentYear = sliderToYear(0);
+  let playing = false;
+  let rafId: number | null = null;
+  let lastFrameTs = 0;
+  let prevVisibleKeys = new Set<string>();
+
+  // Marker path generators (centered at 0,0, scaled inversely by zoom)
+  function markerPath(d: PlottedItem, hovered = false): string {
+    const isSelected = d.key === activeKey;
+    const isEmerging = timelineMode && d.state === 'emerging';
+    const isEnduring = timelineMode && d.state === 'enduring';
+
+    let base = d.kind === 'place' ? 5.0 : 4.2;
+    if (!timelineMode && d.kind !== 'place') base = 3.7;
+    if (isEnduring) base = 3.4;
+    if (isEmerging) base = 6.2;
+    if (hovered && !isSelected) base += 1.8;
+    if (isSelected) base = 7.8;
+
+    const r = base / currentK;
+
+    if (d.kind === 'person') {
+      // Diamond
+      const s = r * 1.18;
+      return `M0,${-s} L${s},0 L0,${s} L${-s},0 Z`;
+    }
+    if (d.kind === 'dialogue') {
+      // Square
+      const s = r * 0.92;
+      return `M${-s},${-s} L${s},${-s} L${s},${s} L${-s},${s} Z`;
+    }
+    if (d.kind === 'discipline') {
+      // Upward triangle
+      const h = r * 1.15;
+      const w = r * 1.12;
+      return `M0,${-h} L${w},${h * 0.85} L${-w},${h * 0.85} Z`;
+    }
+    // Place: circle path
+    return `M${-r},0 A${r},${r} 0 1,0 ${r},0 A${r},${r} 0 1,0 ${-r},0 Z`;
+  }
+
+  function markerOpacity(d: PlottedItem): number {
+    if (d.key === activeKey) return 1;
+    if (!timelineMode) return d.kind === 'place' ? 0.95 : 0.82;
+    if (d.state === 'emerging') return 1;
+    if (d.state === 'active') return 0.92;
+    if (d.state === 'enduring') return 0.42;
+    return 0;
+  }
+
+  function strokeWidth(d: PlottedItem): number {
+    const w = d.key === activeKey ? 2.1 : timelineMode && d.state === 'emerging' ? 1.8 : 1.25;
+    return w / currentK;
+  }
+
+  function spawnPulse(item: PlottedItem) {
+    pulsesGroup
+      .append('circle')
+      .attr('cx', item.px)
+      .attr('cy', item.py)
+      .attr('r', 4 / currentK)
+      .attr('fill', 'none')
+      .attr('stroke', item.color)
+      .attr('stroke-width', 2 / currentK)
+      .attr('opacity', 0.9)
+      .transition()
+      .duration(720)
+      .ease(d3.easeCubicOut)
+      .attr('r', 22 / currentK)
+      .attr('stroke-width', 0.4 / currentK)
+      .attr('opacity', 0)
+      .remove();
+  }
+
+  // Build density histogram ticks along the slider track
+  const ticksEl = document.getElementById('tl-ticks');
+  function buildDensityTicks() {
+    if (!ticksEl) return;
+    const bins = 60;
+    const counts = new Array<number>(bins).fill(0);
+    for (const item of ITEMS) {
+      if (!activeLayers.has(item.layer)) continue;
+      const t = yearToSlider(Math.max(-3100, item.start));
+      const b = Math.min(bins - 1, Math.floor((t / SLIDER_MAX) * bins));
+      counts[b]++;
+    }
+    const maxC = Math.max(1, ...counts);
+    ticksEl.innerHTML = counts
+      .map((c, i) => {
+        if (c === 0) return '';
+        const left = ((i + 0.5) / bins) * 100;
+        const h = Math.max(3, Math.round((c / maxC) * 14));
+        return `<span class="tl-tick" style="left:${left.toFixed(2)}%;height:${h}px"></span>`;
+      })
+      .join('');
+  }
+
+  // Tooltip helpers
+  const tooltip = document.getElementById('map-tooltip');
+  function showTooltip(event: MouseEvent, d: PlottedItem) {
+    if (!tooltip) return;
+    tooltip.innerHTML =
+      `<div class="tt-name">${d.name}</div>` +
+      `<div class="tt-tag">${d.tag} · ${d.period}</div>` +
+      `<div class="tt-summary">${d.summary}</div>`;
+    positionTooltip(event);
+    tooltip.style.display = 'block';
+  }
+  function positionTooltip(event: MouseEvent) {
+    if (!tooltip) return;
+    const layout = document.querySelector<HTMLElement>('.map-layout');
+    const rect = layout ? layout.getBoundingClientRect() : { left: 0, top: 0, width: W };
+    let x = event.clientX - rect.left + 14;
+    let y = event.clientY - rect.top - 12;
+    if (x + 250 > rect.width) x = event.clientX - rect.left - 254;
+    if (y < 8) y = 8;
+    tooltip.style.left = `${x}px`;
+    tooltip.style.top = `${y}px`;
+  }
+  function hideTooltip() {
+    if (tooltip) tooltip.style.display = 'none';
+  }
+
+  // Side panel
+  const panel = document.getElementById('map-panel')!;
+  const panelBody = document.getElementById('panel-body')!;
+  const closeBtn = document.getElementById('panel-close')!;
+
+  function openPanel(item: PlottedItem) {
+    activeKey = item.key;
+    panelBody.innerHTML =
+      `<p class="panel-category">${item.tag}</p>` +
+      `<h2 class="panel-title">${item.name}</h2>` +
+      `<p class="panel-subtitle">${item.location}&nbsp;·&nbsp;${item.period}</p>` +
+      `<hr class="panel-rule">` +
+      `<p class="panel-summary">${item.summary}</p>` +
+      (item.detail ? `<p class="panel-detail">${item.detail}</p>` : '') +
+      `<a class="panel-explore" href="${item.href}">${CFG.exploreVerb} ${item.name} →</a>`;
+    panel.setAttribute('aria-hidden', 'false');
+    panel.toggleAttribute('inert', false);
+    refreshMarkerSizes();
+  }
+
+  function closePanel() {
+    panel.setAttribute('aria-hidden', 'true');
+    panel.toggleAttribute('inert', true);
+    activeKey = null;
+    refreshMarkerSizes();
+  }
+
+  closeBtn.addEventListener('click', closePanel);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') closePanel();
+  });
+
+  function refreshMarkerSizes() {
+    pointsGroup
+      .selectAll('path.vw-marker')
+      .attr('d', (d: PlottedItem) => markerPath(d, false))
+      .attr('stroke', (d: PlottedItem) => (d.key === activeKey ? '#ffffff' : 'rgba(0,0,0,0.68)'))
+      .attr('stroke-width', (d: PlottedItem) => strokeWidth(d))
+      .attr('opacity', (d: PlottedItem) => markerOpacity(d));
+
+    labelsGroup
+      .selectAll('text.vw-label')
+      .attr('font-size', `${11 / currentK}px`)
+      .attr('stroke-width', `${3.2 / currentK}px`)
+      .attr('dx', `${8 / currentK}px`)
+      .attr('dy', `${3.5 / currentK}px`);
+  }
+
+  // Main render pass
+  const yearEl = document.getElementById('tl-year')!;
+  const eraEl = document.getElementById('tl-era')!;
+  const countEl = document.getElementById('tl-count')!;
+  const allBtn = document.getElementById('tl-all')!;
+  const sliderEl = document.getElementById('tl-slider') as HTMLInputElement;
+  const emergingStrip = document.getElementById('emerging-strip')!;
+
+  function render(allowPulses = false) {
+    const visible: PlottedItem[] = [];
+    const emerging: PlottedItem[] = [];
+
+    for (const item of ITEMS) {
+      if (!activeLayers.has(item.layer)) continue;
+      if (!timelineMode) {
+        item.state = 'active';
+        visible.push(item);
+      } else {
+        const st = entityStateAtYear(item, currentYear);
+        item.state = st;
+        if (st !== 'hidden') {
+          visible.push(item);
+          if (st === 'emerging') emerging.push(item);
+        }
+      }
+    }
+
+    // Draw order: enduring places underneath, emerging markers on top
+    const zRank: Record<VisibilityState, number> = {
+      hidden: 0,
+      enduring: 1,
+      active: 2,
+      emerging: 3,
+    };
+    visible.sort((a, b) => zRank[a.state] - zRank[b.state]);
+
+    const nextKeys = new Set(visible.map(d => d.key));
+
+    // Spawn ripple pulses for newly entering entities while scrubbing/playing
+    if (allowPulses && timelineMode) {
+      let pulseBudget = 0;
+      for (const item of visible) {
+        if (!prevVisibleKeys.has(item.key) && pulseBudget < 10) {
+          spawnPulse(item);
+          pulseBudget++;
+        }
+      }
+    }
+    prevVisibleKeys = nextKeys;
+
+    const paths = pointsGroup
+      .selectAll('path.vw-marker')
+      .data(visible, (d: PlottedItem) => d.key);
+
+    paths.exit().remove();
+
+    const entered = paths
+      .enter()
+      .append('path')
+      .attr('class', 'vw-marker')
+      .attr('transform', (d: PlottedItem) => `translate(${d.px},${d.py})`)
+      .attr('fill', (d: PlottedItem) => d.color)
+      .on('click', function (event: MouseEvent, d: PlottedItem) {
+        event.stopPropagation();
+        openPanel(d);
+      })
+      .on('mouseover', function (this: SVGPathElement, event: MouseEvent, d: PlottedItem) {
+        d3.select(this).attr('d', markerPath(d, true)).attr('opacity', 1);
+        showTooltip(event, d);
+      })
+      .on('mousemove', function (event: MouseEvent) {
+        positionTooltip(event);
+      })
+      .on('mouseout', function (this: SVGPathElement, _event: MouseEvent, d: PlottedItem) {
+        d3.select(this).attr('d', markerPath(d, false)).attr('opacity', markerOpacity(d));
+        hideTooltip();
+      });
+
+    entered
+      .merge(paths)
+      .order()
+      .attr('d', (d: PlottedItem) => markerPath(d, false))
+      .attr('stroke', (d: PlottedItem) => (d.key === activeKey ? '#ffffff' : 'rgba(0,0,0,0.68)'))
+      .attr('stroke-width', (d: PlottedItem) => strokeWidth(d))
+      .attr('opacity', (d: PlottedItem) => markerOpacity(d));
+
+    // Floating labels on the map for emerging entities (de-overlapped in screen space)
+    const labeled: PlottedItem[] = [];
+    if (timelineMode) {
+      // Prioritize most recently started entities
+      const sortedEmerging = [...emerging].sort((a, b) => b.start - a.start);
+      for (const cand of sortedEmerging) {
+        if (labeled.length >= 8) break;
+        const tooClose = labeled.some(
+          other => Math.hypot((cand.px - other.px) * currentK, (cand.py - other.py) * currentK) < 76,
+        );
+        if (!tooClose) labeled.push(cand);
+      }
+    }
+
+    const labels = labelsGroup
+      .selectAll('text.vw-label')
+      .data(labeled, (d: PlottedItem) => d.key);
+
+    labels.exit().remove();
+
+    labels
+      .enter()
+      .append('text')
+      .attr('class', 'vw-label')
+      .attr('x', (d: PlottedItem) => d.px)
+      .attr('y', (d: PlottedItem) => d.py)
+      .text((d: PlottedItem) => d.name)
+      .merge(labels)
+      .attr('font-size', `${11 / currentK}px`)
+      .attr('stroke-width', `${3.2 / currentK}px`)
+      .attr('dx', `${8 / currentK}px`)
+      .attr('dy', `${3.5 / currentK}px`);
+
+    // Update timeline dock HUD
+    countEl.textContent = `${visible.length} ${CFG.visibleWord}`;
+    allBtn.classList.toggle('active', !timelineMode);
+    allBtn.setAttribute('aria-pressed', String(!timelineMode));
+
+    if (!timelineMode) {
+      yearEl.textContent = CFG.allAges;
+      eraEl.textContent = CFG.allAgesSubtitle;
+      sliderEl.style.setProperty('--pct', '0%');
+      emergingStrip.hidden = true;
+      document.querySelectorAll('.era-jump-btn').forEach(b => b.classList.remove('active'));
+    } else {
+      const seg = segmentForYear(currentYear);
+      yearEl.textContent = formatYear(currentYear, CFG.lang);
+      eraEl.textContent = seg.title[CFG.lang];
+      sliderEl.value = String(Math.round(currentSlider));
+      sliderEl.style.setProperty('--pct', `${(currentSlider / SLIDER_MAX) * 100}%`);
+
+      document.querySelectorAll<HTMLButtonElement>('.era-jump-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.era === seg.id);
+      });
+
+      // Emerging chips above dock
+      const chipItems = [...emerging].sort((a, b) => b.start - a.start).slice(0, 5);
+      if (chipItems.length > 0) {
+        emergingStrip.hidden = false;
+        emergingStrip.innerHTML =
+          `<span class="em-label">${CFG.emergingLabel}</span>` +
+          chipItems
+            .map(
+              c =>
+                `<button type="button" class="em-chip" data-key="${c.key}">` +
+                `<span class="em-dot" style="background:${c.color}"></span>` +
+                `${c.name}</button>`,
+            )
+            .join('');
+      } else {
+        emergingStrip.hidden = true;
+      }
+    }
+  }
+
+  // Click on emerging chip → open its panel & pulse its location
+  emergingStrip.addEventListener('click', e => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.em-chip');
+    if (!btn) return;
+    const item = ITEMS.find(i => i.key === btn.dataset.key);
+    if (!item) return;
+    spawnPulse(item);
+    openPanel(item);
+  });
+
+  // Playback loop (~34 seconds for full 5,000-year sweep)
+  const playBtn = document.getElementById('tl-play')!;
+  const playIcon = document.getElementById('tl-play-icon')!;
+  const playText = document.getElementById('tl-play-text')!;
+
+  function setPlaying(next: boolean) {
+    playing = next;
+    playBtn.setAttribute('aria-pressed', String(playing));
+    playIcon.textContent = playing ? '❚❚' : '▶';
+    playText.textContent = playing ? CFG.pause : CFG.play;
+
+    if (playing) {
+      if (!timelineMode || currentSlider >= SLIDER_MAX - 2) {
+        timelineMode = true;
+        currentSlider = 0;
+        currentYear = sliderToYear(0);
+        prevVisibleKeys = new Set();
+      }
+      lastFrameTs = performance.now();
+      rafId = requestAnimationFrame(stepPlayback);
+    } else if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+  }
+
+  function stepPlayback(now: number) {
+    if (!playing) return;
+    const dt = Math.min(80, now - lastFrameTs);
+    lastFrameTs = now;
+    // 1000 units over ~34 seconds → ~29.4 units/sec
+    currentSlider = Math.min(SLIDER_MAX, currentSlider + dt * 0.0294);
+    const nextYear = sliderToYear(currentSlider);
+    if (nextYear !== currentYear) {
+      currentYear = nextYear;
+      render(true);
+    } else {
+      sliderEl.value = String(Math.round(currentSlider));
+      sliderEl.style.setProperty('--pct', `${(currentSlider / SLIDER_MAX) * 100}%`);
+    }
+
+    if (currentSlider >= SLIDER_MAX) {
+      setPlaying(false);
+      return;
+    }
+    rafId = requestAnimationFrame(stepPlayback);
+  }
+
+  playBtn.addEventListener('click', () => setPlaying(!playing));
+
+  sliderEl.addEventListener('input', () => {
+    if (playing) setPlaying(false);
+    const entering = !timelineMode;
+    timelineMode = true;
+    currentSlider = Number(sliderEl.value);
+    currentYear = sliderToYear(currentSlider);
+    if (entering) prevVisibleKeys = new Set();
+    render(true);
+  });
+
+  allBtn.addEventListener('click', () => {
+    if (playing) setPlaying(false);
+    timelineMode = false;
+    prevVisibleKeys = new Set();
+    render(false);
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('.era-jump-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (playing) setPlaying(false);
+      const yr = Number(btn.dataset.jump);
+      timelineMode = true;
+      currentYear = yr;
+      currentSlider = yearToSlider(yr);
+      prevVisibleKeys = new Set();
+      render(true);
+    });
+  });
+
+  // Layer toggles
+  document.querySelectorAll<HTMLButtonElement>('.layer-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const layer = btn.dataset.layer!;
+      const wasOn = activeLayers.has(layer);
+      wasOn ? activeLayers.delete(layer) : activeLayers.add(layer);
+      btn.classList.toggle('active', !wasOn);
+      btn.setAttribute('aria-pressed', String(!wasOn));
+      buildDensityTicks();
+      render(false);
+    });
+  });
+
+  // Zoom & pan
+  const zoomBehavior = d3
+    .zoom()
+    .scaleExtent([0.7, 12])
+    .on('zoom', (event: any) => {
+      g.attr('transform', event.transform);
+      currentK = event.transform.k;
+      refreshMarkerSizes();
+    });
+
+  svg.call(zoomBehavior as any);
+
+  svg.on('click', function (this: SVGSVGElement, event: MouseEvent) {
+    const target = event.target as Element | null;
+    if (target === this || target?.closest('.ocean, .land, .graticule, .borders')) {
+      closePanel();
+    }
+  });
+
+  // Optional ?year= deep link
+  const params = new URLSearchParams(window.location.search);
+  const yearParam = params.get('year');
+  if (yearParam !== null && /^-?\d+$/.test(yearParam)) {
+    const yr = Math.max(-3100, Math.min(2026, Number(yearParam)));
+    timelineMode = true;
+    currentYear = yr;
+    currentSlider = yearToSlider(yr);
+  }
+
+  buildDensityTicks();
+  render(false);
+}
+</script>
