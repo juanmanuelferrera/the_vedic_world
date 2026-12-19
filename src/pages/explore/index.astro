@@ -321,6 +321,20 @@ const allTopics = [
 .card-type { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .card-name { font-size: 1.15rem; color: var(--ink); line-height: 1.2; }
 .card-tagline { font-size: 0.85rem; color: var(--body); line-height: 1.4; margin-top: 0.1rem; }
+.topic-card :global(.card-snippet) {
+  font-size: 0.78rem;
+  color: var(--muted);
+  line-height: 1.45;
+  margin-top: 0.35rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--line);
+}
+.topic-card :global(.card-snippet mark) {
+  background: rgba(200, 146, 58, 0.24);
+  color: var(--ink);
+  padding: 0 0.15rem;
+  border-radius: 2px;
+}
 .card-badge { display: inline-block; margin-top: 0.5rem; padding: 0.2rem 0.5rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border-radius: 3px; align-self: flex-start; }
 .topic-card { position: relative; overflow: hidden; }
 .topic-card.is-read { opacity: 0.78; }
@@ -645,23 +659,74 @@ if (location.hash === '#dialogues' || location.hash === '#places' || location.ha
 const readSet = getRead();
 const state = { search: '', collection: 'all', types: new Set() };
 const cards = Array.from(document.querySelectorAll('.topic-card'));
+cards.forEach((c, i) => { c.dataset.origIdx = String(i); });
 const sections = document.querySelectorAll('.topic-section');
 const searchInput = document.getElementById('topic-search');
 const statsEl = document.getElementById('explore-stats');
 const totalAll = cards.length;
 
-function matches(card) {
-  if (state.search && !(window.vwFuzzy.score(state.search, card.dataset.name + ' ' + card.dataset.tagline) > 0)) return false;
-  if (state.collection !== 'all' && card.dataset.collection !== state.collection) return false;
-  if (state.types.size > 0 && !state.types.has(card.dataset.type)) return false;
-  return true;
+// Full-text search index (all 290 articles + philosophy questions, loaded lazily once)
+let fullIndexMap = null;
+let fullIndexPromise = null;
+
+function ensureFullIndex() {
+  if (fullIndexMap) return Promise.resolve(fullIndexMap);
+  if (!fullIndexPromise) {
+    fullIndexPromise = fetch('/search-index.json')
+      .then(r => r.json())
+      .then(docs => {
+        fullIndexMap = new Map();
+        for (const d of docs) fullIndexMap.set(d.cardId, d);
+        if (state.search) render();
+        return fullIndexMap;
+      })
+      .catch(() => null);
+  }
+  return fullIndexPromise;
+}
+
+function scoreCard(card) {
+  if (state.collection !== 'all' && card.dataset.collection !== state.collection) return { score: 0, snippet: '' };
+  if (state.types.size > 0 && !state.types.has(card.dataset.type)) return { score: 0, snippet: '' };
+  if (!state.search) return { score: 1, snippet: '' };
+
+  const doc = fullIndexMap ? fullIndexMap.get(card.dataset.id) : null;
+  if (doc) {
+    const res = window.vwFuzzy.scoreDoc(doc, state.search);
+    if (res.total <= 0) return { score: 0, snippet: '' };
+    const snippet = res.inBodyOnly
+      ? window.vwFuzzy.extractSnippet(state.search, doc.body || '', 155)
+      : '';
+    return { score: res.total, snippet };
+  }
+
+  // Instant fallback while /search-index.json is loading on first keystroke
+  const quick = window.vwFuzzy.score(state.search, card.dataset.name + ' ' + card.dataset.tagline);
+  return { score: quick, snippet: '' };
 }
 
 function render() {
   let visible = 0;
+  const scores = new Map();
+
   cards.forEach(card => {
-    const show = matches(card);
+    const { score, snippet } = scoreCard(card);
+    const show = score > 0;
     card.hidden = !show;
+    scores.set(card, score);
+
+    let snipEl = card.querySelector('.card-snippet');
+    if (show && snippet) {
+      if (!snipEl) {
+        snipEl = document.createElement('span');
+        snipEl.className = 'card-snippet';
+        card.appendChild(snipEl);
+      }
+      snipEl.innerHTML = snippet;
+    } else if (snipEl) {
+      snipEl.remove();
+    }
+
     if (show) {
       visible++;
       const isRead = readSet.has(card.dataset.id);
@@ -677,16 +742,32 @@ function render() {
       }
     }
   });
-  sections.forEach(section => { section.hidden = section.querySelectorAll('.topic-card:not([hidden])').length === 0; });
+
+  // Order cards inside each section by relevance when searching, alphabetical when browsing
+  sections.forEach(section => {
+    const grid = section.querySelector('.topic-grid');
+    if (grid) {
+      const secCards = Array.from(grid.children);
+      secCards.sort((a, b) => {
+        if (state.search) {
+          const diff = (scores.get(b) || 0) - (scores.get(a) || 0);
+          if (diff !== 0) return diff;
+        }
+        return Number(a.dataset.origIdx) - Number(b.dataset.origIdx);
+      });
+      secCards.forEach(c => grid.appendChild(c));
+    }
+    section.hidden = section.querySelectorAll('.topic-card:not([hidden])').length === 0;
+  });
 
   let noResults = document.getElementById('no-results');
   if (!noResults) { noResults = document.createElement('p'); noResults.id = 'no-results'; noResults.className = 'no-results'; noResults.textContent = 'No topics found.'; document.getElementById('mode-browse')?.appendChild(noResults); }
-  noResults.hidden = visible > 0;
+  noResults.hidden = visible > 0 || (!!state.search && !fullIndexMap);
 
   const readCount = readSet.size;
   if (statsEl) {
     statsEl.textContent = state.search
-      ? `${visible} of ${totalAll} topics match "${state.search}"`
+      ? (fullIndexMap ? `${visible} of ${totalAll} topics match "${state.search}"` : `Searching "${state.search}"…`)
       : readCount > 0 ? `${totalAll} topics · ${readCount} read` : `${totalAll} topics`;
   }
   const resetBtn = document.getElementById('read-reset');
@@ -716,7 +797,19 @@ function buildTypeFilters() {
   }
 }
 
-searchInput?.addEventListener('input', () => { state.search = searchInput.value.toLowerCase().trim(); render(); });
+searchInput?.addEventListener('focus', () => { ensureFullIndex(); });
+searchInput?.addEventListener('input', () => {
+  state.search = searchInput.value.trim();
+  if (state.search) ensureFullIndex();
+  render();
+});
+const urlQ = new URLSearchParams(location.search).get('q');
+if (urlQ && searchInput) {
+  activateMode('browse');
+  searchInput.value = urlQ;
+  state.search = urlQ.trim();
+  ensureFullIndex();
+}
 document.getElementById('type-select')?.addEventListener('change', e => { state.types.clear(); if (e.target.value) state.types.add(e.target.value); e.target.classList.toggle('has-value', !!e.target.value); render(); });
 document.getElementById('filters')?.addEventListener('click', e => {
   const chip = e.target.closest('.filter-chip');

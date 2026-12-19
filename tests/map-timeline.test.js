@@ -133,3 +133,11 @@ test('formatYear formats BCE, CE, and modern years in EN and ES', () => {
   assert.strictEqual(timeline.formatYear(1893, 'en'), '1893');
   assert.strictEqual(timeline.formatYear(1893, 'es'), '1893');
 });
+
+test('MapView links floating labels, emerging chips, and panel title to articles', () => {
+  const mapView = readFileSync(join(root, 'src/components/MapView.astro'), 'utf8');
+  assert.match(mapView, /selectAll\('a\.vw-label-link'\)/, 'floating map labels must be SVG <a> links');
+  assert.match(mapView, /\.attr\('href',\s*\(d: PlottedItem\) => d\.href\)/, 'SVG label links must bind item.href');
+  assert.match(mapView, /<a class="em-chip" href="\$\{c\.href\}"/, 'emerging chips must be <a> links to article href');
+  assert.match(mapView, /<h2 class="panel-title"><a href="\$\{item\.href\}">\$\{item\.name\}<\/a><\/h2>/, 'panel title must link to article');
+});

@@ -504,6 +504,10 @@ const clientConfig = {
   transition: opacity 260ms ease;
 }
 
+#map :global(.vw-label-link) {
+  cursor: pointer;
+  text-decoration: none;
+}
 #map :global(.vw-label) {
   font-family: var(--font-sans);
   font-weight: 500;
@@ -511,8 +515,13 @@ const clientConfig = {
   paint-order: stroke;
   stroke: #07090f;
   stroke-linejoin: round;
-  pointer-events: none;
   user-select: none;
+  transition: fill 140ms ease;
+}
+#map :global(.vw-label-link:hover .vw-label),
+#map :global(.vw-label-link:focus-visible .vw-label) {
+  fill: #e6be6c;
+  text-decoration: underline;
 }
 
 #map-tooltip {
@@ -675,12 +684,22 @@ const clientConfig = {
   font-family: var(--font-sans);
   font-size: 0.75rem;
   padding: 0.22rem 0.55rem;
+  text-decoration: none;
   cursor: pointer;
-  transition: border-color 150ms, transform 150ms;
+  transition: border-color 150ms, color 150ms, transform 150ms;
 }
 .emerging-strip :global(.em-chip:hover) {
   border-color: var(--accent);
+  color: var(--accent);
   transform: translateY(-1px);
+}
+.emerging-strip :global(.em-arrow) {
+  font-size: 0.7rem;
+  opacity: 0.65;
+  margin-left: 0.1rem;
+}
+.emerging-strip :global(.em-chip:hover .em-arrow) {
+  opacity: 1;
 }
 .emerging-strip :global(.em-dot) {
   width: 7px;
@@ -958,6 +977,14 @@ const clientConfig = {
   color: var(--ink);
   margin: 0 0 0.25rem;
   line-height: 1.25;
+}
+.panel-body :global(.panel-title a) {
+  color: inherit;
+  text-decoration: none;
+}
+.panel-body :global(.panel-title a:hover) {
+  color: var(--accent);
+  text-decoration: underline;
 }
 .panel-body :global(.panel-subtitle) {
   font-family: var(--font-sans);
@@ -1288,7 +1315,7 @@ if (dataEl && configEl) {
     activeKey = item.key;
     panelBody.innerHTML =
       `<p class="panel-category">${item.tag}</p>` +
-      `<h2 class="panel-title">${item.name}</h2>` +
+      `<h2 class="panel-title"><a href="${item.href}">${item.name}</a></h2>` +
       `<p class="panel-subtitle">${item.location}&nbsp;·&nbsp;${item.period}</p>` +
       `<hr class="panel-rule">` +
       `<p class="panel-summary">${item.summary}</p>` +
@@ -1427,20 +1454,41 @@ if (dataEl && configEl) {
       }
     }
 
-    const labels = labelsGroup
-      .selectAll('text.vw-label')
+    const labelLinks = labelsGroup
+      .selectAll('a.vw-label-link')
       .data(labeled, (d: PlottedItem) => d.key);
 
-    labels.exit().remove();
+    labelLinks.exit().remove();
 
-    labels
+    const enteredLinks = labelLinks
       .enter()
+      .append('a')
+      .attr('class', 'vw-label-link')
+      .attr('href', (d: PlottedItem) => d.href)
+      .attr('xlink:href', (d: PlottedItem) => d.href)
+      .on('click', (event: MouseEvent) => {
+        event.stopPropagation();
+      })
+      .on('mouseover', (event: MouseEvent, d: PlottedItem) => {
+        showTooltip(event, d);
+      })
+      .on('mousemove', (event: MouseEvent) => {
+        positionTooltip(event);
+      })
+      .on('mouseout', () => {
+        hideTooltip();
+      });
+
+    enteredLinks
       .append('text')
       .attr('class', 'vw-label')
       .attr('x', (d: PlottedItem) => d.px)
       .attr('y', (d: PlottedItem) => d.py)
-      .text((d: PlottedItem) => d.name)
-      .merge(labels)
+      .text((d: PlottedItem) => d.name);
+
+    enteredLinks
+      .merge(labelLinks)
+      .select('text.vw-label')
       .attr('font-size', `${11 / currentK}px`)
       .attr('stroke-width', `${3.2 / currentK}px`)
       .attr('dx', `${8 / currentK}px`)
@@ -1468,7 +1516,7 @@ if (dataEl && configEl) {
         b.classList.toggle('active', b.dataset.era === seg.id);
       });
 
-      // Emerging chips above dock
+      // Emerging chips above dock — direct links to each article, pulsing on hover
       const chipItems = [...emerging].sort((a, b) => b.start - a.start).slice(0, 5);
       if (chipItems.length > 0) {
         emergingStrip.hidden = false;
@@ -1477,9 +1525,9 @@ if (dataEl && configEl) {
           chipItems
             .map(
               c =>
-                `<button type="button" class="em-chip" data-key="${c.key}">` +
+                `<a class="em-chip" href="${c.href}" data-key="${c.key}">` +
                 `<span class="em-dot" style="background:${c.color}"></span>` +
-                `${c.name}</button>`,
+                `<span>${c.name}</span><span class="em-arrow" aria-hidden="true">→</span></a>`,
             )
             .join('');
       } else {
@@ -1488,14 +1536,12 @@ if (dataEl && configEl) {
     }
   }
 
-  // Click on emerging chip → open its panel & pulse its location
-  emergingStrip.addEventListener('click', e => {
-    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.em-chip');
-    if (!btn) return;
-    const item = ITEMS.find(i => i.key === btn.dataset.key);
-    if (!item) return;
-    spawnPulse(item);
-    openPanel(item);
+  // Hovering an emerging chip pulses its location on the map; clicking navigates to the article
+  emergingStrip.addEventListener('mouseover', e => {
+    const link = (e.target as HTMLElement).closest<HTMLAnchorElement>('.em-chip');
+    if (!link) return;
+    const item = ITEMS.find(i => i.key === link.dataset.key);
+    if (item) spawnPulse(item);
   });
 
   // Playback loop (~34 seconds for full 5,000-year sweep)

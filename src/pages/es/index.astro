@@ -119,6 +119,7 @@ const COLLECTION_LABELS: Record<string, string> = {
   place: 'Lugar',
   person: 'Persona',
   dialogue: 'Diálogo',
+  question: 'Filosofía',
 };
 
 async function loadDocs() {
@@ -126,45 +127,43 @@ async function loadDocs() {
   return docs!;
 }
 
-function searchDocs(all: any[], q: string, limit: number) {
-  const { score } = (window as any).vwFuzzy;
-  return all
-    .map(doc => ({ document: doc, s: 4 * score(q, doc.name) + 2.5 * score(q, doc.tagline) + score(q, doc.body) }))
-    .filter(h => h.s > 0)
-    .sort((a, b) => b.s - a.s)
-    .slice(0, limit);
-}
-
-function renderResults(hits: any[]) {
+function renderResults(allHits: any[], q: string) {
   const container = document.getElementById('search-results');
   if (!container) return;
-  if (!hits.length) {
-    container.innerHTML = '<p class="sr-empty">Sin resultados — prueba con otra búsqueda.</p>';
+  if (!allHits.length) {
+    container.innerHTML = '<p class="sr-empty">Sin resultados — prueba con otra palabra o tema.</p>';
     return;
   }
-  container.innerHTML = hits.map(({ document: doc }: any) => `
-    <a href="${doc.url}" class="sr-card">
-      ${doc.image ? `<img class="sr-img" src="${doc.image}" alt="" loading="lazy" style="width:100%;height:52px;object-fit:cover;display:block;">` : ''}
-      <div class="sr-body">
-        <span class="sr-badge sr-badge--${doc.collection}">${COLLECTION_LABELS[doc.collection] ?? doc.collection}</span>
-        <span class="sr-name">${doc.name}</span>
-        <span class="sr-tagline">${doc.tagline}</span>
-      </div>
-    </a>
-  `).join('');
+  const top = allHits.slice(0, 9);
+  const more = allHits.length > 9
+    ? `<a href="/es/explore?q=${encodeURIComponent(q)}" class="sr-more">Ver los ${allHits.length} resultados en Explorar →</a>`
+    : '';
+  container.innerHTML =
+    top.map(({ document: doc, snippet }: any) => `
+      <a href="${doc.url}" class="sr-card">
+        ${doc.image ? `<img class="sr-img" src="${doc.image}" alt="" loading="lazy" style="width:100%;height:52px;object-fit:cover;display:block;">` : ''}
+        <div class="sr-body">
+          <span class="sr-badge sr-badge--${doc.collection}">${COLLECTION_LABELS[doc.collection] ?? doc.collection}</span>
+          <span class="sr-name">${doc.name}</span>
+          <span class="sr-tagline">${snippet || doc.tagline}</span>
+        </div>
+      </a>
+    `).join('') + more;
 }
 
 const input = document.getElementById('vw-search') as HTMLInputElement | null;
 if (input) {
   let timer: ReturnType<typeof setTimeout>;
+  input.addEventListener('focus', () => { loadDocs(); });
   input.addEventListener('input', () => {
     clearTimeout(timer);
     const q = input.value.trim();
     const container = document.getElementById('search-results');
     if (!q) { if (container) container.innerHTML = ''; return; }
     timer = setTimeout(async () => {
-      renderResults(searchDocs(await loadDocs(), q, 9));
-    }, 220);
+      const all = await loadDocs();
+      renderResults((window as any).vwFuzzy.searchDocs(all, q), q);
+    }, 160);
   });
 }
 </script>
@@ -193,6 +192,9 @@ if (input) {
 .cta-secondary:hover { border-color: var(--accent); color: var(--ink); }
 .search-results { margin-top: 1rem; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; text-align: left; width: 100%; }
 .sr-empty { grid-column: 1 / -1; color: var(--muted); font-size: 0.9rem; padding: 0.5rem 0; }
+.search-results :global(.sr-more) { grid-column: 1 / -1; text-align: center; padding: 0.6rem 1rem; border: 1px solid var(--line-strong); border-radius: 6px; color: var(--accent); font-size: 0.85rem; font-weight: 500; text-decoration: none; transition: border-color 140ms, background 140ms; }
+.search-results :global(.sr-more:hover) { border-color: var(--accent); background: var(--surface); }
+.search-results :global(.sr-tagline mark) { background: rgba(200, 146, 58, 0.24); color: var(--ink); padding: 0 0.14rem; border-radius: 2px; }
 .sr-card { display: flex; flex-direction: column; text-decoration: none; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; transition: border-color 150ms, background 150ms; }
 .sr-card:hover { border-color: var(--accent); background: var(--surface); }
 .sr-img { width: 100%; height: 72px; object-fit: cover; display: block; }

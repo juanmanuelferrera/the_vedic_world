@@ -57,7 +57,7 @@ const jsonLd = enPath === '/'
   : ogImage
     ? { '@context': 'https://schema.org', '@type': 'Article', headline: title, description: resolvedDesc, image: shareImage,
         inLanguage: lang, url: canonical, mainEntityOfPage: canonical,
-        publisher: { '@type': 'Organization', name: 'Light of Dharma Publishing' } }
+        publisher: { '@type': 'Organization', name: 'The Vedic World' } }
     : null;
 ---
 <!DOCTYPE html>
@@ -131,10 +131,6 @@ const jsonLd = enPath === '/'
   <footer class="site-footer">
     <div class="shell">
       <span>The Vedic World · © 2026</span>
-      <a href="https://www.lightofdharma.com" class="footer-publisher" rel="noopener" aria-label="Light of Dharma Publishing">
-        <span>{t(lang, 'footer.published_by')}</span>
-        <img src="/images/lod-logo-light.png" alt="Light of Dharma Publishing" width="104" height="20" loading="lazy" />
-      </a>
       <a href={lang === 'es' ? '/es/about' : '/about'} class="footer-about">{t(lang, 'footer.about')}</a>
     </div>
   </footer>
