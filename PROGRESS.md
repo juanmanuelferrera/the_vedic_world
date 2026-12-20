@@ -1,8 +1,8 @@
 # The Vedic World
 *5,000 Years to Now*
 
-Estado: Web `vedicworld.vedabase.cc` y descargas EN (`380 p.`) + ES (`390 p.`) desplegadas y verificadas en producción (`e3f13f1`, CI `50149162591`, `14/14` tests); edición Amazon KDP Inglés (`7" × 10"` tapa blanda `342 p.` + cubierta `19,56 mm` + Kindle eBook sin portada + portada JPG `2100×3001`) 100 % finalizada y auditada en `~/Desktop/` (`0` errores de margen, `Libertinus Serif 10,5 pt`, `IN THE TEXTS 10 pt`, pies limpios `9 pt`, *Illustration Credits*, ISBN `9798153550503`).
-Siguiente: Publicar en Amazon KDP la edición inglesa (`~/Desktop/vedic-world-kdp-*`); siguiente bloque opcional: generar la edición Amazon KDP en español (`7" × 10"`, cubierta y Kindle eBook).
+Estado: Añadidos `26` artículos nuevos EN+ES (`176 → 202` entradas totales: `80` disciplinas, `46` lugares, `37` personas, `39` diálogos + `114` preguntas de filosofía) con `26` imágenes verificadas de Wikimedia Commons, cronología (`timeline-dates.ts`) y mapa (`map-entities.ts`), verificados localmente (`25/25` tests, `check_quotes.py` `202/202`, `655` páginas `astro build`, `check:site` OK `931` archivos, `0` nodos aislados en Journey); pendiente de push/deploy web y posterior recompilación de libros PDF/EPUB y KDP.
+Siguiente: Revisar/desplegar los `26` nuevos artículos en `vedicworld.vedabase.cc` (`git push origin main`), y una vez verificados en la web, regenerar los libros PDF/EPUB y la edición Amazon KDP.
 
 ---
 
@@ -394,3 +394,13 @@ Pendiente (no hecho):
   - `vedic-world-kdp-interior-7x10.pdf`: `342 p.` exactas (número par), `7,125" × 10,25"` (`513 × 738 pt`, `7" × 10"` con sangrado `0,125"`), márgenes finales `23,0 mm` interior / `14,8 mm` exterior / `21,0 mm` superior / `24,0 mm` inferior, `Libertinus Serif 10,5 pt` cuerpo + `EB Garamond` títulos + `IN THE TEXTS` `10 pt` + pies limpios `9 pt`, `0` fotos recortadas, `10` SVG en tema pergamino claro convertidos a curvas (`0` `LucidaGrande` / `Type 3`), página 2 legal completa con `ISBN: 9798153550503`, índice exacto en `2` páginas (`pp. 3–4`), todas las secciones en página impar derecha (`Introduction` p. 5, Partes I–IV pp. 7/155/223/281 a sangre total, `Illustration Credits` p. 337, `About the Author` p. 341 + p. 342 final en blanco), tablas a ancho completo (*Gurukula* 64 disciplinas + *Sanskrit* 22 palabras), `0` páginas fuera de margen (`pdftotext -bbox`), `0` caracteres faltantes y `0` overfulls >15 pt.
   - `vedic-world-kdp-cover-7x10-342p.pdf`: cubierta completa continua (`381,51 × 260,35 mm`, lomo `19,56 mm` para *Standard Color / White Paper* `0.002252"/pág.`), subtítulo `5,000 Years to Now / An Encyclopaedia of Vedic Civilisation`, hueco limpio para código ISBN.
   - `vedic-world-kdp-ebook.epub` (`17,46 MB`, EPUB3 sin portada interna, pies limpios + *Illustration Credits*, `0` cuadros negros) + `vedic-world-kdp-cover.jpg` (`2100×3001`, 300 DPI) + asistente `build/kdp-metadata.html` (metadatos EN/ES con botones de copia).
+
+### Bloque 2026-12-19/20 — Búsqueda full-text, mapa interactivo y ampliación a 202 artículos ✅ (en local)
+- **Desplegado (`2d2fdcb`, CI `50528444992`):** búsqueda difusa full-text compartida (`src/lib/search-index.ts`, `public/js/fuzzy.js`), enlaces directos en etiquetas/chips/títulos del mapa (`MapView.astro`) y footer neutro (`The Vedic World`), verificado en producción con `Cache-Control: no-cache`.
+- **Ampliación enciclopédica (+26 artículos EN + ES = 52 archivos, `176 → 202` entradas):**
+  - **Disciplinas (+10 → 80):** `vedas`, `ramayana`, `puranas`, `dharma`, `bhakti`, `ashrama-purusartha`, `mantra`, `nirukta`, `classical-dance`, `silpasastra`.
+  - **Personas (+7 → 37):** `vyasa`, `patanjali`, `ramanuja`, `madhvacharya`, `valmiki`, `bhartrhari`, `varahamihira`.
+  - **Lugares (+6 → 46):** `vrindavan`, `srirangam`, `kanchipuram`, `navadvipa`, `dholavira`, `prayagraj`.
+  - **Diálogos (+3 → 39):** `pythagoras`, `pyrrho`, `emerson`.
+- **Imágenes y metadatos:** `26/26` imágenes verificadas de Wikimedia Commons (PD / CC0 / CC BY / CC BY-SA, `1600px` RGB JPEG en `public/images/topics/<id>.jpg`), `52/52` pies de foto validados con `split_caption_credit()` (`0` incidencias), `timeline-dates.ts` y `map-entities.ts` actualizados con las 26 entradas.
+- **Verificación local (web):** `npm test` (`25/25`), `scripts/check_quotes.py` (`202` artículos, `0` pies faltantes, `0` taglines > 160 car., `0` `PIE`, todas las citas BG/SB/CC/Īśopaniṣad verificadas verbatim contra `vedabase-original` y `traducciones_vedabase/espanol/`), `npm run build` (`655` páginas, `0` warnings), `npm run check:site` (`931` archivos, OK), `dist/journey-graph.json` (`202` temas, `0` aislados) y `dist/{,es/}search-index.json` (`316/316` documentos). Libro PDF/EPUB/KDP aún sin recompilar (pendiente tras verificar la web).

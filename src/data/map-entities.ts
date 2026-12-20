@@ -96,10 +96,54 @@ export const EXTRA_PLACE_META: Record<string, ExtraPlaceMeta> = {
     location: { en: 'Andhra Pradesh, India', es: 'Andhra Pradesh, India' },
     tag: { en: 'Knowledge · Living Tradition', es: 'Saber · Tradición viva' },
   },
+  dholavira: {
+    layer: 'knowledge',
+    color: LAYER_COLORS.knowledge,
+    location: { en: 'Kutch, Gujarat (UNESCO)', es: 'Kutch, Gujarat (UNESCO)' },
+    tag: { en: 'Knowledge · Indus-Sarasvatī Hydraulics', es: 'Saber · Hidráulica del Indo-Sarasvatī' },
+  },
+  vrindavan: {
+    layer: 'mahabharata',
+    color: LAYER_COLORS.mahabharata,
+    location: { en: 'Mathurā District, Uttar Pradesh', es: 'Distrito de Mathurā, Uttar Pradesh' },
+    tag: { en: 'Mahābhārata · Braj Renaissance', es: 'Mahābhārata · Renacimiento de Braj' },
+  },
+  srirangam: {
+    layer: 'knowledge',
+    color: LAYER_COLORS.knowledge,
+    location: { en: 'Tiruchirappalli, Tamil Nadu', es: 'Tiruchirappalli, Tamil Nadu' },
+    tag: { en: 'Knowledge · Śrī Vaiṣṇava Seat', es: 'Saber · Sede śrī vaiṣṇava' },
+  },
+  kanchipuram: {
+    layer: 'knowledge',
+    color: LAYER_COLORS.knowledge,
+    location: { en: 'Tamil Nadu, India', es: 'Tamil Nadu, India' },
+    tag: { en: 'Knowledge · Pallava Ghaṭikā', es: 'Saber · Ghaṭikā pallava' },
+  },
+  navadvipa: {
+    layer: 'knowledge',
+    color: LAYER_COLORS.knowledge,
+    location: { en: 'Nadia, West Bengal', es: 'Nadia, Bengala Occidental' },
+    tag: { en: 'Knowledge · Navya-nyāya University', es: 'Saber · Universidad de Navya-nyāya' },
+  },
+  prayagraj: {
+    layer: 'knowledge',
+    color: LAYER_COLORS.knowledge,
+    location: { en: 'Uttar Pradesh, India (Triveṇī Saṅgam)', es: 'Uttar Pradesh, India (Triveṇī Saṅgam)' },
+    tag: { en: 'Knowledge · Kumbha Melā & Astronomy', es: 'Saber · Kumbha Melā y astronomía' },
+  },
 };
 
-// Primary historical locations for all 30 personalities in src/content/people/
+// Primary historical locations for all 37 personalities in src/content/people/
 export const PEOPLE_COORDS: Record<string, GeoAnchor> = {
+  vyasa: {
+    lat: 30.7433, lng: 79.4938,
+    location: { en: 'Badarikāśrama, Uttarakhand', es: 'Badarikāśrama, Uttarakhand' },
+  },
+  valmiki: {
+    lat: 26.5500, lng: 80.2700,
+    location: { en: 'Tamasā River & Bithoor, Uttar Pradesh', es: 'Río Tamasā y Bithoor, Uttar Pradesh' },
+  },
   agastya: {
     lat: 8.6139, lng: 77.2495,
     location: { en: 'Podhigai Hills, Tamil Nadu', es: 'Montes Podhigai, Tamil Nadu' },
@@ -120,13 +164,25 @@ export const PEOPLE_COORDS: Record<string, GeoAnchor> = {
     lat: 33.7446, lng: 72.8375,
     location: { en: 'Kashmir / Takṣaśilā tradition', es: 'Tradición de Cachemira / Takṣaśilā' },
   },
+  patanjali: {
+    lat: 26.7922, lng: 82.1998,
+    location: { en: 'Gonarda / Gangetic North India', es: 'Gonarda / norte del Ganges' },
+  },
   kalidasa: {
     lat: 23.1765, lng: 75.7849,
     location: { en: 'Ujjain, Gupta Empire', es: 'Ujjain, Imperio gupta' },
   },
+  bhartrhari: {
+    lat: 23.1820, lng: 75.7772,
+    location: { en: 'Ujjain & Malwa, Central India', es: 'Ujjain y Malwa, India central' },
+  },
   aryabhata: {
     lat: 25.5941, lng: 85.1376,
     location: { en: 'Kusumapura (Pāṭaliputra), Bihar', es: 'Kusumapura (Pāṭaliputra), Bihar' },
+  },
+  varahamihira: {
+    lat: 23.1765, lng: 75.7849,
+    location: { en: 'Kapitthaka & Ujjain, Madhya Pradesh', es: 'Kapitthaka y Ujjain, Madhya Pradesh' },
   },
   brahmagupta: {
     lat: 25.0044, lng: 72.2636,
@@ -140,9 +196,17 @@ export const PEOPLE_COORDS: Record<string, GeoAnchor> = {
     lat: 34.0837, lng: 74.7973,
     location: { en: 'Srinagar, Kashmir', es: 'Srinagar, Cachemira' },
   },
+  ramanuja: {
+    lat: 10.8626, lng: 78.6897,
+    location: { en: 'Śrīperumbūdūr, Kāñcīpuram & Śrīraṅgam', es: 'Śrīperumbūdūr, Kāñcīpuram y Śrīraṅgam' },
+  },
   bhaskaracharya: {
     lat: 16.8302, lng: 75.7100,
     location: { en: 'Bijapur, Karnataka & Ujjain', es: 'Bijapur, Karnataka y Ujjain' },
+  },
+  madhvacharya: {
+    lat: 13.3409, lng: 74.7421,
+    location: { en: 'Udupi, Coastal Karnataka', es: 'Udupi, costa de Karnataka' },
   },
   madhava: {
     lat: 10.33, lng: 76.21,
@@ -222,8 +286,12 @@ export const PEOPLE_COORDS: Record<string, GeoAnchor> = {
   },
 };
 
-// Primary historical locations for all 36 Western thinkers in src/content/dialogues/
+// Primary historical locations for all 39 Western thinkers in src/content/dialogues/
 export const DIALOGUE_COORDS: Record<string, GeoAnchor> = {
+  pythagoras: {
+    lat: 37.7548, lng: 26.9778,
+    location: { en: 'Samos, Greece & Croton, Southern Italy', es: 'Samos, Grecia y Crotona, sur de Italia' },
+  },
   socrates: {
     lat: 37.9838, lng: 23.7275,
     location: { en: 'Athens, Greece', es: 'Atenas, Grecia' },
@@ -235,6 +303,10 @@ export const DIALOGUE_COORDS: Record<string, GeoAnchor> = {
   aristotle: {
     lat: 37.9838, lng: 23.7275,
     location: { en: 'Athens & Stagira, Greece', es: 'Atenas y Estagira, Grecia' },
+  },
+  pyrrho: {
+    lat: 37.8919, lng: 21.3752,
+    location: { en: 'Elis, Greece (traveled to Takṣaśilā, 326 BCE)', es: 'Élide, Grecia (viajó a Takṣaśilā, 326 a. e. c.)' },
   },
   origen: {
     lat: 31.2001, lng: 29.9187,
@@ -315,6 +387,10 @@ export const DIALOGUE_COORDS: Record<string, GeoAnchor> = {
   comte: {
     lat: 48.8566, lng: 2.3522,
     location: { en: 'Paris, France', es: 'París, Francia' },
+  },
+  emerson: {
+    lat: 42.4604, lng: -71.3489,
+    location: { en: 'Concord, Massachusetts, USA', es: 'Concord, Massachusetts, EE. UU.' },
   },
   mill: {
     lat: 51.5074, lng: -0.1278,
