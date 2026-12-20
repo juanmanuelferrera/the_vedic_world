@@ -400,6 +400,75 @@ def prepare_body(body, slug, fig_dir, lang):
     return subtitle, body, figures, details
 
 
+def _is_whole_emph(s):
+    if not (s.startswith("\\emph{") and s.endswith("}")):
+        return False
+    depth = 0
+    for idx in range(5, len(s)):
+        ch = s[idx]
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth == 0:
+                return idx == len(s) - 1
+    return False
+
+
+def normalize_quotes_tex(latex):
+    """Keep Sanskrit verse paragraphs italic (\\emph) and make translation paragraphs upright."""
+    def fix_quote(mm):
+        inner = mm.group(1)
+        paras = re.split(r"(\n\s*\n)", inner)
+        content_idxs = [i for i in range(0, len(paras), 2) if paras[i].strip()]
+        if len(content_idxs) >= 2 and _is_whole_emph(paras[content_idxs[0]].strip()):
+            for ci in content_idxs[1:]:
+                st = paras[ci].strip()
+                if st.startswith("\\attrib"):
+                    continue
+                if _is_whole_emph(st):
+                    lead = paras[ci][:len(paras[ci]) - len(paras[ci].lstrip())]
+                    trail = paras[ci][len(paras[ci].rstrip()):]
+                    paras[ci] = lead + st[6:-1] + trail
+        return "\\begin{quote}" + "".join(paras) + "\\end{quote}"
+    return re.sub(r"\\begin\{quote\}(.*?)\\end\{quote\}", fix_quote, latex, flags=re.S)
+
+
+def normalize_quotes_md(md):
+    """In Markdown blockquotes, keep Sanskrit *verse* italic and unwrap *translation* to plain."""
+    def fix_block(mm):
+        lines = mm.group(0).splitlines()
+        paras = []
+        cur = []
+        for ln in lines:
+            stripped = re.sub(r"^>\s?", "", ln).strip()
+            if not stripped:
+                if cur:
+                    paras.append(cur)
+                    cur = []
+            else:
+                cur.append(stripped)
+        if cur:
+            paras.append(cur)
+        def is_italic_para(p):
+            joined = " ".join(p)
+            return len(joined) > 2 and joined.startswith("*") and joined.endswith("*") and not joined.startswith("**") and "*" not in joined[1:-1]
+        if len(paras) >= 2 and is_italic_para(paras[0]):
+            for idx in range(1, len(paras)):
+                joined = " ".join(paras[idx])
+                if joined.startswith(("—", "---")):
+                    continue
+                if is_italic_para(paras[idx]):
+                    paras[idx] = [joined[1:-1]]
+        out = []
+        for idx, p in enumerate(paras):
+            if idx > 0:
+                out.append(">")
+            out.append("> " + " ".join(p))
+        return "\n".join(out)
+    return re.sub(r"(?:^>.*(?:\n|$))+", fix_block, md, flags=re.M)
+
+
 def postprocess(latex):
     latex = replace_cmd(latex, "section", "entrysection")
     latex = replace_cmd(latex, "subsection", "entrysection")
@@ -422,6 +491,7 @@ def postprocess(latex):
     # quote attributions
     latex = re.sub(r"^—\s*(.+?)\s*$", r"\\attrib{\1}", latex, flags=re.M)
     latex = re.sub(r"^-{3}\s*(.+?)\s*$", r"\\attrib{\1}", latex, flags=re.M)
+    latex = normalize_quotes_tex(latex)
 
     # Devanagari runs
     latex = re.sub(r"([\u0900-\u097F](?:[\u0900-\u097F\s]*[\u0900-\u097F])?)",
@@ -809,7 +879,7 @@ BABELSETUP
 \setlist[enumerate]{leftmargin=1.4em}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \renewenvironment{quote}
-  {\list{}{\leftmargin=0.9em\rightmargin=0.3em\topsep=4pt}\item\relax\itshape}
+  {\list{}{\leftmargin=0.9em\rightmargin=0.3em\topsep=4pt}\item\relax\fontsize{9.5}{12}\selectfont\upshape}
   {\endlist}
 \newcommand{\attrib}[1]{\par{\raggedleft\footnotesize\color{muted}\upshape — #1\par}\smallskip}
 
@@ -1102,7 +1172,7 @@ p.partintro { font-style: italic; text-align: center; color: #5E5650; }
 figure { margin: 1em 0; text-align: center; }
 figure img { max-width: 100%; }
 figcaption { font-size: 0.8em; font-style: italic; color: #5E5650; }
-blockquote { font-style: italic; margin: 0.8em 1em; }
+blockquote { font-style: normal; font-size: 0.94em; margin: 0.8em 1em; padding-left: 0.7em; border-left: 2px solid #D9C08A; }
 div.texts { background: #F6EFE2; border-left: 3px solid #A8823A; padding: 0.4em 1em; margin: 1.2em 0; font-size: 0.95em; }
 div.texts p.boxtitle { color: #6E2C10; font-variant: small-caps; letter-spacing: 0.08em; text-transform: lowercase; margin-top: 0.3em; }
 table { border-collapse: collapse; font-size: 0.85em; margin: 1em auto; }
@@ -1128,7 +1198,7 @@ def epub_md(data, out_dir, fig_dir, lang):
         for fm, body, slug in entries:
             name = fm.get("name", slug)
             subtitle, body_md, figures, details = prepare_body(body, slug, fig_dir, lang)
-            body_md = re.sub(r"^(#{2,5}) ", r"#\1 ", body_md, flags=re.M)
+            body_md = normalize_quotes_md(re.sub(r"^(#{2,5}) ", r"#\1 ", body_md, flags=re.M))
             for i, (summ, inner) in enumerate(details):
                 t = None
                 m = re.match(r"^###\s+(.+?)\s*$", inner, re.M)
@@ -1136,7 +1206,7 @@ def epub_md(data, out_dir, fig_dir, lang):
                     t, inner = m.group(1).strip(), inner[m.end():].strip()
                 low = summ.lower()
                 t = t or (cfg["in_texts"] if (low.startswith("go deeper") or low.startswith("profundiza")) else summ)
-                inner = re.sub(r"^(#{2,5}) ", r"#\1 ", inner, flags=re.M)
+                inner = normalize_quotes_md(re.sub(r"^(#{2,5}) ", r"#\1 ", inner, flags=re.M))
                 box = f'\n:::: {{.texts}}\n::: {{.boxtitle}}\n{t}\n:::\n\n{inner}\n::::\n'
                 body_md = body_md.replace(f"DETAILSMARK{i}END", box)
             for i, fig in enumerate(figures):
