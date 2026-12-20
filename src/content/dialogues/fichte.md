@@ -1,6 +1,7 @@
 ---
 id: fichte
 name: Johann Gottlieb Fichte
+sort_name: "Fichte, Johann Gottlieb"
 dates: "1762–1814 CE"
 tradition: German Idealism
 central_question: Is the absolute self the ground of all reality, and is freedom the highest expression of that self?

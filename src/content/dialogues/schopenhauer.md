@@ -1,6 +1,7 @@
 ---
 id: schopenhauer
 name: Arthur Schopenhauer
+sort_name: "Schopenhauer, Arthur"
 dates: "1788–1860 CE"
 tradition: German Philosophy
 central_question: Is the will to live the fundamental force of the universe, and can it be overcome?

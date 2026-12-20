@@ -1,6 +1,7 @@
 ---
 id: mill
 name: John Stuart Mill
+sort_name: "Mill, John Stuart"
 dates: "1806–1873 CE"
 tradition: British Utilitarianism
 central_question: Can the greatest happiness of the greatest number serve as the foundation of morality and justice?

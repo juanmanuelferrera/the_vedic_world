@@ -1,6 +1,7 @@
 ---
 id: schrodinger
 name: Erwin Schrödinger
+sort_name: "Schrödinger, Erwin"
 transliteration: ""
 dates: "1887–1961"
 also_known_as: []

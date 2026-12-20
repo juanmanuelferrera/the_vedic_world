@@ -1,6 +1,7 @@
 ---
 id: marx
 name: Karl Marx
+sort_name: "Marx, Karl"
 dates: "1818–1883 CE"
 tradition: German Philosophy / Political Economy
 central_question: Does material economic reality determine consciousness, and can labor emancipate humanity?

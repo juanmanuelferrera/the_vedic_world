@@ -1,6 +1,7 @@
 ---
 id: nikola-tesla
 name: Nikola Tesla
+sort_name: "Tesla, Nikola"
 transliteration: ""
 dates: "1856–1943"
 also_known_as: []

@@ -1,6 +1,7 @@
 ---
 id: francis-bacon
 name: Francis Bacon
+sort_name: "Bacon, Francis"
 dates: "1561–1626 CE"
 tradition: Early Modern Philosophy
 central_question: Can systematic empirical inquiry give humanity power over nature?

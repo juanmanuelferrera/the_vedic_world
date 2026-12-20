@@ -1,6 +1,7 @@
 ---
 id: thomas-aquinas
 name: Thomas Aquinas
+sort_name: "Aquinas, Thomas"
 dates: "1225–1274 CE"
 tradition: Scholastic Philosophy
 central_question: Can reason and faith be reconciled, and what does existence itself require as its ultimate cause?

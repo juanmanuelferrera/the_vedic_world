@@ -1,6 +1,7 @@
 ---
 id: spinoza
 name: Baruch Spinoza
+sort_name: "Spinoza, Baruch"
 dates: "1632–1677 CE"
 tradition: Early Modern Rationalism
 central_question: Is God identical with nature, and is freedom possible in a world of strict necessity?

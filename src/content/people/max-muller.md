@@ -1,6 +1,7 @@
 ---
 id: max-muller
 name: Max Müller
+sort_name: "Müller, Max"
 transliteration: ""
 dates: "1823–1900"
 also_known_as:

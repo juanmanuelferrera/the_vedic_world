@@ -1,5 +1,6 @@
 ---
 name: "Tomás de Aquino"
+sort_name: "Aquino, Tomás de"
 dates: "1225–1274 d. e. c."
 tradition: "Filosofía escolástica"
 central_question: "¿Pueden conciliarse razón y fe, y qué exige la existencia misma como causa última?"

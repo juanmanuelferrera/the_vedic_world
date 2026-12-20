@@ -1,6 +1,7 @@
 ---
 id: freud
 name: Sigmund Freud
+sort_name: "Freud, Sigmund"
 dates: "1856–1939 CE"
 tradition: Psychology / Psychoanalysis
 central_question: Is the unconscious the actual determinant of human behavior, and can religion be explained as wish-fulfillment?

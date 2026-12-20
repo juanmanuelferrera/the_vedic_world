@@ -8,7 +8,8 @@ const disciplines = (await getCollection('disciplines')).filter(e => !e.data.dra
 const people      = (await getCollection('people')).filter(e => !e.data.draft);
 const dialogues   = (await getCollection('dialogues')).filter(e => !e.data.draft);
 
-const sortByName = (a: any, b: any) => a.data.name.localeCompare(b.data.name);
+const sortByName = (a: any, b: any) =>
+  (a.data.sort_name ?? a.data.name).localeCompare(b.data.sort_name ?? b.data.name, 'en');
 places.sort(sortByName);
 disciplines.sort(sortByName);
 people.sort(sortByName);

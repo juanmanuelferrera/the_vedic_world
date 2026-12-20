@@ -556,16 +556,21 @@ def entry_latex(sec, fm, body, slug, fig_dir, lang, credits_out=None):
     cap = f"\\entrycaption{{{md_inline_to_tex(caption_desc)}}}" if caption_desc else ""
 
     img = prep_image(fm.get("image"))
+    toc_name = fm.get("sort_name") or name
+    entry_start = (
+        f"\\entrystart[{tex(toc_name)}]{{{tex(name)}}}"
+        if toc_name != name else f"\\entrystart{{{tex(name)}}}"
+    )
     head.append("\\entrysep")
     if img and img[1] / img[2] >= 1.2:
         nat = TW * img[2] / img[1]
         head.append(f"\\fitbanner{{{nat:.2f}}}{{{0.40 * TW:.2f}}}")
-        head.append(f"\\entrystart{{{tex(name)}}}")
+        head.append(entry_start)
         head += [label, title, sub, meta]
         head.append(f"\\banner{{{img[0]}}}{{{nat:.2f}}}{{{vpos(fm.get('image_position')):.2f}}}{{{cap}}}")
     else:
         head.append("\\needspace{48mm}")
-        head.append(f"\\entrystart{{{tex(name)}}}")
+        head.append(entry_start)
         head += [label, title, sub, meta]
     if img and img[1] / img[2] >= 1.2:
         pass
@@ -598,10 +603,10 @@ def part_latex(sec):
 
 def sort_key(e):
     return (
-        str(e[0].get("name", e[2])).lower()
+        str(e[0].get("sort_name") or e[0].get("name", e[2])).lower()
         .translate(str.maketrans(
-            "āīūṛṝḷśṣṭḍṇṅñṃḥáéíóúüĀĪŪṚŚṢṬḌṆÁÉÍÓÚÜ",
-            "aiurrlsstdnnnmhaeiouuAIURSSTDNAEIOUU",
+            "āīūṛṝḷśṣṭḍṇṅñṃḥáéíóúüöøĀĪŪṚŚṢṬḌṆÁÉÍÓÚÜÖØ",
+            "aiurrlsstdnnnmhaeiouuooAIURSSTDNAEIOUUOO",
         ))
     )
 
@@ -809,18 +814,24 @@ BABELSETUP
 \newcommand{\attrib}[1]{\par{\raggedleft\footnotesize\color{muted}\upshape — #1\par}\smallskip}
 
 %% Entry layout --------------------------------------------------------------
-\newcommand{\entrystart}[1]{\par\phantomsection\addcontentsline{toc}{section}{#1}\markboth{#1}{#1}}
-\newcommand{\entrylabel}[1]{\par\noindent{\footnotesize\color{gold}\scshape\tracked{\MakeLowercase{#1}}}\par\vspace{1pt}}
+\newlength{\qlabelw}
+\newcommand{\entrystart}[2][]{\par\phantomsection\addcontentsline{toc}{section}{\if\relax\detokenize{#1}\relax#2\else#1\fi}\markboth{#2}{#2}}
+\newcommand{\entrylabel}[1]{\par\noindent{\footnotesize\color{gold}\scshape\tracked{\MakeLowercase{#1}}}\par\vspace{3.5pt}}
 \newcommand{\entrytitle}[1]{\noindent{\displayfont\fontsize{24}{27}\selectfont\color{vedic}#1}\par}
-\newcommand{\entrysubtitle}[1]{\vspace{1pt}\noindent{\large\itshape #1}\par}
-\newcommand{\entrymeta}[1]{\vspace{2pt}{\raggedright\noindent\small\color{muted}#1\par}}
+\newcommand{\entrysubtitle}[1]{\vspace{2pt}\noindent{\large\itshape #1}\par}
+\newcommand{\entrymeta}[1]{\vspace{3pt}{\raggedright\noindent\small\color{muted}#1\par}}
 \newcommand{\entrycaption}[1]{\par\vspace{2pt}{\raggedleft\scriptsize\itshape\color{muted}#1\par}}
-\newcommand{\entryrule}{\par\vspace{4pt}\noindent{\color{gold}\rule{\linewidth}{0.6pt}}\par\vspace{6pt}}
-\newcommand{\entrytagline}[1]{\par\vspace{5pt}\noindent{\color{gold}\rule{\linewidth}{0.6pt}}\par\vspace{3pt}
-  \noindent{\itshape\color{vedic!85!black}#1}\par\vspace{3pt}
+\newcommand{\entryrule}{\par\vspace{5pt}\noindent{\color{gold}\rule{\linewidth}{0.6pt}}\par\vspace{6pt}}
+\newcommand{\entrytagline}[1]{\par\vspace{6pt}\noindent{\color{gold}\rule{\linewidth}{0.6pt}}\par\vspace{4.5pt}
+  \noindent{\itshape\color{vedic!85!black}#1}\par\vspace{4.5pt}
   \noindent{\color{gold}\rule{\linewidth}{0.3pt}}\par\vspace{6pt}}
-\newcommand{\entryquestion}[2]{\noindent{\small{\scshape\color{gold}QUESTIONWORD}\enspace\itshape #1}\par
-  \ifx\relax#2\relax\else\noindent{\small{\scshape\color{gold}PARALLELWORD}\enspace\itshape #2}\par\fi\vspace{6pt}}
+\newcommand{\entryquestion}[2]{%
+  \settowidth{\qlabelw}{\scriptsize\scshape\addfontfeatures{LetterSpace=4}\MakeLowercase{PARALLELWORD}}%
+  \par\noindent{\fontsize{8.8}{11.2}\selectfont\renewcommand{\arraystretch}{1.0}%
+  \begin{tabular}{@{}!{\color{gold}\vrule width 0.8pt}@{\hspace{6pt}}>{\scriptsize\scshape\addfontfeatures{LetterSpace=4}\color{gold}}l@{\hspace{8pt}}>{\leavevmode\color{black!82}\raggedright\arraybackslash}p{\dimexpr\linewidth-\qlabelw-15pt\relax}@{}}
+    \MakeLowercase{QUESTIONWORD} & #1%
+    \ifx\relax#2\relax\else\\[2pt]\MakeLowercase{PARALLELWORD} & #2\fi
+  \end{tabular}}\par\vspace{5pt}}
 \newcommand{\entrysection}[1]{\par\addvspace{7pt}%
   {\raggedright\hyphenpenalty=10000\noindent\color{vedic}\scshape\addfontfeatures{LetterSpace=5}\MakeLowercase{#1}\par}\nobreak\vspace{2pt}\nobreak}
 \newcommand{\entrysubsection}[1]{\par\addvspace{4pt}\noindent{\bfseries\itshape #1}\par\nobreak}

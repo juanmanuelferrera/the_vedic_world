@@ -75,6 +75,7 @@ const people = defineCollection({
   schema: z.object({
     id:               z.string(),
     name:             z.string(),
+    sort_name:        z.string().optional(),
     transliteration:  z.string().optional(),
     dates:            z.string(),
     also_known_as:    z.array(z.string()).default([]),
@@ -104,6 +105,7 @@ const dialogues = defineCollection({
   schema: z.object({
     id:               z.string(),
     name:             z.string(),
+    sort_name:        z.string().optional(),
     dates:            z.string(),
     tradition:        z.string(),
     central_question: z.string(),
@@ -121,6 +123,7 @@ const dialogues = defineCollection({
 // ── Spanish mirror collections (translate text fields + body; inherit structural fields from EN) ──
 const esBase = {
   name:             z.string().optional(),
+  sort_name:        z.string().optional(),
   transliteration:  z.string().optional(),
   tagline:          z.string().optional(),
   era:              z.string().optional(),

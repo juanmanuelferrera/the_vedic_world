@@ -1,6 +1,7 @@
 ---
 id: sartre
 name: Jean-Paul Sartre
+sort_name: "Sartre, Jean-Paul"
 dates: "1905–1980 CE"
 tradition: French Existentialism
 central_question: If existence precedes essence and there is no God, is radical freedom a burden or a liberation?

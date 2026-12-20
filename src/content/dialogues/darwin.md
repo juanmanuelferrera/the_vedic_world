@@ -1,6 +1,7 @@
 ---
 id: darwin
 name: Charles Darwin
+sort_name: "Darwin, Charles"
 dates: "1809–1882 CE"
 tradition: Natural Science / Evolutionary Philosophy
 central_question: Does the diversity of life arise through natural selection from common descent, without design?

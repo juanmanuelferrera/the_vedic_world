@@ -1,6 +1,7 @@
 ---
 id: adi-shankara
 name: Ādi Śaṅkara
+sort_name: "Śaṅkara, Ādi"
 transliteration: Ādi Śaṅkarācārya
 dates: "c. 788–820 CE"
 also_known_as: [Ādi Śaṅkarācārya, Śaṅkara Bhagavatpāda, Śaṅkarācārya]

@@ -1,6 +1,7 @@
 ---
 id: william-james
 name: William James
+sort_name: "James, William"
 dates: "1842–1910 CE"
 tradition: American Pragmatism / Psychology
 central_question: Are religious experiences genuine contacts with a wider reality, and should beliefs be judged by their practical consequences?

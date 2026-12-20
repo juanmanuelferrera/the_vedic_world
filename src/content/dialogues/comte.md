@@ -1,6 +1,7 @@
 ---
 id: comte
 name: Auguste Comte
+sort_name: "Comte, Auguste"
 dates: "1798–1857 CE"
 tradition: French Positivism
 central_question: Can sociology become a science, and should religion be replaced by the worship of Humanity?

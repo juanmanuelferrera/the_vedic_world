@@ -1,6 +1,7 @@
 ---
 id: jung
 name: Carl Gustav Jung
+sort_name: "Jung, Carl Gustav"
 dates: "1875–1961 CE"
 tradition: Analytical Psychology
 central_question: Does the collective unconscious contain universal patterns that express humanity's deepest spiritual needs?

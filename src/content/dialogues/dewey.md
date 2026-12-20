@@ -1,6 +1,7 @@
 ---
 id: dewey
 name: John Dewey
+sort_name: "Dewey, John"
 dates: "1859–1952 CE"
 tradition: American Pragmatism
 central_question: Should philosophy serve the transformation of social experience, and can education liberate human potential?

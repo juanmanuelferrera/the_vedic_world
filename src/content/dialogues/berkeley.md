@@ -1,6 +1,7 @@
 ---
 id: berkeley
 name: George Berkeley
+sort_name: "Berkeley, George"
 dates: "1685–1753 CE"
 tradition: British Empiricism
 central_question: Does matter exist independently of mind, or does the material world exist only as perception?

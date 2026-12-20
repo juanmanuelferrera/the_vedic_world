@@ -1,6 +1,7 @@
 ---
 id: hume
 name: David Hume
+sort_name: "Hume, David"
 dates: "1711–1776 CE"
 tradition: British Empiricism
 central_question: Can reason or experience establish the existence of the self, causation, or God?

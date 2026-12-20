@@ -1,6 +1,7 @@
 ---
 id: kant
 name: Immanuel Kant
+sort_name: "Kant, Immanuel"
 dates: "1724–1804 CE"
 tradition: German Idealism
 central_question: What are the limits of human reason, and what can we know of things as they truly are?

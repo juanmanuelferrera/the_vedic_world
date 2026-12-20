@@ -1,6 +1,7 @@
 ---
 id: hegel
 name: G. W. F. Hegel
+sort_name: "Hegel, G. W. F."
 dates: "1770–1831 CE"
 tradition: German Idealism
 central_question: Does history have a direction, and is the absolute Spirit realizing itself through the dialectical movement of time?

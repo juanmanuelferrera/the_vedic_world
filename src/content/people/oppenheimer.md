@@ -1,6 +1,7 @@
 ---
 id: oppenheimer
 name: J. Robert Oppenheimer
+sort_name: "Oppenheimer, J. Robert"
 transliteration: ""
 dates: "1904–1967"
 also_known_as:

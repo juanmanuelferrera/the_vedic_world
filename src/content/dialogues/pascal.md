@@ -1,6 +1,7 @@
 ---
 id: pascal
 name: Blaise Pascal
+sort_name: "Pascal, Blaise"
 dates: "1623–1662 CE"
 tradition: Early Modern Philosophy
 central_question: Can reason resolve the question of God, or is faith the only honest response to human finitude?

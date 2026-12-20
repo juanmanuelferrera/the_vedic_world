@@ -1,6 +1,7 @@
 ---
 id: kierkegaard
 name: Søren Kierkegaard
+sort_name: "Kierkegaard, Søren"
 dates: "1813–1855 CE"
 tradition: Danish Existentialism
 central_question: Can a system of philosophy capture subjective existence, and what is the nature of faith?

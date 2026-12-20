@@ -1,6 +1,7 @@
 ---
 id: locke
 name: John Locke
+sort_name: "Locke, John"
 dates: "1632–1704 CE"
 tradition: British Empiricism
 central_question: Does the mind begin as a blank slate, and what are the natural rights that government must protect?

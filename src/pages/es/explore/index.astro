@@ -26,7 +26,8 @@ const disciplines = localize(disciplinesRaw, dEs);
 const people      = localize(peopleRaw, peEs);
 const dialogues   = localize(dialoguesRaw, diEs);
 
-const sortByName = (a: any, b: any) => a.data.name.localeCompare(b.data.name, 'es');
+const sortByName = (a: any, b: any) =>
+  (a.data.sort_name ?? a.data.name).localeCompare(b.data.sort_name ?? b.data.name, 'es');
 places.sort(sortByName);
 disciplines.sort(sortByName);
 people.sort(sortByName);

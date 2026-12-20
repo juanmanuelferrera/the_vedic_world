@@ -1,6 +1,7 @@
 ---
 id: emerson
 name: Ralph Waldo Emerson
+sort_name: "Emerson, Ralph Waldo"
 dates: "1803–1882"
 tradition: American Transcendentalism
 central_question: "Does a single universal consciousness animate both the human mind and the natural world?"

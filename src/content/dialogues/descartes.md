@@ -1,6 +1,7 @@
 ---
 id: descartes
 name: René Descartes
+sort_name: "Descartes, René"
 dates: "1596–1650 CE"
 tradition: Early Modern Philosophy
 central_question: What can be known with certainty, and what is the relationship between mind and body?

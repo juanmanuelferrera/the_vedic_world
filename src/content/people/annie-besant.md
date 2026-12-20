@@ -1,6 +1,7 @@
 ---
 id: annie-besant
 name: Annie Besant
+sort_name: "Besant, Annie"
 transliteration: ""
 dates: "1847–1933"
 also_known_as: []

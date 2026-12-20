@@ -1,6 +1,7 @@
 ---
 id: jagadish-bose
 name: Jagadish Chandra Bose
+sort_name: "Bose, Jagadish Chandra"
 transliteration: Jagadīśacandra Basu
 dates: "1858–1937"
 also_known_as: ["J.C. Bose", "Sir Jagadish Chandra Bose"]

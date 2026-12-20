@@ -1,6 +1,7 @@
 ---
 id: huxley
 name: T. H. Huxley
+sort_name: "Huxley, T. H."
 dates: "1825–1895 CE"
 tradition: Evolutionary Philosophy / Agnosticism
 central_question: Can science answer questions about the ultimate nature of reality and consciousness?

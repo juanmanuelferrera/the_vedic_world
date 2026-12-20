@@ -1,5 +1,6 @@
 ---
 name: "T. S. Eliot"
+sort_name: "Eliot, T. S."
 dates: "1888–1965"
 also_known_as:
   - "Thomas Stearns Eliot"

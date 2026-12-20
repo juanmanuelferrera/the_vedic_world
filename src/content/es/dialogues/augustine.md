@@ -1,5 +1,6 @@
 ---
 name: "San Agustín"
+sort_name: "Agustín, San"
 dates: "354–430 d. e. c."
 tradition: "Filosofía cristiana"
 central_question: "¿Qué relación existe entre la voluntad humana, la gracia divina y el corazón inquieto que busca su fuente?"

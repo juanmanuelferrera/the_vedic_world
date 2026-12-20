@@ -1,6 +1,7 @@
 ---
 id: thomas-hobbes
 name: Thomas Hobbes
+sort_name: "Hobbes, Thomas"
 dates: "1588–1679 CE"
 tradition: Early Modern Philosophy
 central_question: Is the natural condition of humanity a war of all against all, requiring absolute sovereign power?

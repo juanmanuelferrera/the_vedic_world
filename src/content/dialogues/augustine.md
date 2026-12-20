@@ -1,6 +1,7 @@
 ---
 id: augustine
 name: St. Augustine
+sort_name: "Augustine, St."
 dates: "354–430 CE"
 tradition: Christian Philosophy
 central_question: What is the relationship between human will, divine grace, and the restless heart seeking its source?

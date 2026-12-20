@@ -1,6 +1,7 @@
 ---
 id: samuel-alexander
 name: Samuel Alexander
+sort_name: "Alexander, Samuel"
 dates: "1859–1938 CE"
 tradition: British Emergent Philosophy
 central_question: Does the cosmos evolve toward higher levels of being, with deity as its highest emergent quality?

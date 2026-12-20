@@ -1,6 +1,7 @@
 ---
 id: leibniz
 name: Gottfried Wilhelm Leibniz
+sort_name: "Leibniz, Gottfried Wilhelm"
 dates: "1646–1716 CE"
 tradition: Early Modern Rationalism
 central_question: What is the ultimate nature of reality, and why does anything exist rather than nothing?

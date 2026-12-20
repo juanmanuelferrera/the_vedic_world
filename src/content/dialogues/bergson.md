@@ -1,6 +1,7 @@
 ---
 id: bergson
 name: Henri Bergson
+sort_name: "Bergson, Henri"
 dates: "1859–1941 CE"
 tradition: French Philosophy
 central_question: Is reality a continuous creative flux rather than a collection of static things, and can intellect grasp it?

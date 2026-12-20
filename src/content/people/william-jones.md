@@ -1,6 +1,7 @@
 ---
 id: william-jones
 name: William Jones
+sort_name: "Jones, William"
 transliteration: ""
 dates: "1746–1794"
 also_known_as:

@@ -1,6 +1,7 @@
 ---
 id: nietzsche
 name: Friedrich Nietzsche
+sort_name: "Nietzsche, Friedrich"
 dates: "1844–1900 CE"
 tradition: German Philosophy
 central_question: If God is dead and values have no transcendent grounding, can humanity create new values?
